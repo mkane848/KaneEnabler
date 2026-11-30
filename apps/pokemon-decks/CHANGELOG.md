@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-11-30
+
+### Fixed
+
+- **Card text no longer carries TCGdex's HTML.** 67 ability and attack texts in the 30th
+  Celebration, 30th Classic Collection, Delta Reign and MEP promo sets held `<p>`, `<em>` and
+  energy-symbol `<span>` markup; the snapshot builder now converts it to plain text, writing a type
+  symbol as its word ("Lightning Energy"), the way those sets spell it everywhere else. No card's
+  roles or ability types change.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
