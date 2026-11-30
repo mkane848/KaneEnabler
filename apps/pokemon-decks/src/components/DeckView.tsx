@@ -5,6 +5,7 @@ import type { RankedDeck } from '../engine/recommend';
 import type { Catalog } from '../data/catalog';
 import { exportList } from '../lib/exportList';
 import { CardArt } from './CardArt';
+import { LikeDislike } from './LikeDislike';
 
 const SLOT_LABELS: Record<DeckLine['slot'], string> = {
   line: 'Main line',
@@ -58,7 +59,10 @@ export function DeckView({
             {deck.energyType && <span className="type-badge">{deck.energyType}</span>}
           </p>
         </div>
-        <CopyButton text={exportList(deck.cards, catalog)} />
+        <div className="deck-actions">
+          <LikeDislike cardName={deck.attacker.name} />
+          <CopyButton text={exportList(deck.cards, catalog)} />
+        </div>
       </header>
 
       {showOwnership && (

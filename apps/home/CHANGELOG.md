@@ -6,6 +6,11 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [0.5.0] - 2026-11-30
 
+### Added
+
+- **Your Pokémon cards on the profile page.** Pokémon you've liked or disliked in the Pokémon Deck
+  Builder are listed by name, each with a Remove button.
+
 ### Changed
 
 - **The landing page is grouped by game**, Magic: The Gathering and Pokémon TCG, with the tool list

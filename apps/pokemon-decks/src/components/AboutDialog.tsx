@@ -26,6 +26,11 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         Decks are a heuristic starting point built from card text and deck-construction rules, not a
         tested or meta-aware list.
       </p>
+      <p>
+        Signing in is optional and only saves the Pokémon you like or dislike; a disliked Pokémon's
+        decks are hidden from your results. It stores your email and those card names — your
+        collection stays in this browser — and nothing you mark is shown to anyone but you.
+      </p>
       <dl className="about-facts">
         <div>
           <dt>Card data and images</dt>

@@ -2,54 +2,11 @@
  * The whole app through its real router, with fetch serving the committed
  * snapshot from disk — so these exercise the same data path as production.
  */
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider } from '@tanstack/react-router';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { router } from './router';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { APP_TEST, renderAt, requested, serveSnapshotEachTest } from './test/renderApp';
 
-const DATA = path.resolve(__dirname, '../public/data');
-const requested: string[] = [];
-
-function serveSnapshot(input: RequestInfo | URL) {
-  const url = String(input);
-  requested.push(url);
-  const rel = url.replace(/^.*\/data\//, '');
-  try {
-    return Promise.resolve(
-      new Response(readFileSync(path.join(DATA, rel), 'utf8'), { status: 200 }),
-    );
-  } catch {
-    return Promise.resolve(new Response('not found', { status: 404 }));
-  }
-}
-
-async function renderAt(url: string) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  const view = render(
-    <QueryClientProvider client={client}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  );
-  // The router is a module singleton: navigating it once it's mounted is what
-  // makes a later test start on a different route.
-  await act(() => router.navigate({ href: url }));
-  return view;
-}
-
-beforeEach(() => {
-  requested.length = 0;
-  vi.stubGlobal('fetch', vi.fn(serveSnapshot));
-});
-afterEach(() => vi.unstubAllGlobals());
-
-// These run the real engine over the real snapshot: about a second locally,
-// but the first test also pays for parsing the series files, and in CI it
-// shares a 2-core runner with every other package's suite (it hit 5.7s once
-// against Vitest's 5s default).
-const APP_TEST = { timeout: 20_000 };
+serveSnapshotEachTest();
 
 describe('collection → decks', APP_TEST, () => {
   it('reads a pasted list and ranks the deck it was built for first', async () => {

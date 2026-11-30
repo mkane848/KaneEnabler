@@ -10,6 +10,11 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 - **An About dialog**, opened from the footer beside the version: what the tool does, its data
   sources, and links to the source and changelog.
+- **Like or dislike a deck's Pokémon** (#100), signed in. The ♥ and ✕ beside each deck save the
+  attacker by name — every print counts as the same card — to your profile, shared with the other
+  tools' sign-in. Decks built around a Pokémon you disliked are hidden from your collection results,
+  with a Show toggle; nothing is re-scored. Signed out, the buttons don't appear. The About dialog
+  says what signing in stores.
 - **Support Pokémon in Standard, Expanded and Unlimited decks** (#101). Lists used to be the
   attacker's evolution line plus Trainers and Energy; they now also run up to five single copies of
   Basic Pokémon whose abilities draw, search or attach Energy (Fezandipiti ex in Standard; Crobat V,

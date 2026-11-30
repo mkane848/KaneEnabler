@@ -49,6 +49,9 @@ From the repo root:
   Scryfall arrangement (owner-approved 2026-11-28, `docs/api-policy.md`): the snapshot carries each
   card's TCGdex image base URL, and `CardArt` lets the browser load `…/low.webp` lazily from
   TCGdex's CDN.
+- **Likes and dislikes live in Supabase** (`ptcg_card_preferences`, via `@mtg/profile`'s
+  `usePtcgCardPreferences`), keyed by card name. A dislike hides decks, it never re-scores them —
+  the recommender's Phase 7 rule (`docs/handoff.md`).
 - The engine is a heuristic and says so in the UI. Its tuning numbers (role targets, the shape
   constants, score weights) are judgement calls; change them with a before/after deck list in the
   PR.

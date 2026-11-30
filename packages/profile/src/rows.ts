@@ -1,4 +1,4 @@
-import type { CardPreference, ComboPreference } from './types';
+import type { CardPreference, ComboPreference, PtcgCardPreference } from './types';
 import { parseComboSnapshot } from './comboSnapshot';
 
 /** Raw shapes as Postgres/PostgREST returns them (snake_case) — see the migration in Supabase. */
@@ -6,6 +6,17 @@ export interface CardPreferenceRow {
   id: string;
   user_id: string;
   oracle_id: string;
+  sentiment: 'like' | 'dislike';
+  tags: string[];
+  note: string | null;
+  created_at: string;
+}
+
+/** ptcg_card_preferences — supabase/migrations/20261130000000_ptcg_card_preferences.sql. */
+export interface PtcgCardPreferenceRow {
+  id: string;
+  user_id: string;
+  card_name: string;
   sentiment: 'like' | 'dislike';
   tags: string[];
   note: string | null;
@@ -44,6 +55,18 @@ export function fromComboRow(row: ComboPreferenceRow): ComboPreference {
     spellbookId: row.spellbook_id,
     snapshot: parseComboSnapshot(row.snapshot),
     fetchedAt: row.fetched_at,
+    createdAt: row.created_at,
+  };
+}
+
+export function fromPtcgCardRow(row: PtcgCardPreferenceRow): PtcgCardPreference {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    cardName: row.card_name,
+    sentiment: row.sentiment,
+    tags: row.tags,
+    note: row.note,
     createdAt: row.created_at,
   };
 }

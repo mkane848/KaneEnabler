@@ -3,6 +3,7 @@ import { getRouteApi } from '@tanstack/react-router';
 import type { Format } from '@ptcg/rules';
 import { DeckView } from '../components/DeckView';
 import { FormatPicker } from '../components/FormatPicker';
+import { useCardSentiments } from '../components/LikeDislike';
 import { useCatalog } from '../data/useCatalog';
 import { summarizeOwned } from '../engine/collection';
 import { buildPool } from '../engine/pool';
@@ -20,6 +21,8 @@ export default function CollectionPage() {
 
   const [draft, setDraft] = useState(loadCollectionText);
   const [submitted, setSubmitted] = useState(draft);
+  const [showDisliked, setShowDisliked] = useState(false);
+  const sentiments = useCardSentiments();
 
   const result = useMemo(() => {
     if (state.status !== 'ready' || !submitted.trim()) return null;
@@ -28,6 +31,14 @@ export default function CollectionPage() {
     const owned = summarizeOwned(parsed.entries, pool.energyTypes);
     return { parsed, decks: recommendDecks(pool, owned) };
   }, [state, submitted, format]);
+
+  // Hidden, not re-scored — the Commander Recommender's rule for dislikes
+  // (docs/handoff.md, Phase 7): a preference filters and annotates only.
+  const decks = result?.decks ?? [];
+  const disliked = decks.filter((d) => sentiments.get(d.attacker.name) === 'dislike');
+  const shown = showDisliked
+    ? decks
+    : decks.filter((d) => sentiments.get(d.attacker.name) !== 'dislike');
 
   return (
     <>
@@ -74,6 +85,20 @@ export default function CollectionPage() {
             {result.parsed.unmatched.length > 0 &&
               `, ${result.parsed.unmatched.length} line${result.parsed.unmatched.length === 1 ? '' : 's'} not recognised`}
             . {result.decks.length} deck{result.decks.length === 1 ? '' : 's'} you can build toward.
+            {disliked.length > 0 && (
+              <>
+                {' '}
+                {disliked.length} with an attacker you disliked{' '}
+                <button
+                  type="button"
+                  className="mtg-btn mtg-btn-sm mtg-btn-ghost"
+                  aria-pressed={showDisliked}
+                  onClick={() => setShowDisliked((value) => !value)}
+                >
+                  {showDisliked ? 'Hide' : 'Show'}
+                </button>
+              </>
+            )}
           </p>
           {result.parsed.unmatched.length > 0 && (
             <details className="unmatched">
@@ -94,7 +119,7 @@ export default function CollectionPage() {
             </p>
           )}
           <div className="deck-grid">
-            {result.decks.map((deck) =>
+            {shown.map((deck) =>
               state.status === 'ready' ? (
                 <DeckView
                   key={deck.attacker.id}

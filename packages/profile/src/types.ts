@@ -50,3 +50,21 @@ export type ComboPreferenceInput = Pick<ComboPreference, 'comboKey' | 'sentiment
      */
     snapshot: unknown;
   };
+
+/**
+ * A Pokémon TCG card preference (ptcg_card_preferences). Keyed by card name,
+ * not a TCGdex print id: every print sharing a name is the same card to the
+ * game, and Pokémon has nothing like Scryfall's oracle_id.
+ */
+export interface PtcgCardPreference {
+  id: string;
+  userId: string;
+  cardName: string;
+  sentiment: Sentiment;
+  tags: string[];
+  note: string | null;
+  createdAt: string;
+}
+
+export type PtcgCardPreferenceInput = Pick<PtcgCardPreference, 'cardName' | 'sentiment'> &
+  Partial<Pick<PtcgCardPreference, 'tags' | 'note'>>;
