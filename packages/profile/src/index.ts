@@ -12,6 +12,11 @@ export {
   useRemoveCardPreferences,
 } from './useCardPreferences';
 export {
+  usePtcgCardPreferences,
+  useSetPtcgCardPreference,
+  useRemovePtcgCardPreference,
+} from './usePtcgCardPreferences';
+export {
   useComboPreferences,
   useSetComboPreference,
   useRemoveComboPreference,
@@ -26,6 +31,8 @@ export type {
   CardPreferenceInput,
   ComboPreference,
   ComboPreferenceInput,
+  PtcgCardPreference,
+  PtcgCardPreferenceInput,
   Sentiment,
 } from './types';
 export { parseComboSnapshot } from './comboSnapshot';

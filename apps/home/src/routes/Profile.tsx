@@ -1,5 +1,13 @@
 import { useMemo, useState } from 'react';
-import { useAuth, useCardPreferences, useComboPreferences, AuthDialog } from '@mtg/profile';
+import {
+  useAuth,
+  useCardPreferences,
+  useComboPreferences,
+  usePtcgCardPreferences,
+  useRemovePtcgCardPreference,
+  AuthDialog,
+} from '@mtg/profile';
+import type { PtcgCardPreference } from '@mtg/profile';
 import type { CardPreference } from '@mtg/profile';
 import { useResolvedCards } from '../hooks/useResolvedCards';
 import type { ResolvedCard } from '../api/cards';
@@ -56,6 +64,8 @@ export default function Profile() {
 
   const { data: cardPreferences } = useCardPreferences(user?.id ?? null);
   const { data: comboPreferences } = useComboPreferences(user?.id ?? null);
+  const { data: pokemonPreferences } = usePtcgCardPreferences(user?.id ?? null);
+  const removePokemonPreference = useRemovePtcgCardPreference();
 
   const oracleIds = useMemo(
     () => (cardPreferences ?? []).map((preference) => preference.oracleId),
@@ -157,11 +167,51 @@ export default function Profile() {
     </section>
   );
 
+  const pokemonSection = (heading: string, sentiment: PtcgCardPreference['sentiment']) => {
+    const preferences = (pokemonPreferences ?? [])
+      .filter((preference) => preference.sentiment === sentiment)
+      .sort((a, b) => a.cardName.localeCompare(b.cardName));
+    return (
+      <section className="profile-section">
+        <h2 className="profile-section-title">{heading}</h2>
+        {preferences.length === 0 ? (
+          <p className="profile-empty">
+            {sentiment === 'like'
+              ? 'Nothing yet — like a deck’s Pokémon in the Pokémon Deck Builder.'
+              : 'Nothing yet.'}
+          </p>
+        ) : (
+          <ul className="profile-name-list">
+            {preferences.map((preference) => (
+              <li key={preference.id} className="profile-name-row">
+                <span className="profile-card-name">{preference.cardName}</span>
+                <button
+                  type="button"
+                  className="profile-remove"
+                  aria-label={`Remove ${preference.cardName}`}
+                  onClick={() =>
+                    removePokemonPreference.mutate({
+                      userId: user.id,
+                      cardName: preference.cardName,
+                    })
+                  }
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  };
+
   return (
     <main className="mtg-page-main profile-main">
       <h1 className="mtg-page-title">Your profile</h1>
       <p className="mtg-page-subtitle">
-        Everything you've liked, disliked, and tagged in the Commander recommender.
+        Everything you've liked, disliked, and tagged in the Commander Recommender and the Pokémon
+        Deck Builder.
       </p>
 
       {cardsLoading && <p className="profile-loading">Loading card details…</p>}
@@ -218,6 +268,11 @@ export default function Profile() {
           </ul>
         )}
       </section>
+
+      {/* Pokémon cards are saved by name (every print is the same card to the
+          game), so there's nothing to resolve: the name is the whole record. */}
+      {pokemonSection('Pokémon cards you like', 'like')}
+      {pokemonSection('Pokémon cards you dislike', 'dislike')}
     </main>
   );
 }

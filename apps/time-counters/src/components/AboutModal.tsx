@@ -1,7 +1,10 @@
 import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import styles from './AboutModal.module.css';
 
-const REPO_URL = 'https://github.com/mkane848/DrWhoCompanionEDH';
+// The app's home since the monorepo merge; DrWhoCompanionEDH is archived.
+const REPO_URL = 'https://github.com/mkane848/KaneEnabler/tree/main/apps/time-counters';
+const CHANGELOG_URL =
+  'https://github.com/mkane848/KaneEnabler/blob/main/apps/time-counters/CHANGELOG.md';
 
 interface AboutModalProps {
   onClose: () => void;
@@ -66,7 +69,7 @@ export default function AboutModal({ onClose }: AboutModalProps) {
         <a href={REPO_URL} target="_blank" rel="noreferrer">
           View source on GitHub
         </a>
-        <a href={`${REPO_URL}/blob/main/CHANGELOG.md`} target="_blank" rel="noreferrer">
+        <a href={CHANGELOG_URL} target="_blank" rel="noreferrer">
           Changelog
         </a>
       </div>

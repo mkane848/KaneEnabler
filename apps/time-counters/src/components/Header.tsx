@@ -9,7 +9,6 @@ interface HeaderProps {
   onNextTurn: () => void;
   onReset: () => void;
   onOpenLog: () => void;
-  onOpenAbout: () => void;
   onOpenCommander: (id: CommanderId, imageSmall?: string) => void;
 }
 
@@ -19,7 +18,6 @@ export default function Header({
   onNextTurn,
   onReset,
   onOpenLog,
-  onOpenAbout,
   onOpenCommander,
 }: HeaderProps) {
   const [editing, setEditing] = useState(false);
@@ -61,9 +59,6 @@ export default function Header({
         <div className={styles.topActions}>
           <button type="button" className={styles.logBtn} onClick={onOpenLog}>
             Game Log
-          </button>
-          <button type="button" className={styles.logBtn} onClick={onOpenAbout}>
-            About
           </button>
           <button type="button" className={styles.resetBtn} onClick={handleReset}>
             New game

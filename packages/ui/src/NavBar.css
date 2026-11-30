@@ -70,7 +70,8 @@
   gap: 0.25rem;
 }
 
-.mtg-navbar-link {
+.mtg-navbar-link,
+.mtg-navbar-group-toggle {
   padding: 0.4rem 0.65rem;
   color: var(--mtg-color-text-muted, inherit);
   font-size: 0.92rem;
@@ -78,7 +79,84 @@
   border-radius: 0.4rem;
 }
 
-.mtg-navbar-link:hover {
+.mtg-navbar-group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.mtg-navbar-caret {
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
+.mtg-navbar-group {
+  position: relative;
+}
+
+/* The full game name only shows as a section heading in the mobile panel. */
+.mtg-navbar-group-label {
+  display: none;
+}
+
+.mtg-navbar-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  /* The game menus sit at the bar's right edge; opening leftward keeps them
+     on screen. */
+  right: 0;
+  z-index: 40;
+  display: none;
+  min-width: 18rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  background: var(--mtg-color-surface-raised, var(--mtg-color-surface, inherit));
+  border: 1px solid var(--mtg-color-border, transparent);
+  border-radius: var(--mtg-radius-md, 0.5rem);
+  box-shadow: var(--mtg-shadow-modal, none);
+}
+
+.mtg-navbar-menu-open {
+  display: block;
+}
+
+.mtg-navbar-menu-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.4rem;
+  color: var(--mtg-color-text, inherit);
+  text-decoration: none;
+}
+
+.mtg-navbar-menu-link:hover,
+.mtg-navbar-menu-link:focus-visible {
+  background: var(--mtg-color-surface-hover, var(--mtg-color-surface, transparent));
+}
+
+.mtg-navbar-menu-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.mtg-navbar-menu-link.mtg-navbar-link-current .mtg-navbar-menu-name {
+  color: var(--mtg-color-accent, inherit);
+}
+
+.mtg-navbar-menu-summary {
+  font-size: 0.8rem;
+  color: var(--mtg-color-text-muted, inherit);
+}
+
+.mtg-navbar-link:hover,
+.mtg-navbar-group-toggle:hover {
   color: var(--mtg-color-text, inherit);
   background: var(--mtg-color-surface, transparent);
 }
@@ -120,7 +198,33 @@
 
   .mtg-navbar-links {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0.15rem;
+  }
+
+  /* In the panel there's room to show every tool, so each game is a headed
+     section rather than a menu behind a second tap. */
+  .mtg-navbar-group-toggle {
+    display: none;
+  }
+
+  .mtg-navbar-group-label {
+    display: block;
+    margin: 0.6rem 0 0.15rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mtg-color-text-faint, inherit);
+  }
+
+  .mtg-navbar-menu {
+    position: static;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
   }
 }

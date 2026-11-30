@@ -1,0 +1,58 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format
+is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+this project follows [Semantic Versioning](https://semver.org/).
+
+## [0.3.0] - 2026-11-30
+
+### Added
+
+- **An About dialog**, opened from the footer beside the version: what the tool does, its data
+  sources, and links to the source and changelog.
+- **Like or dislike a deck's Pokémon** (#100), signed in. The ♥ and ✕ beside each deck save the
+  attacker by name — every print counts as the same card — to your profile, shared with the other
+  tools' sign-in. Decks built around a Pokémon you disliked are hidden from your collection results,
+  with a Show toggle; nothing is re-scored. Signed out, the buttons don't appear. The About dialog
+  says what signing in stores.
+- **Support Pokémon in Standard, Expanded and Unlimited decks** (#101). Lists used to be the
+  attacker's evolution line plus Trainers and Energy; they now also run up to five single copies of
+  Basic Pokémon whose abilities draw, search or attach Energy (Fezandipiti ex in Standard; Crobat V,
+  Dedenne GX and Jirachi-EX in Expanded), owned ones first. Abilities that need a named partner in
+  play, work only from the Active Spot, end your turn, or power only the Pokémon itself are left
+  out, as is one tied to an Energy type the deck doesn't run, and a second Radiant Pokémon.
+
+### Changed
+
+- **"Whenever you attach an Energy card" no longer counts as Energy acceleration.** That wording
+  (Blissey V) is the ordinary once-a-turn attachment triggering something else.
+- **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
+  menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
+  Commander Recommender, Time Counters, Pokémon Deck Builder.
+- **Profile from anywhere.** Signed in, the account menu now links to your profile in every tool
+  (the email shows as its tooltip); previously only the home page's nav reached it.
+
+## [0.2.0] - 2026-11-28
+
+### Added
+
+- **Card art.** Each suggested deck shows its main attacker's card, and the "Build around a
+  Pokémon" search shows a thumbnail beside each result. Images load straight from TCGdex's image
+  service, only for cards on screen — the same way the Magic tools show Scryfall's — and a card
+  without an image simply shows its text as before.
+
+## [0.1.0] - 2026-11-27
+
+### Added
+
+- **Decks from your collection.** Paste a Pokémon TCG Live export or a plain card list and get the
+  decks you can build toward, ranked by how much of each you already own. Each deck shows its
+  evolution line, Energy type, a score breakdown, the full 60-card list and the cards still to
+  find, and copies out as a list the app reads straight back in.
+- **Build around a Pokémon.** Search for a main attacker and get a 60-card list around it. A saved
+  collection steers the build toward cards you already own.
+- **Four formats.** Standard, Expanded, Gym Leader Challenge and Unlimited. Every list is checked
+  against `@ptcg/rules` (deck size, copy limits, ACE SPEC/Radiant/Prism Star limits, GLC's
+  singleton, single-type and Rule Box rules, format legality).
+- Card data is a committed snapshot of TCGdex's card database, refreshed monthly by a workflow that
+  opens a PR. The app never contacts TCGdex or any other card service while you use it.

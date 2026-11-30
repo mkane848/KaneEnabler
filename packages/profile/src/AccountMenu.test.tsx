@@ -39,7 +39,7 @@ describe('AccountMenu', () => {
     expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
   });
 
-  it('shows the account email and a Sign out button when signed in', () => {
+  it('links to the profile (with the email as its tooltip) and offers Sign out when signed in', () => {
     useAuth.mockReturnValue({
       user: { email: 'player@example.com' },
       loading: false,
@@ -47,7 +47,9 @@ describe('AccountMenu', () => {
       signOut,
     });
     render(<AccountMenu />);
-    expect(screen.getByText('player@example.com')).toBeInTheDocument();
+    const profile = screen.getByRole('link', { name: 'Profile' });
+    expect(profile).toHaveAttribute('href', '/profile');
+    expect(profile).toHaveAttribute('title', 'player@example.com');
     fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(signOut).toHaveBeenCalledTimes(1);
   });

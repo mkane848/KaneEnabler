@@ -11,6 +11,8 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Added
 
+- **A "Pokémon Decks" link in the nav**, to the platform's new Pokémon deck builder.
+
 - **Check a finished deck's legality.** A new collapsed-by-default panel under the card list
   ("Check a finished deck") takes the pasted list plus one or two commander names and reports
   every rule the deck breaks: exactly 100 cards including the commander(s) (CR 903.5a), singleton
@@ -26,6 +28,15 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
+  menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
+  Commander Recommender, Time Counters, Pokémon Deck Builder.
+- **Profile from anywhere.** Signed in, the account menu now links to your profile in every tool
+  (the email shows as its tooltip); previously only the home page's nav reached it.
+- **The tool is called "Commander Recommender" in the nav, on the landing page and in the browser
+  tab**; "Commander? I Hardly Know 'Er" stays as the line above the page heading.
+- **About moved from the nav bar to the footer**, beside the version. Its source link points at this
+  repository; the old standalone repository is archived.
 - **The Commander Spellbook cache survives a server restart.** Combo answers and the 429 cooldown
   moved from a per-process Map to a SQLite file (`server/data/spellbook-cache.sqlite`,
   `spellbookCache.ts`), so bouncing the process no longer forgets either — a cooldown in
