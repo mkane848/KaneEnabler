@@ -24,7 +24,7 @@ import { NOTHING_OWNED, ownedCount, type Owned } from './collection';
 import type { Pool, PoolTrainer } from './pool';
 import { abilityTypes, ROLE_TARGETS, rolesOf, type Role } from './roles';
 
-export type Slot = 'line' | 'support' | 'energy' | Role;
+export type Slot = 'line' | 'support' | 'partner' | 'energy' | Role;
 
 export interface DeckLine {
   card: PtcgCard;
@@ -124,13 +124,69 @@ function trainerQuality(t: PoolTrainer, role: Role): number {
  * capped because only one can be played a turn; GLC runs more Energy and more
  * Pokémon, since singleton thins out every Trainer slot. Other formats add a
  * few support Pokémon (see pickAbilitySupport) on top of the attacker's line.
+ *
+ * Energy is sized from the attack the deck is built around (see energyTarget)
+ * within `energy`'s range, and Trainers stop at `maxTrainers`; basic Energy
+ * goes past its range only when there aren't enough Trainers to fill the list.
  */
-const OVERFLOW_MIN_PRINTS = 3;
+interface Shape {
+  /** Basic Energy range, [min, max]. */
+  energy: readonly [number, number];
+  maxTrainers: number;
+  maxSupporters: number;
+  supportPokemon: number;
+  /** Below this many Pokémon, partner attackers join (see pickPartners); 0 for none. */
+  minPokemon: number;
+}
 
-const SHAPE = {
-  standard: { energy: 10, maxSupporters: 12, supportPokemon: 5 },
-  glc: { energy: 12, maxSupporters: 14, supportPokemon: 10 },
+const SHAPE: Record<'standard' | 'glc', Shape> = {
+  standard: {
+    energy: [8, 14],
+    maxTrainers: 38,
+    maxSupporters: 12,
+    supportPokemon: 5,
+    minPokemon: 12,
+  },
+  // GLC's support picks already include its hardest hitters.
+  glc: { energy: [12, 16], maxTrainers: 38, maxSupporters: 14, supportPokemon: 10, minPokemon: 0 },
 };
+
+/** Partner attackers run at least this many copies (one copy rarely gets to attack) and at most two names. */
+const PARTNER_MIN_COPIES = 2;
+const MAX_PARTNERS = 2;
+
+/** Basic Energy per Energy symbol in the main attack's cost, on top of a base. */
+const ENERGY_BASE = 6;
+const ENERGY_PER_SYMBOL = 2;
+
+/**
+ * Basic Energy for a list: more for a costlier main attack — a {L}{F} attacker
+ * runs fewer than a {R}{R}{R}{R} one — clamped to the shape's range.
+ */
+export function energyTarget(attacker: PtcgCard, [min, max]: readonly [number, number]): number {
+  const symbols = bestAttack(attacker)?.cost.length ?? 0;
+  return Math.min(max, Math.max(min, ENERGY_BASE + ENERGY_PER_SYMBOL * symbols));
+}
+
+/**
+ * Trainer slots left after the role targets go round-robin, one name per role
+ * per pass, so no single role swallows them (Expanded has a dozen reprinted
+ * Pokémon-search Items). Each role takes at most OVERFLOW_PER_ROLE copies, and
+ * only cards printed at least as often as a tier's floor: a card the game keeps
+ * reprinting is a staple, the rest are often marginal. Draw comes first so the
+ * Supporter room goes to draw. Between the tiers, the list's own Items go up to
+ * a playset (see topUp in buildDeck); the 2-print tier only gets what's left —
+ * Standard's pool is too young to have many 3-print staples.
+ */
+const OVERFLOW_ROLES: readonly Role[] = [
+  'draw',
+  'pokemonSearch',
+  'recovery',
+  'switch',
+  'energySearch',
+];
+const OVERFLOW_TIERS = [3, 2] as const;
+const OVERFLOW_PER_ROLE = 4;
 
 /**
  * Ability jobs worth a Bench slot outside GLC, most valuable first: an
@@ -254,6 +310,57 @@ function pickAbilitySupport(
   return picked;
 }
 
+/**
+ * Second attackers for a list too thin on Pokémon — a lone Basic attacker is
+ * four cards, and a real deck runs a dozen or more. Basic Pokémon of the deck's
+ * Energy type whose best attack it can pay for (its Energy type and {C} only)
+ * in no more Energy than the main attack, so the Energy count still fits.
+ *
+ * Owned first, then the hardest hit, then the cheaper attack, then no Rule Box
+ * (a Pokémon ex gives up two Prize cards). Basics only, like the support
+ * picks, so a partner is never a second evolution line; cards limited to one
+ * copy (ACE SPEC, Radiant, Prism Star) are left out, since a partner runs
+ * several.
+ */
+function pickPartners(
+  pool: Pool,
+  attacker: PtcgCard,
+  energyType: string,
+  used: ReadonlySet<string>,
+  own: (card: PtcgCard) => number,
+): PtcgCard[] {
+  const maxCost = bestAttack(attacker)?.cost.length ?? 0;
+  return [...pool.pokemonByName.values()]
+    .map((prints) => prints[prints.length - 1]!) // map values are never empty
+    .filter(
+      (c) =>
+        !used.has(c.name) &&
+        isBasicPokemon(c) &&
+        !isAceSpec(c) &&
+        !isRadiant(c) &&
+        !isPrismStar(c) &&
+        (c.types ?? []).includes(energyType),
+    )
+    .map((card) => ({ card, attack: bestAttack(card) }))
+    .filter(
+      (c): c is typeof c & { attack: NonNullable<typeof c.attack> } =>
+        c.attack !== undefined &&
+        damageValue(c.attack.damage) > 0 &&
+        c.attack.cost.length <= maxCost &&
+        c.attack.cost.every((t) => t === energyType || t === 'Colorless'),
+    )
+    .sort(
+      (a, b) =>
+        Math.min(own(b.card), 1) - Math.min(own(a.card), 1) ||
+        damageValue(b.attack.damage) - damageValue(a.attack.damage) ||
+        a.attack.cost.length - b.attack.cost.length ||
+        Number(hasRuleBox(a.card)) - Number(hasRuleBox(b.card)) ||
+        a.card.name.localeCompare(b.card.name),
+    )
+    .slice(0, MAX_PARTNERS)
+    .map((c) => c.card);
+}
+
 export interface BuildOptions {
   owned?: Owned;
   /** Most copies of one name; 1 for Gym Leader Challenge. */
@@ -332,19 +439,38 @@ export function buildDeck(
     }
   }
 
-  const pokemonCount = cards.reduce((n, c) => n + c.count, 0);
-  let trainerBudget = DECK_SIZE - pokemonCount - (energyType ? shape.energy : 0);
+  let pokemonCount = cards.reduce((n, c) => n + c.count, 0);
+  if (energyType && pokemonCount < shape.minPokemon) {
+    for (const card of pickPartners(pool, attacker, energyType, used, own)) {
+      const short = shape.minPokemon - pokemonCount;
+      if (short <= 0) break;
+      const count = Math.min(limit, Math.max(PARTNER_MIN_COPIES, short));
+      add(card, count, 'partner');
+      used.add(card.name);
+      pokemonCount += count;
+    }
+  }
+
+  // With no Energy type to fill with, Trainers take every slot, cap or not.
+  let trainerBudget = energyType
+    ? Math.min(shape.maxTrainers, DECK_SIZE - pokemonCount - energyTarget(attacker, shape.energy))
+    : DECK_SIZE - pokemonCount;
   let supporters = 0;
   let aceSpecUsed = false;
 
-  const fillRole = (role: Role, want: number, minPrints = 0) => {
+  /** Adds up to `want` copies for the role, at most `maxNames` names; returns copies added. */
+  const fillRole = (role: Role, want: number, minPrints = 0, maxNames = Infinity) => {
+    const overflow = minPrints > 0;
     const options = pool.trainers
       .filter(
         (t) =>
           t.roles.includes(role) &&
           t.printCount >= minPrints &&
           // Overflow never adds Stadiums or Tools: a deck wants a few, not a playset more.
-          !(minPrints > 0 && (t.card.trainerType === 'Stadium' || t.card.trainerType === 'Tool')) &&
+          !(overflow && (t.card.trainerType === 'Stadium' || t.card.trainerType === 'Tool')) &&
+          // Nor draw Items: they're coin flips (Gym Badge, xyp-XY203) or hand
+          // shuffles (Maintenance, xy3-96), not the Supporters a deck draws with.
+          !(overflow && role === 'draw' && t.card.trainerType !== 'Supporter') &&
           !used.has(t.card.name) &&
           !(glc && hasRuleBox(t.card)) &&
           !(aceSpecUsed && isAceSpec(t.card)) &&
@@ -356,8 +482,10 @@ export function buildDeck(
           trainerQuality(b, role) - trainerQuality(a, role) ||
           a.card.name.localeCompare(b.card.name),
       );
+    let added = 0;
+    let names = 0;
     for (const t of options) {
-      if (want <= 0 || trainerBudget <= 0) return;
+      if (want <= 0 || trainerBudget <= 0 || names >= maxNames) break;
       // One ACE SPEC per deck, one copy of a Prism Star card per name.
       const cap = isAceSpec(t.card) || isPrismStar(t.card) ? 1 : limit;
       if (isAceSpec(t.card)) {
@@ -373,19 +501,60 @@ export function buildDeck(
       if (t.card.trainerType === 'Supporter') supporters += count;
       want -= count;
       trainerBudget -= count;
+      added += count;
+      names += 1;
     }
+    return added;
   };
 
   if (line.length === 3) fillRole('skipStage', limit === 1 ? 1 : 3);
   for (const [role, target] of Object.entries(ROLE_TARGETS) as [Role, number][]) {
     fillRole(role, target);
   }
-  // Leftover Trainer slots go only to well-reprinted cards — a card the game
-  // keeps reprinting is a staple, the rest are often marginal — searching
-  // first; Energy takes whatever is still left.
-  for (const role of ['pokemonSearch', 'energySearch', 'recovery', 'switch', 'draw'] as Role[]) {
-    fillRole(role, trainerBudget, OVERFLOW_MIN_PRINTS);
-  }
+  // Leftover Trainer slots, round-robin by role (see OVERFLOW_ROLES), then
+  // more copies of the Items already in the list; basic Energy takes whatever
+  // is still left.
+  const overflowed = new Map<Role, number>();
+  const overflow = (minPrints: number) => {
+    let progress = true;
+    while (progress && trainerBudget > 0) {
+      progress = false;
+      for (const role of OVERFLOW_ROLES) {
+        const taken = overflowed.get(role) ?? 0;
+        const added = fillRole(role, OVERFLOW_PER_ROLE - taken, minPrints, 1);
+        if (added > 0) {
+          overflowed.set(role, taken + added);
+          progress = true;
+        }
+      }
+    }
+  };
+  // A playset of a card the list already runs (a fourth Rare Candy, Switch to
+  // four) is a better use of a slot than a new name printed only twice. One
+  // copy each per pass, in list order, so the extra copies spread out.
+  const topUp = () => {
+    const items = cards.filter(
+      (c) =>
+        c.card.trainerType === 'Item' &&
+        !isAceSpec(c.card) &&
+        !isPrismStar(c.card) &&
+        c.count < limit,
+    );
+    let progress = true;
+    while (progress && trainerBudget > 0) {
+      progress = false;
+      for (const c of items) {
+        if (trainerBudget <= 0 || c.count >= limit) continue;
+        c.count += 1;
+        c.owned = Math.min(own(c.card), c.count);
+        trainerBudget -= 1;
+        progress = true;
+      }
+    }
+  };
+  overflow(OVERFLOW_TIERS[0]);
+  topUp();
+  overflow(OVERFLOW_TIERS[1]);
 
   const energyCard = energyType ? pool.basicEnergy.get(energyType) : undefined;
   const filled = cards.reduce((n, c) => n + c.count, 0);
