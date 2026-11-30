@@ -2,7 +2,8 @@ import * as Dialog from '@radix-ui/react-dialog';
 import type { ReactNode } from 'react';
 import { useServerMeta } from '../api/queries';
 
-const REPO_URL = 'https://github.com/mkane848/HardlyKnowHer';
+// The app's home since the monorepo merge; HardlyKnowHer is archived.
+const REPO_URL = 'https://github.com/mkane848/KaneEnabler/tree/main/apps/commander-recommender';
 
 // Formatted once at module load, not per render — it never changes within a
 // page's lifetime. Shown in the visitor's own locale and time zone (the
@@ -79,7 +80,7 @@ export function AboutDialog({ children }: { children: ReactNode }) {
                   <dt>Source</dt>
                   <dd>
                     <a href={REPO_URL} target="_blank" rel="noreferrer noopener">
-                      github.com/mkane848/HardlyKnowHer
+                      github.com/mkane848/KaneEnabler
                     </a>
                   </dd>
                 </div>

@@ -550,6 +550,16 @@ printing id is one of the landmines `@mtg/card-model` exists to resolve.
 - Lives in `@mtg/profile` so future tools consume it without re-implementing it. time-counters stays
   deck-specific and doesn't need it, but nothing blocks it later.
 
+### Pokémon cards (2026-11-30, issue #100)
+
+A third table, `ptcg_card_preferences` (`supabase/migrations/20261130000000_ptcg_card_preferences.sql`,
+owner-approved 2026-11-30), with the same columns and owner-only RLS as `card_preferences` but keyed
+by **card name**: TCGdex ids are per print and Pokémon has no oracle_id, while the game treats every
+print of a name as one card. `@mtg/profile` exposes it as `usePtcgCardPreferences` /
+`useSetPtcgCardPreference` / `useRemovePtcgCardPreference`. The Pokémon Deck Builder likes or
+dislikes a deck's attacker, and hides disliked attackers' decks behind a Show toggle — the same
+filter-only rule as above. `/profile` lists them by name.
+
 ---
 
 ## Phase 8 — NavBar and profile-page unification

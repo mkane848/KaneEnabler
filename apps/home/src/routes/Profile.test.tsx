@@ -11,6 +11,8 @@ const useResolvedCards = vi.fn();
 const setCardPreference = vi.fn();
 const removeCardPreference = vi.fn();
 const removeComboPreference = vi.fn();
+const usePtcgCardPreferences = vi.fn();
+const removePtcgCardPreference = vi.fn();
 
 vi.mock('@mtg/profile', () => ({
   useAuth: () => useAuth(),
@@ -19,6 +21,8 @@ vi.mock('@mtg/profile', () => ({
   useSetCardPreference: () => ({ mutate: setCardPreference }),
   useRemoveCardPreference: () => ({ mutate: removeCardPreference }),
   useRemoveComboPreference: () => ({ mutate: removeComboPreference }),
+  usePtcgCardPreferences: () => usePtcgCardPreferences(),
+  useRemovePtcgCardPreference: () => ({ mutate: removePtcgCardPreference }),
   AuthDialog: ({ onClose }: { onClose: () => void }) => (
     <div role="dialog">
       <h2>Sign in</h2>
@@ -74,6 +78,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   useCardPreferences.mockReturnValue({ data: [] });
   useComboPreferences.mockReturnValue({ data: [] });
+  usePtcgCardPreferences.mockReturnValue({ data: [] });
   useResolvedCards.mockReturnValue({ data: [], isLoading: false, isError: false, error: null });
 });
 
@@ -107,6 +112,39 @@ describe('Profile', () => {
     expect(screen.getByText('Nothing disliked yet.')).toBeInTheDocument();
     expect(screen.getByText('Nothing favourited yet.')).toBeInTheDocument();
     expect(screen.getByText('None marked yet.')).toBeInTheDocument();
+    expect(screen.getByText(/like a deck’s Pokémon/)).toBeInTheDocument();
+  });
+
+  it('lists liked and disliked Pokémon cards by name, each removable', () => {
+    useAuth.mockReturnValue({ user: { id: 'user-1' }, loading: false, configured: true });
+    const pokemon = (cardName: string, sentiment: 'like' | 'dislike') => ({
+      id: cardName,
+      userId: 'user-1',
+      cardName,
+      sentiment,
+      tags: [],
+      note: null,
+      createdAt: '2026-11-30T00:00:00Z',
+    });
+    usePtcgCardPreferences.mockReturnValue({
+      data: [pokemon('Iono', 'like'), pokemon('Gengar ex', 'like'), pokemon('Lugia V', 'dislike')],
+    });
+    render(<Profile />);
+
+    const liked = screen.getByRole('heading', { name: 'Pokémon cards you like' }).parentElement!; // the heading sits in its section
+    expect(
+      Array.from(liked.querySelectorAll('.profile-card-name')).map((n) => n.textContent),
+    ).toEqual(['Gengar ex', 'Iono']);
+    const disliked = screen.getByRole('heading', {
+      name: 'Pokémon cards you dislike',
+    }).parentElement!; // as above
+    expect(disliked).toHaveTextContent('Lugia V');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Lugia V' }));
+    expect(removePtcgCardPreference).toHaveBeenCalledWith({
+      userId: 'user-1',
+      cardName: 'Lugia V',
+    });
   });
 
   it('renders a liked card with its resolved name and a remove control', () => {

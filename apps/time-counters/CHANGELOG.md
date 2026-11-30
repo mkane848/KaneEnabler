@@ -4,6 +4,32 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] - 2026-11-30
+
+### Changed
+
+- **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
+  menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
+  Commander Recommender, Time Counters, Pokémon Deck Builder.
+- **Profile from anywhere.** Signed in, the account menu now links to your profile in every tool
+  (the email shows as its tooltip); previously only the home page's nav reached it.
+- **About moved to the footer**, beside the version, out of the game header — which now holds only
+  the game's own controls. Its source and changelog links point at this repository; the old
+  standalone repository is archived.
+
+## [1.8.0] - 2026-11-27
+
+### Added
+
+- **Open tabs now stay in sync.** Previously, two tabs on the same game each kept their own copy and
+  silently overwrote each other's saves. Now a tab adopts the other's save as soon as it lands,
+  last write wins, and shows a small "This game was updated in another tab" notice (or "A new game
+  was started in another tab" after a reset). The undo prompt and the Next Turn summary close when
+  this happens, because both describe the board as it was before. A save from another tab goes
+  through the same validation and migrations as a reload. A tab never writes back a game it just
+  adopted, so two tabs can't trigger each other in a loop (issue #92, audit D9).
+- **A "Pokémon Decks" link in the nav**, to the platform's new Pokémon deck builder.
+
 ## [1.7.6] - 2026-11-24
 
 ### Fixed

@@ -22,6 +22,25 @@ services:
     # comments describe doesn't apply here regardless.
     buildCommand: pnpm install --frozen-lockfile && VITE_API_URL="https://${SERVER_HOST}.onrender.com" node scripts/build-platform.mjs
     staticPublishPath: dist-platform
+    # Each tool is a single-page app with client-side routes (/profile,
+    # /pokemon/build, …). Without these, a refresh or a shared link to any of
+    # them is a 404, since no such file exists. Render never applies a rule
+    # where a real file exists (render.com/docs/redirects-rewrites, "Rule
+    # matching and ordering"), so the wildcards can't shadow built assets.
+    # Rules can't target the domain root, which needs none: / is a real file.
+    routes:
+      - type: rewrite
+        source: /recommender/*
+        destination: /recommender/index.html
+      - type: rewrite
+        source: /time-counters/*
+        destination: /time-counters/index.html
+      - type: rewrite
+        source: /pokemon/*
+        destination: /pokemon/index.html
+      - type: rewrite
+        source: /profile
+        destination: /index.html
     envVars:
       - key: SERVER_HOST
         fromService:

@@ -29,6 +29,18 @@
   margin-bottom: 2.5rem;
 }
 
+.tool-section + .tool-section {
+  margin-top: 2.5rem;
+}
+
+.tool-section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+
 .tool-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -213,6 +225,26 @@
   font-size: 0.85rem;
   cursor: pointer;
   padding: 0;
+}
+
+.profile-name-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mtg-color-border-soft);
+  border-radius: 0.5rem;
+  background: var(--mtg-color-surface);
 }
 
 .profile-combo-row {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { NavBar, SiteFooter, type NavBarLink } from '@mtg/ui';
+import { NavBar, SiteFooter } from '@mtg/ui';
 import { AccountMenu } from '@mtg/profile';
 import AboutModal from './components/AboutModal';
 import AddCardPanel from './components/AddCardPanel';
@@ -12,27 +12,19 @@ import Header from './components/Header';
 import ThemeToggle from './components/ThemeToggle';
 import TimeTravelPanel, { buildTimeTravelTargets } from './components/TimeTravelPanel';
 import UndoToast from './components/UndoToast';
+import ExternalChangeNotice from './components/ExternalChangeNotice';
 import { useCommanderCards } from './hooks/useCommanderCards';
 import { useGameState } from './hooks/useGameState';
 import type { CommanderId } from './types';
 import { COMMANDER_IDS, COMMANDER_NAME } from './utils/commanders';
-
-/**
- * Root-relative platform subpaths, not relative to this app's own base —
- * all three tools share one origin in production (root AGENTS.md's
- * "Combined deploy"), same as apps/home's own pre-existing tool links.
- */
-const NAV_LINKS: NavBarLink[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Recommender', href: '/recommender/' },
-  { label: 'Time Counters', href: '/time-counters/', current: true },
-];
 
 export default function App() {
   const {
     state,
     lastUpkeep,
     lastRemoved,
+    externalChange,
+    dismissExternalChange,
     addCard,
     removeCard,
     undoRemove,
@@ -76,19 +68,13 @@ export default function App() {
 
   return (
     <div className="mtg-page">
-      <NavBar
-        brand={{ label: 'KaneEnabler', href: '/' }}
-        links={NAV_LINKS}
-        accountSlot={<AccountMenu />}
-        extraSlot={<ThemeToggle />}
-      />
+      <NavBar current="time-counters" accountSlot={<AccountMenu />} extraSlot={<ThemeToggle />} />
       <Header
         turn={state.turn}
         onSetTurn={setTurn}
         onNextTurn={nextTurn}
         onReset={resetGame}
         onOpenLog={() => setLogOpen(true)}
-        onOpenAbout={() => setAboutOpen(true)}
         onOpenCommander={(id, imageSmall) => setOpenCommander({ id, imageSmall })}
       />
       <main>
@@ -104,7 +90,14 @@ export default function App() {
           onReturnCommanderToCommandZone={returnCommanderToCommandZone}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter
+        about={
+          <button type="button" className="mtg-footer-link" onClick={() => setAboutOpen(true)}>
+            About Time Counters
+          </button>
+        }
+        version={__APP_VERSION__}
+      />
       {lastUpkeep && lastUpkeep.length > 0 && (
         <ChangeSummaryModal
           changes={lastUpkeep}
@@ -156,6 +149,9 @@ export default function App() {
           onUndo={undoRemove}
           onDismiss={dismissLastRemoved}
         />
+      )}
+      {externalChange && (
+        <ExternalChangeNotice change={externalChange} onDismiss={dismissExternalChange} />
       )}
     </div>
   );

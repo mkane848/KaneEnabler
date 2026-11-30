@@ -10,3 +10,4 @@ apps/commander-recommender/server/baseline/archidekt/decks
 apps/commander-recommender/server/baseline/archidekt/REPORT.md
 apps/time-counters/public/cards.json
 packages/rules/data
+apps/pokemon-decks/public/data

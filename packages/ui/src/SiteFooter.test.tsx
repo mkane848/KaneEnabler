@@ -21,6 +21,23 @@ describe('SiteFooter', () => {
     expect(paragraphs[1]).toMatch(/Card data via Scryfall/);
   });
 
+  it("replaces the Magic attribution for a tool that isn't Scryfall-backed", () => {
+    render(<SiteFooter attribution={<p>Card data from TCGdex.</p>} />);
+    expect(screen.getByText('Card data from TCGdex.')).toBeInTheDocument();
+    expect(screen.queryByText(/Scryfall/)).toBeNull();
+  });
+
+  it("shows the app's About trigger and version on the last line", () => {
+    render(<SiteFooter about={<button type="button">About</button>} version="1.2.3" />);
+    expect(screen.getByRole('button', { name: 'About' })).toBeInTheDocument();
+    expect(screen.getByText('v1.2.3')).toBeInTheDocument();
+  });
+
+  it('omits the About line when an app passes neither', () => {
+    const { container } = render(<SiteFooter />);
+    expect(container.querySelector('.mtg-footer-meta')).toBeNull();
+  });
+
   it('keeps the shared class when an app adds its own', () => {
     render(<SiteFooter className="app-footer" />);
     expect(screen.getByRole('contentinfo')).toHaveClass('mtg-footer', 'app-footer');
