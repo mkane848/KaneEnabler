@@ -45,7 +45,13 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe('collection → decks', () => {
+// These run the real engine over the real snapshot: about a second locally,
+// but the first test also pays for parsing the series files, and in CI it
+// shares a 2-core runner with every other package's suite (it hit 5.7s once
+// against Vitest's 5s default).
+const APP_TEST = { timeout: 20_000 };
+
+describe('collection → decks', APP_TEST, () => {
   it('reads a pasted list and ranks the deck it was built for first', async () => {
     await renderAt('/?format=standard');
     const box = await screen.findByLabelText('Your cards');
@@ -77,7 +83,7 @@ describe('collection → decks', () => {
   });
 });
 
-describe('build around a Pokémon', () => {
+describe('build around a Pokémon', APP_TEST, () => {
   it('builds a legal Gym Leader Challenge list from a searched attacker', async () => {
     await renderAt('/build?format=glc');
     const input = await screen.findByLabelText('Main attacker');
