@@ -1,12 +1,22 @@
 /** @vitest-environment node */
 import { describe, expect, it } from 'vitest';
-import { DECK_SIZE } from '@ptcg/rules';
+import { DECK_SIZE, isPokemon, isTrainer } from '@ptcg/rules';
 import { realCard, testCatalog } from '../test/catalog';
-import { buildDeck, damageValue } from './build';
+import { buildDeck, damageValue, energyTarget, type BuiltDeck } from './build';
 import { summarizeOwned } from './collection';
 import { buildPool } from './pool';
 
 const total = (cards: { count: number }[]) => cards.reduce((n, c) => n + c.count, 0);
+
+/** Pokémon / Trainer / basic Energy counts of a built list. */
+function shape(deck: BuiltDeck) {
+  const of = (pred: (c: BuiltDeck['cards'][number]) => boolean) => total(deck.cards.filter(pred));
+  return {
+    pokemon: of((c) => isPokemon(c.card)),
+    trainers: of((c) => isTrainer(c.card)),
+    energy: of((c) => c.slot === 'energy'),
+  };
+}
 
 describe('damageValue', () => {
   it('reads the printed number', () => {
@@ -14,6 +24,22 @@ describe('damageValue', () => {
     expect(damageValue('50+')).toBe(50);
     expect(damageValue('30×')).toBe(30);
     expect(damageValue(undefined)).toBe(0);
+  });
+});
+
+describe('energyTarget', () => {
+  const standard = testCatalog('standard');
+  const expanded = testCatalog('expanded');
+  const range = [8, 14] as const;
+
+  it('runs more basic Energy for a costlier main attack', () => {
+    expect(energyTarget(realCard(standard, 'svp-145'), range)).toBe(10); // Raging Bolt ex, {L}{F}
+    expect(energyTarget(realCard(expanded, 'sv04-070'), range)).toBe(12); // Iron Hands ex, {L}{L}{C}
+  });
+
+  it("clamps to the shape's range", () => {
+    expect(energyTarget(realCard(standard, 'me03-050'), range)).toBe(8); // Gengar, {D}
+    expect(energyTarget(realCard(expanded, 'sv01-045'), range)).toBe(14); // Gyarados ex, 5 Energy
   });
 });
 
@@ -66,6 +92,70 @@ describe('buildDeck — Standard', () => {
     expect(mine.cards.find((c) => c.slot === 'recovery')?.card.name).toBe('Energy Retrieval');
     expect(mine.ownedCopies).toBe(3);
     expect(mine.violations).toEqual([]);
+  });
+});
+
+describe('buildDeck — deck shape', () => {
+  // The engine's own target, not a rule: roughly a real list's proportions.
+  // Expanded used to give Iron Hands ex ~27 Pokémon-search Trainers and 10
+  // Energy; Standard gave Mega Lucario ex 23 Energy.
+  const standard = testCatalog('standard');
+  const standardPool = buildPool(standard, 'standard');
+  const expanded = testCatalog('expanded');
+  const expandedPool = buildPool(expanded, 'expanded');
+  const cases = [
+    ['Standard Gengar ex', standardPool, realCard(standard, 'sv05-104')],
+    ['Standard Mega Lucario ex', standardPool, realCard(standard, 'me01-077')],
+    ['Expanded Iron Hands ex', expandedPool, realCard(expanded, 'sv04-070')],
+    ['Expanded Gengar ex', expandedPool, realCard(expanded, 'sv05-104')],
+    ['Standard Raging Bolt ex', standardPool, realCard(standard, 'svp-145')], // a lone Basic
+    ['Standard Mega Absol ex', standardPool, realCard(standard, 'me01-086')], // a lone Basic
+  ] as const;
+
+  it.each(cases)('%s: 12–20 Pokémon, 30–38 Trainers, 8–14 Energy, legal', (_name, pool, card) => {
+    const deck = buildDeck(card, pool)!;
+    const { pokemon, trainers, energy } = shape(deck);
+    expect(total(deck.cards)).toBe(DECK_SIZE);
+    expect(deck.violations).toEqual([]);
+    expect(pokemon).toBeGreaterThanOrEqual(12);
+    expect(pokemon).toBeLessThanOrEqual(20);
+    expect(trainers).toBeGreaterThanOrEqual(30);
+    expect(trainers).toBeLessThanOrEqual(38);
+    expect(energy).toBeGreaterThanOrEqual(8);
+    expect(energy).toBeLessThanOrEqual(14);
+  });
+
+  it('spreads leftover Trainer slots across roles', () => {
+    const deck = buildDeck(realCard(expanded, 'sv04-070'), expandedPool)!; // Iron Hands ex
+    const search = total(deck.cards.filter((c) => c.slot === 'pokemonSearch'));
+    // Target 7, one overflow name (4), one top-up copy: not the old 27.
+    expect(search).toBeLessThanOrEqual(12);
+    for (const role of ['recovery', 'energySearch'] as const) {
+      expect(
+        deck.cards.some((c) => c.slot === role),
+        role,
+      ).toBe(true);
+    }
+  });
+
+  it('gives a lone Basic attacker partner attackers of its Energy type', () => {
+    // Raging Bolt ex alone is 4 cards; with 3 support picks the list had 7
+    // Pokémon and ran 15 Energy to make up the rest.
+    const deck = buildDeck(realCard(standard, 'svp-145'), standardPool)!;
+    const partners = deck.cards.filter((c) => c.slot === 'partner');
+    expect(partners.length).toBeGreaterThan(0);
+    for (const c of partners) {
+      expect(c.card.stage, c.card.name).toBe('Basic');
+      expect(c.card.types, c.card.name).toContain('Lightning');
+      expect(c.count, c.card.name).toBeGreaterThanOrEqual(2);
+    }
+    expect(shape(deck).pokemon).toBeGreaterThanOrEqual(12);
+    expect(deck.violations).toEqual([]);
+  });
+
+  it('adds no partners to a list that already has a dozen Pokémon', () => {
+    const deck = buildDeck(realCard(standard, 'sv05-104'), standardPool)!; // Gengar ex: 9-card line
+    expect(deck.cards.some((c) => c.slot === 'partner')).toBe(false);
   });
 });
 

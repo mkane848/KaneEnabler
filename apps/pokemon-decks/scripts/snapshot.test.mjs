@@ -1,4 +1,7 @@
 /** @vitest-environment node */
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { buildSnapshot, imageBase, trimCard, UNLISTED_IMAGE_SETS } from './snapshot.mjs';
 
@@ -85,6 +88,110 @@ describe('trimCard', () => {
       { name: 'A', cost: ['Fire'], damage: '30' },
       { name: 'B', cost: [], damage: '30+', effect: 'Flip a coin.' },
     ]);
+  });
+});
+
+// TCGdex's raw English text for these cards, as committed before the snapshot
+// stripped its markup (tcgdex@f4c5c75).
+describe('trimCard markup', () => {
+  const attack = (effect) =>
+    trimCard({
+      serie,
+      set,
+      localId: '1',
+      card: { name: { en: 'X' }, attacks: [{ name: { en: 'A' }, effect: { en: effect } }] },
+    })?.attacks?.[0]?.effect;
+
+  it('unwraps a <p> around a whole ability (me06-115 Azurill, Bouncy-Bounce Charge)', () => {
+    const card = {
+      name: { en: 'Azurill' },
+      abilities: [
+        {
+          type: 'Ability',
+          name: { en: 'Bouncy-Bounce Charge' },
+          effect: {
+            en: '<p>Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck.</p>',
+          },
+        },
+      ],
+    };
+    expect(trimCard({ serie, set, localId: '1', card })?.abilities?.[0]?.effect).toBe(
+      'Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck.',
+    );
+  });
+
+  it('unwraps <em> (mep-113 Enamorus, Rising Heart)', () => {
+    expect(
+      attack(
+        "If your opponent's Active Pokémon is a Pokémon <em>ex</em>, this attack does 100 more damage.",
+      ),
+    ).toBe("If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage.");
+  });
+
+  it('unwraps nested <em> (30th-c-008 Pikachu & Zekrom GX, Tag Bolt GX)', () => {
+    expect(
+      attack(
+        'If this Pokémon has at least 3 extra <span class="energy-symbol Lightning" title="Lightning">Lightning</span> Energy attached to it <em>(in addition to this attack\'s cost)</em>, this attack does 170 damage to 1 of your opponent\'s Benched Pokémon. <em>(Don\'t apply Weakness and Resistance for Benched Pokémon.) (You can\'t use more than 1 <em>GX</em> attack in a game.)</em>',
+      ),
+    ).toBe(
+      "If this Pokémon has at least 3 extra Lightning Energy attached to it (in addition to this attack's cost), this attack does 170 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) (You can't use more than 1 GX attack in a game.)",
+    );
+  });
+
+  it("turns an energy-symbol span into the type's word, as the same sets spell it untagged (30th-014 Reshiram, 30th-121 Lugia)", () => {
+    expect(
+      attack(
+        'If this Pokémon has any <span class="energy-symbol Lightning" title="Lightning">Lightning</span> Energy attached, this attack does 80 more damage.',
+      ),
+    ).toBe('If this Pokémon has any Lightning Energy attached, this attack does 80 more damage.');
+    expect(
+      attack(
+        'Discard a <span class="energy-symbol Fire" title="Fire">Fire</span> Energy, a <span class="energy-symbol Water" title="Water">Water</span> Energy, and a <span class="energy-symbol Lightning" title="Lightning">Lightning</span> Energy from this Pokémon.',
+      ),
+    ).toBe('Discard a Fire Energy, a Water Energy, and a Lightning Energy from this Pokémon.');
+  });
+
+  it('collapses whitespace inside marked-up text as HTML would (30th-c-004 Genesect EX, Megalo Cannon)', () => {
+    expect(
+      attack(
+        "Does 20 damage to 1 of your opponent's Benched Pokémon. <em>\t   (Don't apply Weakness and Resistance for Benched Pokémon.)</em>",
+      ),
+    ).toBe(
+      "Does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+    );
+  });
+
+  it('leaves text without markup exactly as TCGdex wrote it', () => {
+    const text = 'Flip a coin.\tIf heads,  this attack does 30 more damage.\n\nThen, shuffle.';
+    expect(attack(text)).toBe(text);
+  });
+
+  it('converts a Trainer effect too, and leaves an unknown tag for the committed-data check', () => {
+    const card = {
+      name: { en: 'X' },
+      category: 'Trainer',
+      effect: { en: '<p>Draw <b>3</b> cards.</p>' },
+    };
+    expect(trimCard({ serie, set, localId: '1', card })?.effect).toBe('Draw <b>3</b> cards.');
+  });
+});
+
+describe('the committed snapshot', () => {
+  const dir = fileURLToPath(new URL('../public/data/series/', import.meta.url));
+
+  it('has no markup left in any effect text', () => {
+    const marked = [];
+    for (const file of readdirSync(dir)) {
+      for (const card of JSON.parse(readFileSync(path.join(dir, file), 'utf8'))) {
+        const effects = [
+          card.effect,
+          ...(card.abilities ?? []).map((a) => a.effect),
+          ...(card.attacks ?? []).map((a) => a.effect),
+        ];
+        if (effects.some((e) => e?.includes('<'))) marked.push(card.id);
+      }
+    }
+    expect(marked).toEqual([]);
   });
 });
 

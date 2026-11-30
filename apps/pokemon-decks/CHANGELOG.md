@@ -4,6 +4,40 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-11-30
+
+### Added
+
+- **Partner attackers for lists short on Pokémon.** A deck built around a lone Basic attacker was
+  four copies of it plus a few support Pokémon — 7 in all — and ran 15 basic Energy to fill the
+  gap. Below 12 Pokémon (outside Gym Leader Challenge), a list now adds up to two more Basic
+  attackers of its Energy type, 2–4 copies each: ones whose best attack the deck's Energy pays for,
+  in no more Energy than the main attack, owned ones first, then the hardest hitters. They show in
+  their own Partner attackers section. Standard Raging Bolt ex went from 7 Pokémon / 15 Energy to
+  13 / 10 (Rotom ex, Tapu Koko ex); Mega Lucario ex adds two Throh.
+
+## [0.3.2] - 2026-11-30
+
+### Changed
+
+- **Built decks land closer to a real list's shape.** Trainer slots left after each role's target
+  now go round-robin across draw, Pokémon search, recovery, switching and Energy search — at most
+  four more copies per role, staples first — then to a playset of the Items the list already runs,
+  instead of all going to Pokémon search. Basic Energy is sized from the main attack's cost (8 to
+  14; 12 to 16 in Gym Leader Challenge) and Trainers stop at 38. Expanded Iron Hands ex went from
+  ~27 Pokémon-search cards and 10 Energy to 12 and 13; Standard Mega Lucario ex from 23 Fighting
+  Energy to 12.
+
+## [0.3.1] - 2026-11-30
+
+### Fixed
+
+- **Card text no longer carries TCGdex's HTML.** 67 ability and attack texts in the 30th
+  Celebration, 30th Classic Collection, Delta Reign and MEP promo sets held `<p>`, `<em>` and
+  energy-symbol `<span>` markup; the snapshot builder now converts it to plain text, writing a type
+  symbol as its word ("Lightning Energy"), the way those sets spell it everywhere else. No card's
+  roles or ability types change.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

@@ -13,6 +13,13 @@ elsewhere. Delete items as you do them.
 - [x] Once retired, remove their service blocks from `render.yaml` (root) so the blueprint matches
       reality again.
 
+## Supabase
+
+- [ ] **Turn on leaked password protection** (Authentication → password settings; dashboard-only,
+      no migration can set it). The security advisor's one remaining finding as of 2026-11-30:
+      `auth_leaked_password_protection`, which checks new passwords against HaveIBeenPwned. See
+      https://supabase.com/docs/guides/auth/password-security.
+
 ## Sandbox egress
 
 **Re-tested 2026-09-04 — most of what used to be blocked now works.** The three items that were
