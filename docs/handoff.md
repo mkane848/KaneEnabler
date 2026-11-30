@@ -560,6 +560,13 @@ print of a name as one card. `@mtg/profile` exposes it as `usePtcgCardPreference
 dislikes a deck's attacker, and hides disliked attackers' decks behind a Show toggle — the same
 filter-only rule as above. `/profile` lists them by name.
 
+Applied to the live project 2026-11-30 and RLS verified the Phase 7 way, inside one rolled-back
+transaction (two throwaway users, `SET LOCAL role` + `request.jwt.claims`): user A's insert of its
+own row succeeds; an insert claiming B's `user_id` and reassigning A's row to B are both rejected
+(42501); A's select returns only its own row; A's update and delete aimed at B's row affect 0 rows;
+a duplicate card name is rejected (23505); `anon` can't select at all (42501). Supabase's security
+and performance advisors raise nothing for the new table.
+
 ---
 
 ## Phase 8 — NavBar and profile-page unification

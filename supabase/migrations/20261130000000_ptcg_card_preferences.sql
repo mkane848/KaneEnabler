@@ -7,12 +7,17 @@
 -- collection.ts). Magic's table keys on Scryfall's oracle_id for the same
 -- reason; Pokémon has no such id.
 --
--- Same shape and owner-only RLS as card_preferences, so @mtg/profile's hooks
--- for the two tables stay parallel.
+-- Same columns and owner-only RLS as card_preferences (checked against the
+-- live table 2026-11-30), so @mtg/profile's hooks for the two stay parallel.
+-- Deliberately tighter than that table: policies are for `authenticated`
+-- only, use the (select auth.uid()) form Supabase recommends so it's
+-- evaluated once per query, and anon gets no grants (signed-out pages never
+-- query it). No separate user_id index: the unique (user_id, card_name)
+-- index leads with user_id.
 
 create table public.ptcg_card_preferences (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
   card_name text not null check (char_length(card_name) between 1 and 200),
   sentiment text not null check (sentiment in ('like', 'dislike')),
   tags text[] not null default '{}',
