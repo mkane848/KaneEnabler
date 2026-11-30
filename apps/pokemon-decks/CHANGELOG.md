@@ -16,7 +16,7 @@ this project follows [Semantic Versioning](https://semver.org/).
   their own Partner attackers section. Standard Raging Bolt ex went from 7 Pokémon / 15 Energy to
   13 / 10 (Rotom ex, Tapu Koko ex); Mega Lucario ex adds two Throh.
 
-## [0.3.1] - 2026-11-30
+## [0.3.2] - 2026-11-30
 
 ### Changed
 
@@ -27,6 +27,16 @@ this project follows [Semantic Versioning](https://semver.org/).
   14; 12 to 16 in Gym Leader Challenge) and Trainers stop at 38. Expanded Iron Hands ex went from
   ~27 Pokémon-search cards and 10 Energy to 12 and 13; Standard Mega Lucario ex from 23 Fighting
   Energy to 12.
+
+## [0.3.1] - 2026-11-30
+
+### Fixed
+
+- **Card text no longer carries TCGdex's HTML.** 67 ability and attack texts in the 30th
+  Celebration, 30th Classic Collection, Delta Reign and MEP promo sets held `<p>`, `<em>` and
+  energy-symbol `<span>` markup; the snapshot builder now converts it to plain text, writing a type
+  symbol as its word ("Lightning Energy"), the way those sets spell it everywhere else. No card's
+  roles or ability types change.
 
 ## [0.3.0] - 2026-11-30
 

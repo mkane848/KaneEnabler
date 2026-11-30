@@ -16,6 +16,36 @@ const en = (v) =>
 /** @param {unknown} v @returns {string | undefined} */
 const str = (v) => (typeof v === 'string' ? v : undefined);
 
+/**
+ * A few of TCGdex's newest English texts (the 30th-anniversary sets and me06,
+ * as of 2026-11-30) carry the HTML their site renders: `<p>` around a whole
+ * ability, `<em>` on "ex", "GX" and reminder text, and
+ * `<span class="energy-symbol Lightning" title="Lightning">Lightning</span>`
+ * for a type. Everything else in the database is plain text, and those same
+ * sets spell an untagged type out as a word ("a Basic Lightning Energy card"),
+ * not as a `{L}` symbol — so a symbol span becomes the word it wraps.
+ *
+ * Only these three kinds are converted. Any other tag is left in place for
+ * snapshot.test.mjs's committed-data check to catch, rather than stripped
+ * blind: a new kind may carry meaning (an icon-only symbol, say) that needs
+ * its own reading.
+ *
+ * @param {string | undefined} text
+ */
+function plainText(text) {
+  if (text === undefined || !text.includes('<')) return text;
+  return (
+    text
+      .replace(/<span class="energy-symbol \w+"[^>]*>([^<]*)<\/span>/g, '$1')
+      .replace(/<\/p>\s*<p>/g, '\n\n')
+      .replace(/<\/?(?:p|em)>/g, '')
+      // HTML renders a whitespace run as one space (30th-c-004's
+      // "<em>\t   (Don't apply…"); untagged texts keep theirs untouched.
+      .replace(/[ \t]+/g, ' ')
+      .trim()
+  );
+}
+
 /** @param {unknown} v @returns {number | undefined} */
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
 
@@ -87,7 +117,7 @@ export function trimCard(raw, manifest) {
           // Damage is printed as "30", "30+", "×20" … — kept as text; a number
           // only when TCGdex stored one.
           damage: typeof a?.damage === 'number' ? String(a.damage) : str(a?.damage),
-          effect: en(a?.effect),
+          effect: plainText(en(a?.effect)),
         }),
       )
     : undefined;
@@ -96,7 +126,7 @@ export function trimCard(raw, manifest) {
         compact({
           type: str(a?.type) ?? 'Ability',
           name: en(a?.name) ?? '',
-          effect: en(a?.effect) ?? '',
+          effect: plainText(en(a?.effect)) ?? '',
         }),
       )
     : undefined;
@@ -116,7 +146,7 @@ export function trimCard(raw, manifest) {
     abilities: abilities?.length ? abilities : undefined,
     attacks: attacks?.length ? attacks : undefined,
     retreat: num(card.retreat),
-    effect: en(card.effect),
+    effect: plainText(en(card.effect)),
     trainerType: str(card.trainerType),
     energyType: str(card.energyType),
     regulationMark: regulationMark(card.regulationMark),
