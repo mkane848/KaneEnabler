@@ -108,13 +108,17 @@ describe('buildDeck — deck shape', () => {
     ['Standard Mega Lucario ex', standardPool, realCard(standard, 'me01-077')],
     ['Expanded Iron Hands ex', expandedPool, realCard(expanded, 'sv04-070')],
     ['Expanded Gengar ex', expandedPool, realCard(expanded, 'sv05-104')],
+    ['Standard Raging Bolt ex', standardPool, realCard(standard, 'svp-145')], // a lone Basic
+    ['Standard Mega Absol ex', standardPool, realCard(standard, 'me01-086')], // a lone Basic
   ] as const;
 
-  it.each(cases)('%s: 30–38 Trainers, 8–14 basic Energy, no violations', (_name, pool, card) => {
+  it.each(cases)('%s: 12–20 Pokémon, 30–38 Trainers, 8–14 Energy, legal', (_name, pool, card) => {
     const deck = buildDeck(card, pool)!;
-    const { trainers, energy } = shape(deck);
+    const { pokemon, trainers, energy } = shape(deck);
     expect(total(deck.cards)).toBe(DECK_SIZE);
     expect(deck.violations).toEqual([]);
+    expect(pokemon).toBeGreaterThanOrEqual(12);
+    expect(pokemon).toBeLessThanOrEqual(20);
     expect(trainers).toBeGreaterThanOrEqual(30);
     expect(trainers).toBeLessThanOrEqual(38);
     expect(energy).toBeGreaterThanOrEqual(8);
@@ -134,12 +138,24 @@ describe('buildDeck — deck shape', () => {
     }
   });
 
-  it('lets basic Energy past its range only when Trainers run out', () => {
-    // Raging Bolt ex is a single Basic: 7 Pokémon, 38 Trainers (the cap), so
-    // 15 Energy rather than the 10 its {L}{F} cost asks for.
+  it('gives a lone Basic attacker partner attackers of its Energy type', () => {
+    // Raging Bolt ex alone is 4 cards; with 3 support picks the list had 7
+    // Pokémon and ran 15 Energy to make up the rest.
     const deck = buildDeck(realCard(standard, 'svp-145'), standardPool)!;
-    expect(shape(deck)).toEqual({ pokemon: 7, trainers: 38, energy: 15 });
+    const partners = deck.cards.filter((c) => c.slot === 'partner');
+    expect(partners.length).toBeGreaterThan(0);
+    for (const c of partners) {
+      expect(c.card.stage, c.card.name).toBe('Basic');
+      expect(c.card.types, c.card.name).toContain('Lightning');
+      expect(c.count, c.card.name).toBeGreaterThanOrEqual(2);
+    }
+    expect(shape(deck).pokemon).toBeGreaterThanOrEqual(12);
     expect(deck.violations).toEqual([]);
+  });
+
+  it('adds no partners to a list that already has a dozen Pokémon', () => {
+    const deck = buildDeck(realCard(standard, 'sv05-104'), standardPool)!; // Gengar ex: 9-card line
+    expect(deck.cards.some((c) => c.slot === 'partner')).toBe(false);
   });
 });
 

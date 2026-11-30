@@ -24,7 +24,7 @@ import { NOTHING_OWNED, ownedCount, type Owned } from './collection';
 import type { Pool, PoolTrainer } from './pool';
 import { abilityTypes, ROLE_TARGETS, rolesOf, type Role } from './roles';
 
-export type Slot = 'line' | 'support' | 'energy' | Role;
+export type Slot = 'line' | 'support' | 'partner' | 'energy' | Role;
 
 export interface DeckLine {
   card: PtcgCard;
@@ -135,12 +135,25 @@ interface Shape {
   maxTrainers: number;
   maxSupporters: number;
   supportPokemon: number;
+  /** Below this many Pokémon, partner attackers join (see pickPartners); 0 for none. */
+  minPokemon: number;
 }
 
 const SHAPE: Record<'standard' | 'glc', Shape> = {
-  standard: { energy: [8, 14], maxTrainers: 38, maxSupporters: 12, supportPokemon: 5 },
-  glc: { energy: [12, 16], maxTrainers: 38, maxSupporters: 14, supportPokemon: 10 },
+  standard: {
+    energy: [8, 14],
+    maxTrainers: 38,
+    maxSupporters: 12,
+    supportPokemon: 5,
+    minPokemon: 12,
+  },
+  // GLC's support picks already include its hardest hitters.
+  glc: { energy: [12, 16], maxTrainers: 38, maxSupporters: 14, supportPokemon: 10, minPokemon: 0 },
 };
+
+/** Partner attackers run at least this many copies (one copy rarely gets to attack) and at most two names. */
+const PARTNER_MIN_COPIES = 2;
+const MAX_PARTNERS = 2;
 
 /** Basic Energy per Energy symbol in the main attack's cost, on top of a base. */
 const ENERGY_BASE = 6;
@@ -297,6 +310,57 @@ function pickAbilitySupport(
   return picked;
 }
 
+/**
+ * Second attackers for a list too thin on Pokémon — a lone Basic attacker is
+ * four cards, and a real deck runs a dozen or more. Basic Pokémon of the deck's
+ * Energy type whose best attack it can pay for (its Energy type and {C} only)
+ * in no more Energy than the main attack, so the Energy count still fits.
+ *
+ * Owned first, then the hardest hit, then the cheaper attack, then no Rule Box
+ * (a Pokémon ex gives up two Prize cards). Basics only, like the support
+ * picks, so a partner is never a second evolution line; cards limited to one
+ * copy (ACE SPEC, Radiant, Prism Star) are left out, since a partner runs
+ * several.
+ */
+function pickPartners(
+  pool: Pool,
+  attacker: PtcgCard,
+  energyType: string,
+  used: ReadonlySet<string>,
+  own: (card: PtcgCard) => number,
+): PtcgCard[] {
+  const maxCost = bestAttack(attacker)?.cost.length ?? 0;
+  return [...pool.pokemonByName.values()]
+    .map((prints) => prints[prints.length - 1]!) // map values are never empty
+    .filter(
+      (c) =>
+        !used.has(c.name) &&
+        isBasicPokemon(c) &&
+        !isAceSpec(c) &&
+        !isRadiant(c) &&
+        !isPrismStar(c) &&
+        (c.types ?? []).includes(energyType),
+    )
+    .map((card) => ({ card, attack: bestAttack(card) }))
+    .filter(
+      (c): c is typeof c & { attack: NonNullable<typeof c.attack> } =>
+        c.attack !== undefined &&
+        damageValue(c.attack.damage) > 0 &&
+        c.attack.cost.length <= maxCost &&
+        c.attack.cost.every((t) => t === energyType || t === 'Colorless'),
+    )
+    .sort(
+      (a, b) =>
+        Math.min(own(b.card), 1) - Math.min(own(a.card), 1) ||
+        damageValue(b.attack.damage) - damageValue(a.attack.damage) ||
+        a.attack.cost.length - b.attack.cost.length ||
+        Number(hasRuleBox(a.card)) - Number(hasRuleBox(b.card)) ||
+        a.card.name.localeCompare(b.card.name),
+    )
+    .slice(0, MAX_PARTNERS)
+    .map((c) => c.card);
+}
+
 export interface BuildOptions {
   owned?: Owned;
   /** Most copies of one name; 1 for Gym Leader Challenge. */
@@ -375,7 +439,18 @@ export function buildDeck(
     }
   }
 
-  const pokemonCount = cards.reduce((n, c) => n + c.count, 0);
+  let pokemonCount = cards.reduce((n, c) => n + c.count, 0);
+  if (energyType && pokemonCount < shape.minPokemon) {
+    for (const card of pickPartners(pool, attacker, energyType, used, own)) {
+      const short = shape.minPokemon - pokemonCount;
+      if (short <= 0) break;
+      const count = Math.min(limit, Math.max(PARTNER_MIN_COPIES, short));
+      add(card, count, 'partner');
+      used.add(card.name);
+      pokemonCount += count;
+    }
+  }
+
   // With no Energy type to fill with, Trainers take every slot, cap or not.
   let trainerBudget = energyType
     ? Math.min(shape.maxTrainers, DECK_SIZE - pokemonCount - energyTarget(attacker, shape.energy))
