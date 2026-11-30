@@ -14,6 +14,7 @@ import {
   isAceSpec,
   isBasicPokemon,
   isPrismStar,
+  isRadiant,
   sharedPokemonTypes,
   validateDeck,
   type PtcgCard,
@@ -21,7 +22,7 @@ import {
 } from '@ptcg/rules';
 import { NOTHING_OWNED, ownedCount, type Owned } from './collection';
 import type { Pool, PoolTrainer } from './pool';
-import { ROLE_TARGETS, rolesOf, type Role } from './roles';
+import { abilityTypes, ROLE_TARGETS, rolesOf, type Role } from './roles';
 
 export type Slot = 'line' | 'support' | 'energy' | Role;
 
@@ -121,14 +122,137 @@ function trainerQuality(t: PoolTrainer, role: Role): number {
 /**
  * The engine's shape for a list — its own defaults, not rules. Supporters are
  * capped because only one can be played a turn; GLC runs more Energy and more
- * Pokémon, since singleton thins out every Trainer slot.
+ * Pokémon, since singleton thins out every Trainer slot. Other formats add a
+ * few support Pokémon (see pickAbilitySupport) on top of the attacker's line.
  */
 const OVERFLOW_MIN_PRINTS = 3;
 
 const SHAPE = {
-  standard: { energy: 10, maxSupporters: 12, supportPokemon: 0 },
+  standard: { energy: 10, maxSupporters: 12, supportPokemon: 5 },
   glc: { energy: 12, maxSupporters: 14, supportPokemon: 10 },
 };
+
+/**
+ * Ability jobs worth a Bench slot outside GLC, most valuable first: an
+ * ability works every turn, so one that draws or searches beats one that
+ * gusts or recovers. Two per job at most, so the slots don't all go to draw.
+ */
+const SUPPORT_ROLES: readonly Role[] = [
+  'draw',
+  'pokemonSearch',
+  'energyAccel',
+  'energySearch',
+  'trainerSearch',
+  'switch',
+  'recovery',
+  'gust',
+];
+const SUPPORT_PER_ROLE = 2;
+
+/**
+ * Abilities that only work alongside named cards or in the Active Spot, or
+ * that cost the turn — none of them is a Bench-sitting engine for an
+ * arbitrary deck. Each pattern names the card it was written against:
+ * - Zapdos (30th-133) "if you have Moltres and Articuno in play"; Lunatone
+ *   (me02.5-105) "if you have Solrock in play"; Oricorio ex (me02-018) "if you
+ *   have any {R} Mega Evolution Pokémon ex in play"
+ * - Team Rocket's Koffing (sv10-125) "Pokémon that have "Koffing" in their name"
+ * - Mega Kangaskhan ex (mep-025) "if this Pokémon is in the Active Spot"; Magearna
+ *   (sv09-107) "As long as this Pokémon is in the Active Spot"
+ * - Zamazenta V (swsh12.5gg-GG54) "If you use this Ability, your turn ends."
+ * - Ethan's Ho-Oh ex (me02.5-026) "to 1 of your Benched Ethan's Pokémon";
+ *   Larry's Komala (me02.5-175) "to your Active Larry's Pokémon"
+ * - Hoopa EX (xy7-89) "search your deck for up to 3 Pokémon-EX"
+ */
+const NARROW_ABILITY = [
+  /\bif you have (?:any )?(?:\{[A-Z]\} )?[A-Z][^.,]*? in play\b/,
+  /"[^"]+" in (?:its|their) names?/i,
+  /\bthis Pokémon is in the Active Spot\b/i,
+  /\byour turn ends\b/i,
+  /\byour (?:Active |Benched )?[A-Z][\w-]*'s Pokémon\b/,
+  /\bsearch your deck for [^.]*\bPokémon-(?:EX|GX)\b/,
+];
+
+const abilityText = (card: PtcgCard) => (card.abilities ?? []).map((a) => a.effect).join('\n');
+
+/** The size of what an ability does, from its printed number: draw 3, draw until 6, up to 2. */
+function abilityStrength(card: PtcgCard): number {
+  const n = abilityText(card).match(
+    /\bdraw (\d+) cards\b|\buntil you have (\d+) cards\b|\bup to (\d+)\b/i,
+  );
+  return n ? Number(n[1] ?? n[2] ?? n[3]) : 1;
+}
+
+/**
+ * Standard/Expanded/Unlimited support: Basic Pokémon whose abilities do a
+ * job, any type — unlike GLC, the deck doesn't have to share one. Basics only,
+ * so each is a single card rather than a second evolution line.
+ *
+ * One copy each: owned first, then the more valuable job, then the bigger
+ * printed number, then no Rule Box — a support Pokémon ex gives up two Prize
+ * cards when it's Knocked Out. Reprint count isn't used, as it is for
+ * Trainers: the Pokémon reprinted most are the famous ones, not the useful
+ * ones. Skipped: abilities in NARROW_ABILITY, an ability tied to an Energy
+ * type the deck doesn't run (Pawmot finds only {L}), a second Radiant.
+ */
+function pickAbilitySupport(
+  pool: Pool,
+  line: readonly PtcgCard[],
+  energyType: string | null,
+  used: ReadonlySet<string>,
+  own: (card: PtcgCard) => number,
+  budget: number,
+): PtcgCard[] {
+  const deckTypes = new Set([
+    ...(energyType ? [energyType] : []),
+    ...line.flatMap((c) => c.types ?? []),
+  ]);
+  const rank = (role: Role) => SUPPORT_ROLES.indexOf(role);
+  const candidates = [...pool.pokemonByName.values()]
+    .map((prints) => prints[prints.length - 1]!) // map values are never empty
+    .filter((c) => !used.has(c.name) && isBasicPokemon(c) && !isAceSpec(c))
+    .filter((c) => {
+      const text = abilityText(c);
+      if (NARROW_ABILITY.some((re) => re.test(text))) return false;
+      const types = abilityTypes(c);
+      return types.length === 0 || types.some((t) => deckTypes.has(t));
+    })
+    .map((card) => {
+      // Energy attached only "to this Pokémon" (Bloodmoon Ursaluna,
+      // sv08.5-054) or "to it" (Darkrai ◇, sm5-77) powers that card's own
+      // attacks: an attacker, not support.
+      const selfOnly = /\battach[^.]*\bto (?:this Pokémon|it)\b/i.test(abilityText(card));
+      const jobs = rolesOf({ ...card, attacks: [] }).filter(
+        (r) => rank(r) >= 0 && !(r === 'energyAccel' && selfOnly),
+      );
+      jobs.sort((a, b) => rank(a) - rank(b));
+      return { card, job: jobs[0], strength: abilityStrength(card) };
+    })
+    .filter((c): c is typeof c & { job: Role } => c.job !== undefined)
+    .sort(
+      (a, b) =>
+        Math.min(own(b.card), 1) - Math.min(own(a.card), 1) ||
+        rank(a.job) - rank(b.job) ||
+        b.strength - a.strength ||
+        Number(hasRuleBox(a.card)) - Number(hasRuleBox(b.card)) ||
+        a.card.name.localeCompare(b.card.name),
+    );
+
+  const picked: PtcgCard[] = [];
+  const perJob = new Map<Role, number>();
+  let radiant = line.some(isRadiant);
+  for (const { card, job } of candidates) {
+    if (picked.length >= budget) break;
+    if ((perJob.get(job) ?? 0) >= SUPPORT_PER_ROLE) continue;
+    if (isRadiant(card)) {
+      if (radiant) continue;
+      radiant = true;
+    }
+    picked.push(card);
+    perJob.set(job, (perJob.get(job) ?? 0) + 1);
+  }
+  return picked;
+}
 
 export interface BuildOptions {
   owned?: Owned;
@@ -166,7 +290,7 @@ export function buildDeck(
 
   // GLC: more Pokémon of the deck's type, singleton — Basics whose abilities
   // do a job first, then the hardest hitters. Owned ones first throughout.
-  if (shape.supportPokemon > 0) {
+  if (glc) {
     const deckType = sharedPokemonTypes(line.map((card) => ({ card, count: 1 })));
     const support = [...pool.pokemonByName.values()]
       .map((prints) => prints[prints.length - 1]!) // map values are never empty
@@ -191,6 +315,18 @@ export function buildDeck(
       )
       .slice(0, shape.supportPokemon);
     for (const { card } of support) {
+      add(card, 1, 'support');
+      used.add(card.name);
+    }
+  } else {
+    for (const card of pickAbilitySupport(
+      pool,
+      line,
+      energyType,
+      used,
+      own,
+      shape.supportPokemon,
+    )) {
       add(card, 1, 'support');
       used.add(card.name);
     }

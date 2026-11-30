@@ -1,7 +1,7 @@
 /** @vitest-environment node */
 import { describe, expect, it } from 'vitest';
 import { realCard, testCatalog } from '../test/catalog';
-import { rolesOf } from './roles';
+import { abilityTypes, ENERGY_SYMBOLS, rolesOf } from './roles';
 
 const catalog = testCatalog('standard');
 const roles = (id: string) => rolesOf(realCard(catalog, id));
@@ -32,7 +32,35 @@ describe('rolesOf', () => {
     expect(roles(id)).toEqual(expected);
   });
 
+  it('reads "whenever you attach" as an ordinary attachment, not acceleration', () => {
+    const blissey = realCard(testCatalog('unlimited'), 'swsh6-119'); // Blissey V
+    expect(rolesOf({ ...blissey, attacks: [] })).toEqual([]);
+  });
+
   it('gives basic Energy no roles', () => {
     expect(roles('sve-001')).toEqual([]);
+  });
+});
+
+describe('ENERGY_SYMBOLS', () => {
+  const unlimited = testCatalog('unlimited');
+  const symbols = Object.values(ENERGY_SYMBOLS);
+
+  // Written against the data, not memory: among the abilities of a type's own
+  // Pokémon, that type's symbol is the one named most (Pawmot's {L}).
+  it.each(Object.entries(ENERGY_SYMBOLS))('%s is written %s', (type, symbol) => {
+    const tally = new Map<string, number>();
+    for (const card of unlimited.cards) {
+      if (!(card.types ?? []).includes(type)) continue;
+      const text = (card.abilities ?? []).map((a) => a.effect).join('\n');
+      for (const s of symbols) if (text.includes(s)) tally.set(s, (tally.get(s) ?? 0) + 1);
+    }
+    const [top] = [...tally].sort((a, b) => b[1] - a[1]);
+    expect(top?.[0]).toBe(symbol);
+  });
+
+  it('reads the typed symbols an ability names', () => {
+    expect(abilityTypes(realCard(unlimited, 'sv01-076'))).toEqual(['Lightning']); // Pawmot
+    expect(abilityTypes(realCard(unlimited, 'sv01-189'))).toEqual([]); // Professor's Research: no abilities
   });
 });

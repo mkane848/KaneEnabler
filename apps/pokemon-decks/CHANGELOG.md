@@ -10,9 +10,17 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 - **An About dialog**, opened from the footer beside the version: what the tool does, its data
   sources, and links to the source and changelog.
+- **Support Pokémon in Standard, Expanded and Unlimited decks** (#101). Lists used to be the
+  attacker's evolution line plus Trainers and Energy; they now also run up to five single copies of
+  Basic Pokémon whose abilities draw, search or attach Energy (Fezandipiti ex in Standard; Crobat V,
+  Dedenne GX and Jirachi-EX in Expanded), owned ones first. Abilities that need a named partner in
+  play, work only from the Active Spot, end your turn, or power only the Pokémon itself are left
+  out, as is one tied to an Energy type the deck doesn't run, and a second Radiant Pokémon.
 
 ### Changed
 
+- **"Whenever you attach an Energy card" no longer counts as Energy acceleration.** That wording
+  (Blissey V) is the ordinary once-a-turn attachment triggering something else.
 - **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
   menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
   Commander Recommender, Time Counters, Pokémon Deck Builder.

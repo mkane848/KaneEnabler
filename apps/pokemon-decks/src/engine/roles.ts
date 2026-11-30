@@ -64,12 +64,49 @@ const PATTERNS: Record<Role, RegExp> = {
   // Energy Retrieval "from your discard pile into your hand".
   recovery: /from your discard pile into your (?:hand|deck)/i,
   // Yanmega ex's Buzzing Boost "…up to 3 Basic {G} Energy cards and attach
-  // them to this Pokémon".
+  // them to this Pokémon". Not "Whenever you attach an Energy card from your
+  // hand" (Blissey V, swsh6-119): that's the ordinary attachment, triggering
+  // something else.
   energyAccel:
-    /\battach (?:it|them|up to \d+ [^.]{0,30}Energy|an? [^.]{0,30}Energy|\d+ [^.]{0,30}Energy)/i,
+    /(?<!\b(?:whenever|when|if) you )\battach (?:it|them|up to \d+ [^.]{0,30}Energy|an? [^.]{0,30}Energy|\d+ [^.]{0,30}Energy)/i,
   // Rare Candy "…to evolve it, skipping the Stage 1".
   skipStage: /skipping the Stage 1/i,
 };
+
+/**
+ * The symbol card text uses for each Energy type, keyed by the type name the
+ * data uses in attack costs. Pawmot's ability "search your deck for a Basic
+ * {L} Energy card" is the Lightning case; roles.test.ts checks that each
+ * symbol is the one its own type's abilities name most. {C} is left out (it
+ * never narrows a card to one deck), and so is Dragon: no Dragon Pokémon's
+ * ability prints a Dragon symbol, so the snapshot can't confirm one.
+ */
+export const ENERGY_SYMBOLS: Readonly<Record<string, string>> = {
+  Grass: '{G}',
+  Fire: '{R}',
+  Water: '{W}',
+  Lightning: '{L}',
+  Psychic: '{P}',
+  Fighting: '{F}',
+  Darkness: '{D}',
+  Metal: '{M}',
+};
+
+/**
+ * The Energy types a card's abilities are tied to ({C} aside). Pawmot's Energy
+ * search only finds {L} Energy, so it does a job only in a deck that runs
+ * Lightning. Older text spells the type out instead — the 30th-anniversary
+ * Zapdos attaches "a Basic Lightning Energy card", and Zapdos (swsh10.5-029)
+ * boosts "Your Basic Lightning Pokémon's attacks" — so both forms count.
+ */
+export function abilityTypes(card: PtcgCard): string[] {
+  const text = (card.abilities ?? []).map((a) => a.effect).join('\n');
+  return Object.keys(ENERGY_SYMBOLS).filter(
+    (type) =>
+      text.includes(ENERGY_SYMBOLS[type]!) || // keys come from the same record
+      new RegExp(`\\b${type} (?:Energy|Pokémon)\\b`).test(text),
+  );
+}
 
 /** Every bit of rules text a card prints: Trainer/Energy effect, abilities, attack effects. */
 export function cardText(card: PtcgCard): string {
