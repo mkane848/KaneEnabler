@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [1.9.0] - 2026-11-30
+
+### Changed
+
+- **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
+  menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
+  Commander Recommender, Time Counters, Pokémon Deck Builder.
+- **Profile from anywhere.** Signed in, the account menu now links to your profile in every tool
+  (the email shows as its tooltip); previously only the home page's nav reached it.
+- **About moved to the footer**, beside the version, out of the game header — which now holds only
+  the game's own controls. Its source and changelog links point at this repository; the old
+  standalone repository is archived.
+
 ## [1.8.0] - 2026-11-27
 
 ### Added

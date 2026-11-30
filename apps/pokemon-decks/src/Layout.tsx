@@ -1,26 +1,17 @@
+import { useState } from 'react';
 import { Link, Outlet, useLocation } from '@tanstack/react-router';
-import { NavBar, SiteFooter, type NavBarLink } from '@mtg/ui';
+import { NavBar, SiteFooter } from '@mtg/ui';
 import { AccountMenu } from '@mtg/profile';
+import { AboutDialog } from './components/AboutDialog';
 import { DEFAULT_SEARCH } from './lib/search';
-
-/** Root-relative platform subpaths, as in the other tools' nav. */
-const NAV_LINKS: NavBarLink[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Recommender', href: '/recommender/' },
-  { label: 'Time Counters', href: '/time-counters/' },
-  { label: 'Pokémon Decks', href: '/pokemon/', current: true },
-];
 
 export default function Layout() {
   const { pathname } = useLocation();
   const building = pathname.endsWith('/build');
+  const [aboutOpen, setAboutOpen] = useState(false);
   return (
     <div className="mtg-page">
-      <NavBar
-        brand={{ label: 'KaneEnabler', href: '/' }}
-        links={NAV_LINKS}
-        accountSlot={<AccountMenu />}
-      />
+      <NavBar current="pokemon-decks" accountSlot={<AccountMenu />} />
       <main className="mtg-page-main">
         <header className="app-header">
           <h1 className="mtg-page-title">Pokémon deck builder</h1>
@@ -47,6 +38,12 @@ export default function Layout() {
         <Outlet />
       </main>
       <SiteFooter
+        about={
+          <button type="button" className="mtg-footer-link" onClick={() => setAboutOpen(true)}>
+            About the Pokémon Deck Builder
+          </button>
+        }
+        version={__APP_VERSION__}
         attribution={
           <p>
             Card data from TCGdex (tcgdex.dev). An unofficial fan tool, not affiliated with or
@@ -54,10 +51,9 @@ export default function Layout() {
           </p>
         }
       >
-        <p>
-          Decks are a heuristic starting point, not a tested or meta-aware list. v{__APP_VERSION__}
-        </p>
+        <p>Decks are a heuristic starting point, not a tested or meta-aware list.</p>
       </SiteFooter>
+      {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
     </div>
   );
 }

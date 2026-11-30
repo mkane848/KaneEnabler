@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-11-30
+
+### Changed
+
+- **The landing page is grouped by game**, Magic: The Gathering and Pokémon TCG, with the tool list
+  shared with the nav so names and links can't drift.
+- **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
+  menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
+  Commander Recommender, Time Counters, Pokémon Deck Builder.
+- **Profile from anywhere.** Signed in, the account menu now links to your profile in every tool
+  (the email shows as its tooltip); previously only the home page's nav reached it.
+- The footer credits both games' card-data sources and shows the version.
+
+### Fixed
+
+- **Opening or refreshing `/profile` directly no longer 404s.** The platform site now rewrites each
+  tool's client-side routes to its own page (`render.yaml` routes).
+
 ## [0.4.0] - 2026-11-27
 
 ### Added

@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import { PROFILE_HREF } from '@mtg/ui';
 import { useAuth } from './useAuth';
 import { AuthDialog } from './AuthDialog';
 
 /**
  * Signed out (or Supabase isn't configured for this deployment): a Sign in
- * trigger. Signed in: the account's email and a Sign out button. One
+ * trigger. Signed in: a link to the profile page (apps/home's /profile) and a
+ * Sign out button — the account menu is how every tool reaches the profile,
+ * since the nav itself only lists tools. The email rides along as the link's
+ * tooltip rather than taking nav width. One
  * Supabase project backs every app on the platform, so signing in here
  * signs you in everywhere — this used to be three near-identical copies
  * (one per app's own `components/`), each with its own classNames; now
@@ -36,7 +40,9 @@ export function AccountMenu() {
 
   return (
     <div className="mtg-account-menu">
-      <span className="mtg-account-menu-email">{user.email}</span>
+      <a className="mtg-account-menu-trigger" href={PROFILE_HREF} title={user.email ?? undefined}>
+        Profile
+      </a>
       <button type="button" className="mtg-account-menu-trigger" onClick={() => void signOut()}>
         Sign out
       </button>

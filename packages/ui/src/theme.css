@@ -348,6 +348,36 @@ textarea {
   margin: 0;
 }
 
+/* The last footer line: the app's About trigger and its version. */
+.mtg-footer .mtg-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.mtg-footer-version {
+  color: var(--mtg-color-text-faint);
+  font-family: var(--mtg-font-mono);
+}
+
+/* A button that reads as a footer link — the About trigger in every app. */
+.mtg-footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--mtg-color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.mtg-footer-link:hover {
+  color: var(--mtg-color-text);
+}
+
 .mtg-visually-hidden {
   position: absolute;
   width: 1px;

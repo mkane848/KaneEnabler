@@ -256,3 +256,71 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* About dialog — the shared Modal is unstyled; these are this app's sheet. */
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--mtg-color-scrim);
+}
+
+/* Radix renders the overlay and the dialog as siblings (see @mtg/ui's
+   Modal), so the sheet positions itself and stacks above the overlay. */
+.about-sheet {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 51;
+  transform: translate(-50%, -50%);
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem 1.4rem;
+  background: var(--mtg-color-surface-raised);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-lg);
+  box-shadow: var(--mtg-shadow-modal);
+  line-height: 1.55;
+}
+
+.about-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-title {
+  margin: 0;
+  font-family: var(--mtg-font-display);
+  font-size: 1.3rem;
+}
+
+.about-version {
+  margin: 0.2rem 0 0.8rem;
+  font-family: var(--mtg-font-mono);
+  font-size: 0.8rem;
+  color: var(--mtg-color-text-faint);
+}
+
+.about-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.about-facts dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mtg-color-text-faint);
+}
+
+.about-facts dd {
+  margin: 0;
+}
+
+.about-facts a {
+  color: var(--mtg-color-accent-hover);
+}

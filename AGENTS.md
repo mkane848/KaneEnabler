@@ -49,7 +49,8 @@ Package names: `mtg-recommender-client`, `mtg-recommender-server`, `mtg-time-tra
 - `packages/mana/` (`@mtg/mana`) — mana-cost parsing and inlined glyph SVG paths.
 - `packages/ui/` (`@mtg/ui`) — shared `Modal`, `ErrorBoundary`, `NavBar`, `SiteFooter`, and
   `theme.css` (the platform theme; the single place a platform colour/font/radius/shadow is
-  defined).
+  defined). `src/platform.ts` is the one list of games and tools that the nav and the landing page
+  both read — a new tool is registered there, not linked by hand in each app.
 - `packages/profile/` (`@mtg/profile`) — Supabase auth and card/combo preference hooks, shared by
   every app.
 - `docs/` — phase plan, API policy, audits, and per-feature briefs (see Documents below).
