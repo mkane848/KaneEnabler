@@ -1,0 +1,1219 @@
+{
+  "id": 7377715,
+  "name": "Radagast, Delivery Man",
+  "url": "https://archidekt.com/decks/7377715",
+  "updatedAt": "2026-10-09T19:02:21.764278Z",
+  "edhBracket": null,
+  "deckTags": [
+    "Creatures"
+  ],
+  "categories": [
+    {
+      "name": "Archer",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Avatar",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Bear",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Beast",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Boar",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Buylist",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Card Advantage",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Citizen",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Commander",
+      "includedInDeck": true,
+      "isPremier": true
+    },
+    {
+      "name": "Counters",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Creature",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Demigod",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Dinosaur",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Dragon",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Draw",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Druid",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Dryad",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Elder",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Elemental",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Elf",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Finisher",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Frog",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Giant",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Halfling",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Hero",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Horror",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Human",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Hydra",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Incarnation",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Insect",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Land",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Lizard",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Mass Disruption",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Maybeboard",
+      "includedInDeck": false,
+      "isPremier": false
+    },
+    {
+      "name": "Ninja",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ogre",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ooze",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ouphe",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Phyrexian",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Plan Cards",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Possible Cut",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Praetor",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Protection",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Pump",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Racoon",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ramp",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Removal",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Shaman",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Sideboard",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Snake",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Spider",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Spirit",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Targeted Disruption",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Treefolk",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Villain",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Wall",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Warrior",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Wizard",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Wolf",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Wurm",
+      "includedInDeck": true,
+      "isPremier": false
+    }
+  ],
+  "commanders": [
+    {
+      "name": "Radagast the Brown",
+      "oracleId": "dfa47d0d-17f0-4a12-89d3-0d3c7f3db8c6"
+    }
+  ],
+  "cards": [
+    {
+      "name": "Aether Vial",
+      "oracleId": "fc148e1e-dff0-448e-9f16-625341754356",
+      "scryfallId": "93e26409-430b-419b-8cd2-1bce007f12d6",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Arasta of the Endless Web",
+      "oracleId": "695eea46-1535-48c5-bbb6-0b8379e77bfc",
+      "scryfallId": "882be812-fc76-4493-abe2-2101603399ce",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Spider"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Avenger of Zendikar",
+      "oracleId": "4ba5b3f6-503b-43e6-b66e-4f8c55cffed7",
+      "scryfallId": "cdddf3ca-e378-44cc-83b7-d7917d9cba53",
+      "quantity": 1,
+      "categories": [
+        "Elemental",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Beanstalk Giant // Fertile Footsteps",
+      "oracleId": "22c75ad5-237c-4dbd-bbc4-3058a3db408f",
+      "scryfallId": "dfd6b4bc-70da-4d93-bdf7-78ba176a764f",
+      "quantity": 1,
+      "categories": [
+        "Giant",
+        "Plan Cards",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Beast Whisperer",
+      "oracleId": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+      "scryfallId": "daf4bcd2-3ae4-4803-9ea1-3bcc3de5ca59",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Blighted Woodland",
+      "oracleId": "02679a2e-303d-412f-87d8-0a37a8ca259c",
+      "scryfallId": "94e0ad38-31b3-46ba-9999-9b6ff57906ae",
+      "quantity": 1,
+      "categories": [
+        "Land",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "oracleId": "bf1341dd-41a3-49f6-87ec-63170dde4324",
+      "scryfallId": "2135ac5a-187b-4dc9-8f82-34e8d1603416",
+      "quantity": 1,
+      "categories": [
+        "Land",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Cemetery Prowler",
+      "oracleId": "fa53cc50-f06f-44b0-850f-cfa6e0caa4c5",
+      "scryfallId": "b124ccc4-76e3-41a4-92b2-8f1d06ea9cb8",
+      "quantity": 1,
+      "categories": [
+        "Ramp",
+        "Targeted Disruption",
+        "Wolf"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Chord of Calling",
+      "oracleId": "6789a170-f2c5-4fc0-8a45-2b2361e67410",
+      "scryfallId": "bae7a7e5-321d-4fb7-ab5e-cf35f0885bdd",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Collector Ouphe",
+      "oracleId": "0c4bc9ea-a5fd-4f44-96a1-5448eee228c4",
+      "scryfallId": "ebf6550a-b01e-45b0-807c-5593ed419bac",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption",
+        "Ouphe"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Court of Bounty",
+      "oracleId": "e55d9377-f89a-41e5-a094-730d6f24caf0",
+      "scryfallId": "dcffbea4-0126-483d-87da-b20e3c0b88a7",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Crashing Drawbridge",
+      "oracleId": "328d5ef0-b25e-4f2a-80fe-35c6ae419e8a",
+      "scryfallId": "018257cf-8981-4691-92ab-6a33f77c9680",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Wall"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Craterhoof Behemoth",
+      "oracleId": "8c52bd39-0586-48ca-b263-17210cf9feb6",
+      "scryfallId": "276f5cee-a501-4658-bd4d-7a044bf1ccbc",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Defiler of Vigor",
+      "oracleId": "0a1dc797-7531-4494-afe6-add6ac3f74c0",
+      "scryfallId": "0896860c-d028-4193-89a5-97e05c12a1e7",
+      "quantity": 1,
+      "categories": [
+        "Phyrexian",
+        "Plan Cards",
+        "Wurm"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Delighted Halfling",
+      "oracleId": "f9d3b046-0b95-4103-a630-4b3fb88bb60b",
+      "scryfallId": "71384418-173a-4f77-adab-56e52fa23692",
+      "quantity": 1,
+      "categories": [
+        "Citizen",
+        "Halfling",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Dryad Arbor",
+      "oracleId": "e996cd67-739c-40f4-b276-0042acf26c71",
+      "scryfallId": "bb3a843b-2dea-4b44-be74-c09c18b9b969",
+      "quantity": 1,
+      "categories": [
+        "Dryad",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Emerald Medallion",
+      "oracleId": "d683024d-8fe7-4509-851b-7655fadc1de7",
+      "scryfallId": "5ddf44fe-9e4e-42a6-a6f8-11ada3ce8a94",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "End-Raze Forerunners",
+      "oracleId": "69b52907-8aff-4f2a-a391-7d1ab2669b5c",
+      "scryfallId": "6e4566f9-a6f5-420e-8ab8-ca505facc3d9",
+      "quantity": 1,
+      "categories": [
+        "Boar",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Entish Restoration",
+      "oracleId": "736017e2-bc33-49e8-812d-1639443fdb51",
+      "scryfallId": "cd4dbf80-187b-40e3-9e0b-526f78d9a34e",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Eternal Witness",
+      "oracleId": "30b24e8e-3b0e-4d8e-90f3-f66eb7c1858c",
+      "scryfallId": "39704000-65d3-4d39-849e-a3b617376bbc",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Human",
+        "Shaman"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ezuri's Predation",
+      "oracleId": "d0dd425b-fdba-41b4-b9e6-f5161610bd7e",
+      "scryfallId": "9a6cd6f6-ae6e-4a77-95ca-64c6882357d5",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "First Responder",
+      "oracleId": "8f5aed57-d0f3-4fa8-826c-0d94fa143f08",
+      "scryfallId": "3688a806-9bff-4106-a14e-81d00bc6c87c",
+      "quantity": 1,
+      "categories": [
+        "Citizen",
+        "Ogre",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Forest",
+      "oracleId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "scryfallId": "8e9ac507-7c8f-431f-8d1a-220ceeacf871",
+      "quantity": 27,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Garruk's Uprising",
+      "oracleId": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "scryfallId": "b65810e6-e163-46a9-b2c0-941c53e5255a",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Garruk's Uprising",
+      "oracleId": "3127ae9b-a7a7-43ec-89d7-688f8445b33d",
+      "scryfallId": "b58c4033-f764-42f6-966f-b7202a2babbf",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Ghalta, Primal Hunger",
+      "oracleId": "b0b6be0c-41cf-4757-9f0e-87227b6ba6b3",
+      "scryfallId": "3584c119-8302-40ed-8949-1a8de4b15e0d",
+      "quantity": 1,
+      "categories": [
+        "Dinosaur",
+        "Elder",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ghost Quarter",
+      "oracleId": "2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc",
+      "scryfallId": "11af0af6-eaaa-4067-a4b5-3305ea90fb29",
+      "quantity": 1,
+      "categories": [
+        "Land",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Giant Adephage",
+      "oracleId": "8e1d261d-b8d3-4fb1-922d-47789854b5b3",
+      "scryfallId": "90f5626e-f82f-4fe6-a744-0317467ab535",
+      "quantity": 1,
+      "categories": [
+        "Insect",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Giant Ankheg",
+      "oracleId": "ca905672-50c2-4e19-9d08-2d3f8e3debfd",
+      "scryfallId": "bc420f2c-09fa-4f90-a1c3-7d151ecaa8b3",
+      "quantity": 1,
+      "categories": [
+        "Insect",
+        "Mass Disruption",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Goreclaw, Terror of Qal Sisma",
+      "oracleId": "befb211f-37ca-4083-98d4-9ff1f28be3f2",
+      "scryfallId": "ee47f23a-3ba9-4615-b170-c89d8ab99d78",
+      "quantity": 1,
+      "categories": [
+        "Bear",
+        "Plan Cards",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Green Slime",
+      "oracleId": "0ec5a688-a884-410c-adee-ab784789d6e8",
+      "scryfallId": "b1beaaae-9406-4beb-8e74-d278822434c7",
+      "quantity": 1,
+      "categories": [
+        "Ooze",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Gyre Sage",
+      "oracleId": "e3aa16cf-079b-4737-9ffd-7bfdffef0cb2",
+      "scryfallId": "be573ae7-967a-4b98-9058-ec3ff82ff63f",
+      "quantity": 1,
+      "categories": [
+        "Druid",
+        "Elf",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Halana, Kessig Ranger",
+      "oracleId": "f5aa7385-12ea-4ecb-86eb-e8622ebb6908",
+      "scryfallId": "6bee6eb2-2708-4596-86ad-40eea88dbb6b",
+      "quantity": 1,
+      "categories": [
+        "Archer",
+        "Human",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Harmonize",
+      "oracleId": "7eff84f1-f772-497a-b350-bbc93d0230f7",
+      "scryfallId": "8f9848e6-df86-4c83-ac2a-46583328472e",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Heroic Intervention",
+      "oracleId": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+      "scryfallId": "0bdaecd3-fc71-4c86-a65e-27681e1ba41f",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Hidden Nursery",
+      "oracleId": "1a26e2d6-6bfc-4cdc-9bd6-8b37a9be2961",
+      "scryfallId": "fcd447b3-4d96-4d85-924d-2c5043ba054f",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Khalni Ambush // Khalni Territory",
+      "oracleId": "37a55560-6e32-4f54-b9a8-fd157aea6eb5",
+      "scryfallId": "99535539-aa73-41ed-86ab-21c97b92620d",
+      "quantity": 1,
+      "categories": [
+        "Land",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Kodama of the West Tree",
+      "oracleId": "d69b1e68-8d8e-460b-9eb4-6a68be886197",
+      "scryfallId": "ef1e1dff-b559-441d-8df3-b6a418066aca",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Ramp",
+        "Spirit"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Krosan Grip",
+      "oracleId": "3e39224c-72ce-4ecc-aa17-12c071ea1f3e",
+      "scryfallId": "4a8b631f-7b03-441a-b551-59236d79804c",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Kura, the Boundless Sky",
+      "oracleId": "6426e73a-7e11-48ab-ac5c-15647c6cf9ba",
+      "scryfallId": "06b25752-26be-4189-bc8b-828db6f0e612",
+      "quantity": 1,
+      "categories": [
+        "Dragon",
+        "Plan Cards",
+        "Ramp",
+        "Spirit"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lizard, Connors's Curse",
+      "oracleId": "48d1b217-b068-468c-bc6c-4bef9e44cc6e",
+      "scryfallId": "6add5d2a-950e-4bee-9850-e68f5f6d6142",
+      "quantity": 1,
+      "categories": [
+        "Lizard",
+        "Targeted Disruption",
+        "Villain"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lotus Cobra",
+      "oracleId": "8ad91f64-ccab-4edc-bd54-b2ee9267d614",
+      "scryfallId": "4db85866-5ce1-479b-8a6a-e4b86da8fbfa",
+      "quantity": 1,
+      "categories": [
+        "Ramp",
+        "Snake"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Managorger Hydra",
+      "oracleId": "b3f2265b-dd65-4b74-8b74-35ee0b147617",
+      "scryfallId": "c91b574c-dc87-4994-9d7c-e1e8a20c1527",
+      "quantity": 1,
+      "categories": [
+        "Hydra",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Monster Manual // Zoological Study",
+      "oracleId": "6d4e7943-1fdf-4085-8af0-658badbd0cb8",
+      "scryfallId": "27223ee4-970a-438a-beff-a1b13b14aff4",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mosswort Bridge",
+      "oracleId": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+      "scryfallId": "69955979-1ca3-4fd3-ab7a-dd65c06a9ce0",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Myriad Landscape",
+      "oracleId": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+      "scryfallId": "bf4797b0-4d0a-433f-b891-b14f96fd1484",
+      "quantity": 1,
+      "categories": [
+        "Land",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Nature's Lore",
+      "oracleId": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+      "scryfallId": "f5615c05-eb1e-4d27-a323-72d643d7c1d8",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ohran Frostfang",
+      "oracleId": "b99ada26-9a61-4175-9fb8-15a106960220",
+      "scryfallId": "0693bcd2-8a3d-4dcf-8360-5b9891044dfe",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards",
+        "Snake"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Oran-Rief, the Vastwood",
+      "oracleId": "e88027a6-24cc-4a8b-86db-734f26149ea8",
+      "scryfallId": "fc3d73d8-47cd-481c-ae13-9d993fd54420",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Outcaster Trailblazer",
+      "oracleId": "3b5ff623-c44e-4f2d-8ab7-ee6b11f1deee",
+      "scryfallId": "33b9cd6c-d75c-4905-aa38-ff03a9c4b398",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Druid",
+        "Human",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Overrun",
+      "oracleId": "204f9afe-c20b-4933-b5cd-aa572784762a",
+      "scryfallId": "1d8e9cbb-8bf4-4a48-a58e-79deb3abdf7f",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Owlbear Shepherd",
+      "oracleId": "e81035b5-d922-48f8-af20-0025da4721c6",
+      "scryfallId": "0a4813b2-3fd7-4a2b-b87a-9ce5bb18bdd4",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Pick Your Poison",
+      "oracleId": "9af4a832-d634-47aa-91ed-79d44fe08864",
+      "scryfallId": "f58cfb23-4d99-4133-bf4b-d7e7c7d17cea",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Primeval Protector",
+      "oracleId": "a9581345-87dc-4fbd-acc1-bb629f2cf40f",
+      "scryfallId": "15ab4c3b-323a-47c6-b675-447d16def3d5",
+      "quantity": 1,
+      "categories": [
+        "Avatar",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Radagast of Rhosgobel",
+      "oracleId": "84d648c7-655e-4590-a3e0-366a8a4a4cb3",
+      "scryfallId": "5741bbad-a6e4-45e0-b827-73f48c9975bf",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Radagast the Brown",
+      "oracleId": "dfa47d0d-17f0-4a12-89d3-0d3c7f3db8c6",
+      "scryfallId": "b3988120-ebbe-4d24-9bb4-8c5331a14034",
+      "quantity": 1,
+      "categories": [
+        "Avatar",
+        "Commander",
+        "Wizard"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ram Through",
+      "oracleId": "4b1befff-48fa-47a3-832e-bdaf43495c02",
+      "scryfallId": "44063a90-e4cf-4bcd-a128-792de15371a7",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Renata, Called to the Hunt",
+      "oracleId": "6761b077-7a89-42c9-93ab-675fe4231564",
+      "scryfallId": "2b27e6b2-13ad-42b2-a121-70935913723d",
+      "quantity": 1,
+      "categories": [
+        "Demigod",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Return of the Wildspeaker",
+      "oracleId": "2b76f9e9-cd28-4eaf-8674-215c34263f96",
+      "scryfallId": "2f4e0dac-e0e7-4557-9357-d4df96ed89d7",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Rogue's Passage",
+      "oracleId": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+      "scryfallId": "45f5d989-d0df-4d6d-822b-cc76b415f9d1",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Ruinous Intrusion",
+      "oracleId": "4f945baa-40a9-4494-b2f9-f1926f3fec84",
+      "scryfallId": "47f8c11f-8171-416a-a4a3-6530ca3ba7a6",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Scavenger Grounds",
+      "oracleId": "5ece7d03-9ee7-4953-a06e-9d8e41874903",
+      "scryfallId": "707d733d-2928-4215-91d2-1340fc9ee903",
+      "quantity": 1,
+      "categories": [
+        "Land",
+        "Mass Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Scrapshooter",
+      "oracleId": "235e3231-c5e5-4696-a867-705b2c4158fe",
+      "scryfallId": "c42ab407-e72d-4c48-9a9e-2055b5e71c69",
+      "quantity": 1,
+      "categories": [
+        "Archer",
+        "Racoon",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Skyshroud Claim",
+      "oracleId": "376c9d3f-21d3-4251-bb6a-026fa9e1b0e1",
+      "scryfallId": "a0e12f0e-ab41-4413-8b88-9bde907fab22",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Snakeskin Veil",
+      "oracleId": "1e6a24be-8281-41c1-a5ba-b68f0ef1d7b8",
+      "scryfallId": "a3d2c692-7566-468e-9c86-47a9f768fde2",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sol Ring",
+      "oracleId": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "scryfallId": "6c5c9437-3d99-4a7c-8255-9acdcb1acc40",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Somberwald Sage",
+      "oracleId": "f249db15-09fa-4a1c-9461-9ae803c219b6",
+      "scryfallId": "6090c799-6cc3-4fc3-b5e6-8920678c67c1",
+      "quantity": 1,
+      "categories": [
+        "Druid",
+        "Human",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spider-Man, Miles Morales",
+      "oracleId": "229ecaa1-b3c9-44a1-8e7a-857ea5b8b0df",
+      "scryfallId": "c28aa7be-0e9c-4978-9f1e-d95c71704d24",
+      "quantity": 1,
+      "categories": [
+        "Hero",
+        "Human",
+        "Plan Cards",
+        "Spider"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spinner of Souls",
+      "oracleId": "6883e79e-0b4f-4fb8-aee3-a3905246a408",
+      "scryfallId": "f50a8dec-b079-4192-9098-6cdc1026c693",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Spider",
+        "Spirit"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spore Frog",
+      "oracleId": "97db6c39-e690-49b6-93a6-e51b8dfad10b",
+      "scryfallId": "7a0d52a9-8694-46b4-aa0e-7b42b45b11db",
+      "quantity": 1,
+      "categories": [
+        "Frog",
+        "Mass Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spring-Leaf Avenger",
+      "oracleId": "19797dd6-6f48-47bc-a9ac-84d4acad3fa5",
+      "scryfallId": "74b1ba9c-ee62-461f-8422-f791274e2f1c",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Insect",
+        "Ninja",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tamiyo's Safekeeping",
+      "oracleId": "bb2b324c-970a-4920-884e-c92ba49669f0",
+      "scryfallId": "fd4b7ee2-de65-4288-872d-486065a4f226",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Temple of the False God",
+      "oracleId": "cfdd5dc6-593e-495a-8cfe-3a56b3c4c7df",
+      "scryfallId": "f55a1775-9672-4f0c-9aab-30ba90f0d1e6",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "The Hunter Maze",
+      "oracleId": "b0ea4975-a944-4585-8711-60f203cffa4a",
+      "scryfallId": "6389c242-2139-4f12-af30-2b080a1c5e83",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Three Visits",
+      "oracleId": "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e",
+      "scryfallId": "07e40ddc-0483-4a2e-a776-807b37bada7f",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ulvenwald Oddity // Ulvenwald Behemoth",
+      "oracleId": "90379825-1894-4b79-bf72-445175e97ffb",
+      "scryfallId": "5fdf5fc4-69c8-4a59-9095-c2feefb64371",
+      "quantity": 1,
+      "categories": [
+        "Beast",
+        "Horror",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Utopia Sprawl",
+      "oracleId": "00d8efa6-a2d9-4249-8da7-b45173675329",
+      "scryfallId": "5ea568df-04a1-4012-98ec-ba75e189e0ca",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Vengevine",
+      "oracleId": "7ed52301-81ea-4e7f-b985-cfab0593cae4",
+      "scryfallId": "db7bb5f3-3488-442f-a0e6-92d93f9e7231",
+      "quantity": 1,
+      "categories": [
+        "Elemental",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Vigor",
+      "oracleId": "70787d8b-0a40-43ea-837a-9617dc13e7e5",
+      "scryfallId": "525b23c4-9a8e-4fbe-b4f9-584cc25ba758",
+      "quantity": 1,
+      "categories": [
+        "Elemental",
+        "Incarnation",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Vivien, Champion of the Wilds",
+      "oracleId": "146eb8c8-93d5-4dd5-af7a-46d5acd4a89d",
+      "scryfallId": "e11dc967-ae38-4c19-bf54-b3209e203b39",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Vorinclex, Voice of Hunger",
+      "oracleId": "dbf0ad03-ab31-49d2-89b1-05b45948a61f",
+      "scryfallId": "6f08f008-ce26-417a-9720-f4addeb7391e",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption",
+        "Phyrexian",
+        "Praetor",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Woodfall Primus",
+      "oracleId": "2f70f1bb-29fa-4abb-afc2-653acd0a08b9",
+      "scryfallId": "97914abe-71d5-4bd6-87d7-8e7379abf1aa",
+      "quantity": 1,
+      "categories": [
+        "Shaman",
+        "Targeted Disruption",
+        "Treefolk"
+      ],
+      "inDeck": true
+    }
+  ]
+}

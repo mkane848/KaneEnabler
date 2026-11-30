@@ -177,7 +177,7 @@ don't skip the gate.
 
 - The remote sandbox's egress allowlist is narrow but not absolute (re-measured 2026-09-04; see
   [`TODO.md`](./TODO.md) for the full table). `api.scryfall.com`, Supabase, `*.onrender.com`,
-  Google Fonts, `magic.wizards.com`, and `mtgjson.com` resolve; `api.academyruins.com`,
+  Google Fonts, `magic.wizards.com`, `mtgjson.com`, and `archidekt.com` resolve; `api.academyruins.com`,
   `media.wizards.com`, and `cards.scryfall.io` are blocked — so Comprehensive Rules ingestion runs
   locally or in GitHub Actions, and screenshot card art is absent.
 - A Playwright-launched browser does **not** inherit `$HTTPS_PROXY`; pass it explicitly with

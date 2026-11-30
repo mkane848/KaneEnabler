@@ -21,7 +21,11 @@
     "preimport-scryfall": "pnpm --filter @mtg/rules build && pnpm --filter @mtg/card-model build && pnpm --filter @mtg/scryfall build",
     "import-scryfall": "tsx scripts/import-scryfall.ts",
     "prepare-data": "npm run fetch-scryfall && npm run import-scryfall",
-    "prepare-data:fresh": "npm run fetch-scryfall -- --force && npm run import-scryfall"
+    "prepare-data:fresh": "npm run fetch-scryfall -- --force && npm run import-scryfall",
+    "preimport:archidekt": "pnpm --filter @mtg/scryfall build",
+    "import:archidekt": "tsx scripts/archidekt/import-archidekt.ts",
+    "prereport:baseline": "pnpm --filter @mtg/rules build",
+    "report:baseline": "tsx scripts/archidekt/run-report.ts"
   },
   "dependencies": {
     "@mtg/rules": "workspace:*",

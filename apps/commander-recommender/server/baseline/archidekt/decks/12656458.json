@@ -1,0 +1,613 @@
+{
+  "id": 12656458,
+  "name": "Super Original Mono Blue Artifacts",
+  "url": "https://archidekt.com/decks/12656458",
+  "updatedAt": "2025-04-21T14:58:39.179149Z",
+  "edhBracket": null,
+  "deckTags": [],
+  "categories": [
+    {
+      "name": "Anthem",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Blink",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Burn",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Commander",
+      "includedInDeck": true,
+      "isPremier": true
+    },
+    {
+      "name": "Copy",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Draw",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Evasion",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Finisher",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Land",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Protection",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ramp",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Removal",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Theft",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Tokens",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Tutor",
+      "includedInDeck": true,
+      "isPremier": false
+    }
+  ],
+  "commanders": [
+    {
+      "name": "Mu Yanling, Wind Rider",
+      "oracleId": "aaafcd69-6295-4d79-8e67-98df0c9bae88"
+    }
+  ],
+  "cards": [
+    {
+      "name": "An Offer You Can't Refuse",
+      "oracleId": "234a734b-ba28-4f1b-9d01-3c3e7d516590",
+      "scryfallId": "a829747f-cf9b-4d81-ba66-9f0630ed4565",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Arcane Denial",
+      "oracleId": "ab1cc360-b9de-48d9-9983-4dfe4a7d2a37",
+      "scryfallId": "0baad613-6c5b-4b5e-a784-b43f2acaf689",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Arcane Signet",
+      "oracleId": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "scryfallId": "935644d4-a140-4f24-b8ab-d5e79a682a9b",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Archetype of Imagination",
+      "oracleId": "a5458de0-0f61-49a3-a013-d90f92559809",
+      "scryfallId": "204972f7-8111-4e7d-97c4-53bcdc222230",
+      "quantity": 1,
+      "categories": [
+        "Evasion"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Cloud of Faeries",
+      "oracleId": "adc1f3b4-cce7-42c9-a208-dbab1d1924f5",
+      "scryfallId": "96f230e9-3007-4d1a-b0b2-6b3fe9351627",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Clown Car",
+      "oracleId": "e0a6947f-3d52-45e0-8fd7-0bc07cc8c784",
+      "scryfallId": "c6667e4f-f0f6-4416-940a-d03bed75f5a7",
+      "quantity": 1,
+      "categories": [
+        "Tokens"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Command Tower",
+      "oracleId": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "scryfallId": "5fc770b6-03ac-45c3-a2ca-bd508096384e",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Counterspell",
+      "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+      "scryfallId": "4f616706-ec97-4923-bb1e-11a69fbaa1f8",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Darksteel Citadel",
+      "oracleId": "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc",
+      "scryfallId": "212eb06d-5bc3-484f-8e94-ee0f32a2d86a",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Decanter of Endless Water",
+      "oracleId": "8ae98ef8-8f52-4877-a08c-1fae5514184e",
+      "scryfallId": "518bbc36-58ea-44c4-a857-75a3aff058f5",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Deluxe Dragster",
+      "oracleId": "56ba8fe5-8693-4783-8406-9ced99de0b2a",
+      "scryfallId": "4b90313d-9f61-4788-a55e-1f8189bf1ef5",
+      "quantity": 1,
+      "categories": [
+        "Theft"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Diversion Unit",
+      "oracleId": "4d739edc-4e02-4b35-a2a0-e9685c6e2889",
+      "scryfallId": "e04d4fa6-1fa3-4bfd-a462-47c23ccf9124",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Esior, Wardwing Familiar",
+      "oracleId": "ddf38a32-302a-4658-9eaf-b813ebe275c9",
+      "scryfallId": "86958821-76eb-43a5-974b-7c945e826a66",
+      "quantity": 1,
+      "categories": [
+        "Protection"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ethereal Investigator",
+      "oracleId": "24038629-7c12-45ef-8ec4-0d2bb3e2265c",
+      "scryfallId": "c675428b-2dc4-408d-9632-81c1a700090f",
+      "quantity": 1,
+      "categories": [
+        "Tokens"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Fabricate",
+      "oracleId": "422e1869-134f-463d-9fa1-86b66a998b3e",
+      "scryfallId": "6f6fe03c-91b5-4555-a93f-39935f5fe881",
+      "quantity": 1,
+      "categories": [
+        "Tutor"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Fellwar Stone",
+      "oracleId": "95560508-7ac9-4be9-8a3f-3c7d5b52807b",
+      "scryfallId": "ce55e00c-cd95-48eb-986e-edf5125f3534",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Foundry Inspector",
+      "oracleId": "18f22960-87ec-43cd-82ea-ec5cabf49ad3",
+      "scryfallId": "16debeb1-fb2b-4172-b6da-726416d4fb38",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Homunculus Horde",
+      "oracleId": "b3c69bf4-880f-4198-a67c-87d23d9c3d41",
+      "scryfallId": "470c4d03-340a-4e0e-a59f-f19d05497785",
+      "quantity": 1,
+      "categories": [
+        "Tokens"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Island",
+      "oracleId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "scryfallId": "15be7923-6efc-4650-b8d1-f61cb33ef81d",
+      "quantity": 25,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lifecraft Engine",
+      "oracleId": "caa69b51-1efd-4d0e-803b-914a83ccb836",
+      "scryfallId": "40c92203-17df-4f10-92c6-ebcc79f01357",
+      "quantity": 1,
+      "categories": [
+        "Anthem"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lórien Revealed",
+      "oracleId": "66f28905-c7fc-4ada-8fa0-199626d9bedb",
+      "scryfallId": "0ce44270-a684-4489-9077-521456e6dfaa",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "March of Swirling Mist",
+      "oracleId": "debc69ea-372a-4720-838a-16856cd50b07",
+      "scryfallId": "100171d8-7436-44c8-b4cb-0101ffa05c25",
+      "quantity": 1,
+      "categories": [
+        "Protection"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mech Hangar",
+      "oracleId": "abc04775-171d-41f3-83ea-4b4eb72723d5",
+      "scryfallId": "c093984d-38cd-4b49-b179-1e289ab442d1",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mighty Servant of Leuk-o",
+      "oracleId": "0b59099f-2172-4eab-9c0d-7048e6771018",
+      "scryfallId": "257f12c2-db58-413f-9896-6e556bd9c0d9",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mind Stone",
+      "oracleId": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+      "scryfallId": "f1f616f2-d69d-4763-8ff0-3eb05a543926",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mindlink Mech",
+      "oracleId": "009a4073-5946-4131-928c-c5c373745344",
+      "scryfallId": "28273a5b-57b3-4b7a-b017-5886c171c9c9",
+      "quantity": 1,
+      "categories": [
+        "Copy"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mobilizer Mech",
+      "oracleId": "3c1a2a2d-656f-4021-b046-59e14383a8c8",
+      "scryfallId": "cf4bb9de-ba7c-4916-b8ed-e2e644c06b58",
+      "quantity": 1,
+      "categories": [
+        "Finisher"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mu Yanling, Wind Rider",
+      "oracleId": "aaafcd69-6295-4d79-8e67-98df0c9bae88",
+      "scryfallId": "76423446-d62f-4cc5-a23a-3175be88bd73",
+      "quantity": 1,
+      "categories": [
+        "Commander"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Myriad Landscape",
+      "oracleId": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+      "scryfallId": "db073781-2610-4b3d-baa9-c1931893fe15",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Negate",
+      "oracleId": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+      "scryfallId": "81752db1-374e-4723-b695-a2f4a634dfc6",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "oracleId": "e9b6a394-691c-425a-9307-76d8edc7375e",
+      "scryfallId": "486d7edc-d983-41f0-8b78-c99aecd72996",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Planar Incision",
+      "oracleId": "a959a91a-3e1d-4bd4-9e14-5ee977540146",
+      "scryfallId": "9163cb04-ee28-4127-b53a-89c546996d7d",
+      "quantity": 1,
+      "categories": [
+        "Blink"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Pongify",
+      "oracleId": "05849bd6-8f38-4031-be2b-e2aa03beb8cc",
+      "scryfallId": "4131fa63-5afc-4b63-a4b4-f47b4bced87f",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Psychosis Crawler",
+      "oracleId": "2876e74f-a242-4995-9702-0b737a1ab67a",
+      "scryfallId": "8fa39403-6de1-4b05-bc95-e24a89b7fdf7",
+      "quantity": 1,
+      "categories": [
+        "Burn"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Rapid Hybridization",
+      "oracleId": "06692cd9-ac2f-4a32-8fd1-043ba3c0fe71",
+      "scryfallId": "b6912638-b087-4754-9e7e-8bd76fbf095c",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Reality Shift",
+      "oracleId": "70dc830e-d05b-4fc7-88dd-879e140b3fbf",
+      "scryfallId": "50c6d211-5854-4dfd-b594-8fa1efe180a1",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Reliquary Tower",
+      "oracleId": "c23e5b80-08d2-4e24-9908-fe2aa4f30f6f",
+      "scryfallId": "6be3be55-7f9d-4a4c-b916-a1cb64f833c8",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Seat of the Synod",
+      "oracleId": "39451b4d-cd7a-40da-b457-cb51b609173f",
+      "scryfallId": "f0cff35c-de07-4465-b3da-efe4a78eb6d0",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sky Diamond",
+      "oracleId": "2224b6e0-c5ff-45d0-84e3-83758c5fc99f",
+      "scryfallId": "1ee51c34-0e2e-4c91-8de8-7d5f4633b567",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Smuggler's Copter",
+      "oracleId": "49136bdc-bc50-49a2-999a-1ef9c16ea130",
+      "scryfallId": "2680ed41-da35-475a-9d80-ae2f4686feed",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sol Ring",
+      "oracleId": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "scryfallId": "7b0ccfd4-f118-4497-9c5a-54cf12000e16",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spectral Sailor",
+      "oracleId": "a8fdbcdf-479d-4582-9ad5-9fbd4c740c29",
+      "scryfallId": "840ec72e-9c20-4316-835e-1af26d05d9dd",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Surgehacker Mech",
+      "oracleId": "bf9421d2-54e2-44d8-8b39-2e41192a6517",
+      "scryfallId": "3c4bf679-01cc-4786-a3bd-89c8ae70fdfa",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Thopter Spy Network",
+      "oracleId": "49be65fd-3755-410d-b0dc-2e5861ea2552",
+      "scryfallId": "d0adecc7-21fe-41b1-a0bd-58f98970e283",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Thought Vessel",
+      "oracleId": "9965d9c5-2ebf-4a6c-930e-55c5890979be",
+      "scryfallId": "71b11bf4-35ab-4028-961f-5180a12dac82",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Thousand-Faced Shadow",
+      "oracleId": "98636623-bbc6-4935-a2bb-2234691eb6d8",
+      "scryfallId": "89a698a5-f4ac-4b04-96dc-32e1eeef6ac7",
+      "quantity": 1,
+      "categories": [
+        "Evasion"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Thundersteel Colossus",
+      "oracleId": "9cef3013-6a84-4edd-9a47-e842df2200e3",
+      "scryfallId": "b7d49f9c-2dd3-4aed-9b78-e1bcad354a35",
+      "quantity": 1,
+      "categories": [
+        "Finisher"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Unctus, Grand Metatect",
+      "oracleId": "54c18f09-5c5a-46e7-9f66-ff91bc12537c",
+      "scryfallId": "164b07e6-48ba-4789-bd8f-7cada1fec8a9",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Unlicensed Hearse",
+      "oracleId": "c640654c-487e-4a2c-aced-126ed835b78f",
+      "scryfallId": "93ee60f7-31dd-4bc6-b71f-57a1a0d19d20",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Vnwxt, Verbose Host",
+      "oracleId": "6454c457-a278-431a-9e8d-bfd1a966bdde",
+      "scryfallId": "893254c7-64cc-4cb9-b79f-2c41a8935ea0",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "oracleId": "31f15274-301b-47c5-ba19-0ced04520878",
+      "scryfallId": "ac1960a1-9141-468c-b96c-6c8e6905084d",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Whir of Invention",
+      "oracleId": "152b91c9-cc07-4ca8-944f-9bc2242a2283",
+      "scryfallId": "a679659c-7fed-4afa-9b99-fdeb8ccda964",
+      "quantity": 1,
+      "categories": [
+        "Tutor"
+      ],
+      "inDeck": true
+    }
+  ]
+}

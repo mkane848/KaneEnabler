@@ -27,6 +27,7 @@ and can't reach, measured rather than assumed:
 | `fonts.googleapis.com` / `gstatic` | OK          | But see the Chromium note below                                                                                                                |
 | `magic.wizards.com`                | OK          |                                                                                                                                                |
 | `mtgjson.com`                      | OK          |                                                                                                                                                |
+| `archidekt.com`                    | OK          | Allowlisted 2026-11-30 for `import:archidekt` (owner's decks; see `docs/api-policy.md`)                                                        |
 | `cards.scryfall.io`                | **Blocked** | 403 at the egress gateway. Card _images_ — so browser screenshots render card frames with no art. Cosmetic only; nothing in the build needs it |
 | `api.academyruins.com`             | **Blocked** | Still the blocker for Phase 3a CR ingestion                                                                                                    |
 | `media.wizards.com`                | **Blocked** |                                                                                                                                                |

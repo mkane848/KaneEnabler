@@ -11,6 +11,18 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Added
 
+- **Archidekt baseline (developer tooling, no user-facing change).**
+  - `pnpm --filter mtg-recommender-server run import:archidekt` imports the owner's public Commander
+    decks from Archidekt, with their deck tags and card categories, into
+    `server/baseline/archidekt/decks/`. It is incremental by `updatedAt`, and the manual
+    `archidekt-refresh.yml` workflow opens a PR when a deck changed.
+  - `report:baseline` writes `REPORT.md` with no network calls. It reports where each deck's real
+    commander ranks when its 99 is run through the recommender, and how the owner's categories and
+    tags line up with the engine's signals.
+  - The ranking `POST /api/recommend` returns moved into `services/rankCommanders.ts`, so the report
+    measures exactly what users get. Route output is unchanged.
+  - Trigger and etiquette are in `docs/api-policy.md`'s new Archidekt section.
+
 - **Check a finished deck's legality.** A new collapsed-by-default panel under the card list
   ("Check a finished deck") takes the pasted list plus one or two commander names and reports
   every rule the deck breaks: exactly 100 cards including the commander(s) (CR 903.5a), singleton

@@ -336,6 +336,9 @@ server/                Express + TS + better-sqlite3
                                  702.124 pairing through the same `buildCommanderUnits` path
                                  recommend uses. Takes a resolved name Map, never touches the DB,
                                  so every rule is seedless-testable
+      rankCommanders.ts        the ranking POST /api/recommend returns (profile -> scoreCommanders
+                                -> selectSuggestions over every CommanderUnit), shared with the
+                                Archidekt baseline report so that report measures what users get
       synergy.ts               profile-building + commander scoring (the core logic), operating on
                                 `CommanderUnit`s (1-2 cards), not single cards. Per-archetype
                                 weights are 16–22 (kindred 15, keyword 8) — see signals.ts, not a
@@ -383,6 +386,16 @@ server/                Express + TS + better-sqlite3
                              image/name for the art preview's flip control. Front-face-aware field
                              reads (mana cost, power, toughness, images, back name) come from
                              @mtg/card-model, not hand-rolled here — see docs/handoff.md's Phase 2
+    archidekt/                the owner's Archidekt decks as a recommender baseline — see
+                               baseline/archidekt/README.md and docs/api-policy.md's Archidekt section
+      client.ts                 polite fetch layer: sequential, >=1s apart, stop on 429/503, page caps
+      normalize.ts              deck JSON -> committed snapshot (names + oracle ids, no oracle text);
+                                 planFetch decides which decks changed since the last import
+      import-archidekt.ts        `import:archidekt` entry point (dev script + manual workflow only)
+      report.ts                  pure label-vs-engine and commander-recall maths
+      run-report.ts              `report:baseline` — writes baseline/archidekt/REPORT.md from the
+                                  snapshots + cards.sqlite, no network
+      paths.ts                   where baseline/archidekt/ lives
     test-parse-list.ts        npm test — parser cases (node:assert via tsx)
     test-spellbook.ts          npm test — Spellbook adapter cases, against a local mock
     test-bracket.ts             npm test — Bracket-estimate cases
@@ -397,6 +410,9 @@ server/                Express + TS + better-sqlite3
     test-card-index.ts                npm test — cardIndex/rehydrate round-trip cases
     test-card-names.ts                 npm test — DFC single-face name resolution cases
   data/                     gitignored; oracle-cards.jsonl + cards.sqlite live here
+  baseline/archidekt/       committed: config.json (username), decks/<id>.json (import output),
+                             category-map.json (owner labels -> archetype keys, hand-edited),
+                             REPORT.md (report:baseline output)
 ```
 
 ## Core logic, summarized (read the files for full detail)
