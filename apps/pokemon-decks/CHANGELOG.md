@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-11-30
+
+### Changed
+
+- **Built decks land closer to a real list's shape.** Trainer slots left after each role's target
+  now go round-robin across draw, Pokémon search, recovery, switching and Energy search — at most
+  four more copies per role, staples first — then to a playset of the Items the list already runs,
+  instead of all going to Pokémon search. Basic Energy is sized from the main attack's cost (8 to
+  14; 12 to 16 in Gym Leader Challenge) and Trainers stop at 38. Expanded Iron Hands ex went from
+  ~27 Pokémon-search cards and 10 Energy to 12 and 13; Standard Mega Lucario ex from 23 Fighting
+  Energy to 12. A list with few Pokémon (a lone Basic attacker) still runs extra Energy once
+  Trainers hit 38.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

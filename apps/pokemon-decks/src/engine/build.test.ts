@@ -1,12 +1,22 @@
 /** @vitest-environment node */
 import { describe, expect, it } from 'vitest';
-import { DECK_SIZE } from '@ptcg/rules';
+import { DECK_SIZE, isPokemon, isTrainer } from '@ptcg/rules';
 import { realCard, testCatalog } from '../test/catalog';
-import { buildDeck, damageValue } from './build';
+import { buildDeck, damageValue, energyTarget, type BuiltDeck } from './build';
 import { summarizeOwned } from './collection';
 import { buildPool } from './pool';
 
 const total = (cards: { count: number }[]) => cards.reduce((n, c) => n + c.count, 0);
+
+/** Pokémon / Trainer / basic Energy counts of a built list. */
+function shape(deck: BuiltDeck) {
+  const of = (pred: (c: BuiltDeck['cards'][number]) => boolean) => total(deck.cards.filter(pred));
+  return {
+    pokemon: of((c) => isPokemon(c.card)),
+    trainers: of((c) => isTrainer(c.card)),
+    energy: of((c) => c.slot === 'energy'),
+  };
+}
 
 describe('damageValue', () => {
   it('reads the printed number', () => {
@@ -14,6 +24,22 @@ describe('damageValue', () => {
     expect(damageValue('50+')).toBe(50);
     expect(damageValue('30×')).toBe(30);
     expect(damageValue(undefined)).toBe(0);
+  });
+});
+
+describe('energyTarget', () => {
+  const standard = testCatalog('standard');
+  const expanded = testCatalog('expanded');
+  const range = [8, 14] as const;
+
+  it('runs more basic Energy for a costlier main attack', () => {
+    expect(energyTarget(realCard(standard, 'svp-145'), range)).toBe(10); // Raging Bolt ex, {L}{F}
+    expect(energyTarget(realCard(expanded, 'sv04-070'), range)).toBe(12); // Iron Hands ex, {L}{L}{C}
+  });
+
+  it("clamps to the shape's range", () => {
+    expect(energyTarget(realCard(standard, 'me03-050'), range)).toBe(8); // Gengar, {D}
+    expect(energyTarget(realCard(expanded, 'sv01-045'), range)).toBe(14); // Gyarados ex, 5 Energy
   });
 });
 
@@ -66,6 +92,54 @@ describe('buildDeck — Standard', () => {
     expect(mine.cards.find((c) => c.slot === 'recovery')?.card.name).toBe('Energy Retrieval');
     expect(mine.ownedCopies).toBe(3);
     expect(mine.violations).toEqual([]);
+  });
+});
+
+describe('buildDeck — deck shape', () => {
+  // The engine's own target, not a rule: roughly a real list's proportions.
+  // Expanded used to give Iron Hands ex ~27 Pokémon-search Trainers and 10
+  // Energy; Standard gave Mega Lucario ex 23 Energy.
+  const standard = testCatalog('standard');
+  const standardPool = buildPool(standard, 'standard');
+  const expanded = testCatalog('expanded');
+  const expandedPool = buildPool(expanded, 'expanded');
+  const cases = [
+    ['Standard Gengar ex', standardPool, realCard(standard, 'sv05-104')],
+    ['Standard Mega Lucario ex', standardPool, realCard(standard, 'me01-077')],
+    ['Expanded Iron Hands ex', expandedPool, realCard(expanded, 'sv04-070')],
+    ['Expanded Gengar ex', expandedPool, realCard(expanded, 'sv05-104')],
+  ] as const;
+
+  it.each(cases)('%s: 30–38 Trainers, 8–14 basic Energy, no violations', (_name, pool, card) => {
+    const deck = buildDeck(card, pool)!;
+    const { trainers, energy } = shape(deck);
+    expect(total(deck.cards)).toBe(DECK_SIZE);
+    expect(deck.violations).toEqual([]);
+    expect(trainers).toBeGreaterThanOrEqual(30);
+    expect(trainers).toBeLessThanOrEqual(38);
+    expect(energy).toBeGreaterThanOrEqual(8);
+    expect(energy).toBeLessThanOrEqual(14);
+  });
+
+  it('spreads leftover Trainer slots across roles', () => {
+    const deck = buildDeck(realCard(expanded, 'sv04-070'), expandedPool)!; // Iron Hands ex
+    const search = total(deck.cards.filter((c) => c.slot === 'pokemonSearch'));
+    // Target 7, one overflow name (4), one top-up copy: not the old 27.
+    expect(search).toBeLessThanOrEqual(12);
+    for (const role of ['recovery', 'energySearch'] as const) {
+      expect(
+        deck.cards.some((c) => c.slot === role),
+        role,
+      ).toBe(true);
+    }
+  });
+
+  it('lets basic Energy past its range only when Trainers run out', () => {
+    // Raging Bolt ex is a single Basic: 7 Pokémon, 38 Trainers (the cap), so
+    // 15 Energy rather than the 10 its {L}{F} cost asks for.
+    const deck = buildDeck(realCard(standard, 'svp-145'), standardPool)!;
+    expect(shape(deck)).toEqual({ pokemon: 7, trainers: 38, energy: 15 });
+    expect(deck.violations).toEqual([]);
   });
 });
 
