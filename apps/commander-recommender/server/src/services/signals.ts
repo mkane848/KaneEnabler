@@ -1057,6 +1057,24 @@ function matches(matcher: Matcher, facts: CardFacts, vocab: Vocabulary): boolean
  * Weights are a first pass and want tuning against real lists; they were set
  * before any measurement was possible.
  */
+/**
+ * Untapping your own permanents — the tapForValue archetype's other named
+ * ingredient besides tapping one as a cost. Real templates, checked against
+ * the card database: "Untap another target artifact" (Manifold Key),
+ * "Untap target creature" (Thousand-Year Elixir, Wirewood Symbiote), "tap or
+ * untap target permanent" (Pestermite), "untap them" after naming your own
+ * tapped creatures (Lulu, Loyal Hollyphant), and Seedborn Muse's "Untap all
+ * permanents you control". A steal effect's untap serves the theft, not
+ * you, so "Untap that creature" (Act of Treason) and "untap target creature
+ * and gain control of it" (Bringer of the Red Dawn) both stay out, as does
+ * untapping "target artifact an opponent controls" (Hyperion Blacksmith).
+ */
+const UNTAPPERS: Matcher[] = [
+  /\buntap (?:target |all |each )?(?:permanents?|creatures?|artifacts?|lands?)\b[^.\n]*you control\b/i,
+  /\b(?:tap or )?untap (?:up to (?:one|two|three) )?(?:another |other )?target (?:nonland )?(?:permanent|creature|artifact|land)s?(?:,? (?:or )?(?:creature|artifact|land)s?)*\b(?![^.\n]*\b(?:gain control|an opponent controls)\b)/i,
+  /\btapped (?:creatures?|permanents?|artifacts?|lands?) you control\b[^.\n]*\buntap them\b/i,
+];
+
 export const ARCHETYPES: ArchetypeDef[] = [
   {
     key: 'aristocrats',
@@ -1617,6 +1635,11 @@ export const ARCHETYPES: ArchetypeDef[] = [
     // No separate payoff role, the same shape as drain/cyclingDiscard/
     // recursion — the tap or untap itself is the identity.
     definingRole: 'produces',
+    // An untapper reaches only what its text lets it untap — Manifold Key
+    // untaps artifacts, Thousand-Year Elixir creatures — and that is what it
+    // synergizes with (owner review, 2026-12-01). "Permanent" names no type,
+    // so Ioreth and Pestermite stay unqualified and support anything.
+    qualifiable: 'cardType',
     roles: {
       produces: [
         // Tapping a *different* permanent you control as a cost for
@@ -1627,11 +1650,14 @@ export const ARCHETYPES: ArchetypeDef[] = [
         // motivating cards for this archetype and for `enables`' own
         // existence (docs/archetypes.md).
         /\btap an untapped (?:creature|permanent|legendary creature|legendary permanent) you control\b/i,
-        // Untapping your own permanents for free — the archetype's other
-        // named ingredient (Seedborn Muse-style repeated untappers, extra-
-        // combat enablers like Aurelia's own trigger).
-        /\buntap (?:target |all |each )?(?:permanents?|creatures?|artifacts?|lands?)\b[^.\n]*you control\b/i,
+        ...UNTAPPERS,
       ],
+      // The same untappers again: an untap "allows something ELSE that
+      // provides value to do it again" (owner review, 2026-12-01), which is
+      // what `amplifies` means. Listing them here is also what lets
+      // findQualifier read the type an untapper reaches, since it never
+      // scans `produces` (see its own comment on Gothmog).
+      amplifies: UNTAPPERS,
     },
   },
   {
@@ -2284,6 +2310,23 @@ function findQualifier(facts: CardFacts, def: ArchetypeDef, vocab: Vocabulary): 
       const match = matcher.exec(clause);
       if (!match) continue;
       hit = true;
+      // "Permanent" is every card type at once, so a payoff whose own match
+      // names it is explicitly unrestricted — Pestermite's "tap or untap
+      // target permanent" must not fall back to the "this creature" its
+      // clause opens with and become a creature-only untapper.
+      if (def.qualifiable === 'cardType' && /\bpermanents?\b/i.test(match[0])) return undefined;
+      // An untapper's reach is exactly what its own match names, never a
+      // word elsewhere in the clause — Quest for Renewal's "untap all
+      // creatures you control" sits beside "this enchantment". One type
+      // qualifies; none ("permanent") or several (Twitch's "artifact,
+      // creature, or land") restrict to nothing. Plurals count: "untap all
+      // creatures" is a creature untapper.
+      if (UNTAPPERS.includes(matcher)) {
+        const reached = new Set(
+          wordsIn(match[0]).flatMap((w) => CARD_TYPE_BY_WORD.get(w.replace(/s$/, '')) ?? []),
+        );
+        return reached.size === 1 ? [...reached][0] : undefined;
+      }
       // Prefer a type word from the matcher's own match text — Angel of
       // Glory's Rise's "exile all Zombies, then return all Human creature
       // cards from your graveyard to the battlefield" must qualify Human,
@@ -2392,6 +2435,16 @@ function detectKindred(facts: CardFacts, vocab: Vocabulary): SignalMatch[] {
       ) {
         roles.push('rewards');
       }
+      // A mass effect that spares named types is built around them —
+      // Whelming Wave's "Return all creatures to their owners' hands except
+      // for Krakens, Leviathans, Octopuses, and Serpents" is a sea-monster
+      // card (owner review, 2026-12-01). Only the spared list counts, so the
+      // generic "creatures" being bounced never reads as caring.
+      // "except for" plus a list of capitalised words — never a token copy's
+      // "except it's a 1/1 Golem", which names what the token *is*.
+      const spared =
+        /\bexcept for ((?:[A-Z][\w'-]*(?:,\s+(?:and\s+|or\s+)?|\s+(?:and|or)\s+)?)+)/.exec(clause);
+      if (spared?.[1] && wordPattern(type).test(spared[1])) roles.push('protects');
       // Archetype-scoped, not generic hexproof: this clause already had to
       // name the type to reach this point (the `wordPattern(type)` guard
       // above), so "Sliver creatures you control have indestructible" earns
