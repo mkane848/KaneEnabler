@@ -13,6 +13,7 @@ import {
 
 const map: CategoryMap = {
   ignore: ['Land', 'Maybeboard'],
+  broader: ['Card Advantage'],
   labels: {
     Draw: ['cardDraw'],
     'Card Advantage': ['cardDraw'],
@@ -28,7 +29,11 @@ function signal(archetype: string, roles: SignalMatch['roles'], qualifier?: stri
 
 describe('lookupLabel', () => {
   it('distinguishes mapped, no-counterpart, ignored and unmapped, case-insensitively', () => {
-    expect(lookupLabel(map, 'draw')).toEqual({ kind: 'mapped', keys: ['cardDraw'] });
+    expect(lookupLabel(map, 'draw')).toEqual({
+      kind: 'mapped',
+      keys: ['cardDraw'],
+      broader: false,
+    });
     expect(lookupLabel(map, 'RAMP')).toEqual({ kind: 'noCounterpart' });
     expect(lookupLabel(map, ' land ')).toEqual({ kind: 'ignored' });
     expect(lookupLabel(map, 'Blink')).toEqual({ kind: 'unmapped' });
@@ -66,6 +71,16 @@ describe('compareCategories', () => {
       agreed: ['Rhystic Study'],
       ownerOnly: ['Harmonize'],
     });
+  });
+
+  it('flags a broader label so its uncovered cards read as outside the keys, not missed', () => {
+    const comparisons = compareCategories(cards, signals, map);
+    expect(lookupLabel(map, 'card advantage')).toMatchObject({ kind: 'mapped', broader: true });
+    expect(comparisons.find((c) => c.category === 'Card Advantage')).toMatchObject({
+      broader: true,
+      agreed: ['Phyrexian Arena'],
+    });
+    expect(comparisons.find((c) => c.category === 'Draw')?.broader).toBe(false);
   });
 
   it('does not call a card engine-only when a sibling label with the same key claims it', () => {

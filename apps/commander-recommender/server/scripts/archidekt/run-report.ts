@@ -102,6 +102,16 @@ const pct = (n: number, d: number) => (d === 0 ? '—' : `${Math.round((n / d) *
 const list = (names: string[]) => (names.length ? names.join(', ') : '—');
 const cell = (s: string) => s.replace(/\|/g, '\\|');
 
+// A broader label's keys cover only part of what the owner means by it, so
+// its percentage is coverage and its "owner only" cards are uncovered rather
+// than missed — see CategoryMap.broader.
+const labelCell = (category: string, broader: boolean) =>
+  broader ? `${category} (broader)` : category;
+const BROADER_NOTE =
+  '_(broader)_: the label means more than its engine keys (card draw is a subset of card ' +
+  'advantage), so its percentage is how much the engine covers, and its owner-only cards are ' +
+  'outside the engine’s keys rather than misses.';
+
 const TAG_MARK: Record<TagStatus, string> = {
   detected: 'detected',
   missed: '**missed**',
@@ -170,11 +180,17 @@ function render(reports: DeckReport[], map: CategoryMap): string {
   // Aggregate agreement per category across every deck.
   const totals = new Map<
     string,
-    { keys: string[]; tagged: number; agreed: number; engineOnly: number }
+    { keys: string[]; broader: boolean; tagged: number; agreed: number; engineOnly: number }
   >();
   for (const r of reports) {
     for (const c of r.categories) {
-      const t = totals.get(c.category) ?? { keys: c.keys, tagged: 0, agreed: 0, engineOnly: 0 };
+      const t = totals.get(c.category) ?? {
+        keys: c.keys,
+        broader: c.broader,
+        tagged: 0,
+        agreed: 0,
+        engineOnly: 0,
+      };
       t.tagged += c.tagged;
       t.agreed += c.agreed.length;
       t.engineOnly += c.engineOnly.length;
@@ -188,10 +204,10 @@ function render(reports: DeckReport[], map: CategoryMap): string {
   );
   for (const [category, t] of [...totals.entries()].sort(([a], [b]) => a.localeCompare(b, 'en'))) {
     out.push(
-      `| ${cell(category)} | ${cell(t.keys.join(', '))} | ${t.tagged} | ${t.agreed} (${pct(t.agreed, t.tagged)}) | ${t.engineOnly} |`,
+      `| ${cell(labelCell(category, t.broader))} | ${cell(t.keys.join(', '))} | ${t.tagged} | ${t.agreed} (${pct(t.agreed, t.tagged)}) | ${t.engineOnly} |`,
     );
   }
-  out.push('');
+  out.push('', BROADER_NOTE, '');
 
   out.push('## Per deck', '');
   for (const r of reports) {
@@ -212,7 +228,7 @@ function render(reports: DeckReport[], map: CategoryMap): string {
       out.push('| Category | Agrees | Owner only | Engine only |', '| --- | --- | --- | --- |');
       for (const c of r.categories) {
         out.push(
-          `| ${cell(c.category)} | ${c.agreed.length}/${c.tagged} | ${cell(list(c.ownerOnly))} | ${cell(list(c.engineOnly))} |`,
+          `| ${cell(labelCell(c.category, c.broader))} | ${c.agreed.length}/${c.tagged} | ${cell(list(c.ownerOnly))} | ${cell(list(c.engineOnly))} |`,
         );
       }
       out.push('');

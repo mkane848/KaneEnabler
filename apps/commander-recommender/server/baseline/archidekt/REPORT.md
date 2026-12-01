@@ -53,7 +53,7 @@ the commander the owner actually built around lands among every scored unit.
 
 ## Owner vocabulary
 
-- **No engine counterpart** (decks using it): Ramp (33), Plan Cards (23), Removal (21), Mass Disruption (20), Targeted Disruption (20), Protection (18), Tutor (13), Finisher (10), Blink (4), Aggro (3), Bounce (3), Theft (3), Board Wipe (2), Cost Reduction (2), Stax (2), Commander Matters (1), Creatures (1), Effect Doubler (1), ETB Effects (1), Exile (1), Graveyard Hate (1), No Max Hand Size (1), Sea Monsters (1), Unblockable (1), Vigilance Enabler (1)
+- **No engine counterpart** (decks using it): Ramp (33), Plan Cards (23), Removal (21), Mass Disruption (20), Targeted Disruption (20), Protection (18), Tutor (13), Finisher (10), Blink (4), Aggro (3), Bounce (3), Theft (3), Board Wipe (2), Cost Reduction (2), Stax (2), Commander Matters (1), Creatures (1), Effect Doubler (1), ETB Effects (1), Exile (1), Graveyard Hate (1), No Max Hand Size (1), Unblockable (1), Vigilance Enabler (1)
 - **Unmapped** — add to `category-map.json`: —
 
 ## Category agreement, all decks
@@ -64,7 +64,7 @@ the commander the owner actually built around lands among every scored unit.
 | +1/+1 Counters | counters:+1/+1 | 17 | 16 (94%) | 6 |
 | Anthem | goWide | 21 | 18 (86%) | 63 |
 | Burn | burn | 13 | 6 (46%) | 28 |
-| Card Advantage | cardDraw | 214 | 124 (58%) | 41 |
+| Card Advantage (broader) | cardDraw | 214 | 124 (58%) | 41 |
 | Clones | copyEffects | 4 | 4 (100%) | 2 |
 | Copy | copyEffects | 8 | 8 (100%) | 5 |
 | Counters | counters | 25 | 17 (68%) | 84 |
@@ -95,6 +95,8 @@ the commander the owner actually built around lands among every scored unit.
 | Untap | tapForValue | 8 | 0 (0%) | 0 |
 | Vigilance | keywordCare:Vigilance | 1 | 1 (100%) | 0 |
 
+_(broader)_: the label means more than its engine keys (card draw is a subset of card advantage), so its percentage is how much the engine covers, and its owner-only cards are outside the engine’s keys rather than misses.
+
 ## Per deck
 
 ### ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215)
@@ -106,7 +108,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 12/19 | Cunning Rhetoric, Dark Confidant, Fandaniel, Telophoroi Ascian, Keen Duelist, Parker Luck, Protection Racket, Stock Up | Y'shtola, Night's Blessed |
+| Card Advantage (broader) | 12/19 | Cunning Rhetoric, Dark Confidant, Fandaniel, Telophoroi Ascian, Keen Duelist, Parker Luck, Protection Racket, Stock Up | Y'shtola, Night's Blessed |
 
 ### [Alesha, Size Matters](https://archidekt.com/decks/10079701)
 
@@ -117,7 +119,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 13/15 | Gutless Plunderer, Viscera Seer | — |
+| Card Advantage (broader) | 13/15 | Gutless Plunderer, Viscera Seer | — |
 
 ### [And Yet I Persist](https://archidekt.com/decks/19626155)
 
@@ -149,7 +151,7 @@ the commander the owner actually built around lands among every scored unit.
 | --- | --- | --- | --- |
 | Anthem | 1/1 | — | Ancient Gold Dragon, Bladehold War-Whip, Catharsis, Elenda's Hierophant, Generous Gift, Response // Resurgence, Tori D'Avenant, Fury Rider |
 | Burn | 0/1 | Mjölnir, Storm Hammer | Deflecting Palm, Giantfall, Lantern Flare, Lightning Bolt, Lightning Helix, Razorgrass Ambush // Razorgrass Field, Response // Resurgence, Warleader's Call |
-| Card Advantage | 6/9 | Laelia, the Blade Reforged, Monumental Henge, Sword of Once and Future | — |
+| Card Advantage (broader) | 6/9 | Laelia, the Blade Reforged, Monumental Henge, Sword of Once and Future | — |
 | Counters | 1/1 | — | Cleric Class, Elenda's Hierophant, Laelia, the Blade Reforged, Lion Sash, Mjölnir, Storm Hammer, Requisition Raid, Sunscorch Regent, The Aetherspark |
 | Draw | 1/1 | — | — |
 | Pump | 2/2 | — | Amy Rose, Ancient Gold Dragon, Basilisk Collar, Bladehold War-Whip, Bruenor Battlehammer, Catharsis, Danitha Capashen, Paragon, Elenda's Hierophant, Frodo, Determined Hero, Generous Gift, Koll, the Forgemaster, Loxodon Warhammer, Mjölnir, Storm Hammer, Puresteel Paladin, Response // Resurgence, Resurrection Orb, Sunforger, Swiftfoot Boots, Sword of Once and Future, Sword of the Animist, The Aetherspark, Tori D'Avenant, Fury Rider |
@@ -163,7 +165,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 4/7 | Breena, the Demagogue, Cunning Rhetoric, Keen Duelist | Champions from Beyond, Tataru Taru |
+| Card Advantage (broader) | 4/7 | Breena, the Demagogue, Cunning Rhetoric, Keen Duelist | Champions from Beyond, Tataru Taru |
 
 ### [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179)
 
@@ -174,7 +176,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 7/13 | Fight Rigging, Greatsword of Tyr, Lush Portico, Monumental Henge, Open the Armory, Temple of Plenty | — |
+| Card Advantage (broader) | 7/13 | Fight Rigging, Greatsword of Tyr, Lush Portico, Monumental Henge, Open the Armory, Temple of Plenty | — |
 
 ### [Death By Exile](https://archidekt.com/decks/7381746)
 
@@ -205,7 +207,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 9/14 | Expansion // Explosion, Jace's Sanctum, Mystic Speculation, Ral, Storm Conduit, Stock Up | — |
+| Card Advantage (broader) | 9/14 | Expansion // Explosion, Jace's Sanctum, Mystic Speculation, Ral, Storm Conduit, Stock Up | — |
 | Draw | 1/1 | — | — |
 
 ### [EDH Drizzy](https://archidekt.com/decks/7377532)
@@ -248,7 +250,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 1/15 | Commune with Lava, Durnan of the Yawning Portal, Escape to the Wilds, Ignite the Future, Inspired Tinkering, Laelia, the Blade Reforged, Light Up the Stage, Outpost Siege, Reckless Impulse, Return of the Wildspeaker, Stolen Strategy, Tavern Brawler, Vivien, Champion of the Wilds, Wrenn's Resolve | Conspiracy Theorist |
+| Card Advantage (broader) | 1/15 | Commune with Lava, Durnan of the Yawning Portal, Escape to the Wilds, Ignite the Future, Inspired Tinkering, Laelia, the Blade Reforged, Light Up the Stage, Outpost Siege, Reckless Impulse, Return of the Wildspeaker, Stolen Strategy, Tavern Brawler, Vivien, Champion of the Wilds, Wrenn's Resolve | Conspiracy Theorist |
 
 ### [Hedging My Hog](https://archidekt.com/decks/15266532)
 
@@ -260,7 +262,7 @@ the commander the owner actually built around lands among every scored unit.
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Burn | 1/1 | — | Blasphemous Act, Blood for the Blood God!, Evereth, Viceroy of Plunder, Ingenious Artillerist, Lavabrink Floodgates, Lightning Bolt, Mayhem Devil, Rakdos Charm, Smaug the Magnificent, Weftstalker Ardent |
-| Card Advantage | 4/4 | — | Decree of Pain, Jaxis, the Troublemaker, Shadow the Hedgehog |
+| Card Advantage (broader) | 4/4 | — | Decree of Pain, Jaxis, the Troublemaker, Shadow the Hedgehog |
 | Drain | 1/1 | — | Exsanguinate, Mirkwood Bats, Nadier's Nightblade |
 | Draw | 0/2 | Blood for the Blood God!, Bloodsoaked Insight // Sanguine Morass | Decree of Pain, Jaxis, the Troublemaker, Shadow the Hedgehog |
 | Recursion | 3/4 | Living Death | Alesha, Who Laughs at Fate, Ruthless Technomancer, Timeline Culler, Vat of Rebirth |
@@ -275,7 +277,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 6/13 | Bolas's Citadel, Buried Alive, Disciples of Gix, Monumental Corruption, Mystic Forge, Necron Deathmark, Out of the Tombs | Deadly Dispute, Mind Stone, Staff of Domination, Triarch Praetorian |
+| Card Advantage (broader) | 6/13 | Bolas's Citadel, Buried Alive, Disciples of Gix, Monumental Corruption, Mystic Forge, Necron Deathmark, Out of the Tombs | Deadly Dispute, Mind Stone, Staff of Domination, Triarch Praetorian |
 | Mill | 1/1 | — | Buried Alive, Codex Shredder, Diresight, Disciples of Gix, Flayed One, Mask of Memory, Necron Deathmark, Patchwork Gnomes, Rowan's Grim Search, Szarekh, the Silent King, Takenuma, Abandoned Mire, Tomb Fortress, Trazyn the Infinite, Unmarked Grave |
 
 ### [Jump the Shark](https://archidekt.com/decks/16600767)
@@ -287,7 +289,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 12/19 | Curator of Mysteries, Ivora, Insatiable Heir, Mage's Guile, Marauding Mako, Shredded Sails, Tectonic Reformation, Windfall | Bag of Holding, Captain Howler, Sea Scourge, Chasm Skulker, Conspiracy Theorist, Desolate Lighthouse, Faithless Looting, Fiery Islet, Glint-Horn Buccaneer, Homunculus Horde, Irencrag Pyromancer, Sorcerer Class, The Locust God, The Spear of Leonidas, Tweeze, Unpredictable Cyclone |
+| Card Advantage (broader) | 12/19 | Curator of Mysteries, Ivora, Insatiable Heir, Mage's Guile, Marauding Mako, Shredded Sails, Tectonic Reformation, Windfall | Bag of Holding, Captain Howler, Sea Scourge, Chasm Skulker, Conspiracy Theorist, Desolate Lighthouse, Faithless Looting, Fiery Islet, Glint-Horn Buccaneer, Homunculus Horde, Irencrag Pyromancer, Sorcerer Class, The Locust God, The Spear of Leonidas, Tweeze, Unpredictable Cyclone |
 
 ### [Lathril, Elven Mommy](https://archidekt.com/decks/10240596)
 
@@ -317,7 +319,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 4/7 | Ajani, Outland Chaperone, Collected Company, Kindred Summons | Mistmeadow Council |
+| Card Advantage (broader) | 4/7 | Ajani, Outland Chaperone, Collected Company, Kindred Summons | Mistmeadow Council |
 
 ### [Miles](https://archidekt.com/decks/15422102)
 
@@ -328,7 +330,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 8/11 | Guidelight Pathmaker, The Reality Chip, Weatherlight | Fatehold Charm, Miles "Tails" Prower, Smuggler's Copter, Thopter Fabricator |
+| Card Advantage (broader) | 8/11 | Guidelight Pathmaker, The Reality Chip, Weatherlight | Fatehold Charm, Miles "Tails" Prower, Smuggler's Copter, Thopter Fabricator |
 
 ### [Mind Goblin](https://archidekt.com/decks/7637222)
 
@@ -339,7 +341,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 2/2 | — | — |
+| Card Advantage (broader) | 2/2 | — | — |
 | Counters | 1/1 | — | Krenko, Tin Street Kingpin, Rigging Runner, Scuzzback Scrounger |
 | Draw | 1/4 | Conspicuous Snoop, Goblin Ringleader, Muxus, Goblin Grandee | — |
 | Pump | 1/2 | Goblin Motivator | Battlemage's Bracers, Castle Embereth, Goblin Chieftain, Goblin Surprise, Goblin Trashmaster, Goblin Warchief, Hexing Squelcher, Hobgoblin Bandit Lord, Krenko, Mob Boss, Purphoros, God of the Forge, Rising of the Day, Rundvelt Hordemaster, Skullclamp, Swiftfoot Boots |
@@ -355,7 +357,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 6/17 | Ecstatic Beauty, Meticulous Archive, Path of Ancestry, Regenerations Restored, Scroll Rack, Shadow of the Second Sun, Sibylline Soothsayer, Star Whale, Temple of Epiphany, Temple of Triumph, The Parting of the Ways | — |
+| Card Advantage (broader) | 6/17 | Ecstatic Beauty, Meticulous Archive, Path of Ancestry, Regenerations Restored, Scroll Rack, Shadow of the Second Sun, Sibylline Soothsayer, Star Whale, Temple of Epiphany, Temple of Triumph, The Parting of the Ways | — |
 | Draw | 0/1 | Unstable Amulet | — |
 
 ### [New Elf Mommy](https://archidekt.com/decks/19591689)
@@ -387,7 +389,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 4/6 | Fact or Fiction, Windfall | Arcane Denial, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Jaxis, the Troublemaker, Relic of Sauron |
+| Card Advantage (broader) | 4/6 | Fact or Fiction, Windfall | Arcane Denial, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Jaxis, the Troublemaker, Relic of Sauron |
 | Recursion | 1/1 | — | Amphin Mutineer, Apprentice Necromancer, Araumi of the Dead Tide, Ayara, Widow of the Realm // Ayara, Furnace Queen, Gruesome Encore, Puppeteer Clique, Sauron, the Necromancer, Sedris, the Traitor King |
 
 ### [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850)
@@ -399,7 +401,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 4/5 | Inspired Tinkering | Commander's Sphere |
+| Card Advantage (broader) | 4/5 | Inspired Tinkering | Commander's Sphere |
 
 ### [Oops All Orcs](https://archidekt.com/decks/9941433)
 
@@ -410,7 +412,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 10/14 | Fact or Fiction, Forbidden Alchemy, Sauron's Ransom, Windfall | Sauron, the Dark Lord |
+| Card Advantage (broader) | 10/14 | Fact or Fiction, Forbidden Alchemy, Sauron's Ransom, Windfall | Sauron, the Dark Lord |
 
 ### [OUR  Turn](https://archidekt.com/decks/21353019)
 
@@ -441,7 +443,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 2/7 | Eternal Witness, Return of the Wildspeaker, Spinner of Souls, Spring-Leaf Avenger, Vivien, Champion of the Wilds | The Hunter Maze |
+| Card Advantage (broader) | 2/7 | Eternal Witness, Return of the Wildspeaker, Spinner of Souls, Spring-Leaf Avenger, Vivien, Champion of the Wilds | The Hunter Maze |
 
 ### [Simic ‘facts](https://archidekt.com/decks/10507901)
 
@@ -470,7 +472,7 @@ the commander the owner actually built around lands among every scored unit.
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Anthem | 7/8 | Vanquisher's Banner | Blur Sliver, Bonescythe Sliver, Brood Sliver, Forbidden Orchard, Heart Sliver, Manaweft Sliver, Psionic Sliver, Sentinel Sliver, Sidewinder Sliver, Sliver Hive, Sliver Hivelord, Spiteful Sliver, Striking Sliver, Syphon Sliver, Thrumming Hivepool, Venom Sliver, Virulent Sliver |
-| Card Advantage | 2/5 | Herald's Horn, Realmwalker, Regal Sliver | — |
+| Card Advantage (broader) | 2/5 | Herald's Horn, Realmwalker, Regal Sliver | — |
 | Deathtouch | 1/1 | — | — |
 | Double Strike | 2/2 | — | — |
 | Evasion | 6/7 | Shifting Sliver | Blur Sliver, Bonescythe Sliver, Brood Sliver, Forbidden Orchard, Heart Sliver, Manaweft Sliver, Psionic Sliver, Sentinel Sliver, Sidewinder Sliver, Sliver Hive, Sliver Hivelord, Spiteful Sliver, Striking Sliver, Syphon Sliver, Thrumming Hivepool, Venom Sliver, Virulent Sliver |
@@ -542,7 +544,7 @@ the commander the owner actually built around lands among every scored unit.
 
 - **Commander:** The Watcher in the Water
 - **Commander rank:** 269
-- **Deck tags:** Draw (detected), Sea Monsters (no engine counterpart)
+- **Deck tags:** Draw (detected), Sea Monsters (**missed**)
 - **Engine themes no tag or category claims:** Cycling / Discard, Self-Mill
 
 | Category | Agrees | Owner only | Engine only |
@@ -566,7 +568,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage | 7/11 | Ajani, Mentor of Heroes, Astrid Peth, Hedge Maze, Return of the Wildspeaker | Explore, Mystic Confluence |
+| Card Advantage (broader) | 7/11 | Ajani, Mentor of Heroes, Astrid Peth, Hedge Maze, Return of the Wildspeaker | Explore, Mystic Confluence |
 | Clones | 1/1 | — | — |
 | Counters | 1/1 | — | Ainok Bond-Kin, Ajani, Mentor of Heroes, Ajani, the Greathearted, District Mascot, Faithful Watchdog, Hardened Scales, Herald of Secret Streams, Inspiring Call, Kami of Whispered Hopes, Slip Out the Back, Snakeskin Veil, Sophia, Dogged Detective, Supply Runners, Terrasymbiosis, The Ozolith, Unbreakable Formation, Wildwood Scourge |
 | Draw | 0/1 | Tamiyo's Journal | Explore, Mystic Confluence |
@@ -581,7 +583,7 @@ the commander the owner actually built around lands among every scored unit.
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Anthem | 4/4 | — | Crowded Crypt, Dark Salvation, Dread Summons, Hordewing Skaab, Liliana, Death's Majesty, Liliana, Dreadhorde General, Liliana, the Last Hope, Tomb Tyrant, Undead Warchief, Wilhelt, the Rotcleaver |
-| Card Advantage | 1/1 | — | Wilhelt, the Rotcleaver |
+| Card Advantage (broader) | 1/1 | — | Wilhelt, the Rotcleaver |
 | Draw | 10/13 | Drown in Dreams, Empty the Laboratory, Hordewing Skaab | Wilhelt, the Rotcleaver |
 | Mill | 0/1 | Dread Summons | Buried Alive, Diregraf Colossus, Drown in Dreams, Forgotten Creation, Gisa and Geralf, Hordewing Skaab, Liliana, Death's Majesty, Liliana, the Last Hope, Otawara, Soaring City, Selhoff Entomber, Takenuma, Abandoned Mire, Tomb Tyrant, Undercity Sewers, Victimize |
 | Recursion | 6/10 | Ghouls' Night Out, Gisa and Geralf, Liliana, the Last Hope, Victimize | — |

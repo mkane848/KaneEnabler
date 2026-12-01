@@ -18,18 +18,21 @@ import {
  * `"kindred:Goblin"`). An empty list means "a real role with no engine
  * counterpart yet" — Ramp, Removal — which is itself a finding. `ignore`
  * holds labels that organise a list rather than describe a plan
- * (Land, Maybeboard, card-type groupings).
+ * (Land, Maybeboard, card-type groupings). `broader` marks labels whose keys
+ * cover only part of what the owner means — "card draw is a subset of card
+ * advantage" — so a tagged card outside those keys is uncovered, not missed.
  */
 export interface CategoryMap {
   ignore: string[];
   labels: Record<string, string[]>;
+  broader?: string[];
 }
 
 export type LabelMapping =
   | { kind: 'ignored' }
   | { kind: 'unmapped' }
   | { kind: 'noCounterpart' }
-  | { kind: 'mapped'; keys: string[] };
+  | { kind: 'mapped'; keys: string[]; broader: boolean };
 
 /** Case- and apostrophe-insensitive, so "Card Advantage" and "card advantage" are one label. */
 export function normalizeLabel(label: string): string {
@@ -41,7 +44,9 @@ export function lookupLabel(map: CategoryMap, label: string): LabelMapping {
   if (map.ignore.some((l) => normalizeLabel(l) === key)) return { kind: 'ignored' };
   const entry = Object.entries(map.labels).find(([l]) => normalizeLabel(l) === key);
   if (!entry) return { kind: 'unmapped' };
-  return entry[1].length === 0 ? { kind: 'noCounterpart' } : { kind: 'mapped', keys: entry[1] };
+  if (entry[1].length === 0) return { kind: 'noCounterpart' };
+  const broader = (map.broader ?? []).some((l) => normalizeLabel(l) === key);
+  return { kind: 'mapped', keys: entry[1], broader };
 }
 
 /** `"counters"` matches every counters signal; `"counters:+1/+1"` only that qualifier. */
@@ -66,9 +71,11 @@ export interface CategoryComparison {
   category: string;
   keys: string[];
   tagged: number;
+  /** The label means more than its keys (`CategoryMap.broader`): `ownerOnly` is coverage, not a miss. */
+  broader: boolean;
   /** Owner-tagged cards the engine also attributes to these keys. */
   agreed: string[];
-  /** Owner-tagged, engine silent. */
+  /** Owner-tagged, engine silent — a miss, or for a broader label merely outside its keys. */
   ownerOnly: string[];
   /** Engine-attributed, but tagged with no category of the owner's that maps to an overlapping key. */
   engineOnly: string[];
@@ -86,10 +93,13 @@ export function compareCategories(
   map: CategoryMap,
 ): CategoryComparison[] {
   const mapped = new Map<string, string[]>();
+  const broader = new Set<string>();
   for (const card of cards) {
     for (const category of card.categories) {
       const m = lookupLabel(map, category);
-      if (m.kind === 'mapped') mapped.set(category, m.keys);
+      if (m.kind !== 'mapped') continue;
+      mapped.set(category, m.keys);
+      if (m.broader) broader.add(category);
     }
   }
 
@@ -107,6 +117,7 @@ export function compareCategories(
       return {
         category,
         keys,
+        broader: broader.has(category),
         tagged: tagged.length,
         agreed: tagged
           .filter(attributed)

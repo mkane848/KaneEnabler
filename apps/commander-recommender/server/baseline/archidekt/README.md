@@ -64,3 +64,6 @@ the importer calls or when.
 
 When the report lists a label as **unmapped**, add it to `category-map.json` with an empty list if
 the engine has no counterpart, or with archetype keys from `signals.ts` (bare or `archetype:qualifier`).
+List a label in `broader` too when its keys cover only part of what it means. Card Advantage is the
+example: card draw is a subset of it. The report then shows that label's percentage as coverage,
+and the tagged cards the engine doesn't cover as outside its keys rather than as misses.
