@@ -560,6 +560,35 @@ print of a name as one card. `@mtg/profile` exposes it as `usePtcgCardPreference
 dislikes a deck's attacker, and hides disliked attackers' decks behind a Show toggle — the same
 filter-only rule as above. `/profile` lists them by name.
 
+Applied to the live project 2026-11-30 and RLS verified the Phase 7 way, inside one rolled-back
+transaction (two throwaway users, `SET LOCAL role` + `request.jwt.claims`): user A's insert of its
+own row succeeds; an insert claiming B's `user_id` and reassigning A's row to B are both rejected
+(42501); A's select returns only its own row; A's update and delete aimed at B's row affect 0 rows;
+a duplicate card name is rejected (23505); `anon` can't select at all (42501). Supabase's security
+and performance advisors raise nothing for the new table.
+
+### RLS initplan fix (2026-11-30)
+
+Supabase's performance advisor flagged `auth_rls_initplan` on all eight `card_preferences` /
+`combo_preferences` policies: they were `to public` with a bare `auth.uid()`, which Postgres
+re-evaluates per row. `supabase/migrations/20261130200000_magic_preferences_rls_initplan.sql`
+(owner-approved 2026-11-30; live version `20261130201909`) recreates them under the same names with
+`(select auth.uid())`, scoped `to authenticated`, and revokes `anon`'s table grants (it had every
+privilege on both) — the shape `ptcg_card_preferences` already had. The owner-only predicate is
+unchanged, and nothing signed-out reads these tables: `@mtg/profile`'s hooks are gated on a
+signed-in user id.
+
+Re-verified against the live project in one transaction that always rolls back (two throwaway
+`auth.users` rows, `SET LOCAL role authenticated` + `request.jwt.claims`; zero leftover users
+afterwards), on both tables: A's own-row insert succeeds; an insert claiming `user_id = B` is
+rejected by `WITH CHECK`; A's `SELECT` sees only A's row; `UPDATE` and `DELETE` targeting B's row
+affect 0 rows; an `UPDATE` handing A's own row to B is rejected; `anon` gets `permission denied`;
+B's row is intact. Advisors afterwards: performance clean; security reports only
+`auth_leaked_password_protection` (dashboard-only Auth setting, listed in [`TODO.md`](../TODO.md)).
+
+The migration that created these two tables (`20260818011204_card_and_combo_preferences`) is in
+the live project's history but was never committed to `supabase/migrations/`.
+
 ---
 
 ## Phase 8 — NavBar and profile-page unification
