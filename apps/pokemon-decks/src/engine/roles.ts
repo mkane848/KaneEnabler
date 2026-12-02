@@ -126,8 +126,8 @@ export function rolesOf(card: PtcgCard): Role[] {
 /**
  * How many slots of each role a 60-card deck aims for, before format
  * constraints. These are the engine's own heuristic defaults, not a rule —
- * the UI says so — sized so a deck lands near the usual shape of roughly a
- * dozen Pokémon, two dozen Trainers and the rest Energy.
+ * the UI says so. Each role is filled to its target first; build.ts's overflow
+ * then spreads the remaining Trainer slots across roles, up to its SHAPE.
  */
 export const ROLE_TARGETS: Partial<Record<Role, number>> = {
   draw: 8,

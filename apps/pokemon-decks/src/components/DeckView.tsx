@@ -10,6 +10,7 @@ import { LikeDislike } from './LikeDislike';
 const SLOT_LABELS: Record<DeckLine['slot'], string> = {
   line: 'Main line',
   support: 'Support Pokémon',
+  partner: 'Partner attackers',
   energy: 'Energy',
   ...ROLE_LABELS,
 };
