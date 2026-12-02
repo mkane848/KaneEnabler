@@ -40,6 +40,12 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- **Untappers are recognised.** "Untap another target artifact" (Manifold Key), "untap target
+  creature" (Thousand-Year Elixir, Wirewood Symbiote), "tap or untap target permanent" (Pestermite)
+  and similar now count toward Tap for Value. 171 cards are newly detected (130 → 301), and each is narrowed to
+  the card type it can untap. Steal effects and opponent targets don't count.
+- **"Except for <types>" counts as caring about those types.** Whelming Wave now supports Kraken,
+  Leviathan, Octopus and Serpent decks.
 - **Navigation grouped by game.** The nav bar now reads Home · Magic · Pokémon, each game opening a
   menu of its tools (headed sections in the mobile menu), and every tool uses one name everywhere:
   Commander Recommender, Time Counters, Pokémon Deck Builder.

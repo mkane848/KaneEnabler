@@ -2962,7 +2962,11 @@ describe('Tap for Value: tapping and untapping your own permanents as a resource
       type_line: 'Creature — Spirit',
       oracle_text: "Untap all permanents you control during each other player's untap step.",
     });
-    assert.deepStrictEqual(rolesOf(signalsFor(seedbornMuse), 'tapForValue'), ['produces']);
+    // An untapper also amplifies whatever else taps — owner review 2026-12-01.
+    assert.deepStrictEqual(rolesOf(signalsFor(seedbornMuse), 'tapForValue'), [
+      'amplifies',
+      'produces',
+    ]);
   });
 
   it('does not fire on the beneficiary of a tap-for-value enabler, only the enabler itself', () => {
@@ -2999,6 +3003,142 @@ describe('Tap for Value: tapping and untapping your own permanents as a resource
       oracle_text: '{T}: Add {C}{C}.',
     });
     assert.strictEqual(find(signalsFor(solRing), 'tapForValue'), undefined);
+  });
+});
+
+describe('Tap for Value: untappers, qualified by what they can untap', () => {
+  // Owner review of the Archidekt baseline, 2026-12-01: an untap "allows
+  // something ELSE that provides value to do it again", and what matters is
+  // which card types it can reach. All six of the owner's own "Untap"-tagged
+  // cards read as nothing before this. Oracle text copied from cards.sqlite.
+  const tapForValue = (signals: SignalMatch[]) =>
+    signals.find((s) => s.archetype === 'tapForValue');
+  const qualifierOf = (signals: SignalMatch[]) => tapForValue(signals)?.qualifier;
+
+  it('reads "untap another target artifact" as an artifact untapper', () => {
+    const manifoldKey = makeCard({
+      name: 'Manifold Key',
+      type_line: 'Artifact',
+      oracle_text:
+        "{1}, {T}: Untap another target artifact.\n{3}, {T}: Target creature can't be blocked this turn.",
+    });
+    const signals = signalsFor(manifoldKey);
+    assert.deepStrictEqual(rolesOf(signals, 'tapForValue', 'Artifact'), ['amplifies', 'produces']);
+    assert.strictEqual(qualifierOf(signals), 'Artifact');
+  });
+
+  it('reads "untap target creature" as a creature untapper', () => {
+    const elixir = makeCard({
+      name: 'Thousand-Year Elixir',
+      type_line: 'Artifact',
+      oracle_text:
+        'You may activate abilities of creatures you control as though those creatures had haste.\n{1}, {T}: Untap target creature.',
+    });
+    const symbiote = makeCard({
+      name: 'Wirewood Symbiote',
+      type_line: 'Creature — Insect',
+      oracle_text:
+        "Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn.",
+    });
+    assert.strictEqual(qualifierOf(signalsFor(elixir)), 'Creature');
+    assert.strictEqual(qualifierOf(signalsFor(symbiote)), 'Creature');
+  });
+
+  it('leaves a "permanent" untapper unqualified, so it supports any type', () => {
+    const ioreth = makeCard({
+      name: 'Ioreth of the Healing House',
+      type_line: 'Legendary Creature — Human Cleric',
+      oracle_text:
+        '{T}: Untap another target permanent.\n{T}: Untap two other target legendary creatures.',
+    });
+    const pestermite = makeCard({
+      name: 'Pestermite',
+      type_line: 'Creature — Faerie Rogue',
+      oracle_text:
+        'Flash\nFlying\nWhen this creature enters, you may tap or untap target permanent.',
+      keywords: '["Flying","Flash"]',
+    });
+    for (const card of [ioreth, pestermite]) {
+      const signal = tapForValue(signalsFor(card));
+      assert.ok(signal, card.name);
+      assert.strictEqual(signal.qualifier, undefined, card.name);
+      assert.ok(signal.roles.includes('amplifies'), card.name);
+    }
+  });
+
+  it('reads "untap them" after naming your own tapped creatures', () => {
+    const lulu = makeCard({
+      name: 'Lulu, Loyal Hollyphant',
+      type_line: 'Legendary Creature — Elephant Angel',
+      oracle_text:
+        'Flying\nAt the beginning of your end step, if a permanent you controlled left the battlefield this turn, put a +1/+1 counter on each tapped creature you control, then untap them.\nChoose a Background (You can have a Background as a second commander.)',
+      keywords: '["Flying","Choose a background"]',
+    });
+    // She untaps "each tapped creature you control", so she reaches creatures only.
+    assert.strictEqual(qualifierOf(signalsFor(lulu)), 'Creature');
+  });
+
+  it('leaves an untapper that names several types unqualified (Twitch)', () => {
+    const twitch = makeCard({
+      name: 'Twitch',
+      type_line: 'Instant',
+      oracle_text: 'You may tap or untap target artifact, creature, or land.\nDraw a card.',
+    });
+    const signal = tapForValue(signalsFor(twitch));
+    assert.ok(signal);
+    assert.strictEqual(signal.qualifier, undefined);
+  });
+
+  it("does not read a threaten effect's untap as an untapper (Bringer of the Red Dawn)", () => {
+    const bringer = makeCard({
+      name: 'Bringer of the Red Dawn',
+      type_line: 'Creature — Bringer',
+      oracle_text:
+        "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost.\nTrample\nAt the beginning of your upkeep, you may untap target creature and gain control of it until end of turn. That creature gains haste until end of turn.",
+      keywords: '["Trample"]',
+    });
+    assert.strictEqual(tapForValue(signalsFor(bringer)), undefined);
+  });
+
+  it('does not read a steal effect\'s "untap that creature" as an untapper', () => {
+    const actOfTreason = makeCard({
+      name: 'Act of Treason',
+      type_line: 'Sorcery',
+      oracle_text:
+        'Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and {T} this turn.)',
+    });
+    assert.strictEqual(find(signalsFor(actOfTreason), 'tapForValue'), undefined);
+  });
+});
+
+describe('Kindred: a mass effect that spares named types cares about them', () => {
+  // Owner review, 2026-12-01: the Sea Monsters deck's types are the ones its
+  // cards care about — "return all creatures ... except x, y, z".
+  const SEA = ['Kraken', 'Leviathan', 'Octopus', 'Serpent'];
+
+  it('gives every spared type the protects role (Whelming Wave)', () => {
+    const whelmingWave = makeCard({
+      name: 'Whelming Wave',
+      type_line: 'Sorcery',
+      oracle_text:
+        "Return all creatures to their owners' hands except for Krakens, Leviathans, Octopuses, and Serpents.",
+    });
+    const signals = signalsFor(whelmingWave, [...SEA, 'Goblin']);
+    for (const type of SEA) {
+      assert.deepStrictEqual(rolesOf(signals, 'kindred', type), ['protects'], type);
+    }
+    assert.strictEqual(find(signals, 'kindred', 'Goblin'), undefined);
+  });
+
+  it('does not read a spared card name as a type (Mageta the Lion)', () => {
+    const mageta = makeCard({
+      name: 'Mageta the Lion',
+      type_line: 'Legendary Creature — Human Spellshaper',
+      oracle_text:
+        "{2}{W}{W}, {T}, Discard two cards: Destroy all creatures except for Mageta. Those creatures can't be regenerated.",
+    });
+    const signals = signalsFor(mageta, ['Human', 'Spellshaper']);
+    assert.ok(!rolesOf(signals, 'kindred', 'Human').includes('protects'));
   });
 });
 

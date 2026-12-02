@@ -24,7 +24,7 @@ the commander the owner actually built around lands among every scored unit.
 | [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 95 | 2174 |
 | [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1687 |
 | [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 66 | 1466 |
-| [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 60 | 1992 |
+| [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 60 | 1964 |
 | [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 26 | 1403 |
 | [Ephara Draw](https://archidekt.com/decks/11137610) | Ephara, God of the Polis | 611 | 827 |
 | [Furry Exile](https://archidekt.com/decks/7377865) | Faldorn, Dread Wolf Herald | 639 | 1061 |
@@ -92,7 +92,7 @@ the commander the owner actually built around lands among every scored unit.
 | Sac Outlet | aristocrats | 14 | 13 (93%) | 71 |
 | Shadow | keywordCare:Shadow | 1 | 1 (100%) | 0 |
 | Tokens | goWide | 71 | 63 (89%) | 83 |
-| Untap | tapForValue | 8 | 0 (0%) | 0 |
+| Untap | tapForValue | 8 | 8 (100%) | 2 |
 | Vigilance | keywordCare:Vigilance | 1 | 1 (100%) | 0 |
 
 _(broader)_: the label means more than its engine keys (card draw is a subset of card advantage), so its percentage is how much the engine covers, and its owner-only cards are outside the engine’s keys rather than misses.
@@ -196,14 +196,14 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Recursion | 4/4 | — | — |
 | Sac Outlet | 0/1 | Greater Gargadon | Garna, Bloodfist of Keld, Gorex, the Tombshell, Hidetsugu, Devouring Chaos, Kher Keep, Saw in Half, Sokenzan, Crucible of Defiance, Stalking Vengeance, Urabrask's Forge |
 | Tokens | 1/2 | Skitterbeam Battalion | Kher Keep, Mordor Muster, Orcish Bowmasters, Orcish Medicine, Sokenzan, Crucible of Defiance |
-| Untap | 0/1 | Thousand-Year Elixir | — |
+| Untap | 1/1 | — | — |
 
 ### [Dino Thunder](https://archidekt.com/decks/7377953)
 
 - **Commander:** Kalamax, the Stormsire
 - **Commander rank:** 60
 - **Deck tags:** Spellslinger (detected)
-- **Engine themes no tag or category claims:** Copy Effects (Instant), Burn, Self-Mill, Cycling / Discard, Tap for Value, Flying
+- **Engine themes no tag or category claims:** Copy Effects (Instant), Burn, Self-Mill, Cycling / Discard, Tap for Value (Land), Tap for Value
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -308,7 +308,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Pump | 0/2 | Immaculate Magistrate, Strength in Numbers | Craterhoof Behemoth, Elfsworn Giant, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor, Skullclamp, Swiftfoot Boots |
 | Recursion | 0/3 | Golgari Findbroker, Golgari Guildmage, Viconia, Drow Apostate | Rise of the Witch-king |
 | Tokens | 1/5 | Cloakwood Swarmkeeper, For the Common Good, Halsin, Emerald Archdruid, Woodland Champion | Craterhoof Behemoth, Elfsworn Giant, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor |
-| Untap | 0/1 | Wirewood Symbiote | — |
+| Untap | 1/1 | — | — |
 
 ### [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523)
 
@@ -346,7 +346,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Draw | 1/4 | Conspicuous Snoop, Goblin Ringleader, Muxus, Goblin Grandee | — |
 | Pump | 1/2 | Goblin Motivator | Battlemage's Bracers, Castle Embereth, Goblin Chieftain, Goblin Surprise, Goblin Trashmaster, Goblin Warchief, Hexing Squelcher, Hobgoblin Bandit Lord, Krenko, Mob Boss, Purphoros, God of the Forge, Rising of the Day, Rundvelt Hordemaster, Skullclamp, Swiftfoot Boots |
 | Tokens | 11/11 | — | Castle Embereth, Goblin Chieftain, Goblin Surprise, Goblin Trashmaster, Goblin Warchief, Hexing Squelcher, Hobgoblin Bandit Lord, Krenko, Mob Boss, Purphoros, God of the Forge, Rising of the Day, Rundvelt Hordemaster |
-| Untap | 0/1 | Thousand-Year Elixir | — |
+| Untap | 1/1 | — | — |
 
 ### [My Time](https://archidekt.com/decks/7784598)
 
@@ -378,7 +378,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Pump | 0/1 | Immaculate Magistrate | Beast Within, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor, Lluwen, Imperfect Naturalist, Morcant's Loyalist, Swiftfoot Boots, Twilight Diviner |
 | Recursion | 1/1 | — | Rise of the Witch-king, Trystan, Callous Cultivator // Trystan, Penitent Culler |
 | Tokens | 0/1 | Cloakwood Swarmkeeper | Beast Within, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor, Lluwen, Imperfect Naturalist, Morcant's Loyalist, Twilight Diviner |
-| Untap | 0/1 | Wirewood Symbiote | — |
+| Untap | 1/1 | — | — |
 
 ### [Obeka](https://archidekt.com/decks/9324612)
 
@@ -432,7 +432,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Mill | 0/1 | Krydle of Baldur's Gate | Boseiju, Who Endures, Cloudseeder, Hedge Maze, Muse Seeker, Nightveil Sprite, Otawara, Soaring City, Takenuma, Abandoned Mire, Theorix Charm, Thirst for Identity, Undercity Sewers, Underground Mortuary, Unwelcome Sprite, Wistfulness |
 | Recursion | 0/1 | Next of Kin | Profane Command |
 | Tokens | 3/3 | — | Elvish Hydromancer, Incubation // Incongruity, Krydle of Baldur's Gate, Mirrorhall Mimic // Ghastly Mimicry, Repudiate // Replicate, Rogue Class |
-| Untap | 0/1 | Pestermite | — |
+| Untap | 1/1 | — | Glamermite |
 
 ### [Radagast, Delivery Man](https://archidekt.com/decks/7377715)
 
@@ -460,7 +460,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Landfall | 2/2 | — | Blighted Woodland, Cultivate, Evolving Wilds, Explore, Fabled Passage, Farseek, Field of Ruin, Ghost Quarter, Growth Spiral, Jaheira's Respite, Kellan, Inquisitive Prodigy // Tail the Suspect, Kodama's Reach, Mossborn Hydra, Myriad Landscape, Rampant Growth, Shire Terrace, Solemn Simulacrum, Tatyova, Benthic Druid, Terramorphic Expanse, They Went This Way, Tireless Provisioner, Tireless Tracker |
 | Recursion | 0/2 | Colossal Skyturtle, Revive the Shire | Ongoing Investigation |
 | Tokens | 2/2 | — | Homunculus Horde, Koma, World-Eater, Mechanized Production, Repudiate // Replicate, Trading Post |
-| Untap | 0/1 | Manifold Key | — |
+| Untap | 1/1 | — | Retreat to Coralhelm |
 
 ### [Sliver Me Timbers](https://archidekt.com/decks/7378130)
 
@@ -538,7 +538,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Pump | 2/2 | — | Battle Angels of Tyr, Darksteel Mutation, Descend upon the Sinful, Emeria Angel, Lyra Dawnbringer, Ob Nixilis, the Ascended, Your Temple Is Under Attack |
 | Recursion | 1/1 | — | — |
 | Tokens | 4/4 | — | Battle Angels of Tyr, Descend upon the Sinful, Emeria Angel, Lyra Dawnbringer, Ob Nixilis, the Ascended, Your Temple Is Under Attack |
-| Untap | 0/1 | Lulu, Loyal Hollyphant | — |
+| Untap | 1/1 | — | — |
 
 ### [Tentacle Nightmare](https://archidekt.com/decks/7377789)
 
@@ -557,7 +557,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Flash | 0/1 | Quicken | — |
 | Sac Outlet | 3/3 | — | Chasm Skulker, Homunculus Horde, Kiora, the Rising Tide, Minn, Wily Illusionist, Nadir Kraken, Ominous Seas, Pongify, Reservoir Kraken, The Watcher in the Water |
 | Tokens | 5/5 | — | Candlekeep Inspiration, Homunculus Horde, Kiora, the Rising Tide, Lost in the Maze, Pongify, The Watcher in the Water |
-| Untap | 0/1 | Ioreth of the Healing House | — |
+| Untap | 1/1 | — | — |
 
 ### [Who Let the Dogs Out](https://archidekt.com/decks/10835375)
 
