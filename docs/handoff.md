@@ -656,6 +656,27 @@ commander-blind today, and every corpus deck includes its commander in the list,
 on the split yet. The owner chose "yes, but later": build it once the classification vocabulary is
 trustworthy, not before.
 
+## Archidekt baseline
+
+**Shipped 2026-11-30.** The owner's 33 public Commander decks on Archidekt, imported with their deck
+tags and card categories, sit in `apps/commander-recommender/server/baseline/archidekt/`. They are a
+standing baseline for refining the engine, and a broader, owner-labelled tier beside the
+hand-traced corpus in `__fixtures__/decks/`. The corpus's confirmed-game-plan rule is unchanged.
+
+- **Import.** `import:archidekt` is a dev script plus a manual-dispatch workflow,
+  `archidekt-refresh.yml`, which opens a PR. It is incremental by `updatedAt`. Its trigger and
+  etiquette are in [`api-policy.md`](./api-policy.md)'s Archidekt section, confirmed with the owner.
+- **Report.** `report:baseline` writes `REPORT.md` with no network calls. It covers:
+  - commander recall, measured by running each deck's 99 through `rankCommanders`, the same ranking
+    `/api/recommend` uses;
+  - per-category agreement between the owner's labels and the engine's active-role attributions,
+    via the owner-reviewed `category-map.json`;
+  - deck tags detected vs missed;
+  - engine themes that none of the deck's labels claim.
+- **First run.** Recall@1 was 3/33, recall@20 11/33, median rank 60. Trazyn, Radagast and Ognis are
+  never scored for their own decks. Ramp, Removal, Protection, interaction and Tutor are the
+  owner's most-used categories with no engine counterpart.
+
 ## Verification
 
 Each phase must leave the tree green.

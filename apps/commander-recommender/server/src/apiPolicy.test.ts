@@ -1,7 +1,7 @@
 /**
  * Regression guard for docs/api-policy.md: every outbound request in the
  * workspace is issued from a file on the allowlist below, and every file that
- * talks to Scryfall or Commander Spellbook sends an identifying User-Agent.
+ * talks to Scryfall, Commander Spellbook or Archidekt sends an identifying User-Agent.
  *
  * This is deliberately a static scan, not a runtime check. The policy's
  * riskiest failure is a refactor that quietly adds a new call site — a fetch
@@ -65,6 +65,10 @@ const ALLOWED_CALL_SITES: Record<string, CallSite> = {
     why: 'The only Commander Spellbook call; click-triggered, cached, with its own HEADERS.',
     thirdParty: true,
   },
+  'apps/commander-recommender/server/scripts/archidekt/client.ts': {
+    why: "The owner's public Archidekt decks; import:archidekt + manual archidekt-refresh.yml only (confirmed 2026-11-30).",
+    thirdParty: true,
+  },
   'packages/rules/scripts/ingest-cr.mjs': {
     why: 'Comprehensive Rules ingestion (Phase 3a), run by hand or monthly in cr-refresh.yml.',
     thirdParty: false,
@@ -97,7 +101,7 @@ const ALLOWED_CALL_SITES: Record<string, CallSite> = {
  */
 const REQUEST_PATTERN =
   /(?<![\w$])fetch\s*\(|\bhttps?\.(get|request)\s*\(|new\s+XMLHttpRequest\b|\bsendBeacon\s*\(|\baxios\b/;
-const THIRD_PARTY_HOSTS = /scryfall\.(com|io)|commanderspellbook\.com/i;
+const THIRD_PARTY_HOSTS = /scryfall\.(com|io)|commanderspellbook\.com|archidekt\.com/i;
 const USER_AGENT = /User-Agent|buildUserAgent/;
 
 function walk(dir: string, out: string[]): string[] {
@@ -175,7 +179,7 @@ describe('API policy: outbound request call sites', () => {
     expect(callers.filter(({ code }) => !USER_AGENT.test(code)).map((c) => c.rel)).toEqual([]);
   });
 
-  it('names Scryfall/Spellbook hosts only in third-party call sites', () => {
+  it('names Scryfall/Spellbook/Archidekt hosts only in third-party call sites', () => {
     const offenders = callSites
       .filter(({ code }) => THIRD_PARTY_HOSTS.test(code))
       .filter(({ rel }) => !ALLOWED_CALL_SITES[rel]?.thirdParty)

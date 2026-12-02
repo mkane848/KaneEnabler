@@ -1,0 +1,1013 @@
+{
+  "id": 10507901,
+  "name": "Simic ‘facts",
+  "url": "https://archidekt.com/decks/10507901",
+  "updatedAt": "2025-01-11T04:12:39.867665Z",
+  "edhBracket": null,
+  "deckTags": [],
+  "categories": [
+    {
+      "name": "Commander",
+      "includedInDeck": true,
+      "isPremier": true
+    },
+    {
+      "name": "Copy",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Creature",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Draw",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Evasion",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Land",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Landfall",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Maybeboard",
+      "includedInDeck": false,
+      "isPremier": false
+    },
+    {
+      "name": "Protection",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ramp",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Recursion",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Removal",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Tokens",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Tutor",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Untap",
+      "includedInDeck": true,
+      "isPremier": false
+    }
+  ],
+  "commanders": [
+    {
+      "name": "Kellan, Inquisitive Prodigy // Tail the Suspect",
+      "oracleId": "2f2d75a0-d751-4c74-b357-8f92a992447f"
+    }
+  ],
+  "cards": [
+    {
+      "name": "Access Tunnel",
+      "oracleId": "ed9cc560-f30b-4b60-a094-ccf93ed656a7",
+      "scryfallId": "de71e040-bf32-4469-bc18-567dace97dc8",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Adventuring Gear",
+      "oracleId": "17042684-7af4-43a6-88c7-885032cfb27c",
+      "scryfallId": "361f9b99-5b5d-40da-b4b9-5ad90f6280ee",
+      "quantity": 1,
+      "categories": [
+        "Landfall"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Aetherize",
+      "oracleId": "7c779721-cd1b-4696-9ae9-68ccc284ed2a",
+      "scryfallId": "1e5530fc-0291-4a17-b048-c5d24e6f51d8",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Amphibian Downpour",
+      "oracleId": "a4280cea-386b-450d-a7e9-29c7aa58ce5a",
+      "scryfallId": "2d8aeca5-622a-45be-8168-07e7c00e3092",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Arcane Denial",
+      "oracleId": "ab1cc360-b9de-48d9-9983-4dfe4a7d2a37",
+      "scryfallId": "9b3f47a9-65fb-4b53-8e52-1c4b678b5841",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Arcane Signet",
+      "oracleId": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "scryfallId": "211a1d86-7257-4621-ae05-c2b235c063f0",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Arixmethes, Slumbering Isle",
+      "oracleId": "caeb39ee-f0bb-4305-9e8b-b30ba0a74c78",
+      "scryfallId": "bf561379-4e5f-486a-bcdf-6e08e105316e",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Blighted Woodland",
+      "oracleId": "02679a2e-303d-412f-87d8-0a37a8ca259c",
+      "scryfallId": "94e0ad38-31b3-46ba-9999-9b6ff57906ae",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Boseiju, Who Endures",
+      "oracleId": "bf1341dd-41a3-49f6-87ec-63170dde4324",
+      "scryfallId": "2135ac5a-187b-4dc9-8f82-34e8d1603416",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Breeding Pool",
+      "oracleId": "20283c4a-f1f0-42f0-bc08-6da87474426b",
+      "scryfallId": "9b35c030-029d-4286-ab79-0165c8688c6c",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Circuit Mender",
+      "oracleId": "1665ca9f-176d-40f1-a4e9-42da4f1236e9",
+      "scryfallId": "e572c156-3b1b-4b89-b9aa-5992aaa01d4c",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Colossal Skyturtle",
+      "oracleId": "871e4c4e-8105-4cb9-b1cd-53c5f8e64494",
+      "scryfallId": "f40bd797-4d12-4098-a1a8-d7e5b7b82ac9",
+      "quantity": 1,
+      "categories": [
+        "Recursion"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Command Tower",
+      "oracleId": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "scryfallId": "129d1bbd-83ad-4953-bf6d-b55989b2529c",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Counterspell",
+      "oracleId": "cc187110-1148-4090-bbb8-e205694a39f5",
+      "scryfallId": "aedbcbaa-40f0-485f-8427-778edc2d2ec0",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Cultivate",
+      "oracleId": "8b755881-a72d-4e21-a369-d2924eb4585a",
+      "scryfallId": "684063e2-c9a5-4e7c-b702-94e3e114d063",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Curious Inquiry",
+      "oracleId": "52fe8101-82af-4aed-a395-54e7b7639bd2",
+      "scryfallId": "5a3603c6-92df-45c7-b402-1f0a552ea398",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Darksteel Citadel",
+      "oracleId": "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc",
+      "scryfallId": "212eb06d-5bc3-484f-8e94-ee0f32a2d86a",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Deduce",
+      "oracleId": "eeae4161-9f35-45df-8b3c-c55e37f49cd1",
+      "scryfallId": "7cbb17af-e17e-438a-ad72-0c942e6706b6",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Deepfathom Echo",
+      "oracleId": "0c0d6c7e-a7cc-49e0-bf84-3fc33dd10b90",
+      "scryfallId": "c7c7fb87-8448-49f4-a9ed-db97f6a41d98",
+      "quantity": 1,
+      "categories": [
+        "Copy"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Dreamroot Cascade",
+      "oracleId": "dd8538e6-cd5f-4a88-aff5-eb5e76ce8ddb",
+      "scryfallId": "3a8c7416-c0af-419d-892a-ee989585bf79",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ethereal Investigator",
+      "oracleId": "24038629-7c12-45ef-8ec4-0d2bb3e2265c",
+      "scryfallId": "c675428b-2dc4-408d-9632-81c1a700090f",
+      "quantity": 1,
+      "categories": [
+        "Tokens"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Evolving Wilds",
+      "oracleId": "a75445d3-1303-4bb5-89ad-26ea93fecd48",
+      "scryfallId": "2861c9f5-0141-49ac-9b4b-623226d67b22",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Explore",
+      "oracleId": "b8f566ea-8283-4afa-9ac8-737e26419283",
+      "scryfallId": "69f2a3be-9196-44f4-b722-9184ca1d143a",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Fabled Passage",
+      "oracleId": "0c85b8f7-0bd0-4680-9ec5-d4b110460a54",
+      "scryfallId": "8809830f-d8e1-4603-9652-0ad8b00234e9",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Farseek",
+      "oracleId": "495e52e6-4c2b-4574-9474-eadbdcc8b4ac",
+      "scryfallId": "6c41b3c9-bbed-447d-a952-250bb7091a9e",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Field of Ruin",
+      "oracleId": "f825c98f-a327-440b-8c0d-ebe02e23bfb7",
+      "scryfallId": "8d9d6a9d-18a3-4cc8-8276-29fb826ed1fa",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Filigree Familiar",
+      "oracleId": "b544f690-e4bf-4a5b-984d-9256518fd574",
+      "scryfallId": "875df3ef-fab4-455f-bfdb-8f6361b27bf6",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Forensic Gadgeteer",
+      "oracleId": "9d5917d5-4fb3-4f37-9278-e08c1f73aae5",
+      "scryfallId": "97d08a15-e61c-4421-a541-c68a4f87cb74",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Forest",
+      "oracleId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+      "scryfallId": "b69adddd-3626-45d6-8100-26cf1f314d00",
+      "quantity": 9,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Foundry Inspector",
+      "oracleId": "18f22960-87ec-43cd-82ea-ec5cabf49ad3",
+      "scryfallId": "16debeb1-fb2b-4172-b6da-726416d4fb38",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ghost Quarter",
+      "oracleId": "2ec4288e-34c6-4831-a2c0-ba1ca1d9d1dc",
+      "scryfallId": "25e987d9-6a69-46af-bd9f-8e505fa721bb",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Gilded Goose",
+      "oracleId": "f2f09757-1931-47c0-a5f0-39280445489d",
+      "scryfallId": "8d3facb6-314c-4dd2-a570-4515c596163c",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Growth Spiral",
+      "oracleId": "34bcc217-dd91-45a0-90d7-a94d02f1f317",
+      "scryfallId": "1e10e2b4-9639-41ae-8b8e-253224d3d513",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Hedge Maze",
+      "oracleId": "ca4b6689-04ee-4227-9bdc-cb5a9590c745",
+      "scryfallId": "5260f8ae-805b-4eae-badf-62de0f768867",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Homunculus Horde",
+      "oracleId": "b3c69bf4-880f-4198-a67c-87d23d9c3d41",
+      "scryfallId": "470c4d03-340a-4e0e-a59f-f19d05497785",
+      "quantity": 1,
+      "categories": [
+        "Creature"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ichor Wellspring",
+      "oracleId": "5b5ef43b-13fd-4461-8d2d-18be65e9a790",
+      "scryfallId": "1a5313e8-b7d1-49c7-81de-4da99ba9733f",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Island",
+      "oracleId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+      "scryfallId": "f9369d0a-87c0-4c29-b43c-cd45c007f8d6",
+      "quantity": 9,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Jaheira's Respite",
+      "oracleId": "1c19b04d-b307-4f70-b89e-af306374b9db",
+      "scryfallId": "04ce0b01-7b52-4cb9-86ea-13395cf52312",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Kellan, Inquisitive Prodigy // Tail the Suspect",
+      "oracleId": "2f2d75a0-d751-4c74-b357-8f92a992447f",
+      "scryfallId": "c49690c7-c282-4eb4-8da3-5e0c46a80fc4",
+      "quantity": 1,
+      "categories": [
+        "Commander"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Kodama's Reach",
+      "oracleId": "1593ea18-2f2f-4ab4-83fb-6ccc0bec8a90",
+      "scryfallId": "eddf5231-7c46-417b-82c3-f6a8ede5ac9c",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Koma, World-Eater",
+      "oracleId": "1ebf2142-f171-40cd-8143-15f50084b707",
+      "scryfallId": "c3b92caa-3401-4b11-9515-152f3e057c05",
+      "quantity": 1,
+      "categories": [
+        "Creature"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Liquimetal Coating",
+      "oracleId": "f4bdc551-c2eb-4a34-a3e3-b4a017c925af",
+      "scryfallId": "f631447c-36e3-4d82-a658-19c9767a216b",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Liquimetal Torque",
+      "oracleId": "b7d4b7dd-fbb1-4ca3-875f-ef13a95e66ad",
+      "scryfallId": "ca37bdbb-cd35-4d04-a28b-d5eb1f9c2dc3",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Magnifying Glass",
+      "oracleId": "f2ce9e55-07c0-4f36-a59e-127693fc0f62",
+      "scryfallId": "5db997a7-d54c-4821-9e9f-56292f9e7e5a",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Manifold Key",
+      "oracleId": "370c37f7-2484-40e8-8fd9-c10cf6f5d5f2",
+      "scryfallId": "0f5a15cd-a359-48c9-9280-ce139f1fb061",
+      "quantity": 1,
+      "categories": [
+        "Untap"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Martha Jones",
+      "oracleId": "5b7ccdd2-40aa-4619-a147-0792dc02b2e5",
+      "scryfallId": "2a9f97c9-825b-43dc-96a5-807d1a15fdce",
+      "quantity": 1,
+      "categories": [
+        "Evasion"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mechanized Production",
+      "oracleId": "39d8406a-90c3-460c-b4e8-0f590573db51",
+      "scryfallId": "40dca7cb-4724-48d6-a0e0-2cbb5a7fa4f7",
+      "quantity": 1,
+      "categories": [
+        "Copy"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Moonsilver Key",
+      "oracleId": "373395b2-f04b-46c9-b9f4-4f6815b71009",
+      "scryfallId": "87778e37-af92-402e-b037-5fbd6112b682",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mossborn Hydra",
+      "oracleId": "84122d81-9634-4d3f-85a5-f6cf4303691a",
+      "scryfallId": "7054a0d7-396f-40b4-ab24-db591c3b08f0",
+      "quantity": 1,
+      "categories": [
+        "Creature"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mycosynth Wellspring",
+      "oracleId": "9ec43ec6-b625-4be8-8f79-3679e6657dbc",
+      "scryfallId": "e11c8aa0-ea14-43a4-a341-29f01affe64a",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Myriad Landscape",
+      "oracleId": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+      "scryfallId": "9a8b2950-8c5d-45ad-b2ce-59d96eca1e71",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Nature's Lore",
+      "oracleId": "78826359-fe63-44ad-adc4-a17ffcd710e4",
+      "scryfallId": "f5615c05-eb1e-4d27-a323-72d643d7c1d8",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Negate",
+      "oracleId": "3407fe41-fdd3-4119-8f70-4bc4590a379f",
+      "scryfallId": "31534f45-43e6-4103-bf58-ad8fa688e4b0",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Nimblewright Schematic",
+      "oracleId": "5b0dcf09-df51-4ad3-848e-c0ffb25824f9",
+      "scryfallId": "34282856-c0f1-4845-bfc8-537466c6a5bb",
+      "quantity": 1,
+      "categories": [
+        "Tokens"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "On the Trail",
+      "oracleId": "5a060788-a601-4c01-8341-73398b497a85",
+      "scryfallId": "e5cf1f9f-2e35-49b1-af47-75fbe11f7b7e",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Ongoing Investigation",
+      "oracleId": "68227832-2916-49b9-92bb-c09b8a0c13f5",
+      "scryfallId": "ff084438-2e70-41bc-a208-30ab16c026c1",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Otawara, Soaring City",
+      "oracleId": "e9b6a394-691c-425a-9307-76d8edc7375e",
+      "scryfallId": "486d7edc-d983-41f0-8b78-c99aecd72996",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Peregrin Took",
+      "oracleId": "188da0ad-8524-4fb2-915e-1876dc9df89f",
+      "scryfallId": "fbbdd288-83ec-4be9-b55f-17771fd5ecc4",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Planar Genesis",
+      "oracleId": "b368121b-9984-4a01-8d35-d1e4a8a87539",
+      "scryfallId": "7fc9a10b-c9f9-4129-a671-ced0917ce78b",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Primal Empathy",
+      "oracleId": "24645d9e-5e6d-411d-be41-c2bd1659937f",
+      "scryfallId": "b8099a93-c59d-40a9-96e2-f3dd2a6dd8b8",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Prized Statue",
+      "oracleId": "681fc668-cb26-4ba4-a915-48ddfa2b9520",
+      "scryfallId": "58a49829-c354-4823-8cc1-a159fc46c0d7",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Rampaging Baloths",
+      "oracleId": "2d3e6549-6cc6-434f-a189-ba3b55e64c34",
+      "scryfallId": "e738d6f6-2da1-4c53-b32f-65e8a1f806a2",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Rampant Growth",
+      "oracleId": "8539f295-5d58-4436-a73a-b9277c4c7795",
+      "scryfallId": "ec480124-3f27-416e-b561-3ffcfe496959",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Reality Shift",
+      "oracleId": "70dc830e-d05b-4fc7-88dd-879e140b3fbf",
+      "scryfallId": "aa9fe9db-21c0-405b-b10e-11cb08e6a8fb",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Rejuvenating Springs",
+      "oracleId": "d1620449-930a-4895-a143-fd2a0a3c8b17",
+      "scryfallId": "455be293-80cf-4bc6-8904-8dd21a2b9d19",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Repudiate // Replicate",
+      "oracleId": "a43ecf8b-5dc9-4ac4-ae1f-b663aa8c9d7b",
+      "scryfallId": "595332bf-6d3d-4240-974c-f87832954068",
+      "quantity": 1,
+      "categories": [
+        "Copy"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Retreat to Coralhelm",
+      "oracleId": "c450f6b7-bb2a-4b8c-aec7-d27555137b63",
+      "scryfallId": "3d268b09-acc7-474d-86be-537d6449755c",
+      "quantity": 1,
+      "categories": [
+        "Landfall"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Revive the Shire",
+      "oracleId": "67afcfef-3f0c-4823-b690-01732f28a005",
+      "scryfallId": "46b7f493-1b57-4b07-8510-30703282f879",
+      "quantity": 1,
+      "categories": [
+        "Recursion"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Rogue's Passage",
+      "oracleId": "f29dc596-2121-4421-8463-15f6c2e8b9b3",
+      "scryfallId": "45f5d989-d0df-4d6d-822b-cc76b415f9d1",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Shigeki, Jukai Visionary",
+      "oracleId": "cbad3570-5417-42e6-b3ef-f42194098314",
+      "scryfallId": "a87b3207-5d09-4821-ba26-f0b8a6aaff42",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Shimmer Dragon",
+      "oracleId": "de1316f2-1cca-4ac4-aead-0fd8b4036d88",
+      "scryfallId": "51deaa80-8ebe-4b49-9f04-2abf25641b4e",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Shire Terrace",
+      "oracleId": "619173f4-0403-49cd-9659-2fedd5028a90",
+      "scryfallId": "25932483-58cd-4ae5-82bf-ab455177d117",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Simic Growth Chamber",
+      "oracleId": "046f5783-cc7b-416a-8cf6-2bcef9c2cc1a",
+      "scryfallId": "212d97c5-c144-483b-b42e-00623477e928",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Simic Signet",
+      "oracleId": "44503105-3e13-408d-a44f-37d503c61d72",
+      "scryfallId": "bf222c78-f12e-4857-93da-fade99c740b8",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sol Ring",
+      "oracleId": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "scryfallId": "82f1a8a3-7fdb-49a3-9649-b5c0b4755cd5",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Solemn Simulacrum",
+      "oracleId": "00c0543c-2a1f-4425-8283-4062d74a1637",
+      "scryfallId": "5383f45e-3da2-40fb-beee-801448bbb60f",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Soul-Guide Lantern",
+      "oracleId": "1b5e6560-ff2e-4475-96cb-63f64c8a86db",
+      "scryfallId": "13571173-29e7-4915-af5f-05f13b463061",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spellskite",
+      "oracleId": "e0aa6ce0-ca31-433b-ac6c-32b8675cdb71",
+      "scryfallId": "72204934-f5aa-4559-8f7e-7b0b223580d0",
+      "quantity": 1,
+      "categories": [
+        "Protection"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar",
+      "oracleId": "1ed9e351-0000-4b75-8ecb-d15bd88df68a",
+      "scryfallId": "2a717b98-cdac-416d-bf6c-f6b6638e65d1",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tanglepool Bridge",
+      "oracleId": "29cd8a7c-108a-43d1-af63-f603a27c24f2",
+      "scryfallId": "57d2b895-8921-4615-a674-fb85eed5ea3f",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tatyova, Benthic Druid",
+      "oracleId": "0715e860-3b3b-4331-9718-207973e94fee",
+      "scryfallId": "13a902f7-2711-4769-9866-762195c3d0fb",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Temple of the False God",
+      "oracleId": "cfdd5dc6-593e-495a-8cfe-3a56b3c4c7df",
+      "scryfallId": "23d62c88-3a7a-4eef-8ec4-ff1243e6ce93",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Terramorphic Expanse",
+      "oracleId": "1bd3e453-aa21-4ee6-95c2-d6d920ee8e7a",
+      "scryfallId": "0f8553b9-8919-44f8-9e1e-6a558e41f194",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tezzeret, Betrayer of Flesh",
+      "oracleId": "5dedd5a9-bc5d-47bb-9ae1-7d683843d041",
+      "scryfallId": "abc079b5-291d-466e-9f1b-baaf1079637b",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "The Reality Chip",
+      "oracleId": "751f22bc-bcea-4213-a37b-b5f72448a4c4",
+      "scryfallId": "b8fb5ee3-97af-40c1-a8de-a2a62afd418d",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "They Went This Way",
+      "oracleId": "47951720-9584-4ca3-a73d-3d259102b2f8",
+      "scryfallId": "f4a31d4a-34bc-46b4-b20f-a5460191b35d",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Three Visits",
+      "oracleId": "1b882a0e-0ede-4d1a-bd1a-9b7cffbcde8e",
+      "scryfallId": "4ee4ea37-621f-4ef7-b220-f4da3008e399",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Tireless Provisioner",
+      "oracleId": "ab8d5f5c-1976-4f77-8ed2-8d28ee666741",
+      "scryfallId": "5dbc2162-238d-492b-b629-94f771230d92",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tireless Tracker",
+      "oracleId": "e6555cca-e608-4c87-b835-9cd47fd1f543",
+      "scryfallId": "e7fe81de-a81f-4226-9067-4d6598b82016",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tolaria West",
+      "oracleId": "46eefc72-2d9e-4389-8ae1-26d9ee472b5c",
+      "scryfallId": "b005eef6-75f3-454f-a42b-d851bc84ac4e",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Trading Post",
+      "oracleId": "63788566-e25a-44bb-bb55-197e1b93b3e8",
+      "scryfallId": "e6728c66-69b6-4cb0-922f-4c264f009218",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Whir of Invention",
+      "oracleId": "152b91c9-cc07-4ca8-944f-9bc2242a2283",
+      "scryfallId": "a679659c-7fed-4afa-9b99-fdeb8ccda964",
+      "quantity": 1,
+      "categories": [
+        "Tutor"
+      ],
+      "inDeck": true
+    }
+  ]
+}

@@ -49,6 +49,29 @@ The politeness measures here are the reason calling them is acceptable at all. F
 **Favorited combos must render from a stored snapshot, never a live call.** See
 [`handoff.md`](./handoff.md) Phase 7.
 
+### Archidekt
+
+The repo owner's own public Commander decks, imported with their deck tags and card categories as a
+recommender baseline (`apps/commander-recommender/server/baseline/archidekt/`). **Shipped
+2026-11-30.** The owner confirmed the trigger, scope and endpoints that day. Archidekt publishes no
+rate limit for this API, so every bound below is our own.
+
+| Constraint | Detail                                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trigger    | **Dev script and manual workflow only:** `pnpm --filter mtg-recommender-server run import:archidekt`, or the `archidekt-refresh.yml` `workflow_dispatch`. Never at runtime, never scheduled, never in CI. |
+| Endpoints  | `GET /api/decks/v3/?ownerUsername=<owner>&deckFormat=3` (listing, about 60 per page) and `GET /api/decks/<id>/` (detail). Nothing else: no card images, no search.                                        |
+| Scope      | Unauthenticated, public and unlisted decks of the configured owner only. Private decks are skipped and logged, never fetched with a token.                                                                |
+| Volume     | Incremental: listing pages plus one detail request per deck whose `updatedAt` moved. An unchanged refresh is a single request. `--force` re-fetches every deck.                                           |
+| Pace       | Strictly sequential, at least 1s apart, with a 15s timeout.                                                                                                                                               |
+| Bounds     | `MAX_PAGES = 10`, `MAX_DECKS = 300`. `next` links are re-rooted on our own base URL, and a link to another host is refused.                                                                               |
+| 429 / 503  | Report `Retry-After` and **stop the run**. No retry.                                                                                                                                                      |
+| Identity   | `buildUserAgent` from `@mtg/scryfall` (version read from the server's `package.json`) plus `Accept: application/json` on every request.                                                                   |
+
+**Enforced in:** `server/scripts/archidekt/client.ts`, tested against a local stand-in server in
+`client.test.ts`. The tests assert the headers on every request, the spacing, that a 429 stops the
+run without a retry, and the pagination bounds. The snapshot stores names and ids only, never
+Archidekt's oracle text.
+
 ### EDHREC
 
 **Not built, and not to be built without explicit confirmation.** A non-functional, `disabled`

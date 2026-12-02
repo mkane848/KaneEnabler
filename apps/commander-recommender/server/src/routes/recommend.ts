@@ -1,24 +1,15 @@
 import { Router } from 'express';
-import {
-  isSeeded,
-  findCardsByNames,
-  findCardsBySignals,
-  findSignalsByOracleIds,
-  getCommanderCandidates,
-  getBackgroundCards,
-} from '../db';
+import { isSeeded, findCardsByNames, findCardsBySignals, findSignalsByOracleIds } from '../db';
 import { parseCardList } from '../services/parseList';
 import { partitionSubmittedCards } from '../services/legality';
 import {
-  buildCollectionProfile,
   evidenceStrength,
-  scoreCommanders,
-  selectSuggestions,
   toSupportingCard,
   type CommanderSuggestion,
   type SupportingCard,
 } from '../services/synergy';
-import { buildCommanderUnits, unitKey } from '../services/partners';
+import { unitKey } from '../services/partners';
+import { rankCommanders } from '../services/rankCommanders';
 import { estimateBracket } from '../services/bracket';
 import { applySingletonLimits } from '../services/singleton';
 import { createCardIndex } from '../services/cardIndex';
@@ -60,25 +51,9 @@ router.post('/recommend', (req, res) => {
   // counting them all would let one card stand in for a whole strategy.
   const { owned, ignoredCopies } = applySingletonLimits(submitted);
 
-  const profile = buildCollectionProfile(owned);
-  const candidates = getCommanderCandidates();
-  const backgrounds = getBackgroundCards();
-  const units = buildCommanderUnits(candidates, backgrounds);
-  // Candidates' own signals come from the same precomputed relationship
-  // layer as the deck analysis below, not recomputed against the submitted
-  // list's vocabulary — a commander that cares about a type earns that
-  // signal whether or not the list happens to own a card of it. This also
-  // means a card in several Partner pairs is looked up once, not
-  // reprocessed per pairing (see docs/rules-audit.md item 9).
-  const candidateOracleIds = new Set(units.flatMap((u) => u.cards.map((c) => c.oracle_id)));
-  const candidateSignals = findSignalsByOracleIds([...candidateOracleIds]);
-  // Two bars, not one. scoreCommanders drops anything with no identity fit
-  // or no real signal; selectSuggestions then drops the long tail whose
-  // whole case is a single bare-minimum signal, which is what made result
-  // counts run into four figures. Still no cap beyond that — the client
-  // owns pagination over whatever survives, since it needs the full set for
-  // the filter bar's counts and options anyway.
-  const scored = scoreCommanders(units, profile, owned, candidateSignals);
+  // Ranking is shared with the Archidekt baseline report (rankCommanders.ts)
+  // so that report measures exactly what this route returns.
+  const { profile, units, candidateSignals, selected, weakMatchesOnly } = rankCommanders(owned);
 
   // What the *list* is doing, independent of any commander. Reads the same
   // precomputed relationships the scorer does rather than deriving its own,
@@ -93,8 +68,7 @@ router.post('/recommend', (req, res) => {
     ownedOracleIds: new Set(owned.map((entry) => entry.row.oracle_id)),
     allowedColors: collectionColors(owned.map((entry) => entry.row)),
   });
-  const { suggestions: selected, weakMatchesOnly } = selectSuggestions(scored);
-  // A second, clearly-labelled tier underneath the two bars above — every
+  // A second, clearly-labelled tier underneath rankCommanders' two bars — every
   // commander you already own in the list, plus a relaxed narrow pick for
   // whatever's still uncovered. See docs/recommendation-coverage.md.
   const coverage = buildCoverage({

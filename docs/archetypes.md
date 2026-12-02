@@ -13,6 +13,12 @@ The corpus itself is committed at
 `apps/commander-recommender/server/src/services/__fixtures__/decks/` — every "backed by N decks"
 claim here is checkable against real lists.
 
+A second, broader tier sits beside it: the owner's 33 public Archidekt decks, with their own deck
+tags and card categories, in `apps/commander-recommender/server/baseline/archidekt/`. Those labels
+were written while building, not reviewed against this catalog. **They do not count toward "backed
+by N decks"**, and they do not flip an Inferred entry to Vetted. Their `REPORT.md` is where to look
+for candidates for either: a tag the engine misses, or a theme no label claims.
+
 ## How this was built
 
 Twenty of the repo owner's real Commander decks were traced by hand against the matchers in

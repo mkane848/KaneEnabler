@@ -1,0 +1,65 @@
+name: Archidekt refresh
+
+# Re-imports the repo owner's public Commander decks from Archidekt into
+# apps/commander-recommender/server/baseline/archidekt/decks/ and opens a PR
+# when any deck changed. Manual dispatch only — never scheduled, never part
+# of CI. Trigger confirmed with the repo owner 2026-11-30; see
+# docs/api-policy.md's Archidekt section before changing it.
+#
+# Deliberately does not run prepare-data or report:baseline: that would make
+# this workflow a new trigger for the Scryfall bulk download. REPORT.md is
+# regenerated locally on the PR branch.
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: Archidekt username (blank = config.json)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    name: Import changed Archidekt decks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Import
+        env:
+          ARCHIDEKT_USERNAME: ${{ inputs.username }}
+        run: pnpm --filter mtg-recommender-server run import:archidekt
+
+      - name: Importer tests
+        run: pnpm --filter mtg-recommender-server exec vitest run scripts/archidekt
+
+      - name: Open a PR when a deck changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain apps/commander-recommender/server/baseline)" ]; then
+            echo "No deck changed on Archidekt; nothing to open."
+            exit 0
+          fi
+          branch="archidekt-refresh-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add apps/commander-recommender/server/baseline
+          git commit -m "data: refresh Archidekt baseline decks"
+          git push -u origin "$branch"
+          gh pr create \
+            --title "data: refresh Archidekt baseline decks" \
+            --body "Re-imported the owner's public Commander decks from Archidekt (only decks whose updatedAt moved were fetched). Regenerate REPORT.md on this branch before merging: pnpm --filter mtg-recommender-server run prepare-data && pnpm --filter mtg-recommender-server run report:baseline"

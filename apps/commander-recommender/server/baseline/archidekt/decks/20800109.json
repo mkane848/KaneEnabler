@@ -1,0 +1,980 @@
+{
+  "id": 20800109,
+  "name": "Big Miss Yeet",
+  "url": "https://archidekt.com/decks/20800109",
+  "updatedAt": "2026-10-22T14:02:26.155940Z",
+  "edhBracket": null,
+  "deckTags": [
+    "Lifegain",
+    "Equipment"
+  ],
+  "categories": [
+    {
+      "name": "Anthem",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Burn",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Card Advantage",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Commander",
+      "includedInDeck": true,
+      "isPremier": true
+    },
+    {
+      "name": "Counters",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Draw",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Land",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Lifegain",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Mass Disruption",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Maybeboard",
+      "includedInDeck": false,
+      "isPremier": false
+    },
+    {
+      "name": "Plan Cards",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Protection",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Pump",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Ramp",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Removal",
+      "includedInDeck": true,
+      "isPremier": false
+    },
+    {
+      "name": "Targeted Disruption",
+      "includedInDeck": true,
+      "isPremier": false
+    }
+  ],
+  "commanders": [
+    {
+      "name": "Bre of Clan Stoutarm",
+      "oracleId": "59384481-3ca0-49dd-b94f-d3680b336f1e"
+    }
+  ],
+  "cards": [
+    {
+      "name": "Agrus Kos, Eternal Soldier",
+      "oracleId": "3d19823a-dbb8-4384-81f4-5c6818b7f46d",
+      "scryfallId": "ea531418-6c7c-4e23-b681-6bfdd4a3eb79",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Amy Rose",
+      "oracleId": "b2d597b4-f9ba-44b0-a947-0c2ecda2d308",
+      "scryfallId": "6ac0c02f-6428-4ed0-bd1a-bf9f4af9c3c1",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Ancient Gold Dragon",
+      "oracleId": "44cb725a-72fc-4e0d-b966-f0b6d33f6b79",
+      "scryfallId": "421395b1-2694-42fd-bb90-0007e78adefc",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Approach of the Second Sun",
+      "oracleId": "e4125377-34c0-4b54-bdf8-4e88f5d24565",
+      "scryfallId": "6a058a72-ebfe-4957-a7dd-ee7471db2498",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Arcane Signet",
+      "oracleId": "0bc7f093-bef0-4f1a-852c-4b75ebf54838",
+      "scryfallId": "049ca0ff-0ca4-44f7-b144-731cf453afa9",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Arid Mesa",
+      "oracleId": "c5acf2a5-40f4-433d-a74d-1cb56c521464",
+      "scryfallId": "716c415e-5eb8-4644-ac64-5ba7c3f0ea65",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Balefire Liege",
+      "oracleId": "ee35ed62-d5a2-4e65-a7eb-fcdcb3665532",
+      "scryfallId": "3ed13445-c9a0-4f17-aa69-af353679e6a7",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Basilisk Collar",
+      "oracleId": "f5f4dd28-f4ae-4d39-b9b8-6ebfd63c93fe",
+      "scryfallId": "7b36fba7-71f7-4b7f-bde5-b3a9752ad21c",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Battlefield Forge",
+      "oracleId": "6b75b94e-83b7-457e-ac41-7ca90b5a59aa",
+      "scryfallId": "6ef04c87-8d34-49af-8b79-72e460daf71c",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Blackblade Reforged",
+      "oracleId": "dca51281-fb21-45b6-beb4-1f13397caee2",
+      "scryfallId": "240448cd-c308-49ae-9e4b-0c35adc59fba",
+      "quantity": 1,
+      "categories": [
+        "Pump"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Bladehold War-Whip",
+      "oracleId": "d3142c6b-86e9-42b7-916c-ce7c34e7bd53",
+      "scryfallId": "563e9ba5-e0ec-4fb3-8301-689aa145cc19",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Blinkmoth Nexus",
+      "oracleId": "40d45c02-6416-4e19-8fe3-0ddadf5ba627",
+      "scryfallId": "bf51c665-7823-4d6a-b1da-8c2d93dae10b",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Boros Charm",
+      "oracleId": "2679d0dd-ba30-4a1c-b6a0-b3ac6c790496",
+      "scryfallId": "e0d8c9f6-cbbd-4694-b100-01cfb81036cc",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Boros Garrison",
+      "oracleId": "8fa3ac81-3dfe-4565-be99-5554f7597b4b",
+      "scryfallId": "76ec3366-98f3-4903-8f7b-cfcdd60e3be1",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Bre of Clan Stoutarm",
+      "oracleId": "59384481-3ca0-49dd-b94f-d3680b336f1e",
+      "scryfallId": "013cefb7-a059-45c2-81b0-187f35aac4a2",
+      "quantity": 1,
+      "categories": [
+        "Commander"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Brion Stoutarm",
+      "oracleId": "b816b3cc-ae4b-4fb7-8b1a-e01ab83459a3",
+      "scryfallId": "b097c70a-d1d6-4972-b94d-d7d8a6f443e2",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Bruenor Battlehammer",
+      "oracleId": "ea7de96f-db69-421d-a951-ffaeac140379",
+      "scryfallId": "53e1eb00-412e-4c25-bc7b-6d074330fd97",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Catharsis",
+      "oracleId": "9e3303aa-2484-4832-86ac-f5ae290d02f1",
+      "scryfallId": "affb4500-2704-49fc-bbb4-02ed4bfb3b76",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Cleric Class",
+      "oracleId": "f0ead7f5-5c82-40fd-8e89-3e3c5d31fbad",
+      "scryfallId": "47ce8b7e-d8e1-489a-a69e-99089eeb8739",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Clifftop Retreat",
+      "oracleId": "d7faa3c8-46cf-46b2-bfa4-89000307cf18",
+      "scryfallId": "f795f6fd-eac9-4c6d-90f5-bc475c8d69ac",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Command Tower",
+      "oracleId": "0895c9b7-ae7d-4bb3-af17-3b75deb50a25",
+      "scryfallId": "4d51a621-be31-4b74-8e0b-3958180a8bc5",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Curious Colossus",
+      "oracleId": "c8de2e1b-f2fa-4b6a-a3c5-9811c7f5f051",
+      "scryfallId": "582b6e5d-0bab-471d-af4d-19438c5fd524",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Danitha Capashen, Paragon",
+      "oracleId": "4b6377da-83e7-4519-9582-16a9c16b8faa",
+      "scryfallId": "21b78c55-20cf-4a65-b50b-2f8093465646",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Deflecting Palm",
+      "oracleId": "dc5dffc8-fac5-4956-bac4-1ad2cc16f6be",
+      "scryfallId": "fa80a2e6-303f-4cd4-b719-cdc030a51181",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Demand Answers",
+      "oracleId": "c11e84a1-dbda-429b-8cd6-fd0deaefc689",
+      "scryfallId": "eca092fc-7c67-4a73-989e-5297bbaaea76",
+      "quantity": 1,
+      "categories": [
+        "Draw"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Elenda's Hierophant",
+      "oracleId": "cb99c675-adc5-4dad-8be8-524f5f921213",
+      "scryfallId": "d12f728a-1bbb-4bee-96d4-d721292997ba",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Frodo, Determined Hero",
+      "oracleId": "ae50be07-c8bc-45db-b47d-701c5d9ee633",
+      "scryfallId": "83d1b37c-a8c6-4690-8701-3395397711e7",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Fumigate",
+      "oracleId": "b17ea905-0696-4e58-b564-557e87236e27",
+      "scryfallId": "976f6850-e646-4b51-a103-25240658672d",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Furycalm Snarl",
+      "oracleId": "651dea9c-2375-4e44-8e65-ba8e40f0c0ef",
+      "scryfallId": "67e44005-d0a5-49d2-b2f7-4b991ffbb5ce",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Generous Gift",
+      "oracleId": "fae37e28-e137-4177-b973-fa8b4dd8f409",
+      "scryfallId": "ee0e17cb-a729-4be9-9fe3-e71ba45f0a6e",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Giantfall",
+      "oracleId": "77e5e7e3-b97b-4953-9df4-1aee509fbf2a",
+      "scryfallId": "1ac52728-adb3-4220-8392-73f7bd379ab4",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Hall of Heliod's Generosity",
+      "oracleId": "2fc070dc-f2f7-4648-8069-31d74790a39c",
+      "scryfallId": "f08dfd99-59fa-4a6c-bd69-c647f639de4d",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Heliod's Intervention",
+      "oracleId": "e7564d66-767c-4cd9-a5f0-0f2488a4a74b",
+      "scryfallId": "9519bb3a-bed3-48e8-93ae-9e9b2e7d646a",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Hinterland Sanctifier",
+      "oracleId": "d812fc6d-b96d-4986-b171-9f3feee603dc",
+      "scryfallId": "7bd187b7-5001-4fc3-8c1e-7093827027ee",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Kirol, Attentive First-Year",
+      "oracleId": "3a272fa9-5f28-43a4-95de-10cb511f1b43",
+      "scryfallId": "c11cb0eb-819e-4905-ad95-e43618d3c81e",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Knight of the White Orchid",
+      "oracleId": "7d0efc64-151f-45b4-8c0b-c32609f9d862",
+      "scryfallId": "f332cd21-46ed-4fff-9fd9-d5975bf0004d",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Koll, the Forgemaster",
+      "oracleId": "344dc8b0-302a-4721-99b6-5a6626a349c1",
+      "scryfallId": "22f68b53-0cf7-434d-9da5-1d18c0828a46",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Laelia, the Blade Reforged",
+      "oracleId": "a0be9bb2-3234-4c6c-b8ce-0879b1f43003",
+      "scryfallId": "afeb2fe4-f0ef-4366-a568-c36b538f0196",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lantern Flare",
+      "oracleId": "06a1c404-d76f-4206-8740-7ad7488fac33",
+      "scryfallId": "dfd59300-7b5c-4263-a7fd-775c9fcb05ad",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Leave // Chance",
+      "oracleId": "dff5d16f-3a41-4873-8188-076e77f18c75",
+      "scryfallId": "f928e8e8-aa20-402c-85bd-59106e9b9cc7",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Mass Disruption",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lightning Bolt",
+      "oracleId": "4457ed35-7c10-48c8-9776-456485fdf070",
+      "scryfallId": "77c6fa74-5543-42ac-9ead-0e890b188e99",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lightning Greaves",
+      "oracleId": "ca204b66-8d0c-431a-8d34-282f7c2d17da",
+      "scryfallId": "779abd27-985f-4bb9-9330-38d49bf52903",
+      "quantity": 1,
+      "categories": [
+        "Maybeboard",
+        "Protection"
+      ],
+      "inDeck": false
+    },
+    {
+      "name": "Lightning Helix",
+      "oracleId": "800c258a-cfc4-4a54-a667-065ea8dea69e",
+      "scryfallId": "4101e3fe-b0e7-4f0f-b9ac-9b61a4d628b3",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Lion Sash",
+      "oracleId": "50330e48-db74-4c5f-a0bc-f9a8607e8f31",
+      "scryfallId": "3e1766e9-2fa7-4446-a255-7beea1467ece",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Loxodon Warhammer",
+      "oracleId": "dba35ac5-7ad3-488a-a006-6b9a1d54eea5",
+      "scryfallId": "728952a5-5f50-4ee6-a1ce-38d7e97023cb",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mjölnir, Storm Hammer",
+      "oracleId": "f497e9a5-0ad3-4aec-8422-14be8e0dba4c",
+      "scryfallId": "df09fc8c-e008-427b-b007-ceec9a4aa4ab",
+      "quantity": 1,
+      "categories": [
+        "Burn"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Monumental Henge",
+      "oracleId": "c48df45c-3513-4d56-aed6-30c2f3a759cd",
+      "scryfallId": "62907e7b-e531-4f51-9a69-7e60ae525775",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Mountain",
+      "oracleId": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+      "scryfallId": "021fa322-f38c-4d94-8122-5b13425106d9",
+      "quantity": 9,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Myriad Landscape",
+      "oracleId": "2549bc57-9ffb-4053-9f10-f2a5f792b845",
+      "scryfallId": "a0e2098f-1d94-491a-a7e9-a45a9f69e3a8",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Needleverge Pathway // Pillarverge Pathway",
+      "oracleId": "a9b8d020-4d72-4934-8942-df29ef19fc1d",
+      "scryfallId": "1c276e74-4c51-4a09-a62e-39a29c50e734",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Open the Armory",
+      "oracleId": "2ecf7771-8061-4710-ad2e-80b092ae0b4b",
+      "scryfallId": "6db45698-9da9-4cea-b9bf-0f84ab276b51",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Path to Exile",
+      "oracleId": "d683d985-9888-4d21-8b5f-69e69ce4a03b",
+      "scryfallId": "35649ef0-b2fd-429f-be5f-766d5cea5994",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Plains",
+      "oracleId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+      "scryfallId": "2dfe1926-c0d5-40a2-b1aa-988524aefc31",
+      "quantity": 11,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Puresteel Paladin",
+      "oracleId": "74a62c7b-4753-4af2-b7a1-9a4ae8988801",
+      "scryfallId": "b7f768ce-e30e-4da6-a2e3-3e67315b1766",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Razorgrass Ambush // Razorgrass Field",
+      "oracleId": "5da954fa-9001-4557-825c-1462035d21ed",
+      "scryfallId": "57065dca-f90e-4184-bbc4-95d726a4160b",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Requisition Raid",
+      "oracleId": "09669283-eb14-46a2-b37a-51d7a52da891",
+      "scryfallId": "6d9efae9-365d-46c8-be92-d4a3038f0414",
+      "quantity": 1,
+      "categories": [
+        "Removal"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Response // Resurgence",
+      "oracleId": "ae93854b-c808-44cb-b0be-7d1035c597d7",
+      "scryfallId": "2502d3bf-1956-4294-b4d5-38eee79eeda1",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Resurrection Orb",
+      "oracleId": "b410f294-cbb6-4016-981f-808fd9b7bbae",
+      "scryfallId": "2d6209c8-9fa1-4f0a-ab65-ac2fedfcd09b",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sacred Foundry",
+      "oracleId": "45181cb8-2090-4471-ba90-e5a8f04d525f",
+      "scryfallId": "8b4e2642-3c87-4708-b9b4-2e7f7359ac7d",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Seedglaive Mentor",
+      "oracleId": "f50bbe5e-a839-40e1-ba79-1e96f91bd218",
+      "scryfallId": "d21c3e41-0636-49a3-8c9c-384c5e5c9c3e",
+      "quantity": 1,
+      "categories": [
+        "Counters"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Seize the Day",
+      "oracleId": "2a6abd59-e448-46f1-9af8-bb9040645971",
+      "scryfallId": "20006931-eaef-4a86-8082-cf487156ef71",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sol Ring",
+      "oracleId": "6ad8011d-3471-4369-9d68-b264cc027487",
+      "scryfallId": "14dbce79-1fcc-4cc9-bf38-7729e44a411e",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Soul Warden",
+      "oracleId": "f3fad295-1af2-4ecc-8546-b121ad6be27b",
+      "scryfallId": "37fee9ca-a9bc-4369-b71f-69f4183d1c1e",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Spectator Seating",
+      "oracleId": "cf6d10ed-85c3-48f2-8ba0-2960e03b408b",
+      "scryfallId": "dcf3140f-d5c8-45ff-8be4-622b1a129b3d",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sun Titan",
+      "oracleId": "b2e950fb-cb7e-40a0-a311-5bbdd0477b29",
+      "scryfallId": "332280f7-03af-4ef8-b1ff-5ac5e4d3b3ce",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sunbaked Canyon",
+      "oracleId": "f97fd068-b83a-4621-bf8c-cc96e880ce90",
+      "scryfallId": "6da58ad9-3584-4881-9c98-f60cd09fc519",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sunbillow Verge",
+      "oracleId": "a202276b-1f1b-4277-95ee-26877a204f5e",
+      "scryfallId": "94ed132f-b818-4dbf-9b4a-e5acb067e0a4",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sundown Pass",
+      "oracleId": "5ad0b405-cca4-475e-985c-4d7e3599d87e",
+      "scryfallId": "12ca1b4f-3e98-4ad4-93fe-c4c2de09aa58",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sunforger",
+      "oracleId": "d1421070-a3cc-4af3-bf91-0f97372f4161",
+      "scryfallId": "dd3e42ee-ab13-460b-90fd-86e677abce4f",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sunscorch Regent",
+      "oracleId": "c8ff464f-0059-4055-a2f2-556fe6db8fbf",
+      "scryfallId": "60f6a40a-d095-455d-a593-fb1c901f1b4c",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Super State",
+      "oracleId": "ab2dfe99-bd77-44d7-92be-81643ea901f0",
+      "scryfallId": "a6a39919-a521-4e96-a47a-e09ac4d783bf",
+      "quantity": 1,
+      "categories": [
+        "Pump"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Suture Priest",
+      "oracleId": "c4d36522-3ace-4bfb-bf2d-1a366f458698",
+      "scryfallId": "430b96aa-7bb0-4d2b-b265-9c4987db28a2",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Swiftfoot Boots",
+      "oracleId": "c8b143ad-43ec-4e0d-a440-e348daa31391",
+      "scryfallId": "1beee53e-9380-481e-86a6-d13645a6a5a5",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sword of Once and Future",
+      "oracleId": "1e0cf860-6be6-4b4b-9a67-0c19b6018ae1",
+      "scryfallId": "1670393d-86f0-46fb-b577-f73a1da2a3ed",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Sword of the Animist",
+      "oracleId": "d79cbc61-6c15-48ea-bbba-3cffb819ccba",
+      "scryfallId": "a822129c-0699-40e2-8639-c1a609a5ba3b",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards",
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Swords to Plowshares",
+      "oracleId": "b1544f21-7e98-461b-aed5-e748b0168c52",
+      "scryfallId": "0e7ff4dc-af63-4342-9a44-d059e62bd14c",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Talisman of Conviction",
+      "oracleId": "6c326439-5620-4ec6-a56a-fe9c3d5d2a46",
+      "scryfallId": "029fb369-f5ef-4768-8c0b-23d3cfd023d9",
+      "quantity": 1,
+      "categories": [
+        "Ramp"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Temple of Triumph",
+      "oracleId": "6f0d94d9-64bb-4175-83bc-301e8f79f54f",
+      "scryfallId": "a874dfe1-eb4d-4817-877f-8a4cd75107e1",
+      "quantity": 1,
+      "categories": [
+        "Land"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "The Aetherspark",
+      "oracleId": "483c747a-b602-4747-95bc-72c2c17ed509",
+      "scryfallId": "05690d52-06c4-40b1-8360-380418a83250",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage",
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "The Gaffer",
+      "oracleId": "a177295e-3b58-4e46-a1cb-fc003a7a0848",
+      "scryfallId": "863ed552-dc6d-4910-b188-3cefc3ebf0ed",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Tori D'Avenant, Fury Rider",
+      "oracleId": "6d51ebd1-ceb9-42c0-8c1e-34dbbbc7bf8a",
+      "scryfallId": "80bd8ea0-05be-4db1-8f7b-bccbb484d552",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Vandalblast",
+      "oracleId": "3567c3c8-b3c7-45b7-935b-b1fdbc973720",
+      "scryfallId": "4bfd4b96-72d4-4eab-9a8d-90c8b3510250",
+      "quantity": 1,
+      "categories": [
+        "Mass Disruption",
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Warleader's Call",
+      "oracleId": "a751c07b-fc21-4854-96e7-f71abf4e86c9",
+      "scryfallId": "b3e8f8bd-1c8b-4a7c-96c4-57a247ce9ccc",
+      "quantity": 1,
+      "categories": [
+        "Anthem"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Wear // Tear",
+      "oracleId": "9842734c-1eac-4509-a731-4c22017ae586",
+      "scryfallId": "e01cc65a-0e38-4f41-b9ed-796ef0355d0b",
+      "quantity": 1,
+      "categories": [
+        "Targeted Disruption"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Well of Lost Dreams",
+      "oracleId": "b0394cf2-12a0-4d4f-87e0-fe8937e6faff",
+      "scryfallId": "fe839cbc-7eae-4f86-be35-96542223347c",
+      "quantity": 1,
+      "categories": [
+        "Card Advantage"
+      ],
+      "inDeck": true
+    },
+    {
+      "name": "Wild-Magic Sorcerer",
+      "oracleId": "a450ef56-8511-43e0-bdca-0c25f54ba338",
+      "scryfallId": "b5de7331-d0c6-46a5-b08d-0e032db63223",
+      "quantity": 1,
+      "categories": [
+        "Plan Cards"
+      ],
+      "inDeck": true
+    }
+  ]
+}
