@@ -552,7 +552,7 @@ printing id is one of the landmines `@mtg/card-model` exists to resolve.
 
 ### Pokémon cards (2026-11-30, issue #100)
 
-A third table, `ptcg_card_preferences` (`supabase/migrations/20261130000000_ptcg_card_preferences.sql`,
+A third table, `ptcg_card_preferences` (`supabase/migrations/20261130193024_ptcg_card_preferences.sql`,
 owner-approved 2026-11-30), with the same columns and owner-only RLS as `card_preferences` but keyed
 by **card name**: TCGdex ids are per print and Pokémon has no oracle_id, while the game treats every
 print of a name as one card. `@mtg/profile` exposes it as `usePtcgCardPreferences` /
@@ -571,8 +571,8 @@ and performance advisors raise nothing for the new table.
 
 Supabase's performance advisor flagged `auth_rls_initplan` on all eight `card_preferences` /
 `combo_preferences` policies: they were `to public` with a bare `auth.uid()`, which Postgres
-re-evaluates per row. `supabase/migrations/20261130200000_magic_preferences_rls_initplan.sql`
-(owner-approved 2026-11-30; live version `20261130201909`) recreates them under the same names with
+re-evaluates per row. `supabase/migrations/20261130201909_magic_preferences_rls_initplan.sql`
+(owner-approved 2026-11-30) recreates them under the same names with
 `(select auth.uid())`, scoped `to authenticated`, and revokes `anon`'s table grants (it had every
 privilege on both) — the shape `ptcg_card_preferences` already had. The owner-only predicate is
 unchanged, and nothing signed-out reads these tables: `@mtg/profile`'s hooks are gated on a
@@ -586,8 +586,12 @@ affect 0 rows; an `UPDATE` handing A's own row to B is rejected; `anon` gets `pe
 B's row is intact. Advisors afterwards: performance clean; security reports only
 `auth_leaked_password_protection` (dashboard-only Auth setting, listed in [`TODO.md`](../TODO.md)).
 
-The migration that created these two tables (`20260818011204_card_and_combo_preferences`) is in
-the live project's history but was never committed to `supabase/migrations/`.
+The migration that created these two tables (`20260818011204_card_and_combo_preferences`) was
+applied on 2026-08-18 but never committed. On 2026-12-03 it was recovered verbatim from the live
+project's `supabase_migrations.schema_migrations` into `supabase/migrations/`. The two later files
+were also renamed to their live version numbers: the Supabase GitHub integration's "Supabase
+Preview" check matches local and live migrations by version, and had failed on every `main` commit
+until then. **Name a new migration file by the version `apply_migration` records, not by hand.**
 
 ---
 

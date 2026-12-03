@@ -1,5 +1,5 @@
 -- Bring card_preferences and combo_preferences' RLS in line with
--- ptcg_card_preferences (20261130000000). Owner-approved 2026-11-30.
+-- ptcg_card_preferences (20261130193024). Owner-approved 2026-11-30.
 --
 -- Supabase's performance advisor flagged all eight policies as
 -- auth_rls_initplan: a bare auth.uid() is re-evaluated per row, while

@@ -12,7 +12,7 @@ export interface CardPreferenceRow {
   created_at: string;
 }
 
-/** ptcg_card_preferences — supabase/migrations/20261130000000_ptcg_card_preferences.sql. */
+/** ptcg_card_preferences — supabase/migrations/20261130193024_ptcg_card_preferences.sql. */
 export interface PtcgCardPreferenceRow {
   id: string;
   user_id: string;
