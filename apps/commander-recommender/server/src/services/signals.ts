@@ -1058,6 +1058,29 @@ function matches(matcher: Matcher, facts: CardFacts, vocab: Vocabulary): boolean
  * before any measurement was possible.
  */
 /**
+ * Whether this card itself makes you draw — the shape `cardDraw`'s
+ * `produces` role reads, shared with the card-function layer
+ * (`cardFunctions.ts`) so "draws you cards" means one thing everywhere.
+ * See that role's comment for the imperative-"draw" versus third-person-
+ * "draws" split and the two exclusions.
+ */
+export function causesYouToDraw(f: CardFacts): boolean {
+  return clauses(f.text).some((c) => {
+    if (CARD_DRAW_TRIGGER_READS_DRAW.test(c) || CARD_DRAW_REPLACEMENT.test(c)) {
+      return false;
+    }
+    if (
+      /\bdraw (?:a|an|\d+|x|that many|two|three|four|five|six|additional|extra) cards?\b/i.test(c)
+    ) {
+      return true;
+    }
+    return /\b(?:each|all|every) players? draws? (?:a|an|\d+|x|that many|two|three|four|five|six|additional|extra) cards?\b/i.test(
+      c,
+    );
+  });
+}
+
+/**
  * Untapping your own permanents — the tapForValue archetype's other named
  * ingredient besides tapping one as a cost. Real templates, checked against
  * the card database: "Untap another target artifact" (Manifold Key),
@@ -1697,22 +1720,7 @@ export const ARCHETYPES: ArchetypeDef[] = [
         // CARD_DRAW_REPLACEMENT already claims — a replacement effect never
         // causes a draw either, it redirects or doubles one already
         // happening (Teferi's Ageless Insight, Eruth, Urabrask).
-        (f: CardFacts) =>
-          clauses(f.text).some((c) => {
-            if (CARD_DRAW_TRIGGER_READS_DRAW.test(c) || CARD_DRAW_REPLACEMENT.test(c)) {
-              return false;
-            }
-            if (
-              /\bdraw (?:a|an|\d+|x|that many|two|three|four|five|six|additional|extra) cards?\b/i.test(
-                c,
-              )
-            ) {
-              return true;
-            }
-            return /\b(?:each|all|every) players? draws? (?:a|an|\d+|x|that many|two|three|four|five|six|additional|extra) cards?\b/i.test(
-              c,
-            );
-          }),
+        causesYouToDraw,
       ],
       rewards: [
         // Reads you drawing a card — this archetype's own resource — as the
@@ -2224,7 +2232,7 @@ export const ARCHETYPES: ArchetypeDef[] = [
 
 /** Splits text into clauses, so a qualifier is only picked up from the same
  * sentence as the payoff it restricts. */
-function clauses(text: string): string[] {
+export function clauses(text: string): string[] {
   return text.split(/[.;\n]/).filter((c) => c.trim().length > 0);
 }
 

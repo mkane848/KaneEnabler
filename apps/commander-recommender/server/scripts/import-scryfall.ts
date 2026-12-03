@@ -22,6 +22,7 @@ import {
   hasActiveRole,
 } from '../src/services/signals';
 import type { CardRow } from '../src/types';
+import { detectFunctions } from '../src/services/cardFunctions';
 import { IMPORT_VERSION } from '../src/services/dataSnapshot';
 import { readImportedSnapshot, writeImportedSnapshot } from '../src/services/importedSnapshot';
 
@@ -231,6 +232,16 @@ db.exec(`
   );
   CREATE INDEX idx_card_signals_oracle ON card_signals(oracle_id);
   CREATE INDEX idx_card_signals_archetype ON card_signals(archetype, qualifier);
+
+  -- What job each card does (ramp, removal, a board wipe...) — a separate
+  -- layer from card_signals' strategies; see services/cardFunctions.ts.
+  DROP TABLE IF EXISTS card_functions;
+  CREATE TABLE card_functions (
+    oracle_id TEXT NOT NULL,
+    function TEXT NOT NULL
+  );
+  CREATE INDEX idx_card_functions_oracle ON card_functions(oracle_id);
+  CREATE INDEX idx_card_functions_function ON card_functions(function);
 `);
 
 interface PartnerInfo {
@@ -483,6 +494,22 @@ console.log(`${faceNames.c} face names indexed for single-side matching.`);
       }
     }
   })();
+  const insertFunction = db.prepare(
+    'INSERT INTO card_functions (oracle_id, function) VALUES (?, ?)',
+  );
+  const functionCounts = new Map<string, number>();
+  db.transaction(() => {
+    for (const row of cardRows) {
+      for (const fn of detectFunctions(buildCardFacts(row, vocabulary))) {
+        insertFunction.run(row.oracle_id, fn);
+        functionCounts.set(fn, (functionCounts.get(fn) ?? 0) + 1);
+      }
+    }
+  })();
+  console.log(
+    `Card functions: ${[...functionCounts.entries()].map(([fn, n]) => `${fn} ${n}`).join(', ')}.`,
+  );
+
   const withSignals = db
     .prepare('SELECT COUNT(DISTINCT oracle_id) as c FROM card_signals')
     .get() as { c: number };

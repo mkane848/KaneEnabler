@@ -4,6 +4,7 @@ import {
   commanderRank,
   compareCategories,
   lookupLabel,
+  matchesFunction,
   matchesKey,
   recallSummary,
   tagStatus,
@@ -45,6 +46,34 @@ describe('matchesKey', () => {
     expect(matchesKey('counters', { archetype: 'counters', qualifier: '+1/+1' })).toBe(true);
     expect(matchesKey('counters:+1/+1', { archetype: 'counters', qualifier: '+1/+1' })).toBe(true);
     expect(matchesKey('counters:+1/+1', { archetype: 'counters', qualifier: '-1/-1' })).toBe(false);
+  });
+});
+
+describe('fn: entries (card functions)', () => {
+  it('match a job by its own key or by its group', () => {
+    expect(matchesFunction('fn:removal', 'removal')).toBe(true);
+    expect(matchesFunction('fn:targetedDisruption', 'counterspell')).toBe(true);
+    expect(matchesFunction('fn:ramp', 'removal')).toBe(false);
+    expect(matchesFunction('removal', 'removal')).toBe(false);
+  });
+
+  it('count toward agreement alongside archetype signals', () => {
+    const fnMap: CategoryMap = { ignore: [], labels: { Ramp: ['fn:ramp'] } };
+    const cards = [
+      { name: 'Arcane Signet', oracleId: 'a', categories: ['Ramp'] },
+      { name: 'Grizzly Bears', oracleId: 'b', categories: ['Ramp'] },
+      { name: 'Sol Ring', oracleId: 'c', categories: [] },
+    ];
+    const functions = new Map([
+      ['a', ['manaRock' as const]],
+      ['c', ['manaRock' as const]],
+    ]);
+    const [ramp] = compareCategories(cards, new Map(), fnMap, functions);
+    expect(ramp).toMatchObject({
+      agreed: ['Arcane Signet'],
+      ownerOnly: ['Grizzly Bears'],
+      engineOnly: ['Sol Ring'],
+    });
   });
 });
 

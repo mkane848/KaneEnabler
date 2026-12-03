@@ -336,6 +336,11 @@ server/                Express + TS + better-sqlite3
                                  702.124 pairing through the same `buildCommanderUnits` path
                                  recommend uses. Takes a resolved name Map, never touches the DB,
                                  so every rule is seedless-testable
+      cardFunctions.ts         what job each card does (ramp, removal, wipes, protection, tutors...),
+                                grouped by the owner's own deck template; a layer apart from
+                                signals.ts's strategies. Precomputed at import into card_functions
+      deckFunctions.ts          per-request counts of those jobs for the submitted list
+                                 (deck.functions on POST /api/recommend); counts only, no targets
       rankCommanders.ts        the ranking POST /api/recommend returns (profile -> scoreCommanders
                                 -> selectSuggestions over every CommanderUnit), shared with the
                                 Archidekt baseline report so that report measures what users get

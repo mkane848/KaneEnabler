@@ -11,6 +11,14 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Added
 
+- **"What the cards do".** The deck summary now counts the jobs your cards do: ramp, card
+  advantage, targeted disruption, mass disruption, protection and tutors. Each count breaks down
+  into mana rocks, rituals, Treasure makers, removal, counterspells, board wipes, stax, fogs and so
+  on, with the cards listed. Counts only, with no "you need 10 ramp" target yet. The classifier
+  (`server/src/services/cardFunctions.ts`) runs at import into a new `card_functions` table. It was
+  measured against the owner's Archidekt labels: ramp 90%, removal 87%, targeted disruption 76%,
+  draw 78%, tutors 93% (see `server/baseline/archidekt/REPORT.md`).
+
 - **A "Pokémon Decks" link in the nav**, to the platform's new Pokémon deck builder.
 
 - **Archidekt baseline (developer tooling, no user-facing change).**

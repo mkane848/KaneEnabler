@@ -53,7 +53,7 @@ the commander the owner actually built around lands among every scored unit.
 
 ## Owner vocabulary
 
-- **No engine counterpart** (decks using it): Ramp (33), Plan Cards (23), Removal (21), Mass Disruption (20), Targeted Disruption (20), Protection (18), Tutor (13), Finisher (10), Blink (4), Aggro (3), Bounce (3), Theft (3), Board Wipe (2), Cost Reduction (2), Stax (2), Commander Matters (1), Creatures (1), Effect Doubler (1), ETB Effects (1), Exile (1), Graveyard Hate (1), No Max Hand Size (1), Unblockable (1), Vigilance Enabler (1)
+- **No engine counterpart** (decks using it): Plan Cards (23), Finisher (10), Blink (4), Aggro (3), Commander Matters (1), Creatures (1), Effect Doubler (1), ETB Effects (1), Exile (1), Graveyard Hate (1), No Max Hand Size (1), Unblockable (1), Vigilance Enabler (1)
 - **Unmapped** — add to `category-map.json`: —
 
 ## Category agreement, all decks
@@ -63,16 +63,19 @@ the commander the owner actually built around lands among every scored unit.
 | +1 +1/+1 Counters | counters:+1/+1 | 6 | 4 (67%) | 6 |
 | +1/+1 Counters | counters:+1/+1 | 17 | 16 (94%) | 6 |
 | Anthem | goWide | 21 | 18 (86%) | 63 |
+| Board Wipe | fn:boardWipe | 5 | 4 (80%) | 2 |
+| Bounce | fn:bounce, fn:massBounce | 6 | 4 (67%) | 4 |
 | Burn | burn | 13 | 6 (46%) | 28 |
-| Card Advantage (broader) | cardDraw | 214 | 124 (58%) | 41 |
+| Card Advantage (broader) | cardDraw, fn:cardAdvantage | 214 | 154 (72%) | 60 |
 | Clones | copyEffects | 4 | 4 (100%) | 2 |
 | Copy | copyEffects | 8 | 8 (100%) | 5 |
+| Cost Reduction | fn:costReduction | 3 | 2 (67%) | 0 |
 | Counters | counters | 25 | 17 (68%) | 84 |
 | Cycling | cyclingDiscard, keywordCare:Cycling | 1 | 1 (100%) | 5 |
 | Deathtouch | keywordCare:Deathtouch | 1 | 1 (100%) | 0 |
 | Double Strike | keywordCare:Double strike | 2 | 2 (100%) | 0 |
 | Drain | drain | 20 | 18 (90%) | 13 |
-| Draw | cardDraw | 132 | 99 (75%) | 47 |
+| Draw | cardDraw, fn:draw | 132 | 105 (80%) | 52 |
 | Draw Doubler | cardDraw | 3 | 3 (100%) | 8 |
 | Evasion | goWide, voltron | 26 | 18 (69%) | 60 |
 | Extra Draw | cardDraw | 4 | 3 (75%) | 8 |
@@ -83,15 +86,23 @@ the commander the owner actually built around lands among every scored unit.
 | Haste | keywordCare:Haste | 5 | 5 (100%) | 0 |
 | Landfall | landsMatter | 3 | 3 (100%) | 23 |
 | Lifegain | lifegain | 21 | 20 (95%) | 45 |
+| Mass Disruption | fn:massDisruption, fn:protection | 124 | 79 (64%) | 19 |
 | Menace | keywordCare:Menace | 1 | 1 (100%) | 0 |
 | Mill | selfMill, opponentMill | 7 | 5 (71%) | 59 |
 | Poison | keywordCare:Infect, keywordCare:Toxic | 1 | 0 (0%) | 0 |
 | Proliferate | counters | 2 | 2 (100%) | 13 |
+| Protection | fn:protection | 62 | 41 (66%) | 4 |
 | Pump | goWide, powerMatters, voltron | 13 | 8 (62%) | 97 |
-| Recursion | recursion, reanimator | 35 | 22 (63%) | 23 |
+| Ramp | fn:ramp | 430 | 400 (93%) | 77 |
+| Recursion | recursion, reanimator, fn:regrowth | 35 | 27 (77%) | 26 |
+| Removal | fn:targetedDisruption, fn:massDisruption | 152 | 139 (91%) | 81 |
 | Sac Outlet | aristocrats | 14 | 13 (93%) | 71 |
 | Shadow | keywordCare:Shadow | 1 | 1 (100%) | 0 |
+| Stax | fn:stax | 2 | 0 (0%) | 1 |
+| Targeted Disruption | fn:targetedDisruption, fn:protection | 218 | 177 (81%) | 49 |
+| Theft | fn:theft | 2 | 0 (0%) | 1 |
 | Tokens | goWide | 71 | 63 (89%) | 83 |
+| Tutor | fn:tutor | 19 | 18 (95%) | 0 |
 | Untap | tapForValue | 8 | 8 (100%) | 2 |
 | Vigilance | keywordCare:Vigilance | 1 | 1 (100%) | 0 |
 
@@ -108,7 +119,11 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 12/19 | Cunning Rhetoric, Dark Confidant, Fandaniel, Telophoroi Ascian, Keen Duelist, Parker Luck, Protection Racket, Stock Up | Y'shtola, Night's Blessed |
+| Card Advantage (broader) | 16/19 | Cunning Rhetoric, Fandaniel, Telophoroi Ascian, Parker Luck | Y'shtola, Night's Blessed |
+| Mass Disruption | 7/9 | Cunning Rhetoric, Fandaniel, Telophoroi Ascian | — |
+| Ramp | 9/9 | — | Alisaie Leveilleur, Emet-Selch of the Third Seat, Lyse Hext |
+| Targeted Disruption | 11/14 | Crown of Doom, Exchange of Words, Eye of Nidhogg | Demolition Field |
+| Tutor | 1/1 | — | — |
 
 ### [Alesha, Size Matters](https://archidekt.com/decks/10079701)
 
@@ -120,6 +135,9 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Card Advantage (broader) | 13/15 | Gutless Plunderer, Viscera Seer | — |
+| Mass Disruption | 5/7 | Ghostway, Plague Engineer | — |
+| Ramp | 11/11 | — | — |
+| Targeted Disruption | 8/8 | — | Judith, the Scourge Diva |
 
 ### [And Yet I Persist](https://archidekt.com/decks/19626155)
 
@@ -135,8 +153,11 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Drain | 7/8 | Syr Konrad, the Grim | Debt to the Deathless, Geralf's Messenger, Junji, the Midnight Sky, Marchesa's Decree, Revenge of Ravens, Shadrix Silverquill |
 | Draw | 6/10 | Breena, the Demagogue, Court of Grace, Marchesa's Decree, Shadrix Silverquill | Solemn Simulacrum |
 | Lifegain | 1/1 | — | Bastion of Remembrance, Blood Artist, Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight, Elenda, the Dusk Rose, Gray Merchant of Asphodel, Revenge of Ravens, Vizkopa Guildmage, Zulaport Cutthroat |
+| Protection | 4/6 | Michiko Konda, Truth Seeker, Revenge of Ravens | Combat Calligrapher |
 | Pump | 0/1 | Duelist's Heritage | Bastion of Remembrance, Court of Grace, Fain, the Broker, Generous Gift, Inkshield, Keeper of the Accord, Shadrix Silverquill, Skullclamp, Stroke of Midnight, Twilight Diviner |
+| Ramp | 10/11 | Scholarship Sponsor | Deadly Dispute, Fain, the Broker, Myriad Landscape |
 | Recursion | 1/1 | — | Cathars' Crusade, Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight, Geralf's Messenger |
+| Removal | 8/9 | Zenos yae Galvus // Shinryu, Transcendent Rival | Eiganjo, Seat of the Empire, Elesh Norn, Grand Cenobite, Mortuary Mire |
 | Sac Outlet | 2/2 | — | Adeline, Resplendent Cathar, Ashnod's Altar, Bastion of Remembrance, Blood Artist, Combat Calligrapher, Court of Grace, Elenda, the Dusk Rose, Generous Gift, Inkshield, Keeper of the Accord, Marionette Apprentice, Morbid Opportunist, Phyrexian Altar, Shadrix Silverquill, Skullclamp, Stroke of Midnight, Syr Konrad, the Grim, Twilight Diviner, Zulaport Cutthroat |
 | Tokens | 3/3 | — | Bastion of Remembrance, Court of Grace, Fain, the Broker, Generous Gift, Inkshield, Keeper of the Accord, Shadrix Silverquill, Stroke of Midnight, Twilight Diviner |
 
@@ -151,10 +172,14 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | --- | --- | --- | --- |
 | Anthem | 1/1 | — | Ancient Gold Dragon, Bladehold War-Whip, Catharsis, Elenda's Hierophant, Generous Gift, Response // Resurgence, Tori D'Avenant, Fury Rider |
 | Burn | 0/1 | Mjölnir, Storm Hammer | Deflecting Palm, Giantfall, Lantern Flare, Lightning Bolt, Lightning Helix, Razorgrass Ambush // Razorgrass Field, Response // Resurgence, Warleader's Call |
-| Card Advantage (broader) | 6/9 | Laelia, the Blade Reforged, Monumental Henge, Sword of Once and Future | — |
+| Card Advantage (broader) | 8/9 | Sword of Once and Future | — |
 | Counters | 1/1 | — | Cleric Class, Elenda's Hierophant, Laelia, the Blade Reforged, Lion Sash, Mjölnir, Storm Hammer, Requisition Raid, Sunscorch Regent, The Aetherspark |
 | Draw | 1/1 | — | — |
+| Mass Disruption | 1/4 | Curious Colossus, Leave // Chance, Vandalblast | Swiftfoot Boots, Sword of Once and Future |
 | Pump | 2/2 | — | Amy Rose, Ancient Gold Dragon, Basilisk Collar, Bladehold War-Whip, Bruenor Battlehammer, Catharsis, Danitha Capashen, Paragon, Elenda's Hierophant, Frodo, Determined Hero, Generous Gift, Koll, the Forgemaster, Loxodon Warhammer, Mjölnir, Storm Hammer, Puresteel Paladin, Response // Resurgence, Resurrection Orb, Sunforger, Swiftfoot Boots, Sword of Once and Future, Sword of the Animist, The Aetherspark, Tori D'Avenant, Fury Rider |
+| Ramp | 7/8 | Bruenor Battlehammer | Myriad Landscape, Razorgrass Ambush // Razorgrass Field, The Aetherspark |
+| Removal | 2/3 | Lion Sash | Hall of Heliod's Generosity |
+| Targeted Disruption | 11/13 | Deflecting Palm, Leave // Chance | Hall of Heliod's Generosity, Swiftfoot Boots, Sword of Once and Future |
 
 ### [Can't Touch This](https://archidekt.com/decks/10101031)
 
@@ -165,7 +190,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 4/7 | Breena, the Demagogue, Cunning Rhetoric, Keen Duelist | Champions from Beyond, Tataru Taru |
+| Card Advantage (broader) | 5/7 | Breena, the Demagogue, Cunning Rhetoric | Champions from Beyond, Tataru Taru |
+| Mass Disruption | 7/10 | Council's Judgment, Damn, Revenge of Ravens | Combat Calligrapher, Elesh Norn, Grand Cenobite, Inkshield, Magister of Worth |
+| Ramp | 7/8 | Scholarship Sponsor | Fain, the Broker, Myriad Landscape, Tataru Taru |
+| Targeted Disruption | 11/14 | Citadel Siege, Michiko Konda, Truth Seeker, Selfless Squire | Combat Calligrapher, Eiganjo, Seat of the Empire, Hall of Heliod's Generosity, Inkshield, Mortuary Mire |
 
 ### [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179)
 
@@ -176,7 +204,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 7/13 | Fight Rigging, Greatsword of Tyr, Lush Portico, Monumental Henge, Open the Armory, Temple of Plenty | — |
+| Card Advantage (broader) | 8/13 | Fight Rigging, Greatsword of Tyr, Lush Portico, Open the Armory, Temple of Plenty | Eternal Witness |
+| Mass Disruption | 6/6 | — | Kutzil, Malamet Exemplar, Lightning Greaves, Plate Armor, Swiftfoot Boots, Sword of Once and Future, Thran Power Suit |
+| Ramp | 15/15 | — | The Aetherspark |
+| Targeted Disruption | 9/12 | Celestial Armor, Lion Sash, Mjölnir, Storm Hammer | Catti-brie of Mithral Hall, Lightning Greaves, Plate Armor, Swiftfoot Boots, Sword of Once and Future, Thran Power Suit |
 
 ### [Death By Exile](https://archidekt.com/decks/7381746)
 
@@ -193,9 +224,13 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Cycling | 1/1 | — | Blood for the Blood God!, Decree of Pain, Oliphaunt, Thrill of Possibility, Troll of Khazad-dûm |
 | Draw | 4/10 | Blood for the Blood God!, Etali, Primal Storm, Keen Duelist, Protection Racket, The Ruinous Powers, Wild-Magic Sorcerer | Decree of Pain, Mind Stone, Rowan's Grim Search, Solemn Simulacrum |
 | Evasion | 1/1 | — | Battlemage's Bracers, Kher Keep, Mordor Muster, Orcish Bowmasters, Orcish Medicine, Sokenzan, Crucible of Defiance, Swiftfoot Boots |
+| Protection | 2/3 | Deflecting Swat | — |
+| Ramp | 11/13 | Oliphaunt, Troll of Khazad-dûm | Myriad Landscape |
 | Recursion | 4/4 | — | — |
+| Removal | 11/12 | Volcanic Salvo | Hidetsugu, Devouring Chaos, Kaervek the Merciless, Mortuary Mire, Ob Nixilis Reignited, Stalking Vengeance |
 | Sac Outlet | 0/1 | Greater Gargadon | Garna, Bloodfist of Keld, Gorex, the Tombshell, Hidetsugu, Devouring Chaos, Kher Keep, Saw in Half, Sokenzan, Crucible of Defiance, Stalking Vengeance, Urabrask's Forge |
 | Tokens | 1/2 | Skitterbeam Battalion | Kher Keep, Mordor Muster, Orcish Bowmasters, Orcish Medicine, Sokenzan, Crucible of Defiance |
+| Tutor | 2/2 | — | — |
 | Untap | 1/1 | — | — |
 
 ### [Dino Thunder](https://archidekt.com/decks/7377953)
@@ -207,8 +242,13 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 9/14 | Expansion // Explosion, Jace's Sanctum, Mystic Speculation, Ral, Storm Conduit, Stock Up | — |
+| Card Advantage (broader) | 10/14 | Expansion // Explosion, Jace's Sanctum, Mystic Speculation, Ral, Storm Conduit | — |
 | Draw | 1/1 | — | — |
+| Mass Disruption | 0/4 | Chandra's Ignition, Comet Storm, Guttersnipe, Jin-Gitaxias, Progress Tyrant | — |
+| Protection | 0/1 | Return the Favor | — |
+| Ramp | 16/16 | — | Baral, Chief of Compliance, Font of Magic, Goblin Electromancer, Haughty Djinn, Jace's Sanctum, Sink into Stupor // Soporific Springs, Stormcatch Mentor |
+| Removal | 1/1 | — | Ral, Storm Conduit, Traumatic Critique |
+| Targeted Disruption | 11/15 | Comet Storm, Deflecting Swat, Spellskite, Temur Sabertooth | Ral, Storm Conduit, Traumatic Critique |
 
 ### [EDH Drizzy](https://archidekt.com/decks/7377532)
 
@@ -221,12 +261,18 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | --- | --- | --- | --- |
 | +1 +1/+1 Counters | 4/6 | Lae'zel, Vlaakith's Champion, Pir, Imaginative Rascal | Abzan Falconer, Drizzt Do'Urden, Gift of the Viper, Inspiring Call, Opal Palace, Oran-Rief, the Vastwood |
 | +1/+1 Counters | 16/17 | The Ozolith | Abzan Falconer, Drizzt Do'Urden, Gift of the Viper, Inspiring Call, Opal Palace, Oran-Rief, the Vastwood |
+| Board Wipe | 2/2 | — | — |
+| Cost Reduction | 1/2 | Defiler of Vigor | — |
 | Counters | 1/1 | — | Abzan Falconer, Ajani, the Greathearted, Catti-brie of Mithral Hall, Champion of Lambholt, Conclave Mentor, Defiler of Vigor, Drizzt Do'Urden, Fight Rigging, Forgotten Ancient, Good-Fortune Unicorn, Greatsword of Tyr, Hardened Scales, Inspiring Call, Kami of Whispered Hopes, Lae'zel, Vlaakith's Champion, Managorger Hydra, Master Chef, Opal Palace, Oran-Rief, the Vastwood, Pir, Imaginative Rascal, Renata, Called to the Hunt, Rishkar, Peema Renegade, Shalai, Voice of Plenty, Snakeskin Veil, Sparring Regimen, The Ozolith, Unbreakable Formation, Vigor |
 | Draw | 3/4 | Return of the Wildspeaker | — |
 | Evasion | 9/13 | Abzan Falconer, Champion of Lambholt, Defiler of Vigor, Vigor | Ajani, the Greathearted, Catti-brie of Mithral Hall, Danitha Capashen, Paragon, Drizzt Do'Urden, Lightning Greaves, Shalai, Voice of Plenty, Sparring Regimen, Swiftfoot Boots, Unbreakable Formation |
 | Lifegain | 3/3 | — | Ajani, the Greathearted, Akroma's Will, Danitha Capashen, Paragon, Tamiyo's Safekeeping |
+| Protection | 9/12 | Inspiring Call, Kutzil, Malamet Exemplar, Vigor | — |
 | Pump | 2/2 | — | Ajani, the Greathearted, Catti-brie of Mithral Hall, Danitha Capashen, Paragon, Drizzt Do'Urden, Fight Rigging, Lightning Greaves, Shalai, Voice of Plenty, Sparring Regimen, Swiftfoot Boots, Unbreakable Formation |
-| Recursion | 0/1 | Eternal Witness | Good-Fortune Unicorn |
+| Ramp | 17/17 | — | Danitha Capashen, Paragon |
+| Recursion | 1/1 | — | Good-Fortune Unicorn |
+| Removal | 5/5 | — | Boseiju, Who Endures, Eiganjo, Seat of the Empire, Farewell, Ghost Quarter, Kutzil, Malamet Exemplar, Tragic Arrogance |
+| Tutor | 1/1 | — | — |
 
 ### [Ephara Draw](https://archidekt.com/decks/11137610)
 
@@ -237,9 +283,15 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
+| Bounce | 0/1 | Stonecloaker | Otawara, Soaring City, Venser, Shaper Savant |
 | Draw | 5/5 | — | Arcane Denial, Ephara, God of the Polis, Nadir Kraken, Solemn Simulacrum, The Watcher in the Water |
+| Protection | 3/3 | — | — |
+| Ramp | 8/8 | — | An Offer You Can't Refuse, Myriad Landscape |
 | Recursion | 1/1 | — | — |
+| Removal | 14/14 | — | Otawara, Soaring City |
+| Stax | 0/1 | Aven Mindcensor | — |
 | Tokens | 2/2 | — | Generous Gift, Stroke of Midnight |
+| Tutor | 1/1 | — | — |
 
 ### [Furry Exile](https://archidekt.com/decks/7377865)
 
@@ -250,7 +302,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 1/15 | Commune with Lava, Durnan of the Yawning Portal, Escape to the Wilds, Ignite the Future, Inspired Tinkering, Laelia, the Blade Reforged, Light Up the Stage, Outpost Siege, Reckless Impulse, Return of the Wildspeaker, Stolen Strategy, Tavern Brawler, Vivien, Champion of the Wilds, Wrenn's Resolve | Conspiracy Theorist |
+| Card Advantage (broader) | 11/15 | Durnan of the Yawning Portal, Return of the Wildspeaker, Stolen Strategy, Vivien, Champion of the Wilds | Conspiracy Theorist, Faldorn, Dread Wolf Herald, Jeska's Will, Unstable Amulet, Urabrask, Heretic Praetor |
+| Mass Disruption | 3/4 | Ezuri's Predation | — |
+| Ramp | 15/17 | Venture Forth, Xenagos, the Reveler | Stump Stomp // Burnwillow Clearing |
+| Targeted Disruption | 10/10 | — | Outpost Siege, Tlincalli Hunter // Retrieve Prey, Warstorm Surge |
 
 ### [Hedging My Hog](https://archidekt.com/decks/15266532)
 
@@ -262,11 +317,16 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Burn | 1/1 | — | Blasphemous Act, Blood for the Blood God!, Evereth, Viceroy of Plunder, Ingenious Artillerist, Lavabrink Floodgates, Lightning Bolt, Mayhem Devil, Rakdos Charm, Smaug the Magnificent, Weftstalker Ardent |
-| Card Advantage (broader) | 4/4 | — | Decree of Pain, Jaxis, the Troublemaker, Shadow the Hedgehog |
+| Card Advantage (broader) | 4/4 | — | Decree of Pain, Jaxis, the Troublemaker, Professional Face-Breaker, Shadow the Hedgehog |
 | Drain | 1/1 | — | Exsanguinate, Mirkwood Bats, Nadier's Nightblade |
 | Draw | 0/2 | Blood for the Blood God!, Bloodsoaked Insight // Sanguine Morass | Decree of Pain, Jaxis, the Troublemaker, Shadow the Hedgehog |
+| Mass Disruption | 5/6 | Rakdos Charm | Lavabrink Floodgates |
+| Protection | 2/4 | Fake Your Own Death, Return the Favor | — |
+| Ramp | 27/27 | — | Academy Manufactor, Blood Money, Bloodsoaked Insight // Sanguine Morass, Fake Your Own Death, Fell the Profane // Fell Mire, Myriad Landscape, The Balrog of Moria, Warren Soultrader, Xorn |
 | Recursion | 3/4 | Living Death | Alesha, Who Laughs at Fate, Ruthless Technomancer, Timeline Culler, Vat of Rebirth |
+| Removal | 5/5 | — | Kellogg, Dangerous Mind, Lavabrink Floodgates, Mortuary Mire, Smaug the Magnificent |
 | Sac Outlet | 1/1 | — | Blood Artist, Ingris Stingerquill, Jaxis, the Troublemaker, Pitiless Plunderer, Ruthless Technomancer, Saw in Half, Shadow the Hedgehog, Sokenzan, Crucible of Defiance, Vat of Rebirth |
+| Targeted Disruption | 3/4 | Dualcaster Mage | Kellogg, Dangerous Mind, Mortuary Mire, Smaug the Magnificent |
 
 ### [Infinite Necrons](https://archidekt.com/decks/7377626)
 
@@ -277,8 +337,11 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 6/13 | Bolas's Citadel, Buried Alive, Disciples of Gix, Monumental Corruption, Mystic Forge, Necron Deathmark, Out of the Tombs | Deadly Dispute, Mind Stone, Staff of Domination, Triarch Praetorian |
+| Card Advantage (broader) | 6/13 | Bolas's Citadel, Buried Alive, Disciples of Gix, Monumental Corruption, Mystic Forge, Necron Deathmark, Out of the Tombs | Codex Shredder, Deadly Dispute, Mind Stone, Staff of Domination, Triarch Praetorian |
+| Mass Disruption | 6/7 | Exsanguinate | — |
 | Mill | 1/1 | — | Buried Alive, Codex Shredder, Diresight, Disciples of Gix, Flayed One, Mask of Memory, Necron Deathmark, Patchwork Gnomes, Rowan's Grim Search, Szarekh, the Silent King, Takenuma, Abandoned Mire, Tomb Fortress, Trazyn the Infinite, Unmarked Grave |
+| Ramp | 12/13 | Illuminor Szeras | Deadly Dispute, Fell the Profane // Fell Mire, Myriad Landscape, Pili-Pala |
+| Targeted Disruption | 6/9 | Canoptek Scarab Swarm, Monumental Corruption, Patchwork Gnomes | — |
 
 ### [Jump the Shark](https://archidekt.com/decks/16600767)
 
@@ -290,6 +353,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Card Advantage (broader) | 12/19 | Curator of Mysteries, Ivora, Insatiable Heir, Mage's Guile, Marauding Mako, Shredded Sails, Tectonic Reformation, Windfall | Bag of Holding, Captain Howler, Sea Scourge, Chasm Skulker, Conspiracy Theorist, Desolate Lighthouse, Faithless Looting, Fiery Islet, Glint-Horn Buccaneer, Homunculus Horde, Irencrag Pyromancer, Sorcerer Class, The Locust God, The Spear of Leonidas, Tweeze, Unpredictable Cyclone |
+| Mass Disruption | 4/4 | — | — |
+| Ramp | 9/11 | Cloud of Faeries, Oliphaunt | Myriad Landscape, Sink into Stupor // Soporific Springs |
+| Removal | 1/1 | — | All-Seeing Arbiter, Otawara, Soaring City, Surly Badgersaur |
+| Targeted Disruption | 13/14 | Sweltering Suns | All-Seeing Arbiter, Otawara, Soaring City, Surly Badgersaur |
 
 ### [Lathril, Elven Mommy](https://archidekt.com/decks/10240596)
 
@@ -305,9 +372,13 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Lifegain | 1/1 | — | Deathrite Shaman, For the Common Good, Gala Greeters, Lathril, Blade of the Elves, Tamiyo's Safekeeping |
 | Mill | 2/2 | — | Abomination of Llanowar, Boseiju, Who Endures, Greenseeker, Llanowar Mentor, Viconia, Drow Apostate |
 | Proliferate | 1/1 | — | Cloakwood Swarmkeeper, Felling Blow, Gala Greeters, Golgari Guildmage, Immaculate Magistrate, Revitalizing Repast // Old-Growth Grove, Woodland Champion |
+| Protection | 3/4 | Lion Umbra | — |
 | Pump | 0/2 | Immaculate Magistrate, Strength in Numbers | Craterhoof Behemoth, Elfsworn Giant, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor, Skullclamp, Swiftfoot Boots |
-| Recursion | 0/3 | Golgari Findbroker, Golgari Guildmage, Viconia, Drow Apostate | Rise of the Witch-king |
+| Ramp | 16/17 | Greenseeker | Myriad Landscape, Revitalizing Repast // Old-Growth Grove |
+| Recursion | 2/3 | Viconia, Drow Apostate | Rise of the Witch-king |
+| Removal | 10/10 | — | Boseiju, Who Endures, Deathrite Shaman, Felling Blow |
 | Tokens | 1/5 | Cloakwood Swarmkeeper, For the Common Good, Halsin, Emerald Archdruid, Woodland Champion | Craterhoof Behemoth, Elfsworn Giant, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor |
+| Tutor | 1/1 | — | — |
 | Untap | 1/1 | — | — |
 
 ### [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523)
@@ -319,7 +390,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 4/7 | Ajani, Outland Chaperone, Collected Company, Kindred Summons | Mistmeadow Council |
+| Card Advantage (broader) | 4/7 | Ajani, Outland Chaperone, Collected Company, Kindred Summons | Eclipsed Kithkin, Mistmeadow Council |
+| Mass Disruption | 7/9 | For the Common Good, Ghostway | — |
+| Ramp | 9/9 | — | — |
+| Targeted Disruption | 12/14 | Personify, Thoughtweft Charge | Boseiju, Who Endures, Eiganjo, Seat of the Empire, Ghost Quarter |
 
 ### [Miles](https://archidekt.com/decks/15422102)
 
@@ -330,7 +404,12 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 8/11 | Guidelight Pathmaker, The Reality Chip, Weatherlight | Fatehold Charm, Miles "Tails" Prower, Smuggler's Copter, Thopter Fabricator |
+| Card Advantage (broader) | 9/11 | Guidelight Pathmaker, The Reality Chip | Fatehold Charm, Miles "Tails" Prower, Smuggler's Copter, Thopter Fabricator |
+| Mass Disruption | 5/8 | Archetype of Imagination, Ghostway, Slaughter the Strong | — |
+| Protection | 0/1 | Angel's Grace | — |
+| Ramp | 12/13 | Lórien Revealed | Sink into Stupor // Soporific Springs |
+| Removal | 2/2 | — | Angel's Grace, Otawara, Soaring City, Perilous Snare |
+| Targeted Disruption | 7/9 | Dispatch, High-Speed Hoverbike | Otawara, Soaring City, Perilous Snare |
 
 ### [Mind Goblin](https://archidekt.com/decks/7637222)
 
@@ -341,11 +420,17 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 2/2 | — | — |
+| Card Advantage (broader) | 2/2 | — | Gathering Stone, Herald's Horn, Jeska's Will, Rundvelt Hordemaster |
 | Counters | 1/1 | — | Krenko, Tin Street Kingpin, Rigging Runner, Scuzzback Scrounger |
 | Draw | 1/4 | Conspicuous Snoop, Goblin Ringleader, Muxus, Goblin Grandee | — |
+| Mass Disruption | 0/3 | Impact Tremors, Purphoros, God of the Forge, Warstorm Surge | — |
+| Protection | 1/2 | Deflecting Swat | — |
 | Pump | 1/2 | Goblin Motivator | Battlemage's Bracers, Castle Embereth, Goblin Chieftain, Goblin Surprise, Goblin Trashmaster, Goblin Warchief, Hexing Squelcher, Hobgoblin Bandit Lord, Krenko, Mob Boss, Purphoros, God of the Forge, Rising of the Day, Rundvelt Hordemaster, Skullclamp, Swiftfoot Boots |
+| Ramp | 10/11 | Treasure Nabber | Goblin Warchief, Myriad Landscape |
+| Removal | 8/8 | — | Goblin Javelineer, Siege-Gang Commander |
+| Targeted Disruption | 4/6 | Frenzied Goblin, Goblin Surprise | Goblin Javelineer, Siege-Gang Commander |
 | Tokens | 11/11 | — | Castle Embereth, Goblin Chieftain, Goblin Surprise, Goblin Trashmaster, Goblin Warchief, Hexing Squelcher, Hobgoblin Bandit Lord, Krenko, Mob Boss, Purphoros, God of the Forge, Rising of the Day, Rundvelt Hordemaster |
+| Tutor | 1/1 | — | — |
 | Untap | 1/1 | — | — |
 
 ### [My Time](https://archidekt.com/decks/7784598)
@@ -357,8 +442,12 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 6/17 | Ecstatic Beauty, Meticulous Archive, Path of Ancestry, Regenerations Restored, Scroll Rack, Shadow of the Second Sun, Sibylline Soothsayer, Star Whale, Temple of Epiphany, Temple of Triumph, The Parting of the Ways | — |
+| Card Advantage (broader) | 7/17 | Meticulous Archive, Path of Ancestry, Regenerations Restored, Scroll Rack, Shadow of the Second Sun, Sibylline Soothsayer, Star Whale, Temple of Epiphany, Temple of Triumph, The Parting of the Ways | Jeska's Will |
 | Draw | 0/1 | Unstable Amulet | — |
+| Mass Disruption | 3/8 | Grasp of Fate, Judoon Enforcers, Out of Time, The Moment, The Parting of the Ways | Lightning Greaves, Psychic Paper, Star Whale |
+| Ramp | 6/7 | Rotating Fireplace | Jeska's Will |
+| Removal | 2/2 | — | — |
+| Targeted Disruption | 5/6 | The Pandorica | Lightning Greaves, Psychic Paper, Star Whale |
 
 ### [New Elf Mommy](https://archidekt.com/decks/19591689)
 
@@ -375,9 +464,13 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Lifegain | 1/1 | — | Deathrite Shaman, Gala Greeters, Lathril, Blade of the Elves, Scarblade Scout, Skemfar Shadowsage, Tamiyo's Safekeeping, Trystan, Callous Cultivator // Trystan, Penitent Culler, Virulent Emissary |
 | Mill | 2/2 | — | Abomination of Llanowar, Boseiju, Who Endures, Broodheart Engine, Greenseeker, Llanowar Mentor, Lluwen, Imperfect Naturalist, Lys Alana Dignitary, Lys Alana Informant, Moon-Vigil Adherents, Scarblade Scout, Trystan, Callous Cultivator // Trystan, Penitent Culler, Twilight Diviner, Underground Mortuary |
 | Proliferate | 1/1 | — | Cloakwood Swarmkeeper, Gala Greeters, Greenbelt Guardian, High Perfect Morcant, Immaculate Magistrate, Revitalizing Repast // Old-Growth Grove |
+| Protection | 4/5 | Lion Umbra | — |
 | Pump | 0/1 | Immaculate Magistrate | Beast Within, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor, Lluwen, Imperfect Naturalist, Morcant's Loyalist, Swiftfoot Boots, Twilight Diviner |
-| Recursion | 1/1 | — | Rise of the Witch-king, Trystan, Callous Cultivator // Trystan, Penitent Culler |
+| Ramp | 16/17 | Greenseeker | Lys Alana Dignitary, Revitalizing Repast // Old-Growth Grove |
+| Recursion | 1/1 | — | Morcant's Loyalist, Rise of the Witch-king, Trystan, Callous Cultivator // Trystan, Penitent Culler |
+| Removal | 11/11 | — | Boseiju, Who Endures, Deathrite Shaman |
 | Tokens | 0/1 | Cloakwood Swarmkeeper | Beast Within, Elven Chorus, Elvish Archdruid, Lathril, Blade of the Elves, Llanowar Mentor, Lluwen, Imperfect Naturalist, Morcant's Loyalist, Twilight Diviner |
+| Tutor | 1/1 | — | — |
 | Untap | 1/1 | — | — |
 
 ### [Obeka](https://archidekt.com/decks/9324612)
@@ -389,19 +482,25 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 4/6 | Fact or Fiction, Windfall | Arcane Denial, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Jaxis, the Troublemaker, Relic of Sauron |
+| Card Advantage (broader) | 5/6 | Windfall | Arcane Denial, Fable of the Mirror-Breaker // Reflection of Kiki-Jiki, Jaxis, the Troublemaker, Relic of Sauron |
+| Mass Disruption | 2/5 | Amphin Mutineer, Hide on the Ceiling, Red Sun's Twilight | Swiftfoot Boots |
+| Ramp | 9/11 | Oliphaunt, Troll of Khazad-dûm | An Offer You Can't Refuse |
 | Recursion | 1/1 | — | Amphin Mutineer, Apprentice Necromancer, Araumi of the Dead Tide, Ayara, Widow of the Realm // Ayara, Furnace Queen, Gruesome Encore, Puppeteer Clique, Sauron, the Necromancer, Sedris, the Traitor King |
+| Targeted Disruption | 10/10 | — | Ayara, Widow of the Realm // Ayara, Furnace Queen, Firbolg Flutist, Otawara, Soaring City, Sauron, the Necromancer, Swiftfoot Boots |
 
 ### [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850)
 
 - **Commander:** Ognis, the Dragon's Lash
 - **Commander rank:** not scored
-- **Deck tags:** Treasure (detected), Haste (detected), Theft (no engine counterpart)
+- **Deck tags:** Treasure (detected), Haste (detected), Theft (**missed**)
 - **Engine themes no tag or category claims:** Go-Wide Combat, Aristocrats, Burn, Cycling / Discard, Drain
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 4/5 | Inspired Tinkering | Commander's Sphere |
+| Card Advantage (broader) | 5/5 | — | Commander's Sphere |
+| Mass Disruption | 2/6 | Ingenious Artillerist, The Balrog of Moria, Thundering Raiju, Windgrace's Judgment | — |
+| Ramp | 23/23 | — | Ancient Copper Dragon, Beamtown Beatstick, Ognis, the Dragon's Lash, Rain of Riches, Stump Stomp // Burnwillow Clearing |
+| Targeted Disruption | 12/14 | Hearthborn Battler, Taunting Kobold | — |
 
 ### [Oops All Orcs](https://archidekt.com/decks/9941433)
 
@@ -412,7 +511,11 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 10/14 | Fact or Fiction, Forbidden Alchemy, Sauron's Ransom, Windfall | Sauron, the Dark Lord |
+| Card Advantage (broader) | 13/14 | Windfall | Sauron, the Dark Lord |
+| Mass Disruption | 3/5 | Living Death, Too Greedily, Too Deep | Lord of the Nazgûl, Saruman, the White Hand |
+| Protection | 1/1 | — | Lord of the Nazgûl, Saruman, the White Hand |
+| Ramp | 11/13 | Oliphaunt, Troll of Khazad-dûm | An Offer You Can't Refuse |
+| Targeted Disruption | 9/9 | — | Grishnákh, Brash Instigator, In the Darkness Bind Them, Lord of the Nazgûl, Saruman, the White Hand, Sauron, the Necromancer |
 
 ### [OUR  Turn](https://archidekt.com/decks/21353019)
 
@@ -430,8 +533,13 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Evasion | 0/1 | Nightveil Sprite | Elvish Hydromancer, Incubation // Incongruity, Krydle of Baldur's Gate, Mirrorhall Mimic // Ghastly Mimicry, Next of Kin, Repudiate // Replicate, Rogue Class |
 | Lifegain | 1/1 | — | Krydle of Baldur's Gate, Tamiyo's Safekeeping |
 | Mill | 0/1 | Krydle of Baldur's Gate | Boseiju, Who Endures, Cloudseeder, Hedge Maze, Muse Seeker, Nightveil Sprite, Otawara, Soaring City, Takenuma, Abandoned Mire, Theorix Charm, Thirst for Identity, Undercity Sewers, Underground Mortuary, Unwelcome Sprite, Wistfulness |
+| Protection | 2/3 | High Fae Trickster | — |
+| Ramp | 11/12 | Troll of Khazad-dûm | Culling Ritual |
 | Recursion | 0/1 | Next of Kin | Profane Command |
+| Removal | 14/15 | Culling Ritual | Boseiju, Who Endures, Glen Elendra Guardian, Kellan, Inquisitive Prodigy // Tail the Suspect, Otawara, Soaring City, Repudiate // Replicate, Wistfulness |
+| Theft | 0/1 | Rogue Class | Sower of Temptation |
 | Tokens | 3/3 | — | Elvish Hydromancer, Incubation // Incongruity, Krydle of Baldur's Gate, Mirrorhall Mimic // Ghastly Mimicry, Repudiate // Replicate, Rogue Class |
+| Tutor | 2/2 | — | — |
 | Untap | 1/1 | — | Glamermite |
 
 ### [Radagast, Delivery Man](https://archidekt.com/decks/7377715)
@@ -443,7 +551,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 2/7 | Eternal Witness, Return of the Wildspeaker, Spinner of Souls, Spring-Leaf Avenger, Vivien, Champion of the Wilds | The Hunter Maze |
+| Card Advantage (broader) | 4/7 | Return of the Wildspeaker, Spinner of Souls, Vivien, Champion of the Wilds | Radagast the Brown, The Hunter Maze |
+| Mass Disruption | 5/8 | Ezuri's Predation, Scavenger Grounds, Vorinclex, Voice of Hunger | — |
+| Ramp | 20/22 | Dryad Arbor, Kura, the Boundless Sky | Khalni Ambush // Khalni Territory |
+| Targeted Disruption | 12/14 | Cemetery Prowler, Lizard, Connors's Curse | — |
 
 ### [Simic ‘facts](https://archidekt.com/decks/10507901)
 
@@ -455,11 +566,15 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Copy | 3/3 | — | Homunculus Horde |
-| Draw | 10/16 | Curious Inquiry, Forensic Gadgeteer, Ongoing Investigation, Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar, The Reality Chip, Tireless Tracker | Ethereal Investigator, Explore, Growth Spiral, Homunculus Horde, Kellan, Inquisitive Prodigy // Tail the Suspect, Solemn Simulacrum, Soul-Guide Lantern |
+| Draw | 15/16 | The Reality Chip | Ethereal Investigator, Explore, Growth Spiral, Homunculus Horde, Kellan, Inquisitive Prodigy // Tail the Suspect, Magnifying Glass, Martha Jones, Solemn Simulacrum, Soul-Guide Lantern, They Went This Way |
 | Evasion | 0/1 | Martha Jones | Adventuring Gear, Curious Inquiry, Homunculus Horde, Koma, World-Eater, Mechanized Production, Repudiate // Replicate, Trading Post |
 | Landfall | 2/2 | — | Blighted Woodland, Cultivate, Evolving Wilds, Explore, Fabled Passage, Farseek, Field of Ruin, Ghost Quarter, Growth Spiral, Jaheira's Respite, Kellan, Inquisitive Prodigy // Tail the Suspect, Kodama's Reach, Mossborn Hydra, Myriad Landscape, Rampant Growth, Shire Terrace, Solemn Simulacrum, Tatyova, Benthic Druid, Terramorphic Expanse, They Went This Way, Tireless Provisioner, Tireless Tracker |
-| Recursion | 0/2 | Colossal Skyturtle, Revive the Shire | Ongoing Investigation |
+| Protection | 0/1 | Spellskite | Jaheira's Respite |
+| Ramp | 20/21 | Moonsilver Key | Blighted Woodland, Kellan, Inquisitive Prodigy // Tail the Suspect, Myriad Landscape, Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar |
+| Recursion | 2/2 | — | Ongoing Investigation, Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar, Trading Post |
+| Removal | 3/6 | Aetherize, Liquimetal Coating, Soul-Guide Lantern | Boseiju, Who Endures, Colossal Skyturtle, Field of Ruin, Ghost Quarter, Kellan, Inquisitive Prodigy // Tail the Suspect, Otawara, Soaring City, Repudiate // Replicate |
 | Tokens | 2/2 | — | Homunculus Horde, Koma, World-Eater, Mechanized Production, Repudiate // Replicate, Trading Post |
+| Tutor | 1/1 | — | — |
 | Untap | 1/1 | — | Retreat to Coralhelm |
 
 ### [Sliver Me Timbers](https://archidekt.com/decks/7378130)
@@ -472,7 +587,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Anthem | 7/8 | Vanquisher's Banner | Blur Sliver, Bonescythe Sliver, Brood Sliver, Forbidden Orchard, Heart Sliver, Manaweft Sliver, Psionic Sliver, Sentinel Sliver, Sidewinder Sliver, Sliver Hive, Sliver Hivelord, Spiteful Sliver, Striking Sliver, Syphon Sliver, Thrumming Hivepool, Venom Sliver, Virulent Sliver |
-| Card Advantage (broader) | 2/5 | Herald's Horn, Realmwalker, Regal Sliver | — |
+| Card Advantage (broader) | 3/5 | Realmwalker, Regal Sliver | Gathering Stone |
 | Deathtouch | 1/1 | — | — |
 | Double Strike | 2/2 | — | — |
 | Evasion | 6/7 | Shifting Sliver | Blur Sliver, Bonescythe Sliver, Brood Sliver, Forbidden Orchard, Heart Sliver, Manaweft Sliver, Psionic Sliver, Sentinel Sliver, Sidewinder Sliver, Sliver Hive, Sliver Hivelord, Spiteful Sliver, Striking Sliver, Syphon Sliver, Thrumming Hivepool, Venom Sliver, Virulent Sliver |
@@ -481,11 +596,15 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Flying | 4/4 | — | — |
 | Haste | 5/5 | — | — |
 | Lifegain | 1/2 | Essence Sliver | — |
+| Mass Disruption | 1/4 | Crystalline Sliver, Root Sliver, Ward Sliver | — |
 | Menace | 1/1 | — | — |
 | Poison | 0/1 | Virulent Sliver | — |
 | Pump | 1/1 | — | Blur Sliver, Bonescythe Sliver, Brood Sliver, Forbidden Orchard, Heart Sliver, Manaweft Sliver, Psionic Sliver, Sentinel Sliver, Sidewinder Sliver, Sliver Hive, Sliver Hivelord, Spiteful Sliver, Striking Sliver, Syphon Sliver, Thrumming Hivepool, Venom Sliver, Virulent Sliver |
+| Ramp | 11/11 | — | Gathering Stone, Herald's Horn |
 | Recursion | 2/3 | Pulmonic Sliver | — |
 | Shadow | 1/1 | — | — |
+| Targeted Disruption | 3/10 | Clot Sliver, Crypt Sliver, Deflecting Swat, Hibernation Sliver, Mesmeric Sliver, Sedge Sliver, Virulent Sliver | Sliver Overlord |
+| Tutor | 2/3 | Homing Sliver | — |
 | Vigilance | 1/1 | — | — |
 
 ### [Spirits Unlimited](https://archidekt.com/decks/7378198)
@@ -498,10 +617,14 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Anthem | 3/4 | Cathars' Crusade | Bastion of Remembrance, Generous Gift, Keeper of the Accord, Teysa Karlov, Thalisse, Reverent Medium |
+| Board Wipe | 2/3 | Damn | Elesh Norn, Grand Cenobite, Elspeth, Sun's Champion |
 | Drain | 9/10 | Vindictive Vampire | Suture Priest |
 | Draw | 9/11 | Court of Grace, Dark Confidant | — |
 | Lifegain | 10/10 | — | Bastion of Remembrance, Blood Artist, Elenda, the Dusk Rose, Elenda's Hierophant, Reckoner's Bargain, Vindictive Vampire, Zulaport Cutthroat |
+| Protection | 3/3 | — | — |
+| Ramp | 9/9 | — | Myriad Landscape |
 | Recursion | 2/2 | — | Anointer Priest, Cathars' Crusade |
+| Removal | 9/9 | — | Eiganjo, Seat of the Empire, Elesh Norn, Grand Cenobite, Elspeth, Sun's Champion, Farewell, Hall of Heliod's Generosity, Hour of Reckoning, Mortuary Mire, Sorin, Vengeful Bloodlord |
 | Sac Outlet | 7/7 | — | Adeline, Resplendent Cathar, Ancient Gold Dragon, Bastion of Remembrance, Black Market Connections, Blood Artist, Court of Grace, Divine Visitation, Elenda, the Dusk Rose, Elenda's Hierophant, Elspeth, Sun's Champion, General's Enforcer, Generous Gift, Inkshield, Keeper of the Accord, Lingering Souls, Marionette Apprentice, Raise the Alarm, Ria Ivor, Bane of Bladehold, Secure the Wastes, Shadow Summoning, Teysa Karlov, Teysa, Orzhov Scion, Thalisse, Reverent Medium, Village Rites, Vindictive Vampire, Zulaport Cutthroat |
 | Tokens | 17/18 | Deadly Dispute | Bastion of Remembrance, Generous Gift, Keeper of the Accord, Teysa Karlov, Thalisse, Reverent Medium |
 
@@ -519,7 +642,12 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Copy | 1/1 | — | Homunculus Horde, Thousand-Faced Shadow |
 | Draw | 7/7 | — | Arcane Denial, Ethereal Investigator, Homunculus Horde, Mind Stone, Mu Yanling, Wind Rider, Psychosis Crawler |
 | Evasion | 2/2 | — | Pongify, Rapid Hybridization, Thopter Spy Network, Unctus, Grand Metatect |
+| Protection | 0/2 | Esior, Wardwing Familiar, March of Swirling Mist | — |
+| Ramp | 9/10 | Cloud of Faeries | An Offer You Can't Refuse, Myriad Landscape |
+| Removal | 9/10 | Unlicensed Hearse | Otawara, Soaring City, Planar Incision |
+| Theft | 0/1 | Deluxe Dragster | — |
 | Tokens | 3/3 | — | Pongify, Rapid Hybridization, Thopter Spy Network, Unctus, Grand Metatect |
+| Tutor | 2/2 | — | — |
 
 ### [Take Me to Church](https://archidekt.com/decks/7679479)
 
@@ -531,12 +659,17 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
 | Anthem | 1/1 | — | Battle Angels of Tyr, Descend upon the Sinful, Emeria Angel, Lyra Dawnbringer, Ob Nixilis, the Ascended, Your Temple Is Under Attack |
+| Bounce | 0/1 | Emancipation Angel | — |
 | Counters | 7/7 | — | Defy Death, Giada, Font of Hope, Herald of War, Lulu, Loyal Hollyphant, Nils, Discipline Enforcer, Opal Palace, Orzhov Advokist |
 | Draw | 4/4 | — | Mind Stone, Reprieve, Your Temple Is Under Attack |
 | Landfall | 1/1 | — | Myriad Landscape |
 | Lifegain | 2/2 | — | Archivist of Oghma, Battle Angels of Tyr, Cosmos Elixir, Dazzling Angel, Inspiring Overseer, Lyra, Archangel of Dawn, Ob Nixilis, the Ascended, The Book of Exalted Deeds, Unflinching Hortimancer, Valkyrie Harbinger, Vanguard Seraph |
+| Protection | 4/7 | Angel of Salvation, Rebuff the Wicked, Windshaper Planetar | — |
 | Pump | 2/2 | — | Battle Angels of Tyr, Darksteel Mutation, Descend upon the Sinful, Emeria Angel, Lyra Dawnbringer, Ob Nixilis, the Ascended, Your Temple Is Under Attack |
+| Ramp | 8/8 | — | Battle Angels of Tyr, Giada, Font of Hope, Myriad Landscape |
 | Recursion | 1/1 | — | — |
+| Removal | 13/17 | Angel of Finality, Darksteel Mutation, Ob Nixilis, the Ascended, Reprieve | Angel of Condemnation, Chancellor of the Annex, Rebuff the Wicked, The Book of Exalted Deeds |
+| Stax | 0/1 | Chancellor of the Annex | The Book of Exalted Deeds |
 | Tokens | 4/4 | — | Battle Angels of Tyr, Descend upon the Sinful, Emeria Angel, Lyra Dawnbringer, Ob Nixilis, the Ascended, Your Temple Is Under Attack |
 | Untap | 1/1 | — | — |
 
@@ -549,14 +682,20 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
+| Bounce | 4/4 | — | Otawara, Soaring City, Sink into Stupor // Soporific Springs |
 | Burn | 0/1 | Psychosis Crawler | — |
+| Cost Reduction | 1/1 | — | — |
 | Counters | 0/7 | Arcane Denial, Counterspell, Dream Fracture, Fierce Guardianship, Mana Drain, Pact of Negation, Remand | Chasm Skulker, Grappling Kraken, Lost in the Maze, Monstrosity of the Lake, The Watcher in the Water, Toothy, Imaginary Friend, Wizard Class |
 | Draw | 23/23 | — | Chasm Skulker, Homunculus Horde, Kiora, the Rising Tide, Minn, Wily Illusionist, Nadir Kraken, Ominous Seas, Psychosis Crawler, The Watcher in the Water |
 | Draw Doubler | 3/3 | — | Chasm Skulker, Homunculus Horde, Kiora, the Rising Tide, Minn, Wily Illusionist, Nadir Kraken, Ominous Seas, Psychosis Crawler, The Watcher in the Water |
 | Extra Draw | 3/4 | Kami of the Crescent Moon | Chasm Skulker, Homunculus Horde, Kiora, the Rising Tide, Minn, Wily Illusionist, Nadir Kraken, Ominous Seas, Psychosis Crawler, The Watcher in the Water |
 | Flash | 0/1 | Quicken | — |
+| Protection | 1/1 | — | — |
+| Ramp | 8/11 | Cloud of Faeries, Mana Drain, Monstrosity of the Lake | Baral, Chief of Compliance, Myriad Landscape, Sink into Stupor // Soporific Springs |
+| Removal | 2/2 | — | Arcane Denial, Counterspell, Dream Fracture, Fierce Guardianship, Hullbreaker Horror, Mana Drain, Otawara, Soaring City, Pact of Negation, Remand, Repeal, Wash Out, Whelming Wave |
 | Sac Outlet | 3/3 | — | Chasm Skulker, Homunculus Horde, Kiora, the Rising Tide, Minn, Wily Illusionist, Nadir Kraken, Ominous Seas, Pongify, Reservoir Kraken, The Watcher in the Water |
 | Tokens | 5/5 | — | Candlekeep Inspiration, Homunculus Horde, Kiora, the Rising Tide, Lost in the Maze, Pongify, The Watcher in the Water |
+| Tutor | 2/2 | — | — |
 | Untap | 1/1 | — | — |
 
 ### [Who Let the Dogs Out](https://archidekt.com/decks/10835375)
@@ -568,10 +707,15 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
-| Card Advantage (broader) | 7/11 | Ajani, Mentor of Heroes, Astrid Peth, Hedge Maze, Return of the Wildspeaker | Explore, Mystic Confluence |
+| Card Advantage (broader) | 8/11 | Astrid Peth, Hedge Maze, Return of the Wildspeaker | Explore, Floodhound, Mystic Confluence, Samwise Gamgee, Sophia, Dogged Detective, Traveling Botanist |
 | Clones | 1/1 | — | — |
 | Counters | 1/1 | — | Ainok Bond-Kin, Ajani, Mentor of Heroes, Ajani, the Greathearted, District Mascot, Faithful Watchdog, Hardened Scales, Herald of Secret Streams, Inspiring Call, Kami of Whispered Hopes, Slip Out the Back, Snakeskin Veil, Sophia, Dogged Detective, Supply Runners, Terrasymbiosis, The Ozolith, Unbreakable Formation, Wildwood Scourge |
-| Draw | 0/1 | Tamiyo's Journal | Explore, Mystic Confluence |
+| Draw | 1/1 | — | Explore, Floodhound, Mystic Confluence, Sophia, Dogged Detective |
+| Mass Disruption | 7/7 | — | — |
+| Protection | 2/3 | March of Swirling Mist | — |
+| Ramp | 11/13 | Mutable Explorer, Traveling Botanist | Academy Manufactor, Sink into Stupor // Soporific Springs, The Cabbage Merchant |
+| Removal | 2/2 | — | Phelia, Exuberant Shepherd, Simic Charm |
+| Targeted Disruption | 10/13 | Inspiring Call, Mischievous Pup, Slip Out the Back | Phelia, Exuberant Shepherd |
 
 ### [Zombo Combo](https://archidekt.com/decks/7381823)
 
@@ -586,5 +730,8 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 | Card Advantage (broader) | 1/1 | — | Wilhelt, the Rotcleaver |
 | Draw | 10/13 | Drown in Dreams, Empty the Laboratory, Hordewing Skaab | Wilhelt, the Rotcleaver |
 | Mill | 0/1 | Dread Summons | Buried Alive, Diregraf Colossus, Drown in Dreams, Forgotten Creation, Gisa and Geralf, Hordewing Skaab, Liliana, Death's Majesty, Liliana, the Last Hope, Otawara, Soaring City, Selhoff Entomber, Takenuma, Abandoned Mire, Tomb Tyrant, Undercity Sewers, Victimize |
+| Ramp | 7/8 | Rooftop Storm | Deadly Dispute, Myriad Landscape |
 | Recursion | 6/10 | Ghouls' Night Out, Gisa and Geralf, Liliana, the Last Hope, Victimize | — |
+| Removal | 7/8 | Call to the Grave | Cemetery Reaper, Liliana, Death's Majesty, Liliana, Dreadhorde General, Liliana, the Last Hope, Otawara, Soaring City |
 | Tokens | 11/12 | Cleaver Skaab | Crowded Crypt, Dark Salvation, Dread Summons, Hordewing Skaab, Liliana, Death's Majesty, Liliana, Dreadhorde General, Liliana, the Last Hope, Tomb Tyrant, Undead Warchief, Wilhelt, the Rotcleaver |
+| Tutor | 1/1 | — | — |

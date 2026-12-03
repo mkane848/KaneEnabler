@@ -2,6 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import Database from 'better-sqlite3';
 import type { CardRow } from './types';
+import type { FunctionKey } from './services/cardFunctions';
 import {
   archetypeDisplay,
   signalKey,
@@ -180,6 +181,34 @@ const hasSignalsTable = tableExists('card_signals');
 // `SELECT qualifier_source` against an old schema.
 const hasQualifierSourceColumn =
   hasSignalsTable && columnExists('card_signals', 'qualifier_source');
+
+// Same guard as card_signals: a database imported before card functions
+// existed reports none rather than failing.
+const hasFunctionsTable = tableExists('card_functions');
+
+/** What job each of these cards does — see services/cardFunctions.ts. */
+export function findFunctionsByOracleIds(oracleIds: string[]): Map<string, FunctionKey[]> {
+  const map = new Map<string, FunctionKey[]>();
+  if (!hasFunctionsTable || oracleIds.length === 0) return map;
+
+  // Chunked for SQLite's host-parameter cap, like findSignalsByOracleIds.
+  const CHUNK = 400;
+  for (let i = 0; i < oracleIds.length; i += CHUNK) {
+    const chunk = oracleIds.slice(i, i + CHUNK);
+    const rows = db
+      .prepare(
+        `SELECT oracle_id, function FROM card_functions
+         WHERE oracle_id IN (${chunk.map(() => '?').join(',')})`,
+      )
+      .all(...chunk) as { oracle_id: string; function: FunctionKey }[];
+    for (const row of rows) {
+      const existing = map.get(row.oracle_id);
+      if (existing) existing.push(row.function);
+      else map.set(row.oracle_id, [row.function]);
+    }
+  }
+  return map;
+}
 
 /**
  * The archetypes each of these cards participates in, and in what capacity.
