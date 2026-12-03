@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { SupportingCardList } from './SupportingCards';
-import type { DeckAnalysisDTO, DeckThemeDTO, SlotStatusDTO, SlotSuggestionDTO } from '../types';
+import type {
+  DeckAnalysisDTO,
+  DeckFunctionGroupDTO,
+  DeckThemeDTO,
+  SlotStatusDTO,
+  SlotSuggestionDTO,
+} from '../types';
 
 /** Suggestions revealed at a time, and how many more each press adds. */
 const SUGGESTION_PAGE = 5;
@@ -126,6 +132,53 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
   );
 }
 
+function FunctionGroup({ group }: { group: DeckFunctionGroupDTO }) {
+  return (
+    <details className="deck-theme deck-function-group">
+      <summary>
+        <span className="deck-theme-label">{group.label}</span>
+        <span className="deck-theme-count">
+          {group.count} card{group.count === 1 ? '' : 's'}
+        </span>
+      </summary>
+      {group.functions.length === 0 ? (
+        <p className="deck-theme-description">None in this list.</p>
+      ) : (
+        <ul className="deck-slots">
+          {group.functions.map((fn) => (
+            <li key={fn.key} className="deck-slot">
+              <details className="deck-slot-cards">
+                <summary>
+                  {fn.label} · {fn.cards.length}
+                </summary>
+                <SupportingCardList cards={fn.cards} />
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
+  );
+}
+
+/**
+ * How many cards do each job — ramp, removal, wipes — grouped the way the
+ * owner's own deck template groups them. Counts only: there is no target to
+ * fall short of yet, so nothing here is marked as missing.
+ */
+function DeckFunctions({ groups }: { groups: DeckFunctionGroupDTO[] }) {
+  return (
+    <>
+      <h3 className="deck-functions-heading">What the cards do</h3>
+      <div className="deck-themes">
+        {groups.map((group) => (
+          <FunctionGroup key={group.group} group={group} />
+        ))}
+      </div>
+    </>
+  );
+}
+
 /**
  * What the submitted list is doing, before any commander is involved.
  *
@@ -135,21 +188,29 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
  * when a list is still being assembled.
  */
 export function DeckSummary({ deck }: { deck: DeckAnalysisDTO }) {
-  if (deck.themes.length === 0) return null;
+  const functions = deck.functions ?? [];
+  // A list with no theme still has ramp and removal worth counting.
+  const hasFunctions = functions.some((group) => group.count > 0);
+  if (deck.themes.length === 0 && !hasFunctions) return null;
 
   return (
     <section className="deck-summary">
       <h2>What this list is doing</h2>
-      <p className="deck-summary-intro">
-        The strongest patterns in your cards, and whether each one has everything it needs to
-        actually work. A theme is a chain, not a pile — nine death triggers and no sacrifice outlet
-        is a deck that can't execute.
-      </p>
-      <div className="deck-themes">
-        {deck.themes.map((theme) => (
-          <Theme key={`${theme.archetype}:${theme.qualifier ?? ''}`} theme={theme} />
-        ))}
-      </div>
+      {deck.themes.length > 0 && (
+        <>
+          <p className="deck-summary-intro">
+            The strongest patterns in your cards, and whether each one has everything it needs to
+            actually work. A theme is a chain, not a pile — nine death triggers and no sacrifice
+            outlet is a deck that can't execute.
+          </p>
+          <div className="deck-themes">
+            {deck.themes.map((theme) => (
+              <Theme key={`${theme.archetype}:${theme.qualifier ?? ''}`} theme={theme} />
+            ))}
+          </div>
+        </>
+      )}
+      {hasFunctions && <DeckFunctions groups={functions} />}
     </section>
   );
 }

@@ -1,5 +1,11 @@
 import { Router } from 'express';
-import { isSeeded, findCardsByNames, findCardsBySignals, findSignalsByOracleIds } from '../db';
+import {
+  isSeeded,
+  findCardsByNames,
+  findCardsBySignals,
+  findFunctionsByOracleIds,
+  findSignalsByOracleIds,
+} from '../db';
 import { parseCardList } from '../services/parseList';
 import { partitionSubmittedCards } from '../services/legality';
 import {
@@ -17,6 +23,7 @@ import { toCardDTO } from '../services/cardDTO';
 import { buildCoverage } from '../services/coverage';
 import { analyzeDeck } from '../services/deckAnalysis';
 import { attachSuggestions, collectionColors, requiredSignalKeys } from '../services/packages';
+import { summarizeFunctions } from '../services/deckFunctions';
 import { parseJsonArray } from '../types';
 
 const router = Router();
@@ -174,8 +181,15 @@ router.post('/recommend', (req, res) => {
     // hold positions into this rather than repeating whole card objects.
     cardIndex: cardIndex.cards,
     // The list's own strongest archetypes, and whether each one actually
-    // functions — answerable without picking a commander at all.
-    deck,
+    // functions — answerable without picking a commander at all — plus how
+    // many cards do each job (ramp, removal, wipes...).
+    deck: {
+      ...deck,
+      functions: summarizeFunctions(
+        owned,
+        findFunctionsByOracleIds(owned.map((entry) => entry.row.oracle_id)),
+      ),
+    },
     suggestions,
     // A second, labelled tier: commanders you already own, and relaxed
     // narrow picks that rescue whatever the confident ranking couldn't.

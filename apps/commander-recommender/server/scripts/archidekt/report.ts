@@ -11,6 +11,7 @@ import {
   type SignalKey,
   type SignalMatch,
 } from '../../src/services/signals';
+import { FUNCTION_BY_KEY, type FunctionKey } from '../../src/services/cardFunctions';
 
 /**
  * The owner's labels mapped onto engine archetype keys. An entry is an
@@ -54,10 +55,29 @@ export function matchesKey(entry: string, signal: SignalKey): boolean {
   return entry === signal.archetype || entry === signalKey(signal);
 }
 
-/** Does the engine attribute this card to any of these keys, in an active role? */
-export function engineAttributes(signals: SignalMatch[] | undefined, keys: string[]): boolean {
-  return (signals ?? []).some(
-    (s) => hasActiveRole(s.roles) && keys.some((entry) => matchesKey(entry, s)),
+/**
+ * `"fn:removal"` matches a card doing that job; `"fn:ramp"` any job in that
+ * group — see cardFunctions.ts. These name what a card *does*, not a theme.
+ */
+export function matchesFunction(entry: string, fn: FunctionKey): boolean {
+  if (!entry.startsWith('fn:')) return false;
+  const want = entry.slice(3);
+  return want === fn || want === FUNCTION_BY_KEY.get(fn)?.group;
+}
+
+/**
+ * Does the engine attribute this card to any of these keys — an archetype in
+ * an active role, or (for `fn:` entries) a job the card does?
+ */
+export function engineAttributes(
+  signals: SignalMatch[] | undefined,
+  keys: string[],
+  functions: FunctionKey[] = [],
+): boolean {
+  return (
+    (signals ?? []).some(
+      (s) => hasActiveRole(s.roles) && keys.some((entry) => matchesKey(entry, s)),
+    ) || functions.some((fn) => keys.some((entry) => matchesFunction(entry, fn)))
   );
 }
 
@@ -91,6 +111,7 @@ export function compareCategories(
   cards: ReportCard[],
   signalsByCard: Map<string, SignalMatch[]>,
   map: CategoryMap,
+  functionsByCard: Map<string, FunctionKey[]> = new Map(),
 ): CategoryComparison[] {
   const mapped = new Map<string, string[]>();
   const broader = new Set<string>();
@@ -113,7 +134,8 @@ export function compareCategories(
           .map(([name]) => name),
       );
       const tagged = cards.filter((c) => c.categories.includes(category));
-      const attributed = (c: ReportCard) => engineAttributes(signalsByCard.get(c.oracleId), keys);
+      const attributed = (c: ReportCard) =>
+        engineAttributes(signalsByCard.get(c.oracleId), keys, functionsByCard.get(c.oracleId));
       return {
         category,
         keys,

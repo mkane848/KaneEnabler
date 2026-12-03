@@ -187,3 +187,11 @@
   text-overflow: ellipsis;
   max-width: 9rem;
 }
+
+/* "What the cards do" — job counts under the themes */
+.deck-functions-heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin: 1.1rem 0 0.6rem;
+  color: var(--text-primary);
+}

@@ -512,6 +512,37 @@ specifically, not payoffs.
 
 ---
 
+## Card functions — a separate layer
+
+Archetypes describe a deck's *plan*. Card functions describe each card's *job*: ramp, card advantage,
+targeted disruption, mass disruption, protection and tutors. Each job is broken down further: mana
+rocks, rituals, Treasure makers, removal, counterspells, theft, board wipes, stax, fogs and so on.
+`server/src/services/cardFunctions.ts` holds the vocabulary. It runs at import into
+`card_functions`. Added 2026-12-03.
+
+They are deliberately **not** archetypes. Every Commander deck runs removal and ramp whatever its
+plan, so treating them as themes would hand every list the same phantom "Removal" theme and every
+commander a free signal. Functions never reach `synergy.ts`'s scoring; they are counted and shown.
+
+The groups are the owner's own Archidekt template (Ramp / Card Advantage / Targeted Disruption /
+Mass Disruption), used in 24 of their 33 decks. Their hand labels are the ground truth, and the
+baseline report measures each matcher against them. At introduction, agreement was:
+
+| Group | Agreement |
+| --- | --- |
+| Ramp | 90% |
+| Removal | 87% |
+| Draw | 78% |
+| Targeted disruption | 76% |
+| Protection | 59% |
+| Mass disruption | 55% |
+| Tutors | 93% |
+
+Most of the remaining misses are labelling choices, not matcher gaps. The owner files Temples as
+card advantage, damage to each opponent as mass disruption, and mass protection (Teferi's
+Protection) as mass disruption. No targets ("you need 10 ramp") exist yet, by owner decision; the
+counts are reported as they are.
+
 ## The rules that are settled
 
 **An archetype's payoff slot is its identity; the other slots are its machinery.** A deck that

@@ -11,7 +11,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { findCardsByOracleIds, findSignalsByOracleIds, isSeeded } from '../../src/db';
+import {
+  findCardsByOracleIds,
+  findFunctionsByOracleIds,
+  findSignalsByOracleIds,
+  isSeeded,
+} from '../../src/db';
 import { analyzeDeck } from '../../src/services/deckAnalysis';
 import { loadCommanderPool, rankCommanders } from '../../src/services/rankCommanders';
 import { applySingletonLimits } from '../../src/services/singleton';
@@ -93,7 +98,12 @@ function buildDeckReport(
     selectedCount: ranking.selected.length,
     weakMatchesOnly: ranking.weakMatchesOnly,
     tags: snapshot.deckTags.map((tag) => ({ tag, status: tagStatus(map, tag, themes) })),
-    categories: compareCategories(reportCards, signalsByCard, map),
+    categories: compareCategories(
+      reportCards,
+      signalsByCard,
+      map,
+      findFunctionsByOracleIds(reportCards.map((c) => c.oracleId)),
+    ),
     unclaimed: unclaimedThemes(map, ownLabels, themes),
   };
 }

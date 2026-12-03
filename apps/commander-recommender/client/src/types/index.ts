@@ -210,9 +210,27 @@ export interface DeckThemeDTO {
   complete: boolean;
 }
 
+/** Cards in your list doing one job — see server/src/services/cardFunctions.ts. */
+export interface DeckFunctionDTO {
+  key: string;
+  label: string;
+  cards: SupportingCardDTO[];
+}
+
+/** One group of jobs (Ramp, Targeted disruption...) and how many cards fill it. */
+export interface DeckFunctionGroupDTO {
+  group: string;
+  label: string;
+  /** Distinct cards — one that does two jobs in the group counts once. */
+  count: number;
+  functions: DeckFunctionDTO[];
+}
+
 /** What your list is doing, independent of any commander. */
 export interface DeckAnalysisDTO {
   themes: DeckThemeDTO[];
+  /** Optional so a response from an older server still renders. */
+  functions?: DeckFunctionGroupDTO[];
 }
 
 export interface RecommendResponse {
