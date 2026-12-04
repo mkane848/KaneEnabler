@@ -14,7 +14,7 @@ import {
   parseCreatureTypes,
 } from '@mtg/rules';
 import { readSidecar } from '@mtg/scryfall';
-import { faceNameEntries } from '../src/services/cardNames';
+import { faceNameEntries, nameAliasEntries } from '../src/services/cardNames';
 import {
   buildCardFacts,
   buildVocabulary,
@@ -391,7 +391,10 @@ const insertMany = db.transaction((rows: any[]) => {
     });
     imported++;
 
-    for (const { faceNameLower, faceIndex } of faceNameEntries(card)) {
+    for (const { faceNameLower, faceIndex } of [
+      ...faceNameEntries(card),
+      ...nameAliasEntries(card),
+    ]) {
       insertFaceName.run(faceNameLower, card.oracle_id, faceIndex);
     }
   }

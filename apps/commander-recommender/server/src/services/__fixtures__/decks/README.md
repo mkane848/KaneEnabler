@@ -9,8 +9,10 @@ that first for what the corpus is _for_.
 
 The catalog's confidence measure is coverage: "`copyEffects` is backed by six independent decks" is
 only checkable if the decks exist. Without them the vocabulary is an assertion. They are also the
-regression corpus — the intended end state is a test that asserts what each deck exposed (see
-`docs/archetypes.md`, "Known tensions", and the per-deck assertions in the rework plan).
+regression corpus: `../corpus.integration.test.ts` asserts that every deck resolves every card
+and that what each deck is known to expose still holds. It runs against a seeded database in the
+weekly `scryfall-fetch-check.yml`. Expectations the engine doesn't meet yet are listed as follow-ups
+in `docs/signals-rework.md` (Verification, item 4) rather than pinned.
 
 ## Format
 

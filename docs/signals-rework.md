@@ -768,7 +768,26 @@ includes its commander in the list, so nothing depends on the split yet.
 3. **Pin the behaviours already verified correct** — the list in
    [`archetypes.md`](./archetypes.md#behaviours-verified-as-correct). These were checked against real
    cards and must not be "fixed".
-4. **Regression tests over the committed corpus.** What each deck should assert:
+4. **Regression tests over the committed corpus.** **Shipped 2026-12-04** as
+   `server/src/services/corpus.integration.test.ts`, run weekly by `scryfall-fetch-check.yml`.
+
+   Only the expectations the engine meets today are encoded (owner decision). Every corpus card
+   must resolve, which needed diacritic-free aliases: "Troll of Khazad-dum" now finds "Troll of
+   Khazad-dûm" (`cardNames.ts`).
+
+   **Open follow-ups.** These are not yet met, so they are not in the suite:
+   - Trazyn's top theme is self-mill, not Artifacts.
+   - `Prismatic Gallery` still produces a keyword-care signal.
+   - Y'shtola has no Pillowfort theme.
+   - Morcant has no −1/−1 counters *theme*; detection on one card is encoded.
+   - Sauron's Amass cards carry no `produces` role.
+   - The Ring is detected but now falls outside the top eight themes.
+   - Sun Titan does not count as recursion.
+   - Academy Manufactor and Peregrin Took aren't Food-qualified.
+   - Wilhelt has no Reanimation theme at all.
+   - Kalamax's copy-slot placement is not yet asserted.
+
+   What each deck should assert, as planned:
 
    | Deck                      | Assertion                                                                                                                                                                                                                                                                                   |
    | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

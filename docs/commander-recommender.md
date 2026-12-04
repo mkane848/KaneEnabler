@@ -306,6 +306,9 @@ server/                Express + TS + better-sqlite3
       deckValidity.integration.test.ts  real corpus decks through the route (supertest), same
                                        skipIf(!isSeeded) convention as recommend's; run by the
                                        weekly scryfall-fetch-check.yml workflow's own step
+      corpus.integration.test.ts (in services/) the hand-traced corpus as a regression suite: every
+                                card resolves, and each deck's known themes/outlets/amplifiers
+                                hold; skipIf(!isSeeded), run by scryfall-fetch-check.yml
       meta.ts                   GET /api/meta — how current the card data is (reads
                                  importedSnapshot.ts); deliberately separate from /api/health,
                                  which stays a trivial liveness probe

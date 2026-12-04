@@ -15,7 +15,13 @@
 import assert from 'node:assert';
 import Database from 'better-sqlite3';
 import { describe, it } from 'vitest';
-import { faceNameEntries, MULTI_FACE_LAYOUTS, type NamedCardLike } from './cardNames';
+import {
+  faceNameEntries,
+  foldDiacritics,
+  MULTI_FACE_LAYOUTS,
+  nameAliasEntries,
+  type NamedCardLike,
+} from './cardNames';
 
 function names(card: NamedCardLike): string[] {
   return faceNameEntries(card).map((e) => e.faceNameLower);
@@ -248,5 +254,37 @@ describe('face-name resolution order (real database)', () => {
     // No ' - ' in this name at all, so rung 4 should never even be tried;
     // this just pins that the earlier rungs still win outright.
     assert.strictEqual(find('Lightning Bolt')?.name, 'Lightning Bolt');
+  });
+});
+
+describe('diacritic-free aliases', () => {
+  // Shapes copied from the Scryfall Oracle Cards bulk file.
+  const troll: NamedCardLike = { name: 'Troll of Khazad-dûm', layout: 'normal' };
+  const gloin: NamedCardLike = {
+    name: 'Glóin the Mighty // Easy Pickings',
+    layout: 'adventure',
+    card_faces: [{ name: 'Glóin the Mighty' }, { name: 'Easy Pickings' }],
+  };
+
+  it('folds accents away', () => {
+    assert.strictEqual(foldDiacritics('Troll of Khazad-dûm'), 'Troll of Khazad-dum');
+    assert.strictEqual(foldDiacritics('Éowyn, Lady of Rohan'), 'Eowyn, Lady of Rohan');
+  });
+
+  it('indexes the plain-ASCII spelling of an accented name, at position 0', () => {
+    assert.deepStrictEqual(nameAliasEntries(troll), [
+      { faceNameLower: 'troll of khazad-dum', faceIndex: 0 },
+    ]);
+  });
+
+  it('indexes accented face names of a multi-face card too', () => {
+    assert.deepStrictEqual(
+      nameAliasEntries(gloin).map((e) => e.faceNameLower),
+      ['gloin the mighty // easy pickings', 'gloin the mighty'],
+    );
+  });
+
+  it('adds nothing for a name with no accents', () => {
+    assert.deepStrictEqual(nameAliasEntries({ name: 'Sol Ring', layout: 'normal' }), []);
   });
 });
