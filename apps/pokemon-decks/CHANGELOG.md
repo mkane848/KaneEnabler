@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **The monthly data refresh no longer finds a change that isn't there.** The snapshot recorded
+  TCGdex's commit time as git printed it, and git versions disagree on UTC ("+00:00" locally, "Z"
+  on GitHub's runners). So the 2026-12-03 run saw a "change" for the same commit and tried to open
+  a PR for it. The time is now built from the commit's Unix timestamp, identical everywhere, and
+  the vendored snapshot carries that form.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
