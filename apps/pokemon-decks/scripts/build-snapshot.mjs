@@ -32,7 +32,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseNamedExports, readDatabase } from './tcgdexSource.mjs';
-import { buildSnapshot } from './snapshot.mjs';
+import { buildSnapshot, isoSeconds } from './snapshot.mjs';
 
 const REPO = 'https://github.com/tcgdex/cards-database.git';
 const IMAGE_MANIFEST = 'https://assets.tcgdex.net/datas.json';
@@ -77,7 +77,7 @@ if (!root) {
 
 try {
   const commit = git(['rev-parse', 'HEAD'], root);
-  const committedAt = git(['log', '-1', '--format=%cI'], root);
+  const committedAt = isoSeconds(Number(git(['log', '-1', '--format=%ct'], root)));
   const legals = parseNamedExports(
     readFileSync(path.join(root, 'meta', 'legals.ts'), 'utf8'),
     'meta/legals.ts',

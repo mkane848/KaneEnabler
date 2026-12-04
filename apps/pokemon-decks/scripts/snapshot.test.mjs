@@ -3,7 +3,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { buildSnapshot, imageBase, trimCard, UNLISTED_IMAGE_SETS } from './snapshot.mjs';
+import {
+  buildSnapshot,
+  imageBase,
+  isoSeconds,
+  trimCard,
+  UNLISTED_IMAGE_SETS,
+} from './snapshot.mjs';
 
 const serie = { id: 'sv', name: { en: 'Scarlet & Violet' } };
 const set = {
@@ -279,5 +285,12 @@ describe('buildSnapshot', () => {
     const a = buildSnapshot(cards, legals, source);
     const b = buildSnapshot([...cards].reverse(), legals, source);
     expect(JSON.stringify([a.index, [...a.series]])).toBe(JSON.stringify([b.index, [...b.series]]));
+  });
+});
+
+describe('isoSeconds', () => {
+  it('renders a commit time the same way on every machine', () => {
+    // 1795532470 is TCGdex f4c5c75's %ct — the vendored snapshot's commit.
+    expect(isoSeconds(1795532470)).toBe('2026-11-24T15:01:10Z');
   });
 });

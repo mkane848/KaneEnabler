@@ -81,6 +81,15 @@ proxy.
       (devtools offline mode) — it should render the combo from the stored `snapshot` with zero
       Spellbook requests (see `docs/handoff.md` Phase 8, Verification item 6).
 
+## GitHub
+
+- [ ] **Let workflows open PRs:** Settings → Actions → General → Workflow permissions → tick
+      "Allow GitHub Actions to create and approve pull requests". `pokemon-data-refresh.yml`,
+      `cr-refresh.yml` and `archidekt-refresh.yml` all end in `gh pr create`; without it they push
+      their branch and then fail ("GitHub Actions is not permitted to create or approve pull
+      requests"), as the 2026-12-03 Pokémon refresh did. Dashboard-only — the setting can't be
+      changed from a session.
+
 ## Repo housekeeping
 
 - [x] Confirm the original `HardlyKnowHer` and `DrWhoCompanionEDH` GitHub repos got archived

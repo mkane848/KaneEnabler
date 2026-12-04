@@ -86,6 +86,22 @@ export const UNLISTED_IMAGE_SETS = new Set(['30th', 'me06']);
  */
 
 /**
+ * A git commit time as ISO 8601 UTC to the second, e.g. "2026-11-24T15:01:10Z".
+ *
+ * Built from `%ct` (Unix seconds) rather than read from `%cI`, because git
+ * versions render UTC differently there — "+00:00" locally, "Z" on the
+ * GitHub runner — and the snapshot must be byte-stable across machines: a
+ * different string for the same commit made the monthly refresh find a
+ * "change" and try to open a PR for nothing.
+ *
+ * @param {number} epochSeconds
+ * @returns {string}
+ */
+export function isoSeconds(epochSeconds) {
+  return new Date(epochSeconds * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+/**
  * The card's image base URL, the same way TCGdex's API builds its `image`
  * field: present only when the manifest lists the card (or its set is one the
  * compiler exempts). The app appends `/low.webp` or `/high.webp`.
