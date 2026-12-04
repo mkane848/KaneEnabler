@@ -7,6 +7,23 @@ and version numbers follow [Semantic Versioning](https://semver.org/):
 `MAJOR.MINOR.PATCH`, where MAJOR is a breaking change to how the app is used,
 MINOR is a new capability, and PATCH is a fix with no new capability.
 
+## [Unreleased]
+
+### Fixed
+
+- **Card names typed without accents now resolve.** "Troll of Khazad-dum", "Barad-dur" and
+  "Nazgul" used to come back as unrecognised. Many decklist exports, such as MTGO and Archidekt,
+  write accented names in plain ASCII; seven cards in one real Sauron deck were dropped this way.
+  Each accented name, and each accented face name, now has a diacritic-free alias in the name index
+  (`cardNames.ts`, import v12).
+
+### Added
+
+- **Corpus regression suite (developer tooling).** `corpus.integration.test.ts` runs the 20
+  hand-traced decks through the real pipeline. It checks that every card resolves and that each
+  deck's known themes, outlets and amplifiers still hold. It runs weekly against a freshly seeded
+  database in `scryfall-fetch-check.yml`.
+
 ## [1.14.0] — 2026-12-04
 
 ### Added

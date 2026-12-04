@@ -53,5 +53,11 @@ jobs:
       - name: commander-recommender — /api/deck-validity integration test
         run: pnpm --filter mtg-recommender-server exec vitest run src/routes/deckValidity.integration.test.ts
 
+      # The hand-traced corpus: every deck resolves every card, and what each
+      # one is known to expose (themes, outlets, amplifiers...) still holds.
+      # See corpus.integration.test.ts.
+      - name: commander-recommender — corpus regression suite
+        run: pnpm --filter mtg-recommender-server exec vitest run src/services/corpus.integration.test.ts
+
       - name: time-counters — real Scryfall fetch
         run: pnpm --filter mtg-time-tracker run fetch-cards

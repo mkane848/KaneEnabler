@@ -72,3 +72,40 @@ export function faceNameEntries(card: NamedCardLike): FaceNameEntry[] {
 
   return entries;
 }
+
+/**
+ * A name with its diacritics removed: "Barad-dûr" → "Barad-dur".
+ *
+ * Plenty of decklist sources write accented names in plain ASCII — MTGO and
+ * Archidekt exports among them — and seven cards in the hand-traced Sauron
+ * deck went unresolved because of it. NFD splits each accented letter into
+ * its base letter plus a combining mark, and the marks are dropped.
+ */
+export function foldDiacritics(name: string): string {
+  return name.normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+/**
+ * Diacritic-free spellings to index alongside a card's real name and face
+ * names, so "Troll of Khazad-dum" finds "Troll of Khazad-dûm". Empty when no
+ * name on the card carries an accent. The full name's alias takes face
+ * position 0 so it ranks first, the same as an exact match would.
+ */
+export function nameAliasEntries(card: NamedCardLike): FaceNameEntry[] {
+  const entries: FaceNameEntry[] = [];
+  const seen = new Set<string>();
+  const add = (name: string | undefined, faceIndex: number) => {
+    const lower = (name ?? '').toLowerCase();
+    const folded = foldDiacritics(lower);
+    if (!lower || folded === lower || seen.has(folded)) return;
+    seen.add(folded);
+    entries.push({ faceNameLower: folded, faceIndex });
+  };
+  add(card.name, 0);
+  // Only layouts whose faces are separately indexed — a single-faced card's
+  // one face is its full name, already covered above.
+  if (card.layout && MULTI_FACE_LAYOUTS.has(card.layout) && Array.isArray(card.card_faces)) {
+    card.card_faces.forEach((face, faceIndex) => add(face.name, faceIndex));
+  }
+  return entries;
+}
