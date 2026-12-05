@@ -1267,8 +1267,10 @@ describe('evidence strength', () => {
 });
 
 describe('the commander counts as the payoff its own text provides', () => {
-  // Owner decision (2026-12-05): Trazyn rewards self-mill and Ognis rewards
-  // hasty attackers, so their 99s need only the resource, not a second payoff.
+  // Owner decisions (2026-12-05): Trazyn rewards self-mill and Ognis rewards
+  // hasty attackers, so their 99s need only the resource, not a second
+  // payoff; and a commander that cares about its type needs no lord in the
+  // list — Maralen's 14 Faeries are a Faerie deck because she rewards them.
   const goblin = (name: string, oracle_text = '') =>
     makeCard({
       name,
@@ -1291,14 +1293,68 @@ describe('the commander counts as the payoff its own text provides', () => {
   const kindredOf = (s: CommanderSuggestion[]) =>
     s[0]?.kindredSupport.find((k) => k.type === 'Goblin');
 
-  it('a lord commander needs only one more lord in the list for Kindred (×2)', () => {
-    const list = [goblin('G1'), goblin('G2'), goblin('G3'), goblin('Lord in list', LORD)];
-    assert.ok(kindredOf(scoreFor(goblin('Lord Commander', LORD), list)));
+  it('a lord commander needs no lord in the list, only bodies, for Kindred', () => {
+    const list = [goblin('G1'), goblin('G2'), goblin('G3')];
+    assert.deepStrictEqual(
+      kindredOf(scoreFor(goblin('Lord Commander', LORD), list))?.cards.map((c) => c.name),
+      ['G1', 'G2', 'G3'],
+    );
   });
 
-  it('still needs that one: the commander alone does not make Kindred (×2)', () => {
-    const list = [goblin('G1'), goblin('G2'), goblin('G3')];
+  it('still needs MIN_SIGNAL_COUNT bodies', () => {
+    const list = [goblin('G1'), goblin('G2')];
     assert.strictEqual(kindredOf(scoreFor(goblin('Lord Commander', LORD), list)), undefined);
+  });
+
+  it('a commander that merely is the type gets nothing from bodies alone', () => {
+    const list = [goblin('G1'), goblin('G2'), goblin('G3'), goblin('G4')];
+    assert.strictEqual(kindredOf(scoreFor(goblin('Vanilla Commander'), list)), undefined);
+  });
+
+  describe('Lands Matter keeps one list payoff — fetchlands are every mana base', () => {
+    // Oracle text copied from cards.sqlite.
+    const nissa = makeCard({
+      name: 'Nissa, Resurgent Animist',
+      type_line: 'Legendary Creature — Elf Scout',
+      creature_types: JSON.stringify(['Elf', 'Scout']),
+      color_identity: JSON.stringify(['G']),
+      oracle_text:
+        'Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.',
+    });
+    const fetch = (name: string) =>
+      makeCard({
+        name,
+        type_line: 'Land',
+        color_identity: JSON.stringify([]),
+        oracle_text:
+          '{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.',
+      });
+    const cobra = makeCard({
+      name: 'Lotus Cobra',
+      type_line: 'Creature — Snake',
+      creature_types: JSON.stringify(['Snake']),
+      color_identity: JSON.stringify(['G']),
+      oracle_text: 'Landfall — Whenever a land you control enters, add one mana of any color.',
+    });
+    const landsFor = (list: CardRow[]) => {
+      const entries = list.map((c) => owned(c));
+      const units = [solo(nissa)];
+      return scoreCommanders(
+        units,
+        buildCollectionProfile(entries),
+        entries,
+        candidateSignalsFor(units),
+      )[0]?.themeSupport.find((t) => t.archetype === 'landsMatter');
+    };
+    const fetches = ['Fetch A', 'Fetch B', 'Fetch C', 'Fetch D'].map(fetch);
+
+    it('a landfall commander does not make fetchlands alone a lands deck', () => {
+      assert.strictEqual(landsFor(fetches), undefined);
+    });
+
+    it('one landfall payoff in the list beside the commander is enough', () => {
+      assert.ok(landsFor([...fetches, cobra]));
+    });
   });
 
   it('a commander that only produces the resource still needs a payoff in the list', () => {

@@ -21,10 +21,14 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 - **A commander can be its own payoff.** A theme no longer needs a second payoff card in the list
   when the commander's own text is the payoff, though at least three supporting cards are still
-  required. Trazyn (self-mill) and Ognis (hasty attackers) used to be unscorable for their own
-  decks; they now rank #245 and #16, and Shadow rose from #529 to #97. Across the owner's 33
-  decks, top-20 recall went from 15 to 18 and the median rank from 33 to 17. Ten decks slipped,
-  most by 1–36 places and Maralen by 211 (#615 → #826), as newly scorable commanders now compete.
+  required. A commander that cares about a creature type needs no lord in the list at all, only
+  bodies of that type. Lands Matter is the exception and still wants one landfall card in the list,
+  because fetchlands alone are every mana base. Trazyn (self-mill), Ognis (hasty attackers) and
+  Maralen (Elves and Faeries) used to be unscorable or buried for their own decks; they now rank
+  #246, #16 and #1, and Shadow rose from #529 to #97. Across the owner's 33 decks, #1 hits went
+  from 4 to 5, top-20 recall from 15 to 19, and the median rank from 33 to 17. Nine decks slipped,
+  by 1–57 places (Alesha and Eirdu the most, both already outside the top 1,700), as newly
+  scorable commanders now compete.
 
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked

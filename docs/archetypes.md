@@ -556,7 +556,11 @@ Wilhelt's Aristocrats (8 payoffs), Sliver Kindred (15 lords) and Miles's thin-bu
 **Membership counts cards; caring makes a theme.** This supersedes the old kindred exemption from
 "cares, not shares" with something principled, and it is why `kindred` and `landsMatter` take a
 minimum of 2: ten Wizards plus one incidental pump is not a Wizard deck, and twelve Necrons that are
-Necrons because of the set they came from is not tribal.
+Necrons because of the set they came from is not tribal. Both minimums apply to the list
+alone. When scoring a commander whose own text plays the defining role, `scoreCommanders` treats
+the commander as a payoff. Kindred then needs only bodies (owner decision, 2026-12-05: lords are
+nice to have, not required), and Lands Matter needs one landfall card besides the commander,
+because fetchlands are in every mana base.
 
 **The keyword shadow is worse than a silent gap.** When an archetype is missing, `keywordCare` picks
 up the _mechanism_ it runs on and names the deck wrongly:

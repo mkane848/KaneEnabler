@@ -619,15 +619,26 @@ export function scoreCommanders(
       const caringCount = supporters.filter((entry) =>
         playsDefiningRole(entry, signal, definingRole, profile.signalsByCard),
       ).length;
-      // The commander is one of the payoffs when its own text plays the
-      // defining role — Trazyn rewards self-mill, Ognis rewards hasty
-      // attackers — so the 99 only has to supply the resource (still
-      // minSignalCount cards of it). Demanding a *second* payoff in the list
-      // left both unscorable for their own decks (owner decision,
-      // 2026-12-05). A deck summary has no commander, so analyzeDeck keeps
-      // requiring the list itself to care.
-      const commanderCares = signal.roles.includes(definingRole) ? 1 : 0;
-      if (caringCount + commanderCares < minimum) continue;
+      // A commander whose own text plays the defining role *is* the payoff —
+      // Trazyn rewards self-mill, Ognis rewards hasty attackers, Maralen
+      // rewards Elves and Faeries — so the 99 only has to supply the
+      // resource (still minSignalCount cards of it). Demanding a second
+      // payoff in the list left all three unscorable for their own decks.
+      //
+      // Kindred drops its ×2 entirely once the commander cares: lords are
+      // nice to have, not what makes a deck kindred (owner decisions,
+      // 2026-12-05) — fourteen Faeries under Maralen are a Faerie deck.
+      // Lands Matter keeps one list payoff: its members are fetchlands, which
+      // every mana base runs, so without one any landfall commander read as
+      // a lands deck on seven fetches (a Doctor Who deck, measured). A deck
+      // summary has no commander, so analyzeDeck keeps the full minimum.
+      const commanderCares = signal.roles.includes(definingRole);
+      const listMinimum = !commanderCares
+        ? minimum
+        : signal.archetype === 'kindred'
+          ? 0
+          : minimum - 1;
+      if (caringCount < listMinimum) continue;
 
       for (const entry of supporters) citedOracleIds.add(entry.row.oracle_id);
       matched.push({ signal, cards: supporters.map(toSupportingCard) });

@@ -10,45 +10,45 @@ the commander the owner actually built around lands among every scored unit.
 
 | Measure | Decks |
 | --- | --- |
-| Rank ≤ 1 | 4 / 33 (12%) |
-| Rank ≤ 5 | 10 / 33 (30%) |
-| Rank ≤ 20 | 18 / 33 (55%) |
+| Rank ≤ 1 | 5 / 33 (15%) |
+| Rank ≤ 5 | 11 / 33 (33%) |
+| Rank ≤ 20 | 19 / 33 (58%) |
 | Median rank | 17 |
 
 | Deck | Commander | Rank | Suggestions shown |
 | --- | --- | --- | --- |
-| ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 1 | 1641 |
-| [Alesha, Size Matters](https://archidekt.com/decks/10079701) | Alesha, Who Smiles at Death | 3010 | 2352 |
-| [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 1739 | 2151 |
-| [Big Miss Yeet](https://archidekt.com/decks/20800109) | Bre of Clan Stoutarm | 392 | 1652 |
-| [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 17 | 2183 |
-| [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1790 |
-| [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 62 | 1561 |
+| ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 1 | 1643 |
+| [Alesha, Size Matters](https://archidekt.com/decks/10079701) | Alesha, Who Smiles at Death | 3031 | 2357 |
+| [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 1758 | 2166 |
+| [Big Miss Yeet](https://archidekt.com/decks/20800109) | Bre of Clan Stoutarm | 395 | 1661 |
+| [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 18 | 2189 |
+| [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1791 |
+| [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 62 | 1567 |
 | [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 52 | 1975 |
-| [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 24 | 1569 |
-| [Ephara Draw](https://archidekt.com/decks/11137610) | Ephara, God of the Polis | 633 | 836 |
-| [Furry Exile](https://archidekt.com/decks/7377865) | Faldorn, Dread Wolf Herald | 650 | 1109 |
-| [Hedging My Hog](https://archidekt.com/decks/15266532) | Shadow the Hedgehog | 97 | 2303 |
-| [Infinite Necrons](https://archidekt.com/decks/7377626) | Trazyn the Infinite | 245 | 2319 |
-| [Jump the Shark](https://archidekt.com/decks/16600767) | Captain Howler, Sea Scourge | 9 | 2210 |
+| [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 26 | 1578 |
+| [Ephara Draw](https://archidekt.com/decks/11137610) | Ephara, God of the Polis | 637 | 836 |
+| [Furry Exile](https://archidekt.com/decks/7377865) | Faldorn, Dread Wolf Herald | 652 | 1115 |
+| [Hedging My Hog](https://archidekt.com/decks/15266532) | Shadow the Hedgehog | 97 | 2311 |
+| [Infinite Necrons](https://archidekt.com/decks/7377626) | Trazyn the Infinite | 246 | 2326 |
+| [Jump the Shark](https://archidekt.com/decks/16600767) | Captain Howler, Sea Scourge | 9 | 2211 |
 | [Lathril, Elven Mommy](https://archidekt.com/decks/10240596) | Lathril, Blade of the Elves | 4 | 1927 |
-| [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523) | Brigid, Clachan's Heart // Brigid, Doun's Mind | 1 | 1114 |
-| [Miles](https://archidekt.com/decks/15422102) | Miles "Tails" Prower | 2 | 1720 |
+| [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523) | Brigid, Clachan's Heart // Brigid, Doun's Mind | 1 | 1185 |
+| [Miles](https://archidekt.com/decks/15422102) | Miles "Tails" Prower | 2 | 1721 |
 | [Mind Goblin](https://archidekt.com/decks/7637222) | Krenko, Mob Boss | 15 | 1414 |
 | [My Time](https://archidekt.com/decks/7784598) | Rose Tyler + The Tenth Doctor | 33 | 760 |
 | [New Elf Mommy](https://archidekt.com/decks/19591689) | High Perfect Morcant | 50 | 1249 |
-| [Obeka](https://archidekt.com/decks/9324612) | Obeka, Brute Chronologist | 108 | 1805 |
-| [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850) | Ognis, the Dragon's Lash | 16 | 1018 |
-| [Oops All Orcs](https://archidekt.com/decks/9941433) | Sauron, the Dark Lord | 1 | 1784 |
-| [OUR  Turn](https://archidekt.com/decks/21353019) | Maralen, Fae Ascendant | 826 | 747 |
-| [Radagast, Delivery Man](https://archidekt.com/decks/7377715) | Radagast the Brown | 17 | 1396 |
+| [Obeka](https://archidekt.com/decks/9324612) | Obeka, Brute Chronologist | 108 | 1807 |
+| [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850) | Ognis, the Dragon's Lash | 16 | 1043 |
+| [Oops All Orcs](https://archidekt.com/decks/9941433) | Sauron, the Dark Lord | 1 | 1785 |
+| [OUR  Turn](https://archidekt.com/decks/21353019) | Maralen, Fae Ascendant | 1 | 859 |
+| [Radagast, Delivery Man](https://archidekt.com/decks/7377715) | Radagast the Brown | 17 | 1399 |
 | [Simic ‘facts](https://archidekt.com/decks/10507901) | Kellan, Inquisitive Prodigy // Tail the Suspect | 9 | 2187 |
 | [Sliver Me Timbers](https://archidekt.com/decks/7378130) | The First Sliver | 3 | 624 |
-| [Spirits Unlimited](https://archidekt.com/decks/7378198) | Thalisse, Reverent Medium | 18 | 2250 |
+| [Spirits Unlimited](https://archidekt.com/decks/7378198) | Thalisse, Reverent Medium | 18 | 2258 |
 | [Super Original Mono Blue Artifacts](https://archidekt.com/decks/12656458) | Mu Yanling, Wind Rider | 2 | 1717 |
 | [Take Me to Church](https://archidekt.com/decks/7679479) | Giada, Font of Hope | 15 | 1839 |
-| [Tentacle Nightmare](https://archidekt.com/decks/7377789) | The Watcher in the Water | 269 | 2202 |
-| [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 2 | 1666 |
+| [Tentacle Nightmare](https://archidekt.com/decks/7377789) | The Watcher in the Water | 269 | 2206 |
+| [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 2 | 1670 |
 | [Zombo Combo](https://archidekt.com/decks/7381823) | Wilhelt, the Rotcleaver | 2 | 1877 |
 
 ## Owner vocabulary
@@ -128,7 +128,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Alesha, Size Matters](https://archidekt.com/decks/10079701)
 
 - **Commander:** Alesha, Who Smiles at Death
-- **Commander rank:** 3010
+- **Commander rank:** 3031
 - **Deck tags:** Aggro (no engine counterpart), ETB Effects (no engine counterpart), Reanimator (**missed**)
 - **Engine themes no tag or category claims:** Aristocrats (Human), Aristocrats, Self-Mill, Go-Wide Combat (Human), Cycling / Discard, Go-Wide Combat, Drain
 
@@ -142,7 +142,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [And Yet I Persist](https://archidekt.com/decks/19626155)
 
 - **Commander:** Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight
-- **Commander rank:** 1739
+- **Commander rank:** 1758
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Flying
 
@@ -164,7 +164,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Big Miss Yeet](https://archidekt.com/decks/20800109)
 
 - **Commander:** Bre of Clan Stoutarm
-- **Commander rank:** 392
+- **Commander rank:** 395
 - **Deck tags:** Lifegain (detected), Equipment (detected)
 - **Engine themes no tag or category claims:** Aristocrats, Flying
 
@@ -184,7 +184,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Can't Touch This](https://archidekt.com/decks/10101031)
 
 - **Commander:** Shadrix Silverquill
-- **Commander rank:** 17
+- **Commander rank:** 18
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Go-Wide Combat (Human), Go-Wide Combat, Aristocrats, Counters (+1/+1), Flying, Drain, Lifegain
 
@@ -253,7 +253,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [EDH Drizzy](https://archidekt.com/decks/7377532)
 
 - **Commander:** Drizzt Do'Urden
-- **Commander rank:** 24
+- **Commander rank:** 26
 - **Deck tags:** +1/+1 Counters (detected), Commander Matters (no engine counterpart), Aggro (no engine counterpart)
 - **Engine themes no tag or category claims:** Burn
 
@@ -277,7 +277,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Ephara Draw](https://archidekt.com/decks/11137610)
 
 - **Commander:** Ephara, God of the Polis
-- **Commander rank:** 633
+- **Commander rank:** 637
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Aristocrats (Kraken)
 
@@ -296,7 +296,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Furry Exile](https://archidekt.com/decks/7377865)
 
 - **Commander:** Faldorn, Dread Wolf Herald
-- **Commander rank:** 650
+- **Commander rank:** 652
 - **Deck tags:** Exile (no engine counterpart), Wolves (**missed**)
 - **Engine themes no tag or category claims:** Free Spells, Burn, Go-Wide Combat (Wolf), Go-Wide Combat, Cascade, Counters (+1/+1), Cycling / Discard
 
@@ -331,7 +331,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Infinite Necrons](https://archidekt.com/decks/7377626)
 
 - **Commander:** Trazyn the Infinite
-- **Commander rank:** 245
+- **Commander rank:** 246
 - **Deck tags:** Necrons (**missed**), Graveyard (detected), Artifacts (detected)
 - **Engine themes no tag or category claims:** Flying, Mill, Big Mana, Cycling / Discard
 
@@ -520,7 +520,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [OUR  Turn](https://archidekt.com/decks/21353019)
 
 - **Commander:** Maralen, Fae Ascendant
-- **Commander rank:** 826
+- **Commander rank:** 1
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Flying, Cycling / Discard, Free Spells, Surveil
 

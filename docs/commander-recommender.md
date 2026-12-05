@@ -542,13 +542,17 @@ server/                Express + TS + better-sqlite3
 
      **The commander can be its own payoff** (added 2026-12-05). A matched
      signal must clear `definingRequirement`'s role among its supporters (for
-     example a `rewards` card for most archetypes, or two for kindred). The
-     commander's own text now counts toward that minimum when it plays the
-     role itself. Trazyn rewards self-mill and Ognis rewards hasty attackers;
-     each was unscorable for his own deck until this, because the 99 holds
-     the resource, not a second payoff. `MIN_SIGNAL_COUNT` supporting cards
-     are still required. `analyzeDeck` is unchanged, because a deck summary
-     has no commander and the list itself must still care.
+     example a `rewards` card for most archetypes, or two for kindred). When
+     the commander's own text plays that role, the list needs one fewer: none
+     for most archetypes. For kindred it needs none at all, because lords are
+     nice to have, not what makes a deck kindred once its commander cares
+     (Maralen's fourteen Faeries). Lands Matter still needs one landfall card
+     in the list, since its members are fetchlands that every mana base runs.
+     Trazyn rewards self-mill and Ognis rewards hasty attackers; each was
+     unscorable for his own deck until this, because the 99 holds the
+     resource, not a second payoff. `MIN_SIGNAL_COUNT` supporting cards are
+     still required. `analyzeDeck` is unchanged, because a deck summary has
+     no commander and the list itself must still care.
 
      **A Partner/Background pair counts only its two strongest signals**
      (`PAIR_SIGNALS_COUNTED`, added 2026-12-05). Two cards' signals always
