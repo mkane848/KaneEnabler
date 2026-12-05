@@ -135,6 +135,12 @@ function ScoreBadge({ suggestion }: { suggestion: CommanderSuggestionDTO }) {
   const shown = rows.slice(0, BREAKDOWN_ROWS);
   const rest = rows.slice(BREAKDOWN_ROWS);
   const restPoints = round1(rest.reduce((sum, row) => sum + row.points, 0));
+  // A pair is scored on its two strongest signals only (synergy.ts,
+  // PAIR_SIGNALS_COUNTED); the rest are still matched but earn nothing, and
+  // a bare "+0" would read as a bug rather than a rule.
+  const isPair = suggestion.cards.length > 1;
+  const pointsText = (points: number) =>
+    isPair && points === 0 ? 'not counted (pair)' : `+${round1(points)}`;
 
   return (
     <span className={`match-badge-wrap${open ? ' is-open' : ''}`}>
@@ -167,14 +173,14 @@ function ScoreBadge({ suggestion }: { suggestion: CommanderSuggestionDTO }) {
                   <span className="match-breakdown-cards">
                     {row.cards} card{row.cards === 1 ? '' : 's'}
                   </span>
-                  <span className="match-breakdown-points">+{round1(row.points)}</span>
+                  <span className="match-breakdown-points">{pointsText(row.points)}</span>
                 </span>
               ))}
               {rest.length > 0 && (
                 <span className="match-breakdown-row is-rest">
                   <span className="match-breakdown-label">{rest.length} more</span>
                   <span className="match-breakdown-cards" />
-                  <span className="match-breakdown-points">+{restPoints}</span>
+                  <span className="match-breakdown-points">{pointsText(restPoints)}</span>
                 </span>
               )}
             </span>

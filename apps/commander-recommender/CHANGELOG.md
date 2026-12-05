@@ -9,6 +9,15 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ## [Unreleased]
 
+### Changed
+
+- **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
+  is now scored on its two strongest themes only. Its other themes are still listed, and marked
+  "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one
+  card's, so pairs filled 59% of the places above the commanders real decks were built around. On
+  the owner's 33 Archidekt decks, the real commander now ranks in the top 20 for 15 decks (was
+  11), and the median rank went from 60 to 33. No deck ranked worse.
+
 ### Fixed
 
 - **Card names typed without accents now resolve.** "Troll of Khazad-dum", "Barad-dur" and

@@ -484,6 +484,17 @@ function gateWildcardKindredSupporters(
 // 1 / (1 - factor), so 0.7 caps pure breadth at ~3.3x the best single match.
 const DIMINISHING_FACTOR = 0.7;
 
+// A Partner/Background pair is scored on its two strongest signals only.
+// Two cards' signals together always out-accumulate one card's, so under the
+// breadth sum above a pair won by stacking shallow themes, not by having the
+// more relevant plan — 59% of everything that outranked the owner's real
+// commanders across their 33 Archidekt decks was a pair. The owner's rule
+// (2026-12-05): a pair outranks only when its combined plan is actually more
+// relevant. Measured on that baseline: top-20 recall 11 → 15, median rank
+// 60 → 33, and their own partner deck (Tenth Doctor + Rose) improved too.
+// Single commanders keep the full breadth sum.
+const PAIR_SIGNALS_COUNTED = 2;
+
 export interface ScoreCommandersOptions {
   /** Overrides `MIN_SIGNAL_COUNT` — the coverage pass (`services/coverage.ts`)
    * relaxes this to 1 for its second-tier pass over a shortlist already
@@ -619,6 +630,19 @@ export function scoreCommanders(
     ranked.forEach(({ entry, raw }, rank) => {
       points.set(entry, raw * DIMINISHING_FACTOR ** rank + depthBonus(entry.cards.length));
     });
+    // A pair's signals beyond its strongest PAIR_SIGNALS_COUNTED still cite
+    // their cards (what the pair would use) but contribute nothing, so the
+    // badge's per-signal breakdown still adds up to the score.
+    if (unit.cards.length > 1) {
+      [...points.entries()]
+        .sort(([, a], [, b]) => b - a)
+        .slice(PAIR_SIGNALS_COUNTED)
+        .forEach(([entry]) => points.set(entry, 0));
+    }
+    const score =
+      unit.cards.length > 1
+        ? [...points.values()].reduce((sum, p) => sum + p, 0)
+        : breadthScore + depthScore;
     // Every key was put there from `matched` itself, one entry per iteration.
     const pointsFor = (entry: (typeof matched)[number]) => points.get(entry)!;
 
@@ -667,7 +691,7 @@ export function scoreCommanders(
 
     suggestions.push({
       cards: unit.cards,
-      score: breadthScore + depthScore,
+      score,
       matchedThemes: themeSupport.map((t) => t.label),
       matchedCreatureTypes: kindredSupport.map((k) => k.type),
       matchedKeywords: keywordSupport.map((k) => k.keyword),
