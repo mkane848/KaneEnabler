@@ -19,6 +19,12 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- **Giving your creatures persist or undying counts as an Aristocrats payoff.** Eirdu's back face,
+  Isilu ("Each other nontoken creature you control has persist"), turns every sacrifice into a
+  second use of the creature, but the engine read it only as -1/-1 counters, so she ranked #1,758
+  for the owner's own sacrifice deck. She now leads on its 21 Aristocrats cards and ranks #159;
+  the commanders still above her stack Go-Wide or Drain on top. Only mass grants count (Isilu,
+  Mikaeus the Unhallowed, Cauldron of Souls); a self-grant or a single-target trick does not.
 - **A commander can be its own payoff.** A theme no longer needs a second payoff card in the list
   when the commander's own text is the payoff, though at least three supporting cards are still
   required. A commander that cares about a creature type needs no lord in the list at all, only

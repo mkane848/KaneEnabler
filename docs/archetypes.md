@@ -375,7 +375,7 @@ Notes cell says otherwise — Phases A through E all shipped against a named dec
 
 | Key            | `definingRole`   | Notes                                                                                |
 | -------------- | ---------------- | ------------------------------------------------------------------------------------ |
-| `aristocrats`  | `rewards` ×1     | Deliberately creature-specific. Sacrificing an artifact or land is a different deck. Becomes `qualifiable: creatureType` (Ajani, Nacatl Pariah's Cat-restricted death trigger); its own death-trigger regexes were also widened from `dies\|dying` to `dies?\|dying` — a plural subject reads "die", not "dies". |
+| `aristocrats`  | `rewards` ×1     | Deliberately creature-specific. Sacrificing an artifact or land is a different deck. Becomes `qualifiable: creatureType` (Ajani, Nacatl Pariah's Cat-restricted death trigger); its own death-trigger regexes were also widened from `dies\|dying` to `dies?\|dying` — a plural subject reads "die", not "dies". Giving several creatures persist or undying is also `rewards` (owner decision, 2026-12-05: Isilu, Carrier of Twilight, whose "And Yet I Persist" deck sacrifices around it). Only mass grants count; a self-grant or one target saves one creature once. The matcher is a function, so Mikaeus, the Unhallowed's "non-Human" is never read as a Human qualifier. |
 | `goWide`       | `rewards` ×1     | Becomes `qualifiable: creatureType`.                                                 |
 | `voltron`      | `rewards` ×1     | Payoff matchers were narrowed after a false positive and overshot — see below.       |
 | `landsMatter`  | `rewards` **×2** | Fetchlands alone must never constitute a theme.                                      |

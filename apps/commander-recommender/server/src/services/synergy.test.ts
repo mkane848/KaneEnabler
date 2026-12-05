@@ -1357,6 +1357,44 @@ describe('the commander counts as the payoff its own text provides', () => {
     });
   });
 
+  it("Isilu's persist grant is the deck's death payoff, so three outlets score Aristocrats", () => {
+    // Oracle text copied from cards.sqlite (owner decision, 2026-12-05).
+    const eirdu = makeCard({
+      name: 'Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight',
+      type_line: 'Legendary Creature — Elemental God',
+      creature_types: JSON.stringify(['Elemental', 'God']),
+      color_identity: JSON.stringify(['B', 'W']),
+      keywords: JSON.stringify(['Flying', 'Lifelink', 'Transform']),
+      oracle_text:
+        "Flying, lifelink\nCreature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a creature spell pays for {1} or one mana of that creature's color.)\nAt the beginning of your first main phase, you may pay {B}. If you do, transform Eirdu.\nFlying, lifelink\nEach other nontoken creature you control has persist. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)\nAt the beginning of your first main phase, you may pay {W}. If you do, transform Isilu.",
+    });
+    const outlet = (name: string, oracle_text: string) =>
+      makeCard({ name, type_line: 'Artifact', color_identity: JSON.stringify([]), oracle_text });
+    const entries = [
+      outlet("Ashnod's Altar", 'Sacrifice a creature: Add {C}{C}.'),
+      outlet('Phyrexian Altar', 'Sacrifice a creature: Add one mana of any color.'),
+      makeCard({
+        name: 'Viscera Seer',
+        type_line: 'Creature — Vampire Wizard',
+        creature_types: JSON.stringify(['Vampire', 'Wizard']),
+        color_identity: JSON.stringify(['B']),
+        oracle_text:
+          'Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)',
+      }),
+    ].map((c) => owned(c));
+    const units = [solo(eirdu)];
+    const [suggestion] = scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units),
+    );
+    assert.deepStrictEqual(
+      suggestion?.themeSupport.find((t) => t.archetype === 'aristocrats')?.cards.map((c) => c.name),
+      ["Ashnod's Altar", 'Phyrexian Altar', 'Viscera Seer'],
+    );
+  });
+
   it('a commander that only produces the resource still needs a payoff in the list', () => {
     const maker = goblin(
       'Maker',
