@@ -3111,6 +3111,58 @@ describe('Tap for Value: untappers, qualified by what they can untap', () => {
   });
 });
 
+describe('Creature Variety: payoffs for creatures that share no type with yours', () => {
+  // Oracle text copied from cards.sqlite. Owner's reading of Radagast,
+  // 2026-12-05: his deck needs creatures of different types to keep hitting.
+  const variety = (signals: SignalMatch[]) => find(signals, 'creatureVariety');
+
+  it('reads Radagast and Volo as Creature Variety payoffs', () => {
+    for (const card of [
+      makeCard({
+        name: 'Radagast the Brown',
+        type_line: 'Legendary Creature — Avatar Wizard',
+        oracle_text:
+          "Whenever Radagast or another nontoken creature you control enters, look at the top X cards of your library, where X is that creature's mana value. You may reveal a creature card that doesn't share a creature type with a creature you control from among those cards and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        keywords: '[]',
+        creature_types: '["Avatar","Wizard"]',
+      }),
+      makeCard({
+        name: 'Volo, Guide to Monsters',
+        type_line: 'Legendary Creature — Human Wizard',
+        oracle_text:
+          "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell. (A copy of a creature spell becomes a token.)",
+        keywords: '[]',
+        creature_types: '["Human","Wizard"]',
+      }),
+    ]) {
+      assert.deepStrictEqual(variety(signalsFor(card))?.roles, ['rewards'], card.name);
+    }
+  });
+
+  it('does not read a shared-type removal condition as a payoff', () => {
+    for (const card of [
+      makeCard({
+        name: "Rivals' Duel",
+        type_line: 'Sorcery',
+        oracle_text:
+          'Choose two target creatures that share no creature types. Those creatures fight each other. (Each deals damage equal to its power to the other.)',
+        keywords: '["Fight"]',
+        creature_types: '[]',
+      }),
+      makeCard({
+        name: 'Winnowing',
+        type_line: 'Sorcery',
+        oracle_text:
+          "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFor each player, you choose a creature that player controls. Then each player sacrifices all other creatures they control that don't share a creature type with the chosen creature they control.",
+        keywords: '["Convoke"]',
+        creature_types: '[]',
+      }),
+    ]) {
+      assert.strictEqual(variety(signalsFor(card)), undefined, card.name);
+    }
+  });
+});
+
 describe('Kindred: a mass effect that spares named types cares about them', () => {
   // Owner review, 2026-12-01: the Sea Monsters deck's types are the ones its
   // cards care about — "return all creatures ... except x, y, z".

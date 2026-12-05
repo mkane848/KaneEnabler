@@ -1266,6 +1266,113 @@ describe('evidence strength', () => {
   });
 });
 
+describe('the commander counts as the payoff its own text provides', () => {
+  // Owner decision (2026-12-05): Trazyn rewards self-mill and Ognis rewards
+  // hasty attackers, so their 99s need only the resource, not a second payoff.
+  const goblin = (name: string, oracle_text = '') =>
+    makeCard({
+      name,
+      type_line: 'Creature — Goblin',
+      creature_types: JSON.stringify(['Goblin']),
+      color_identity: JSON.stringify(['R']),
+      oracle_text,
+    });
+  const LORD = 'Other Goblins you control get +1/+1.';
+  const scoreFor = (commander: CardRow, list: CardRow[]) => {
+    const entries = list.map((c) => owned(c));
+    const units = [solo(commander)];
+    return scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units, ['Goblin']),
+    );
+  };
+  const kindredOf = (s: CommanderSuggestion[]) =>
+    s[0]?.kindredSupport.find((k) => k.type === 'Goblin');
+
+  it('a lord commander needs only one more lord in the list for Kindred (×2)', () => {
+    const list = [goblin('G1'), goblin('G2'), goblin('G3'), goblin('Lord in list', LORD)];
+    assert.ok(kindredOf(scoreFor(goblin('Lord Commander', LORD), list)));
+  });
+
+  it('still needs that one: the commander alone does not make Kindred (×2)', () => {
+    const list = [goblin('G1'), goblin('G2'), goblin('G3')];
+    assert.strictEqual(kindredOf(scoreFor(goblin('Lord Commander', LORD), list)), undefined);
+  });
+
+  it('a commander that only produces the resource still needs a payoff in the list', () => {
+    const maker = goblin(
+      'Maker',
+      'At the beginning of your upkeep, create a 1/1 red Goblin creature token.',
+    );
+    const list = [goblin('G1'), goblin('G2'), goblin('G3'), goblin('Lord in list', LORD)];
+    assert.strictEqual(kindredOf(scoreFor(maker, list)), undefined);
+  });
+});
+
+describe('Creature Variety counts creatures that each bring a new type', () => {
+  // Radagast the Brown — oracle text copied from cards.sqlite.
+  const radagast = makeCard({
+    name: 'Radagast the Brown',
+    type_line: 'Legendary Creature — Avatar Wizard',
+    creature_types: JSON.stringify(['Avatar', 'Wizard']),
+    color_identity: JSON.stringify(['G']),
+    oracle_text:
+      "Whenever Radagast or another nontoken creature you control enters, look at the top X cards of your library, where X is that creature's mana value. You may reveal a creature card that doesn't share a creature type with a creature you control from among those cards and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  });
+  const creature = (name: string, types: string[], overrides: Partial<CardRow> = {}) =>
+    makeCard({
+      name,
+      type_line: `Creature — ${types.join(' ')}`,
+      creature_types: JSON.stringify(types),
+      color_identity: JSON.stringify(['G']),
+      ...overrides,
+    });
+  const varietyFor = (list: CardRow[]) => {
+    const entries = list.map((c) => owned(c));
+    const units = [solo(radagast)];
+    return scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units),
+    )[0]?.themeSupport.find((t) => t.archetype === 'creatureVariety');
+  };
+
+  it('scores Radagast on three creatures of three different types', () => {
+    const theme = varietyFor([
+      creature('Spider', ['Spider']),
+      creature('Wolf', ['Wolf']),
+      creature('Giant', ['Giant']),
+    ]);
+    assert.deepStrictEqual(
+      theme?.cards.map((c) => c.name),
+      ['Giant', 'Spider', 'Wolf'],
+    );
+  });
+
+  it('does not score him on five Elves: one type is one hit', () => {
+    const elves = Array.from({ length: 5 }, (_, i) => creature(`Elf ${i}`, ['Elf']));
+    assert.strictEqual(varietyFor(elves), undefined);
+  });
+
+  it('never cites a changeling, which shares every type', () => {
+    const theme = varietyFor([
+      creature('Spider', ['Spider']),
+      creature('Wolf', ['Wolf']),
+      creature('Giant', ['Giant']),
+      creature('Shapeshifter', ['Shapeshifter'], {
+        keywords: JSON.stringify(['Changeling']),
+        is_changeling: 1,
+        oracle_text: 'Changeling (This card is every creature type.)',
+      }),
+    ]);
+    assert.ok(theme);
+    assert.ok(!theme.cards.some((c) => c.name === 'Shapeshifter'));
+  });
+});
+
 describe('a pair is scored on its two strongest signals', () => {
   // Owner's rule (2026-12-05): a pair outranks only when its combined plan is
   // more relevant, not because two cards' signals out-accumulate one card's.

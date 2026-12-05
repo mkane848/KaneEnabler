@@ -9,7 +9,22 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ## [Unreleased]
 
+### Added
+
+- **Creature Variety.** Radagast the Brown and Volo, Guide to Monsters reward creatures that share
+  no type with the ones you already have. These are now matched against your list's creatures that
+  each bring a new type: ten Elves count as one, and changelings never count. Radagast used to
+  produce no signal at all. He now ranks #17 for the owner's Radagast deck and is suggested for
+  his own corpus 99.
+
 ### Changed
+
+- **A commander can be its own payoff.** A theme no longer needs a second payoff card in the list
+  when the commander's own text is the payoff, though at least three supporting cards are still
+  required. Trazyn (self-mill) and Ognis (hasty attackers) used to be unscorable for their own
+  decks; they now rank #245 and #16, and Shadow rose from #529 to #97. Across the owner's 33
+  decks, top-20 recall went from 15 to 18 and the median rank from 33 to 17. Ten decks slipped,
+  most by 1–36 places and Maralen by 211 (#615 → #826), as newly scorable commanders now compete.
 
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked

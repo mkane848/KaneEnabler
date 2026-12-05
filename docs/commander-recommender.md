@@ -540,6 +540,16 @@ server/                Express + TS + better-sqlite3
      (5), undiluted by pool size, so a genuinely deep theme on a big list
      isn't rounded away by density alone.
 
+     **The commander can be its own payoff** (added 2026-12-05). A matched
+     signal must clear `definingRequirement`'s role among its supporters (for
+     example a `rewards` card for most archetypes, or two for kindred). The
+     commander's own text now counts toward that minimum when it plays the
+     role itself. Trazyn rewards self-mill and Ognis rewards hasty attackers;
+     each was unscorable for his own deck until this, because the 99 holds
+     the resource, not a second payoff. `MIN_SIGNAL_COUNT` supporting cards
+     are still required. `analyzeDeck` is unchanged, because a deck summary
+     has no commander and the list itself must still care.
+
      **A Partner/Background pair counts only its two strongest signals**
      (`PAIR_SIGNALS_COUNTED`, added 2026-12-05). Two cards' signals always
      out-accumulate one card's, so under the plain breadth sum pairs won by
