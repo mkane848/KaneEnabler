@@ -10,45 +10,45 @@ the commander the owner actually built around lands among every scored unit.
 
 | Measure | Decks |
 | --- | --- |
-| Rank ≤ 1 | 3 / 33 (9%) |
-| Rank ≤ 5 | 8 / 33 (24%) |
-| Rank ≤ 20 | 11 / 33 (33%) |
-| Median rank | 60 |
+| Rank ≤ 1 | 4 / 33 (12%) |
+| Rank ≤ 5 | 9 / 33 (27%) |
+| Rank ≤ 20 | 15 / 33 (45%) |
+| Median rank | 33 |
 
 | Deck | Commander | Rank | Suggestions shown |
 | --- | --- | --- | --- |
-| ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 3 | 1541 |
+| ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 1 | 1541 |
 | [Alesha, Size Matters](https://archidekt.com/decks/10079701) | Alesha, Who Smiles at Death | 2974 | 2309 |
 | [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 1704 | 2095 |
 | [Big Miss Yeet](https://archidekt.com/decks/20800109) | Bre of Clan Stoutarm | 370 | 1475 |
-| [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 95 | 2174 |
+| [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 17 | 2174 |
 | [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1687 |
-| [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 66 | 1466 |
-| [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 60 | 1964 |
-| [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 26 | 1403 |
+| [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 62 | 1466 |
+| [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 52 | 1964 |
+| [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 23 | 1403 |
 | [Ephara Draw](https://archidekt.com/decks/11137610) | Ephara, God of the Polis | 611 | 827 |
 | [Furry Exile](https://archidekt.com/decks/7377865) | Faldorn, Dread Wolf Herald | 639 | 1061 |
-| [Hedging My Hog](https://archidekt.com/decks/15266532) | Shadow the Hedgehog | 538 | 2150 |
+| [Hedging My Hog](https://archidekt.com/decks/15266532) | Shadow the Hedgehog | 529 | 2150 |
 | [Infinite Necrons](https://archidekt.com/decks/7377626) | Trazyn the Infinite | not scored | 2194 |
-| [Jump the Shark](https://archidekt.com/decks/16600767) | Captain Howler, Sea Scourge | 14 | 2121 |
-| [Lathril, Elven Mommy](https://archidekt.com/decks/10240596) | Lathril, Blade of the Elves | 41 | 1893 |
+| [Jump the Shark](https://archidekt.com/decks/16600767) | Captain Howler, Sea Scourge | 9 | 2121 |
+| [Lathril, Elven Mommy](https://archidekt.com/decks/10240596) | Lathril, Blade of the Elves | 4 | 1893 |
 | [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523) | Brigid, Clachan's Heart // Brigid, Doun's Mind | 1 | 970 |
 | [Miles](https://archidekt.com/decks/15422102) | Miles "Tails" Prower | 2 | 1510 |
 | [Mind Goblin](https://archidekt.com/decks/7637222) | Krenko, Mob Boss | 15 | 1362 |
-| [My Time](https://archidekt.com/decks/7784598) | Rose Tyler + The Tenth Doctor | 36 | 641 |
+| [My Time](https://archidekt.com/decks/7784598) | Rose Tyler + The Tenth Doctor | 33 | 641 |
 | [New Elf Mommy](https://archidekt.com/decks/19591689) | High Perfect Morcant | 50 | 1187 |
-| [Obeka](https://archidekt.com/decks/9324612) | Obeka, Brute Chronologist | 136 | 1699 |
+| [Obeka](https://archidekt.com/decks/9324612) | Obeka, Brute Chronologist | 106 | 1699 |
 | [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850) | Ognis, the Dragon's Lash | not scored | 881 |
 | [Oops All Orcs](https://archidekt.com/decks/9941433) | Sauron, the Dark Lord | 1 | 1621 |
 | [OUR  Turn](https://archidekt.com/decks/21353019) | Maralen, Fae Ascendant | 615 | 527 |
 | [Radagast, Delivery Man](https://archidekt.com/decks/7377715) | Radagast the Brown | not scored | 1378 |
-| [Simic ‘facts](https://archidekt.com/decks/10507901) | Kellan, Inquisitive Prodigy // Tail the Suspect | 10 | 1854 |
+| [Simic ‘facts](https://archidekt.com/decks/10507901) | Kellan, Inquisitive Prodigy // Tail the Suspect | 9 | 1854 |
 | [Sliver Me Timbers](https://archidekt.com/decks/7378130) | The First Sliver | 3 | 10 |
-| [Spirits Unlimited](https://archidekt.com/decks/7378198) | Thalisse, Reverent Medium | 62 | 2232 |
+| [Spirits Unlimited](https://archidekt.com/decks/7378198) | Thalisse, Reverent Medium | 18 | 2232 |
 | [Super Original Mono Blue Artifacts](https://archidekt.com/decks/12656458) | Mu Yanling, Wind Rider | 2 | 1527 |
-| [Take Me to Church](https://archidekt.com/decks/7679479) | Giada, Font of Hope | 91 | 1783 |
+| [Take Me to Church](https://archidekt.com/decks/7679479) | Giada, Font of Hope | 14 | 1783 |
 | [Tentacle Nightmare](https://archidekt.com/decks/7377789) | The Watcher in the Water | 269 | 2144 |
-| [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 37 | 1535 |
+| [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 36 | 1535 |
 | [Zombo Combo](https://archidekt.com/decks/7381823) | Wilhelt, the Rotcleaver | 2 | 1728 |
 
 ## Owner vocabulary
@@ -113,7 +113,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215)
 
 - **Commander:** Y'shtola, Night's Blessed
-- **Commander rank:** 3
+- **Commander rank:** 1
 - **Deck tags:** Spellslinger (detected), Lifedrain (detected)
 - **Engine themes no tag or category claims:** Go-Wide Combat (Wizard), Lifegain, Go-Wide Combat, Self-Mill, Free Spells
 
@@ -184,7 +184,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Can't Touch This](https://archidekt.com/decks/10101031)
 
 - **Commander:** Shadrix Silverquill
-- **Commander rank:** 95
+- **Commander rank:** 17
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Go-Wide Combat (Human), Go-Wide Combat, Aristocrats, Counters (+1/+1), Flying, Drain, Lifegain
 
@@ -212,7 +212,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Death By Exile](https://archidekt.com/decks/7381746)
 
 - **Commander:** Hidetsugu, Devouring Chaos
-- **Commander rank:** 66
+- **Commander rank:** 62
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Haste, Trample, Drain
 
@@ -236,7 +236,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Dino Thunder](https://archidekt.com/decks/7377953)
 
 - **Commander:** Kalamax, the Stormsire
-- **Commander rank:** 60
+- **Commander rank:** 52
 - **Deck tags:** Spellslinger (detected)
 - **Engine themes no tag or category claims:** Copy Effects (Instant), Burn, Self-Mill, Cycling / Discard, Tap for Value (Land), Tap for Value
 
@@ -253,7 +253,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [EDH Drizzy](https://archidekt.com/decks/7377532)
 
 - **Commander:** Drizzt Do'Urden
-- **Commander rank:** 26
+- **Commander rank:** 23
 - **Deck tags:** +1/+1 Counters (detected), Commander Matters (no engine counterpart), Aggro (no engine counterpart)
 - **Engine themes no tag or category claims:** Burn
 
@@ -310,7 +310,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Hedging My Hog](https://archidekt.com/decks/15266532)
 
 - **Commander:** Shadow the Hedgehog
-- **Commander rank:** 538
+- **Commander rank:** 529
 - **Deck tags:** Treasure (detected), Haste (detected), Flash (**missed**)
 - **Engine themes no tag or category claims:** Artifacts, Go-Wide Combat, Cycling / Discard
 
@@ -346,7 +346,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Jump the Shark](https://archidekt.com/decks/16600767)
 
 - **Commander:** Captain Howler, Sea Scourge
-- **Commander rank:** 14
+- **Commander rank:** 9
 - **Deck tags:** Cycling (detected), Self-Discard (detected)
 - **Engine themes no tag or category claims:** Self-Mill, Burn, Go-Wide Combat, Counters (+1/+1), Flying, Haste
 
@@ -361,7 +361,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Lathril, Elven Mommy](https://archidekt.com/decks/10240596)
 
 - **Commander:** Lathril, Blade of the Elves
-- **Commander rank:** 41
+- **Commander rank:** 4
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Elf Kindred, Druid Kindred, Shaman Kindred, Warrior Kindred, Aristocrats (Elf), Ranger Kindred
 
@@ -436,7 +436,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [My Time](https://archidekt.com/decks/7784598)
 
 - **Commander:** Rose Tyler + The Tenth Doctor
-- **Commander rank:** 36
+- **Commander rank:** 33
 - **Deck tags:** Time Counters (detected), Suspend (**missed**)
 - **Engine themes no tag or category claims:** Free Spells, Time Travel, Burn, Doctor Kindred, Flying, Haste
 
@@ -476,7 +476,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Obeka](https://archidekt.com/decks/9324612)
 
 - **Commander:** Obeka, Brute Chronologist
-- **Commander rank:** 136
+- **Commander rank:** 106
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Temporary Effects, Haste, Go-Wide Combat (Salamander), Self-Mill, Go-Wide Combat, Aristocrats (Salamander), Aristocrats, Copy Effects (Creature)
 
@@ -559,7 +559,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Simic ‘facts](https://archidekt.com/decks/10507901)
 
 - **Commander:** Kellan, Inquisitive Prodigy // Tail the Suspect
-- **Commander rank:** 10
+- **Commander rank:** 9
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Artifacts (Clue), Artifacts (Food), Investigate, Aristocrats (Construct), Aristocrats, Flying
 
@@ -610,7 +610,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Spirits Unlimited](https://archidekt.com/decks/7378198)
 
 - **Commander:** Thalisse, Reverent Medium
-- **Commander rank:** 62
+- **Commander rank:** 18
 - **Deck tags:** Tokens (detected), Aristocrats (detected)
 - **Engine themes no tag or category claims:** —
 
@@ -652,7 +652,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Take Me to Church](https://archidekt.com/decks/7679479)
 
 - **Commander:** Giada, Font of Hope
-- **Commander rank:** 91
+- **Commander rank:** 14
 - **Deck tags:** Angels (detected), Clerics (**missed**)
 - **Engine themes no tag or category claims:** Flying, Human Kindred
 
@@ -701,7 +701,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Who Let the Dogs Out](https://archidekt.com/decks/10835375)
 
 - **Commander:** Sophia, Dogged Detective
-- **Commander rank:** 37
+- **Commander rank:** 36
 - **Deck tags:** Dogs (detected), Clues (detected), +1/+1 Counters (detected)
 - **Engine themes no tag or category claims:** Artifacts (Food), Go-Wide Combat (Dog), Food, Go-Wide Combat
 

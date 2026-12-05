@@ -1266,6 +1266,67 @@ describe('evidence strength', () => {
   });
 });
 
+describe('a pair is scored on its two strongest signals', () => {
+  // Owner's rule (2026-12-05): a pair outranks only when its combined plan is
+  // more relevant, not because two cards' signals out-accumulate one card's.
+  const TYPES = ['Goblin', 'Elf', 'Zombie'];
+  const lord = (type: string) => `Other ${type}s you control get +1/+1.`;
+  const tribe = TYPES.flatMap((type) =>
+    Array.from({ length: 3 }, (_, i) =>
+      makeCard({
+        name: `${type} Lord ${i}`,
+        type_line: `Creature — ${type}`,
+        creature_types: JSON.stringify([type]),
+        color_identity: JSON.stringify(['B']),
+        oracle_text: lord(type),
+      }),
+    ),
+  );
+  const entries = tribe.map((c) => owned(c));
+  const profile = buildCollectionProfile(entries);
+  const score = (units: CommanderUnit[]) =>
+    scoreCommanders(units, profile, entries, candidateSignalsFor(units, TYPES))[0]!;
+  const allPoints = (s: CommanderSuggestion) =>
+    [...s.themeSupport, ...s.kindredSupport, ...s.keywordSupport].map((x) => x.points);
+
+  const halfA = makeCard({
+    name: 'Half A',
+    color_identity: JSON.stringify(['B']),
+    oracle_text: `${lord('Goblin')}\n${lord('Elf')}`,
+  });
+  const halfB = makeCard({
+    name: 'Half B',
+    color_identity: JSON.stringify(['B']),
+    oracle_text: lord('Zombie'),
+  });
+  const soloAll = makeCard({
+    name: 'Solo',
+    color_identity: JSON.stringify(['B']),
+    oracle_text: TYPES.map(lord).join('\n'),
+  });
+
+  it('counts only the top two matched signals for a pair, still citing the rest', () => {
+    const pair = score([{ cards: [halfA, halfB] }]);
+    const points = allPoints(pair);
+    // Three lord types, plus whatever else lords imply (Go-Wide) — at least
+    // three either way, so at least one signal goes uncounted.
+    assert.ok(points.length >= 3);
+    assert.strictEqual(points.filter((p) => p > 0).length, 2);
+    // The uncounted signal still names the cards the pair would use.
+    assert.ok(pair.kindredSupport.every((k) => k.cards.length > 0));
+    const total = points.reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(pair.score - total) < 1e-9);
+  });
+
+  it('leaves a single commander with the same signals on the full breadth sum', () => {
+    const one = score([solo(soloAll)]);
+    const points = allPoints(one);
+    assert.ok(points.length >= 3);
+    assert.ok(points.every((p) => p > 0));
+    assert.ok(one.score > score([{ cards: [halfA, halfB] }]).score);
+  });
+});
+
 describe('Partner-pair union semantics (702.124e)', () => {
   it("a pair's color identity is the union of both cards, not either alone", () => {
     const ownedCards = sacrificeCards(3, { color_identity: JSON.stringify(['U']) });

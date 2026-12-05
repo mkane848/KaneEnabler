@@ -540,6 +540,18 @@ server/                Express + TS + better-sqlite3
      (5), undiluted by pool size, so a genuinely deep theme on a big list
      isn't rounded away by density alone.
 
+     **A Partner/Background pair counts only its two strongest signals**
+     (`PAIR_SIGNALS_COUNTED`, added 2026-12-05). Two cards' signals always
+     out-accumulate one card's, so under the plain breadth sum pairs won by
+     stacking shallow themes. They were 59% of everything that outranked the
+     owner's real commanders on the Archidekt baseline. The owner's rule is
+     that a pair should outrank only when its combined plan is actually more
+     relevant. A pair's remaining signals still cite their cards, with
+     `points: 0`, so the badge still adds up; the client labels them "not
+     counted (pair)". Measured effect on the baseline: top-20 recall went
+     from 11 to 15 of 33 and the median rank from 60 to 33. No deck got
+     worse; the owner's own pair deck went from #36 to #33.
+
      Both terms are attributed back to the signal that earned them, as
      `points` on each `themeSupport`/`kindredSupport`/`keywordSupport`
      entry, and every signal's points sum to the score. That is what the

@@ -136,6 +136,27 @@ describe('CommanderCard', () => {
       expect(rest).toHaveTextContent('+4.1');
     });
 
+    it("labels a pair's uncounted signals instead of showing +0", () => {
+      // A pair is scored on its two strongest signals; the third earns nothing.
+      const pair = scored({
+        cards: [
+          makeCommanderCard({ name: 'Rose Tyler' }),
+          makeCommanderCard({ name: 'The Tenth Doctor' }),
+        ],
+        keywordSupport: [
+          makeKeywordSupport({
+            keyword: 'Haste',
+            cards: [makeSupportingCard({ name: 'Fervor' })],
+            points: 0,
+          }),
+        ],
+      });
+      const { container } = render(<CommanderCard suggestion={pair} />);
+      const rows = [...container.querySelectorAll('.match-breakdown-row')];
+      expect(rows.at(-1)).toHaveTextContent('not counted (pair)');
+      expect(container.querySelector('.match-breakdown')).not.toHaveTextContent('+0');
+    });
+
     it('says so when nothing in your list backs the commander', () => {
       const suggestion = makeAlsoPlayableSuggestion({ score: 0, coverageReason: 'owned' });
       render(<CommanderCard suggestion={suggestion} />);

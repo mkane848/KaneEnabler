@@ -1016,6 +1016,10 @@ discounting every axis past the strongest is wrong — except that Trazyn's owne
 which: themes already sort by card count. What is missing is that `DeckAnalysis` ships a flat list
 instead of primary-versus-supporting. **Do not change the factor until Phases A and C land** —
 today's breadth is mostly phantom themes, so the measurement would be meaningless.
+(The factor is still untouched. Separately, on 2026-12-05 Partner/Background pairs were limited to
+their two strongest signals — see `PAIR_SIGNALS_COUNTED` in `synergy.ts` and the scoring section of
+[`commander-recommender.md`](./commander-recommender.md) — measured against the Archidekt
+baseline.)
 
 **Cross-archetype interactions are not modelled at all.** Miles's asymmetric wraths are one-sided
 _because_ his threats are uncrewed Vehicles. Curiosity on Papalymo is a draw engine because Papalymo
