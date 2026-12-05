@@ -203,6 +203,11 @@ function buildCollectionProfileUncached(owned: OwnedCard[]): CollectionProfile {
       seen.add(signal.archetype);
       (archetypeCards[signal.archetype] ??= []).push(entry);
     }
+    // Every creature is a candidate for Creature Variety; which ones count
+    // is decided per commander by typeDisjointCreatures.
+    if (facts.cardTypes.includes('Creature') && !seen.has('creatureVariety')) {
+      (archetypeCards.creatureVariety ??= []).push(entry);
+    }
   }
 
   return {
@@ -504,6 +509,30 @@ export interface ScoreCommandersOptions {
 }
 
 /**
+ * The creatures a Creature Variety payoff could actually hit: each brings a
+ * creature type no other cited creature has, so the count is how many
+ * different hits Radagast's dig can find rather than how many creatures the
+ * list holds. Ten Elves are one hit, not ten. A changeling shares every
+ * type, and a creature with no type has none to bring, so neither counts.
+ * Greedy in name order, so the result is stable for the same list.
+ */
+export function typeDisjointCreatures(
+  entries: OwnedCard[],
+  factsByCard: Map<string, CardFacts>,
+): OwnedCard[] {
+  const used = new Set<string>();
+  const picked: OwnedCard[] = [];
+  for (const entry of [...entries].sort((a, b) => a.row.name.localeCompare(b.row.name))) {
+    const facts = factsByCard.get(entry.row.oracle_id);
+    if (!facts || facts.isChangeling || facts.creatureTypes.length === 0) continue;
+    if (facts.creatureTypes.some((type) => used.has(type))) continue;
+    for (const type of facts.creatureTypes) used.add(type);
+    picked.push(entry);
+  }
+  return picked;
+}
+
+/**
  * Scores each candidate commander against the collection profile.
  *
  * A candidate needs a non-zero color-identity overlap AND at least one signal
@@ -575,6 +604,9 @@ export function scoreCommanders(
           profile.signalsByCard,
         );
       }
+      if (signal.archetype === 'creatureVariety') {
+        supporters = typeDisjointCreatures(supporters, profile.factsByCard);
+      }
       if (supporters.length < minSignalCount) continue;
 
       // Membership counts cards; caring makes a theme. A signal citing
@@ -587,7 +619,26 @@ export function scoreCommanders(
       const caringCount = supporters.filter((entry) =>
         playsDefiningRole(entry, signal, definingRole, profile.signalsByCard),
       ).length;
-      if (caringCount < minimum) continue;
+      // A commander whose own text plays the defining role *is* the payoff —
+      // Trazyn rewards self-mill, Ognis rewards hasty attackers, Maralen
+      // rewards Elves and Faeries — so the 99 only has to supply the
+      // resource (still minSignalCount cards of it). Demanding a second
+      // payoff in the list left all three unscorable for their own decks.
+      //
+      // Kindred drops its ×2 entirely once the commander cares: lords are
+      // nice to have, not what makes a deck kindred (owner decisions,
+      // 2026-12-05) — fourteen Faeries under Maralen are a Faerie deck.
+      // Lands Matter keeps one list payoff: its members are fetchlands, which
+      // every mana base runs, so without one any landfall commander read as
+      // a lands deck on seven fetches (a Doctor Who deck, measured). A deck
+      // summary has no commander, so analyzeDeck keeps the full minimum.
+      const commanderCares = signal.roles.includes(definingRole);
+      const listMinimum = !commanderCares
+        ? minimum
+        : signal.archetype === 'kindred'
+          ? 0
+          : minimum - 1;
+      if (caringCount < listMinimum) continue;
 
       for (const entry of supporters) citedOracleIds.add(entry.row.oracle_id);
       matched.push({ signal, cards: supporters.map(toSupportingCard) });

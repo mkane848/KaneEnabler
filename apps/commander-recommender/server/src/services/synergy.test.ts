@@ -1266,6 +1266,207 @@ describe('evidence strength', () => {
   });
 });
 
+describe('the commander counts as the payoff its own text provides', () => {
+  // Owner decisions (2026-12-05): Trazyn rewards self-mill and Ognis rewards
+  // hasty attackers, so their 99s need only the resource, not a second
+  // payoff; and a commander that cares about its type needs no lord in the
+  // list — Maralen's 14 Faeries are a Faerie deck because she rewards them.
+  const goblin = (name: string, oracle_text = '') =>
+    makeCard({
+      name,
+      type_line: 'Creature — Goblin',
+      creature_types: JSON.stringify(['Goblin']),
+      color_identity: JSON.stringify(['R']),
+      oracle_text,
+    });
+  const LORD = 'Other Goblins you control get +1/+1.';
+  const scoreFor = (commander: CardRow, list: CardRow[]) => {
+    const entries = list.map((c) => owned(c));
+    const units = [solo(commander)];
+    return scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units, ['Goblin']),
+    );
+  };
+  const kindredOf = (s: CommanderSuggestion[]) =>
+    s[0]?.kindredSupport.find((k) => k.type === 'Goblin');
+
+  it('a lord commander needs no lord in the list, only bodies, for Kindred', () => {
+    const list = [goblin('G1'), goblin('G2'), goblin('G3')];
+    assert.deepStrictEqual(
+      kindredOf(scoreFor(goblin('Lord Commander', LORD), list))?.cards.map((c) => c.name),
+      ['G1', 'G2', 'G3'],
+    );
+  });
+
+  it('still needs MIN_SIGNAL_COUNT bodies', () => {
+    const list = [goblin('G1'), goblin('G2')];
+    assert.strictEqual(kindredOf(scoreFor(goblin('Lord Commander', LORD), list)), undefined);
+  });
+
+  it('a commander that merely is the type gets nothing from bodies alone', () => {
+    const list = [goblin('G1'), goblin('G2'), goblin('G3'), goblin('G4')];
+    assert.strictEqual(kindredOf(scoreFor(goblin('Vanilla Commander'), list)), undefined);
+  });
+
+  describe('Lands Matter keeps one list payoff — fetchlands are every mana base', () => {
+    // Oracle text copied from cards.sqlite.
+    const nissa = makeCard({
+      name: 'Nissa, Resurgent Animist',
+      type_line: 'Legendary Creature — Elf Scout',
+      creature_types: JSON.stringify(['Elf', 'Scout']),
+      color_identity: JSON.stringify(['G']),
+      oracle_text:
+        'Landfall — Whenever a land you control enters, add one mana of any color. Then if this is the second time this ability has resolved this turn, reveal cards from the top of your library until you reveal an Elf or Elemental card. Put that card into your hand and the rest on the bottom of your library in a random order.',
+    });
+    const fetch = (name: string) =>
+      makeCard({
+        name,
+        type_line: 'Land',
+        color_identity: JSON.stringify([]),
+        oracle_text:
+          '{T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.',
+      });
+    const cobra = makeCard({
+      name: 'Lotus Cobra',
+      type_line: 'Creature — Snake',
+      creature_types: JSON.stringify(['Snake']),
+      color_identity: JSON.stringify(['G']),
+      oracle_text: 'Landfall — Whenever a land you control enters, add one mana of any color.',
+    });
+    const landsFor = (list: CardRow[]) => {
+      const entries = list.map((c) => owned(c));
+      const units = [solo(nissa)];
+      return scoreCommanders(
+        units,
+        buildCollectionProfile(entries),
+        entries,
+        candidateSignalsFor(units),
+      )[0]?.themeSupport.find((t) => t.archetype === 'landsMatter');
+    };
+    const fetches = ['Fetch A', 'Fetch B', 'Fetch C', 'Fetch D'].map(fetch);
+
+    it('a landfall commander does not make fetchlands alone a lands deck', () => {
+      assert.strictEqual(landsFor(fetches), undefined);
+    });
+
+    it('one landfall payoff in the list beside the commander is enough', () => {
+      assert.ok(landsFor([...fetches, cobra]));
+    });
+  });
+
+  it("Isilu's persist grant is the deck's death payoff, so three outlets score Aristocrats", () => {
+    // Oracle text copied from cards.sqlite (owner decision, 2026-12-05).
+    const eirdu = makeCard({
+      name: 'Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight',
+      type_line: 'Legendary Creature — Elemental God',
+      creature_types: JSON.stringify(['Elemental', 'God']),
+      color_identity: JSON.stringify(['B', 'W']),
+      keywords: JSON.stringify(['Flying', 'Lifelink', 'Transform']),
+      oracle_text:
+        "Flying, lifelink\nCreature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a creature spell pays for {1} or one mana of that creature's color.)\nAt the beginning of your first main phase, you may pay {B}. If you do, transform Eirdu.\nFlying, lifelink\nEach other nontoken creature you control has persist. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)\nAt the beginning of your first main phase, you may pay {W}. If you do, transform Isilu.",
+    });
+    const outlet = (name: string, oracle_text: string) =>
+      makeCard({ name, type_line: 'Artifact', color_identity: JSON.stringify([]), oracle_text });
+    const entries = [
+      outlet("Ashnod's Altar", 'Sacrifice a creature: Add {C}{C}.'),
+      outlet('Phyrexian Altar', 'Sacrifice a creature: Add one mana of any color.'),
+      makeCard({
+        name: 'Viscera Seer',
+        type_line: 'Creature — Vampire Wizard',
+        creature_types: JSON.stringify(['Vampire', 'Wizard']),
+        color_identity: JSON.stringify(['B']),
+        oracle_text:
+          'Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)',
+      }),
+    ].map((c) => owned(c));
+    const units = [solo(eirdu)];
+    const [suggestion] = scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units),
+    );
+    assert.deepStrictEqual(
+      suggestion?.themeSupport.find((t) => t.archetype === 'aristocrats')?.cards.map((c) => c.name),
+      ["Ashnod's Altar", 'Phyrexian Altar', 'Viscera Seer'],
+    );
+  });
+
+  it('a commander that only produces the resource still needs a payoff in the list', () => {
+    const maker = goblin(
+      'Maker',
+      'At the beginning of your upkeep, create a 1/1 red Goblin creature token.',
+    );
+    const list = [goblin('G1'), goblin('G2'), goblin('G3'), goblin('Lord in list', LORD)];
+    assert.strictEqual(kindredOf(scoreFor(maker, list)), undefined);
+  });
+});
+
+describe('Creature Variety counts creatures that each bring a new type', () => {
+  // Radagast the Brown — oracle text copied from cards.sqlite.
+  const radagast = makeCard({
+    name: 'Radagast the Brown',
+    type_line: 'Legendary Creature — Avatar Wizard',
+    creature_types: JSON.stringify(['Avatar', 'Wizard']),
+    color_identity: JSON.stringify(['G']),
+    oracle_text:
+      "Whenever Radagast or another nontoken creature you control enters, look at the top X cards of your library, where X is that creature's mana value. You may reveal a creature card that doesn't share a creature type with a creature you control from among those cards and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  });
+  const creature = (name: string, types: string[], overrides: Partial<CardRow> = {}) =>
+    makeCard({
+      name,
+      type_line: `Creature — ${types.join(' ')}`,
+      creature_types: JSON.stringify(types),
+      color_identity: JSON.stringify(['G']),
+      ...overrides,
+    });
+  const varietyFor = (list: CardRow[]) => {
+    const entries = list.map((c) => owned(c));
+    const units = [solo(radagast)];
+    return scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units),
+    )[0]?.themeSupport.find((t) => t.archetype === 'creatureVariety');
+  };
+
+  it('scores Radagast on three creatures of three different types', () => {
+    const theme = varietyFor([
+      creature('Spider', ['Spider']),
+      creature('Wolf', ['Wolf']),
+      creature('Giant', ['Giant']),
+    ]);
+    assert.deepStrictEqual(
+      theme?.cards.map((c) => c.name),
+      ['Giant', 'Spider', 'Wolf'],
+    );
+  });
+
+  it('does not score him on five Elves: one type is one hit', () => {
+    const elves = Array.from({ length: 5 }, (_, i) => creature(`Elf ${i}`, ['Elf']));
+    assert.strictEqual(varietyFor(elves), undefined);
+  });
+
+  it('never cites a changeling, which shares every type', () => {
+    const theme = varietyFor([
+      creature('Spider', ['Spider']),
+      creature('Wolf', ['Wolf']),
+      creature('Giant', ['Giant']),
+      creature('Shapeshifter', ['Shapeshifter'], {
+        keywords: JSON.stringify(['Changeling']),
+        is_changeling: 1,
+        oracle_text: 'Changeling (This card is every creature type.)',
+      }),
+    ]);
+    assert.ok(theme);
+    assert.ok(!theme.cards.some((c) => c.name === 'Shapeshifter'));
+  });
+});
+
 describe('a pair is scored on its two strongest signals', () => {
   // Owner's rule (2026-12-05): a pair outranks only when its combined plan is
   // more relevant, not because two cards' signals out-accumulate one card's.

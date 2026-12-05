@@ -9,7 +9,32 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ## [Unreleased]
 
+### Added
+
+- **Creature Variety.** Radagast the Brown and Volo, Guide to Monsters reward creatures that share
+  no type with the ones you already have. These are now matched against your list's creatures that
+  each bring a new type: ten Elves count as one, and changelings never count. Radagast used to
+  produce no signal at all. He now ranks #17 for the owner's Radagast deck and is suggested for
+  his own corpus 99.
+
 ### Changed
+
+- **Giving your creatures persist or undying counts as an Aristocrats payoff.** Eirdu's back face,
+  Isilu ("Each other nontoken creature you control has persist"), turns every sacrifice into a
+  second use of the creature, but the engine read it only as -1/-1 counters, so she ranked #1,758
+  for the owner's own sacrifice deck. She now leads on its 21 Aristocrats cards and ranks #159;
+  the commanders still above her stack Go-Wide or Drain on top. Only mass grants count (Isilu,
+  Mikaeus the Unhallowed, Cauldron of Souls); a self-grant or a single-target trick does not.
+- **A commander can be its own payoff.** A theme no longer needs a second payoff card in the list
+  when the commander's own text is the payoff, though at least three supporting cards are still
+  required. A commander that cares about a creature type needs no lord in the list at all, only
+  bodies of that type. Lands Matter is the exception and still wants one landfall card in the list,
+  because fetchlands alone are every mana base. Trazyn (self-mill), Ognis (hasty attackers) and
+  Maralen (Elves and Faeries) used to be unscorable or buried for their own decks; they now rank
+  #246, #16 and #1, and Shadow rose from #529 to #97. Across the owner's 33 decks, #1 hits went
+  from 4 to 5, top-20 recall from 15 to 19, and the median rank from 33 to 17. Nine decks slipped,
+  by 1–57 places (Alesha and Eirdu the most, both already outside the top 1,700), as newly
+  scorable commanders now compete.
 
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
