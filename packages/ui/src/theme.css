@@ -378,6 +378,66 @@ textarea {
   color: var(--mtg-color-text);
 }
 
+/* ==========================================================================
+   Error fallback. The crash screen every app shows through ErrorBoundary;
+   it replaced four bespoke versions that had drifted apart.
+   ========================================================================== */
+
+.mtg-error {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(3rem, calc(env(safe-area-inset-top) + 1.5rem))
+    max(var(--mtg-page-gutter), env(safe-area-inset-right))
+    max(3rem, calc(env(safe-area-inset-bottom) + 1.5rem))
+    max(var(--mtg-page-gutter), env(safe-area-inset-left));
+}
+
+.mtg-error-box {
+  max-width: 30rem;
+  width: 100%;
+  background: var(--mtg-color-surface-raised);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-lg);
+  box-shadow: var(--mtg-shadow-modal);
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.mtg-error-title {
+  font-family: var(--mtg-font-display);
+  font-size: 1.3rem;
+  margin: 0 0 0.6rem;
+}
+
+.mtg-error-body {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mtg-color-text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.mtg-error-detail {
+  font-family: var(--mtg-font-mono);
+  font-size: 0.76rem;
+  color: var(--mtg-color-text-muted);
+  background: var(--mtg-color-bg);
+  border: 1px solid var(--mtg-color-border-soft);
+  border-radius: var(--mtg-radius-sm);
+  padding: 0.5em 0.7em;
+  margin: 0 0 1.25rem;
+  word-break: break-word;
+}
+
+.mtg-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+}
+
 .mtg-visually-hidden {
   position: absolute;
   width: 1px;
