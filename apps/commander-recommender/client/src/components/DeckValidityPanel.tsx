@@ -1,4 +1,5 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
+import { Field } from '@mtg/ui';
 import { useAppStore } from '../store/useAppStore';
 import { useDeckValidity } from '../api/queries';
 import { identityName } from '../lib/mtg';
@@ -20,6 +21,7 @@ export function DeckValidityPanel() {
   const [commanderName, setCommanderName] = useState('');
   const [secondName, setSecondName] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState(true);
   const panelId = useId();
 
@@ -40,15 +42,18 @@ export function DeckValidityPanel() {
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!rawList.trim()) {
+      setNameError(null);
       setFormError('Paste or upload the full deck list first — including its commander(s).');
       return;
     }
     const names = [commanderName.trim(), secondName.trim()].filter(Boolean);
     if (names.length === 0) {
-      setFormError("Name the deck's commander — and its partner or Background, if it has one.");
+      setFormError(null);
+      setNameError("Name the deck's commander — and its partner or Background, if it has one.");
       return;
     }
     setFormError(null);
+    setNameError(null);
     submitValidation(rawList, names);
   }
 
@@ -81,30 +86,34 @@ export function DeckValidityPanel() {
           </p>
           <form className="validity-form" onSubmit={handleSubmit}>
             <div className="validity-names">
-              <label className="validity-name-field">
-                <span className="validity-name-label">Commander</span>
-                <input
-                  type="text"
-                  className="mtg-input validity-name-input"
-                  value={commanderName}
-                  onChange={(event) => setCommanderName(event.target.value)}
-                  placeholder="e.g. Atraxa, Praetors' Voice"
-                  spellCheck={false}
-                  autoComplete="off"
-                />
-              </label>
-              <label className="validity-name-field">
-                <span className="validity-name-label">Partner / Background (optional)</span>
-                <input
-                  type="text"
-                  className="mtg-input validity-name-input"
-                  value={secondName}
-                  onChange={(event) => setSecondName(event.target.value)}
-                  placeholder="Second card of the pair, if any"
-                  spellCheck={false}
-                  autoComplete="off"
-                />
-              </label>
+              <Field className="validity-name-field" label="Commander" error={nameError}>
+                {(control) => (
+                  <input
+                    {...control}
+                    type="text"
+                    className="mtg-input validity-name-input"
+                    value={commanderName}
+                    onChange={(event) => setCommanderName(event.target.value)}
+                    placeholder="e.g. Atraxa, Praetors' Voice"
+                    spellCheck={false}
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
+              <Field className="validity-name-field" label="Partner / Background (optional)">
+                {(control) => (
+                  <input
+                    {...control}
+                    type="text"
+                    className="mtg-input validity-name-input"
+                    value={secondName}
+                    onChange={(event) => setSecondName(event.target.value)}
+                    placeholder="Second card of the pair, if any"
+                    spellCheck={false}
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
             </div>
             {formError && <p className="status-error">{formError}</p>}
             {slow && (

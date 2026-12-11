@@ -104,7 +104,8 @@ describe('DeckValidityPanel', () => {
     expandAndFill('');
     fireEvent.click(screen.getByRole('button', { name: 'Check deck' }));
 
-    expect(screen.getByText(/Name the deck's commander/)).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent(/Name the deck's commander/);
+    expect(screen.getByLabelText('Commander')).toHaveAttribute('aria-invalid', 'true');
     expect(fetchDeckValidity).not.toHaveBeenCalled();
   });
 

@@ -11,6 +11,10 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- **The deck-check commander fields use the shared form field.** The two name inputs now get their
+  label, `aria-describedby` and `aria-invalid` from `Field`, and the "Name the deck's commander"
+  message is attached to the Commander input and announced as an alert, instead of floating
+  under the form. The "paste a deck list first" message is unchanged.
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one

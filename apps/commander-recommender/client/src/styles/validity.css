@@ -77,13 +77,14 @@
 }
 
 .validity-name-field {
-  display: flex;
-  flex-direction: column;
   gap: 0.35rem;
 }
 
-.validity-name-label {
+/* Field's label, quieter than the platform default: these two sit under a
+   paragraph of explanation and shouldn't outshout it. */
+.validity-name-field .mtg-field-label {
   font-size: 0.78rem;
+  font-weight: 400;
   color: var(--text-muted);
 }
 
