@@ -149,7 +149,7 @@ export default function Profile() {
     empty: string,
   ): React.ReactElement => (
     <section className="profile-section">
-      <h2 className="profile-section-title">{heading}</h2>
+      <h2 className="mtg-heading profile-section-title">{heading}</h2>
       {preferences.length === 0 ? (
         <p className="profile-empty">{empty}</p>
       ) : (
@@ -173,7 +173,7 @@ export default function Profile() {
       .sort((a, b) => a.cardName.localeCompare(b.cardName));
     return (
       <section className="profile-section">
-        <h2 className="profile-section-title">{heading}</h2>
+        <h2 className="mtg-heading profile-section-title">{heading}</h2>
         {preferences.length === 0 ? (
           <p className="profile-empty">
             {sentiment === 'like'
@@ -244,7 +244,7 @@ export default function Profile() {
       )}
 
       <section className="profile-section">
-        <h2 className="profile-section-title">Favourite combos</h2>
+        <h2 className="mtg-heading profile-section-title">Favourite combos</h2>
         {likedCombos.length === 0 ? (
           <p className="profile-empty">Nothing favourited yet.</p>
         ) : (
@@ -257,7 +257,7 @@ export default function Profile() {
       </section>
 
       <section className="profile-section">
-        <h2 className="profile-section-title">Combos you hate</h2>
+        <h2 className="mtg-heading profile-section-title">Combos you hate</h2>
         {hatedCombos.length === 0 ? (
           <p className="profile-empty">None marked yet.</p>
         ) : (

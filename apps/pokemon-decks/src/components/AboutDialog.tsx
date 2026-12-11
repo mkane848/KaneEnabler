@@ -9,7 +9,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
     <Modal onClose={onClose} overlayClassName="about-overlay" contentClassName="about-sheet">
       <div className="about-head">
         <ModalTitle asChild>
-          <h2 className="about-title">Pokémon Deck Builder</h2>
+          <h2 className="mtg-heading about-title">Pokémon Deck Builder</h2>
         </ModalTitle>
         <ModalClose asChild>
           <button type="button" className="mtg-btn mtg-btn-ghost mtg-btn-sm">

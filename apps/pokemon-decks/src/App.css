@@ -145,8 +145,6 @@
 }
 
 .deck-title {
-  font-family: var(--mtg-font-display);
-  font-size: 1.2rem;
   margin: 0;
 }
 
@@ -310,8 +308,6 @@
 
 .about-title {
   margin: 0;
-  font-family: var(--mtg-font-display);
-  font-size: 1.3rem;
 }
 
 .about-version {

@@ -83,11 +83,8 @@
   margin-top: 1rem;
 }
 
+/* Type is .mtg-eyebrow; this is the spacing. */
 .sectionTitle {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
   margin-bottom: 0.4rem;
 }
 

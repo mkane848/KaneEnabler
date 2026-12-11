@@ -456,6 +456,30 @@ textarea {
 }
 
 /* ==========================================================================
+   Headings below the page title. Type only — no margin, because every call
+   site already owns its spacing and a margin here would fight a CSS module
+   depending on which stylesheet loads last. Heading *level* stays a
+   semantic choice in the markup.
+   ========================================================================== */
+
+.mtg-heading {
+  font-family: var(--mtg-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Small caps-style label over a group. text-muted, not text-faint: faint
+   is under 4:1 on the raised modal surfaces these sit on. */
+.mtg-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mtg-color-text-muted);
+}
+
+/* ==========================================================================
    Footer. Every app closes with the same attribution line; it used to be
    bespoke markup in each (and inline styles in time-counters).
    ========================================================================== */
