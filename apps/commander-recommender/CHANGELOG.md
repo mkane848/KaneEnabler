@@ -48,6 +48,12 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   1.9:1 against parchment, under the 3:1 WCAG asks for. The facet search and page-jump fields no
   longer suppress the ring in favour of a border swap alone. Platform text inputs show their
   accent border on keyboard focus only.
+- The Sort and Show dropdowns use the platform select style (a custom chevron, and the same fill as the platform's other fields, one step lighter than before).
+
+## [Unreleased]
+
+### Changed
+
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one
