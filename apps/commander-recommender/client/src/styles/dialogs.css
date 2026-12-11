@@ -328,3 +328,27 @@
   font-size: 0.85rem;
   padding: 0.5rem 0.95rem;
 }
+
+/* Phone width: the close button is absolutely positioned over the card's top
+   corner, so keep the title clear of it, and let the credits stack and wrap
+   instead of running past the card's right edge. */
+.about-dialog-card .dialog-name {
+  padding-right: 2.5rem;
+}
+
+.about-credits dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .about-credits > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+
+  .about-credits dt {
+    min-width: 0;
+  }
+}
