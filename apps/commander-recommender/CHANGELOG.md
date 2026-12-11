@@ -42,6 +42,12 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   unchanged; a future palette edit now has one place to go. Drop shadows and the dialog scrim
   stay literal.
 - **A failed like, dislike or favourite now says so.** An error toast appears when the save fails, rather than the control silently reverting.
+- **One keyboard-focus ring, readable on parchment.** The ring colour is now a single platform
+  token (`--mtg-focus-ring-color`). On the parchment surfaces (commander cards, deck summary,
+  dialogs, validity verdict, the upload box) it switches to the dark brass ink: the gold ring was
+  1.9:1 against parchment, under the 3:1 WCAG asks for. The facet search and page-jump fields no
+  longer suppress the ring in favour of a border swap alone. Platform text inputs show their
+  accent border on keyboard focus only.
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one

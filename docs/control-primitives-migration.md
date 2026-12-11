@@ -138,10 +138,9 @@ after each. Paths are relative to `apps/commander-recommender/client/src/`.
 - **Tests assert class names** in `CommanderCard.test.tsx`, `ResultFilters.test.tsx`,
   `LikeDislikeButtons.test.tsx`, `ComboFavoriteButton.test.tsx`. None of the eight appear in them,
   but re-run rather than assuming.
-- `styles/filters.css` also contains `.facet-search:focus` and `.page-jump-input:focus`, which set
-  `outline: none` and rely on a `border-color` swap as the entire focus indicator. Neither is
-  migrating — but don't "tidy" them, or the platform focus ring reappears with a 2px offset they
-  never had.
+- `styles/filters.css`'s `.facet-search` and `.page-jump-input` used to set `outline: none` and
+  rely on a `border-color` swap alone. They now show the platform ring as well (issue #123); they
+  still aren't migrating onto `.mtg-input`.
 
 ## 5. Document what stays, and why
 
