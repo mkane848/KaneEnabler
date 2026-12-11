@@ -35,6 +35,24 @@
      size with the text color. */
   --parchment-dim: #e6d9b8;
 
+  /* Status tones for badges, banners and filter chips — the bases the
+     rgba() tints in styles/ were mixing by hand, now named so a tint is
+     `color-mix(in srgb, var(--tone-x) 15%, transparent)`. Distinct from the
+     pips below: a "good" green must not follow mana. -ink variants are for
+     text on parchment, -text for text on a dark tinted chip. */
+  --tone-bad: #c6362a;
+  --tone-bad-text: #ffd9d4;
+  --tone-good: #2e7d32;
+  --tone-good-ink: #2f6b45;
+  --tone-info: #0f6ab5;
+  --tone-info-ink: #0f5c9c;
+  --tone-neutral: #5a5a5a;
+  --tone-legal: #2e8c50;
+  --tone-legal-text: #dff5e5;
+  --tone-warn-ink: #8c5a12;
+  /* The dark ink the translucent washes on parchment are made of. */
+  --ink-shade: #241f16;
+
   /* Mana pips — MTG's own White/Blue/Black/Red/Green colors. Deliberately
      not platform tokens: a blue pip reads as blue mana under any theme,
      the same way suit colors on a playing card don't change with the table
