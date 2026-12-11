@@ -238,6 +238,16 @@ describe.skipIf(!isSeeded)('hand-traced corpus — real seeded database', () => 
     expect(themes('tenth-doctor-rose-tyler')).toContain('counters:time');
   });
 
+  it('radagast is suggested for his own 99, on Creature Variety', () => {
+    // Owner's reading of his text (2026-12-05): the deck needs creatures of
+    // different types so his dig keeps hitting.
+    expect(suggestedFor99('radagast', 'Radagast the Brown')).toBe(true);
+  });
+
+  it('trazyn is suggested for his own 99 now that he counts as his own self-mill payoff', () => {
+    expect(suggestedFor99('trazyn', 'Trazyn the Infinite')).toBe(true);
+  });
+
   it('captain-howler has a Cycling / Discard theme', () => {
     expect(themes('captain-howler')).toContain('cyclingDiscard');
   });

@@ -1098,6 +1098,12 @@ const UNTAPPERS: Matcher[] = [
   /\btapped (?:creatures?|permanents?|artifacts?|lands?) you control\b[^.\n]*\buntap them\b/i,
 ];
 
+/** Persist or undying given to several creatures at once — "creatures ...
+ * have undying" (Mikaeus, the Unhallowed) or "each ... creature(s) ... has /
+ * gains persist" (Isilu, Cauldron of Souls). See aristocrats' rewards. */
+const MASS_PERSIST_GRANT =
+  /\b(?:creatures\b[^.;]*?\b(?:have|gain)|each\b[^.;]*?\bcreatures?\b[^.;]*?\b(?:has|have|gains?))\s+(?:persist|undying)\b/i;
+
 export const ARCHETYPES: ArchetypeDef[] = [
   {
     key: 'aristocrats',
@@ -1158,6 +1164,16 @@ export const ARCHETYPES: ArchetypeDef[] = [
         /(?:whenever|if)(?:(?!dealt damage by)[^.;])*(?<!would )\b(?:dies?|dying)\b/i,
         /(?:whenever|if)[^.;]*is put into (?:a|your) graveyard from the battlefield/i,
         /(?:whenever|if)[^.;]*is put into exile from the battlefield/i,
+        // Giving the team persist or undying makes every sacrifice come back
+        // once, so it pays off deaths as surely as a death trigger does —
+        // Isilu's "Each other nontoken creature you control has persist" is
+        // what the owner's "And Yet I Persist" deck is built around (owner
+        // decision, 2026-12-05). Only grants to several creatures: a self-grant
+        // (Wingrattle Scarecrow, Endling) or one target (Rhys, Undying Evil)
+        // saves one creature once. A function on purpose, so findQualifier
+        // skips it — Mikaeus, the Unhallowed's "non-Human creatures" would
+        // otherwise qualify as a *Human* payoff, the opposite of his text.
+        (f: CardFacts) => clauses(f.text).some((clause) => MASS_PERSIST_GRANT.test(clause)),
       ],
       produces: [
         /create[^.;]*\bcreature token/i,
@@ -1905,6 +1921,25 @@ export const ARCHETYPES: ArchetypeDef[] = [
         // greater."
         /\btotal power \d+ or greater\b/i,
       ],
+    },
+  },
+  {
+    key: 'creatureVariety',
+    label: 'Creature Variety',
+    description:
+      'Creatures of many different types, for a payoff that only hits a creature sharing no type ' +
+      'with ones you already control — the opposite of Kindred, where every new type is a miss.',
+    weight: 18,
+    // Only the payoff is detected from text. The resource is simply the
+    // list's creatures, measured per request by how many different types
+    // they bring (synergy.ts's typeDisjointCreatures) — storing a row for
+    // every creature in the game would say nothing a type line doesn't.
+    // Vetted: radagast.txt; the owner's own reading of Radagast's text,
+    // 2026-12-05. Only Radagast and Volo, Guide to Monsters carry it in the
+    // legal pool — Rivals' Duel and Winnowing name shared types as a
+    // removal condition, not a payoff.
+    roles: {
+      rewards: [/\b(?:doesn't|don't) share a creature type with a creature you control\b/i],
     },
   },
   {
