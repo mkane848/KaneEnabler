@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Modal, ModalTitle } from '@mtg/ui';
+import { Field, Modal, ModalTitle } from '@mtg/ui';
 import { useAuth } from './useAuth';
 
 type Mode = 'sign-in' | 'sign-up';
@@ -79,32 +79,34 @@ export function AuthDialog({ onClose }: { onClose: () => void }) {
         </>
       ) : (
         <form className="mtg-auth-dialog-form" onSubmit={handleSubmit}>
-          <label className="mtg-auth-dialog-label" htmlFor="auth-email">
-            Email
-          </label>
-          <input
-            id="auth-email"
-            className="mtg-auth-dialog-input"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <Field label="Email">
+            {(control) => (
+              <input
+                {...control}
+                className="mtg-input"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            )}
+          </Field>
 
-          <label className="mtg-auth-dialog-label" htmlFor="auth-password">
-            Password
-          </label>
-          <input
-            id="auth-password"
-            className="mtg-auth-dialog-input"
-            type="password"
-            autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'}
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          <Field label="Password">
+            {(control) => (
+              <input
+                {...control}
+                className="mtg-input"
+                type="password"
+                autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            )}
+          </Field>
 
           {error && (
             <p className="mtg-auth-dialog-error" role="alert">

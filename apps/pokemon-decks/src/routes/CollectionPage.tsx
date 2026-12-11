@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
+import { Field } from '@mtg/ui';
 import type { Format } from '@ptcg/rules';
 import { DeckView } from '../components/DeckView';
 import { FormatPicker } from '../components/FormatPicker';
@@ -51,21 +52,23 @@ export default function CollectionPage() {
           setSubmitted(draft);
         }}
       >
-        <label htmlFor="collection">Your cards</label>
-        <p className="field-hint">
-          Paste a Pokémon TCG Live export (“4 Iono PAL 185”), or one card per line with an optional
-          count. Remembered in this browser only.
-        </p>
-        <textarea
-          id="collection"
-          className="mtg-input"
-          rows={10}
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          placeholder={
-            'Pokémon: 3\n2 Gastly POR 48\n1 Gengar ex TEF 104\n\nTrainer: 4\n4 Ultra Ball MEG 131'
-          }
-        />
+        <Field
+          label="Your cards"
+          hint="Paste a Pokémon TCG Live export (“4 Iono PAL 185”), or one card per line with an optional count. Remembered in this browser only."
+        >
+          {(control) => (
+            <textarea
+              {...control}
+              className="mtg-input"
+              rows={10}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder={
+                'Pokémon: 3\n2 Gastly POR 48\n1 Gengar ex TEF 104\n\nTrainer: 4\n4 Ultra Ball MEG 131'
+              }
+            />
+          )}
+        </Field>
         <button
           type="submit"
           className="mtg-btn mtg-btn-primary"

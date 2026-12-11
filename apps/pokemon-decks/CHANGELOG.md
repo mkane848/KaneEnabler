@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The "Your cards" and "Main attacker" fields use the shared platform field, so each label is tied to its box and the paste instructions are read out with it by screen readers. The sign-in box's email and password fields use it too.
+
 ## [0.4.2] - 2026-12-10
 
 ### Changed
