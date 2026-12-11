@@ -32,7 +32,7 @@ export default function CommanderFieldTile({
   const nextTax = commanderTax(castCount);
 
   return (
-    <div className={styles.tile}>
+    <div className={`mtg-card ${styles.tile}`}>
       <button
         type="button"
         className={styles.artButton}
