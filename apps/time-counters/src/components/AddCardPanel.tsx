@@ -406,7 +406,7 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
               {(values) => (
                 <>
                   <div className={styles.field}>
-                    <span className={styles.fieldLabel}>Mechanic</span>
+                    <span className={`mtg-field-label ${styles.groupLabel}`}>Mechanic</span>
                     <div className={styles.mechanicRow}>
                       {MECHANICS.map((m) => (
                         <button
@@ -447,7 +447,7 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
                       </Field>
 
                       <div className={styles.field}>
-                        <span className={styles.fieldLabel}>Direction</span>
+                        <span className={`mtg-field-label ${styles.groupLabel}`}>Direction</span>
                         <div className={styles.directionRow}>
                           <button
                             type="button"
@@ -470,7 +470,7 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
 
                   {values.mechanic === 'saga' && (
                     <div className={styles.field}>
-                      <span className={styles.fieldLabel}>Chapters</span>
+                      <span className={`mtg-field-label ${styles.groupLabel}`}>Chapters</span>
                       <p className={styles.emptyHint}>
                         A lore counter is added as your precombat main begins, not at upkeep — this
                         Saga's chapter abilities fire in order as that lore count reaches each
