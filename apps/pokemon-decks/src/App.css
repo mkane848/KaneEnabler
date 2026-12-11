@@ -120,43 +120,6 @@
   gap: 0.5rem;
 }
 
-.like-dislike {
-  display: inline-flex;
-  gap: 0.3rem;
-}
-
-/* Icon-only and fixed-size: .mtg-btn's padding would break the circle. */
-.like-dislike-btn {
-  width: 1.75rem;
-  height: 1.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  line-height: 1;
-  color: var(--mtg-color-text-muted);
-  background: transparent;
-  border: 1px solid var(--mtg-color-border);
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.like-dislike-btn:hover {
-  border-color: var(--mtg-color-accent);
-}
-
-.like-dislike-btn.is-liked {
-  color: var(--mtg-color-accent);
-  border-color: var(--mtg-color-accent);
-  background: var(--mtg-color-accent-soft);
-}
-
-.like-dislike-btn.is-disliked {
-  color: var(--mtg-color-danger-strong);
-  border-color: var(--mtg-color-danger);
-  background: var(--mtg-color-danger-soft);
-}
-
 /* Pokémon cards are 63 × 88 mm; fixing the box keeps the header from
    jumping when a lazy image arrives. */
 .deck-art {

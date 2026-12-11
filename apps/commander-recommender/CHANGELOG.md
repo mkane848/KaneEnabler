@@ -11,6 +11,12 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- The like/dislike and combo favourite buttons are now the shared platform sentiment buttons: a little larger (1.75rem, up from 1.6rem), and announced as a labelled group by screen readers. Colours are unchanged.
+
+## [Unreleased]
+
+### Changed
+
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one

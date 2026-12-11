@@ -1,4 +1,5 @@
 import {
+  SentimentButtons,
   useAuth,
   usePtcgCardPreferences,
   useRemovePtcgCardPreference,
@@ -33,29 +34,16 @@ export function LikeDislike({ cardName }: { cardName: string }) {
   };
 
   return (
-    <div className="like-dislike" role="group" aria-label={`Your take on ${cardName}`}>
-      <button
-        type="button"
-        className={['like-dislike-btn', current === 'like' && 'is-liked'].filter(Boolean).join(' ')}
-        aria-pressed={current === 'like'}
-        aria-label={current === 'like' ? `Remove like from ${cardName}` : `Like ${cardName}`}
-        onClick={() => toggle('like')}
-      >
-        ♥
-      </button>
-      <button
-        type="button"
-        className={['like-dislike-btn', current === 'dislike' && 'is-disliked']
-          .filter(Boolean)
-          .join(' ')}
-        aria-pressed={current === 'dislike'}
-        aria-label={
-          current === 'dislike' ? `Remove dislike from ${cardName}` : `Dislike ${cardName}`
-        }
-        onClick={() => toggle('dislike')}
-      >
-        ✕
-      </button>
-    </div>
+    <SentimentButtons
+      value={current}
+      onToggle={toggle}
+      groupLabel={`Your take on ${cardName}`}
+      labels={{
+        like: `Like ${cardName}`,
+        unlike: `Remove like from ${cardName}`,
+        dislike: `Dislike ${cardName}`,
+        undislike: `Remove dislike from ${cardName}`,
+      }}
+    />
   );
 }

@@ -326,6 +326,53 @@ textarea {
   color: var(--mtg-color-text-faint);
 }
 
+/* A round, fixed-size, icon-only button. .mtg-btn's padding would break the
+   circle, so this is its own primitive rather than a .mtg-btn variant. */
+.mtg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--mtg-color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mtg-color-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.mtg-icon-btn:hover {
+  border-color: var(--mtg-color-accent);
+}
+
+/* The like / dislike pair (SentimentButtons in @mtg/profile). Defaults suit
+   the dark page: liked is the platform accent, disliked is danger. A surface
+   with its own palette overrides the tones, not the geometry. */
+.mtg-sentiment {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.mtg-sentiment-btn.is-liked {
+  color: var(--mtg-color-accent);
+  border-color: var(--mtg-color-accent);
+  background: var(--mtg-color-accent-soft);
+}
+
+.mtg-sentiment-btn.is-disliked {
+  color: var(--mtg-color-danger-strong);
+  border-color: var(--mtg-color-danger);
+  background: var(--mtg-color-danger-soft);
+}
+
 /* ==========================================================================
    Footer. Every app closes with the same attribution line; it used to be
    bespoke markup in each (and inline styles in time-counters).
