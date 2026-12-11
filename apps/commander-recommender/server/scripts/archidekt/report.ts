@@ -223,3 +223,19 @@ export function recallSummary(ranks: (number | null)[], ks: number[] = [1, 5, 20
     median,
   };
 }
+
+/** The parts of a deck-analysis loop theme the report reads. */
+export interface LoopRef {
+  label: string;
+  complete: boolean;
+  redundancy?: number;
+  slots: { label: string; filled: boolean; optional: boolean }[];
+}
+
+/** One loop as the report states it: assembled with its redundancy, or
+ * which required jobs it still lacks. */
+export function describeLoop(loop: LoopRef): string {
+  if (loop.complete) return `${loop.label} (assembled, ${loop.redundancy ?? 1} deep)`;
+  const missing = loop.slots.filter((s) => !s.optional && !s.filled).map((s) => s.label);
+  return `${loop.label} (missing ${missing.join(', ')})`;
+}

@@ -554,6 +554,43 @@ server/                Express + TS + better-sqlite3
      still required. `analyzeDeck` is unchanged, because a deck summary has
      no commander and the list itself must still care.
 
+     **Loops** (added 2026-12-11, owner decision). Three archetypes describe
+     an engine that repeats rather than a pile of cards: `deathLoop` (Death
+     Loop), `copyLoop` (Copy Chain) and `manaLoop` (Untap Mana Engine).
+     Each one is read from our own oracle-text engine, and no Commander
+     Spellbook data is involved, so there is no traffic change. A loop is
+     one card per job, and each job is a lifecycle slot (`lifecycle.ts`):
+
+     - **Repeater** (`enables`): persist or undying, a copy-target-spell
+       copier, or an untap.
+     - **Limit-breaker** (`amplifies`): a per-lap counter canceller, an
+       extra copy, buyback or Treasure per copy, or a rock tapping for two
+       or more.
+     - **Per-lap payoff** (`rewards`).
+     - **Finisher** (`consumes`): a free sacrifice outlet, a power-damage
+       spell, or an X sink.
+
+     For these three keys `scoreCommanders` replaces `definingRequirement`
+     with `loopAssembles`. Every required slot must be filled by the
+     supporters' roles plus the commander's own, because the commander is
+     usually a piece: Kalamax is the payoff, Isilu the returner, Trazyn the
+     host. `MIN_SIGNAL_COUNT` still applies. An Untap Mana Engine must also
+     net mana (`signals.ts`'s `manaLoopCloses`, with the commander's card
+     counted): Basalt Monolith alone untaps for what it makes; under Trazyn
+     with Staff of Domination it nets two a lap.
+
+     `analyzeDeck` reports loops after the capped themes, never in place of
+     one. It reports a loop only when at most one required job is missing,
+     and an Untap Mana Engine only when it nets mana. It also reports
+     `redundancy`, the card count of the thinnest required slot. The
+     Archidekt baseline report lists each deck's loops.
+
+     Measured on the baseline: Kalamax went from #52 to #3, Eirdu from #159
+     to #15 and Trazyn from #248 to #7. Top-20 recall went from 19 to 22 of
+     33 and the median rank from 17 to 15. Thalisse (#18 to #19) and Alesha
+     (#3,050 to #3,056) slipped, because Eirdu and Haunted One partners now
+     complete a death loop from those lists.
+
      **A Partner/Background pair counts only its two strongest signals**
      (`PAIR_SIGNALS_COUNTED`, added 2026-12-05). Two cards' signals always
      out-accumulate one card's, so under the plain breadth sum pairs won by

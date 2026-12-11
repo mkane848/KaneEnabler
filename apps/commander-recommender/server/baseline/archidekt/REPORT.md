@@ -11,45 +11,45 @@ the commander the owner actually built around lands among every scored unit.
 | Measure | Decks |
 | --- | --- |
 | Rank ≤ 1 | 5 / 33 (15%) |
-| Rank ≤ 5 | 11 / 33 (33%) |
-| Rank ≤ 20 | 19 / 33 (58%) |
-| Median rank | 17 |
+| Rank ≤ 5 | 12 / 33 (36%) |
+| Rank ≤ 20 | 22 / 33 (67%) |
+| Median rank | 15 |
 
-| Deck | Commander | Rank | Suggestions shown |
-| --- | --- | --- | --- |
-| ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 1 | 1653 |
-| [Alesha, Size Matters](https://archidekt.com/decks/10079701) | Alesha, Who Smiles at Death | 3050 | 2383 |
-| [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 159 | 2187 |
-| [Big Miss Yeet](https://archidekt.com/decks/20800109) | Bre of Clan Stoutarm | 396 | 1661 |
-| [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 18 | 2195 |
-| [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1791 |
-| [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 62 | 1570 |
-| [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 52 | 1975 |
-| [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 26 | 1578 |
-| [Ephara Draw](https://archidekt.com/decks/11137610) | Ephara, God of the Polis | 637 | 836 |
-| [Furry Exile](https://archidekt.com/decks/7377865) | Faldorn, Dread Wolf Herald | 652 | 1115 |
-| [Hedging My Hog](https://archidekt.com/decks/15266532) | Shadow the Hedgehog | 97 | 2337 |
-| [Infinite Necrons](https://archidekt.com/decks/7377626) | Trazyn the Infinite | 248 | 2329 |
-| [Jump the Shark](https://archidekt.com/decks/16600767) | Captain Howler, Sea Scourge | 9 | 2213 |
-| [Lathril, Elven Mommy](https://archidekt.com/decks/10240596) | Lathril, Blade of the Elves | 4 | 1932 |
-| [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523) | Brigid, Clachan's Heart // Brigid, Doun's Mind | 1 | 1190 |
-| [Miles](https://archidekt.com/decks/15422102) | Miles "Tails" Prower | 2 | 1721 |
-| [Mind Goblin](https://archidekt.com/decks/7637222) | Krenko, Mob Boss | 15 | 1417 |
-| [My Time](https://archidekt.com/decks/7784598) | Rose Tyler + The Tenth Doctor | 33 | 760 |
-| [New Elf Mommy](https://archidekt.com/decks/19591689) | High Perfect Morcant | 50 | 1258 |
-| [Obeka](https://archidekt.com/decks/9324612) | Obeka, Brute Chronologist | 108 | 1812 |
-| [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850) | Ognis, the Dragon's Lash | 16 | 1044 |
-| [Oops All Orcs](https://archidekt.com/decks/9941433) | Sauron, the Dark Lord | 1 | 1785 |
-| [OUR  Turn](https://archidekt.com/decks/21353019) | Maralen, Fae Ascendant | 1 | 864 |
-| [Radagast, Delivery Man](https://archidekt.com/decks/7377715) | Radagast the Brown | 17 | 1404 |
-| [Simic ‘facts](https://archidekt.com/decks/10507901) | Kellan, Inquisitive Prodigy // Tail the Suspect | 9 | 2191 |
-| [Sliver Me Timbers](https://archidekt.com/decks/7378130) | The First Sliver | 3 | 625 |
-| [Spirits Unlimited](https://archidekt.com/decks/7378198) | Thalisse, Reverent Medium | 18 | 2281 |
-| [Super Original Mono Blue Artifacts](https://archidekt.com/decks/12656458) | Mu Yanling, Wind Rider | 2 | 1720 |
-| [Take Me to Church](https://archidekt.com/decks/7679479) | Giada, Font of Hope | 15 | 1842 |
-| [Tentacle Nightmare](https://archidekt.com/decks/7377789) | The Watcher in the Water | 271 | 2208 |
-| [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 2 | 1670 |
-| [Zombo Combo](https://archidekt.com/decks/7381823) | Wilhelt, the Rotcleaver | 2 | 1896 |
+| Deck | Commander | Rank | Suggestions shown | Loops assembled |
+| --- | --- | --- | --- | --- |
+| ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 1 | 1653 | 0 |
+| [Alesha, Size Matters](https://archidekt.com/decks/10079701) | Alesha, Who Smiles at Death | 3056 | 2385 | 0 |
+| [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 15 | 2200 | 1 |
+| [Big Miss Yeet](https://archidekt.com/decks/20800109) | Bre of Clan Stoutarm | 396 | 1661 | 0 |
+| [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 18 | 2195 | 0 |
+| [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1791 | 0 |
+| [Death By Exile](https://archidekt.com/decks/7381746) | Hidetsugu, Devouring Chaos | 62 | 1570 | 0 |
+| [Dino Thunder](https://archidekt.com/decks/7377953) | Kalamax, the Stormsire | 3 | 1975 | 1 |
+| [EDH Drizzy](https://archidekt.com/decks/7377532) | Drizzt Do'Urden | 26 | 1578 | 0 |
+| [Ephara Draw](https://archidekt.com/decks/11137610) | Ephara, God of the Polis | 637 | 836 | 0 |
+| [Furry Exile](https://archidekt.com/decks/7377865) | Faldorn, Dread Wolf Herald | 652 | 1115 | 0 |
+| [Hedging My Hog](https://archidekt.com/decks/15266532) | Shadow the Hedgehog | 97 | 2337 | 0 |
+| [Infinite Necrons](https://archidekt.com/decks/7377626) | Trazyn the Infinite | 7 | 2329 | 1 |
+| [Jump the Shark](https://archidekt.com/decks/16600767) | Captain Howler, Sea Scourge | 9 | 2213 | 0 |
+| [Lathril, Elven Mommy](https://archidekt.com/decks/10240596) | Lathril, Blade of the Elves | 4 | 1932 | 0 |
+| [Mike Kithkin’s Revenge](https://archidekt.com/decks/19301523) | Brigid, Clachan's Heart // Brigid, Doun's Mind | 1 | 1190 | 0 |
+| [Miles](https://archidekt.com/decks/15422102) | Miles "Tails" Prower | 2 | 1721 | 0 |
+| [Mind Goblin](https://archidekt.com/decks/7637222) | Krenko, Mob Boss | 15 | 1417 | 0 |
+| [My Time](https://archidekt.com/decks/7784598) | Rose Tyler + The Tenth Doctor | 33 | 760 | 0 |
+| [New Elf Mommy](https://archidekt.com/decks/19591689) | High Perfect Morcant | 50 | 1258 | 0 |
+| [Obeka](https://archidekt.com/decks/9324612) | Obeka, Brute Chronologist | 108 | 1812 | 0 |
+| [Ognis, Wannabe Dragon](https://archidekt.com/decks/8019850) | Ognis, the Dragon's Lash | 16 | 1044 | 0 |
+| [Oops All Orcs](https://archidekt.com/decks/9941433) | Sauron, the Dark Lord | 1 | 1785 | 0 |
+| [OUR  Turn](https://archidekt.com/decks/21353019) | Maralen, Fae Ascendant | 1 | 864 | 0 |
+| [Radagast, Delivery Man](https://archidekt.com/decks/7377715) | Radagast the Brown | 17 | 1404 | 0 |
+| [Simic ‘facts](https://archidekt.com/decks/10507901) | Kellan, Inquisitive Prodigy // Tail the Suspect | 9 | 2191 | 0 |
+| [Sliver Me Timbers](https://archidekt.com/decks/7378130) | The First Sliver | 3 | 625 | 0 |
+| [Spirits Unlimited](https://archidekt.com/decks/7378198) | Thalisse, Reverent Medium | 19 | 2289 | 0 |
+| [Super Original Mono Blue Artifacts](https://archidekt.com/decks/12656458) | Mu Yanling, Wind Rider | 2 | 1720 | 0 |
+| [Take Me to Church](https://archidekt.com/decks/7679479) | Giada, Font of Hope | 15 | 1842 | 0 |
+| [Tentacle Nightmare](https://archidekt.com/decks/7377789) | The Watcher in the Water | 271 | 2208 | 0 |
+| [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 2 | 1670 | 0 |
+| [Zombo Combo](https://archidekt.com/decks/7381823) | Wilhelt, the Rotcleaver | 2 | 1896 | 0 |
 
 ## Owner vocabulary
 
@@ -116,6 +116,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 1
 - **Deck tags:** Spellslinger (detected), Lifedrain (detected)
 - **Engine themes no tag or category claims:** Go-Wide Combat (Wizard), Lifegain, Go-Wide Combat, Self-Mill, Free Spells
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -128,9 +129,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Alesha, Size Matters](https://archidekt.com/decks/10079701)
 
 - **Commander:** Alesha, Who Smiles at Death
-- **Commander rank:** 3050
+- **Commander rank:** 3056
 - **Deck tags:** Aggro (no engine counterpart), ETB Effects (no engine counterpart), Reanimator (**missed**)
 - **Engine themes no tag or category claims:** Aristocrats (Human), Aristocrats, Self-Mill, Go-Wide Combat (Human), Cycling / Discard, Go-Wide Combat, Drain
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -142,9 +144,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [And Yet I Persist](https://archidekt.com/decks/19626155)
 
 - **Commander:** Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight
-- **Commander rank:** 159
+- **Commander rank:** 15
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Flying
+- **Loops:** Death Loop (assembled, 2 deep)
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -167,6 +170,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 396
 - **Deck tags:** Lifegain (detected), Equipment (detected)
 - **Engine themes no tag or category claims:** Aristocrats, Flying
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -187,6 +191,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 18
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Go-Wide Combat (Human), Go-Wide Combat, Aristocrats, Counters (+1/+1), Flying, Drain, Lifegain
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -201,6 +206,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 1
 - **Deck tags:** Voltron (detected), +1/+1 Counters (detected)
 - **Engine themes no tag or category claims:** Go-Wide Combat, Counters (loyalty), Counters (stun), Counters
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -215,6 +221,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 62
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Haste, Trample, Drain
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -236,9 +243,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Dino Thunder](https://archidekt.com/decks/7377953)
 
 - **Commander:** Kalamax, the Stormsire
-- **Commander rank:** 52
+- **Commander rank:** 3
 - **Deck tags:** Spellslinger (detected)
 - **Engine themes no tag or category claims:** Copy Effects (Instant), Burn, Self-Mill, Cycling / Discard, Tap for Value (Land), Tap for Value
+- **Loops:** Copy Chain (assembled, 4 deep)
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -256,6 +264,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 26
 - **Deck tags:** +1/+1 Counters (detected), Commander Matters (no engine counterpart), Aggro (no engine counterpart)
 - **Engine themes no tag or category claims:** Burn
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -280,6 +289,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 637
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Aristocrats (Kraken)
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -299,6 +309,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 652
 - **Deck tags:** Exile (no engine counterpart), Wolves (**missed**)
 - **Engine themes no tag or category claims:** Free Spells, Burn, Go-Wide Combat (Wolf), Go-Wide Combat, Cascade, Counters (+1/+1), Cycling / Discard
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -313,6 +324,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 97
 - **Deck tags:** Treasure (detected), Haste (detected), Flash (**missed**)
 - **Engine themes no tag or category claims:** Artifacts, Go-Wide Combat, Cycling / Discard
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -331,9 +343,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Infinite Necrons](https://archidekt.com/decks/7377626)
 
 - **Commander:** Trazyn the Infinite
-- **Commander rank:** 248
+- **Commander rank:** 7
 - **Deck tags:** Necrons (**missed**), Graveyard (detected), Artifacts (detected)
 - **Engine themes no tag or category claims:** Flying, Mill, Big Mana, Cycling / Discard
+- **Loops:** Untap Mana Engine (assembled, 3 deep)
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -349,6 +362,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 9
 - **Deck tags:** Cycling (detected), Self-Discard (detected)
 - **Engine themes no tag or category claims:** Self-Mill, Burn, Go-Wide Combat, Counters (+1/+1), Flying, Haste
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -364,6 +378,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 4
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Elf Kindred, Druid Kindred, Shaman Kindred, Warrior Kindred, Aristocrats (Elf), Ranger Kindred
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -387,6 +402,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 1
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Kithkin Kindred, Go-Wide Combat (Kithkin), Go-Wide Combat, Counters (-1/-1), Trample, Burn, Scry
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -401,6 +417,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 2
 - **Deck tags:** Vehicles (detected)
 - **Engine themes no tag or category claims:** Flying, Go-Wide Combat, Cycling / Discard, Game State (maxSpeed), Max speed, Artifacts
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -417,6 +434,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 15
 - **Deck tags:** Goblins (detected), Aggro (no engine counterpart)
 - **Engine themes no tag or category claims:** Aristocrats (Goblin), Aristocrats, Warrior Kindred, Burn, Rogue Kindred
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -439,6 +457,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 33
 - **Deck tags:** Time Counters (detected), Suspend (**missed**)
 - **Engine themes no tag or category claims:** Free Spells, Time Travel, Burn, Doctor Kindred, Flying, Haste
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -455,6 +474,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 50
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Elf Kindred, Aristocrats (Elf), Mill
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -479,6 +499,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 108
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Temporary Effects, Haste, Go-Wide Combat (Salamander), Self-Mill, Go-Wide Combat, Aristocrats (Salamander), Aristocrats, Copy Effects (Creature)
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -494,6 +515,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 16
 - **Deck tags:** Treasure (detected), Haste (detected), Theft (**missed**)
 - **Engine themes no tag or category claims:** Go-Wide Combat, Aristocrats, Burn, Cycling / Discard, Drain
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -508,6 +530,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 1
 - **Deck tags:** Amass (detected), Orcs (detected)
 - **Engine themes no tag or category claims:** Counters (+1/+1), Go-Wide Combat (Orc), Army Kindred, Go-Wide Combat (Army), Go-Wide Combat (Goblin), Go-Wide Combat (Wraith)
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -523,6 +546,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 1
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Flying, Cycling / Discard, Free Spells, Surveil
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -548,6 +572,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 17
 - **Deck tags:** Creatures (no engine counterpart)
 - **Engine themes no tag or category claims:** Trample, Go-Wide Combat (Plant), Go-Wide Combat, Counters (+1/+1), Lands Matter, Aristocrats (Plant), Power Matters, Reach
+- **Loops:** Death Loop (missing Free outlet)
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -562,6 +587,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 9
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Artifacts (Clue), Artifacts (Food), Investigate, Aristocrats (Construct), Aristocrats, Flying
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -583,6 +609,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 3
 - **Deck tags:** Cascade (**missed**), Slivers (detected)
 - **Engine themes no tag or category claims:** Free Spells, Cycling / Discard, Self-Mill
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -610,9 +637,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Spirits Unlimited](https://archidekt.com/decks/7378198)
 
 - **Commander:** Thalisse, Reverent Medium
-- **Commander rank:** 18
+- **Commander rank:** 19
 - **Deck tags:** Tokens (detected), Aristocrats (detected)
 - **Engine themes no tag or category claims:** —
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -634,6 +662,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 2
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Artifacts (Vehicle), Flying, Cycling / Discard, Artifacts, Spellslinger
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -655,6 +684,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 15
 - **Deck tags:** Angels (detected), Clerics (**missed**)
 - **Engine themes no tag or category claims:** Flying, Human Kindred
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -679,6 +709,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 271
 - **Deck tags:** Draw (detected), Sea Monsters (**missed**)
 - **Engine themes no tag or category claims:** Cycling / Discard, Self-Mill
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -704,6 +735,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 2
 - **Deck tags:** Dogs (detected), Clues (detected), +1/+1 Counters (detected)
 - **Engine themes no tag or category claims:** Artifacts (Food), Go-Wide Combat (Dog), Food, Go-Wide Combat
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |
@@ -723,6 +755,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 - **Commander rank:** 2
 - **Deck tags:** Zombies (detected)
 - **Engine themes no tag or category claims:** Aristocrats (Zombie), Aristocrats, Mill
+- **Loops:** —
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |

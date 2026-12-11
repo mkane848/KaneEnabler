@@ -11,6 +11,19 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Added
 
+- **Loops.** The engine now recognises three repeatable engines:
+  - **Death Loop:** a persist or undying creature, something that cancels its counter, a free
+    sacrifice outlet, and a death trigger.
+  - **Copy Chain:** two copy spells, something that adds a copy or pays for the next one, and a
+    "whenever you copy" payoff.
+  - **Untap Mana Engine:** an untap that costs less than the mana it frees.
+
+  The deck summary shows each loop as its own theme, with the cards doing each job and how many
+  cards back its thinnest job ("2 deep"). Commanders score a loop when their own text does one of
+  the jobs: Kalamax is the payoff, Isilu the returner, and Trazyn carries Staff of Domination's
+  untap for Basalt Monolith. On the owner's decks, Kalamax went from #52 to #3, Eirdu from #159 to
+  #15, and Trazyn from #248 to #7.
+
 - **Creature Variety.** Radagast the Brown and Volo, Guide to Monsters reward creatures that share
   no type with the ones you already have. These are now matched against your list's creatures that
   each bring a new type: ten Elves count as one, and changelings never count. Radagast used to
