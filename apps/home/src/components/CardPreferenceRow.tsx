@@ -83,6 +83,8 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
           </button>
         )}
 
+        {/* Stays bespoke, not a `Field`: a per-row inline note whose `aria-label`
+            names it by card — a visible label on every row would be noise. */}
         <textarea
           className="profile-note-input"
           placeholder="Add a note…"
