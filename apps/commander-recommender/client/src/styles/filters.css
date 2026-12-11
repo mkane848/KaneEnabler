@@ -224,15 +224,8 @@
   min-width: 0;
 }
 
+/* Appearance is .mtg-select; these two are about fitting the row. */
 .sort-control select {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  color: var(--text-primary);
-  background: var(--ink);
-  border: 1px solid var(--ink-border);
-  border-radius: 6px;
-  padding: 0.3rem 0.5rem;
-  cursor: pointer;
   min-width: 0;
   max-width: 100%;
 }
