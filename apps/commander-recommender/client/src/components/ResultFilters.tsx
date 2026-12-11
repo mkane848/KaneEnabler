@@ -335,6 +335,8 @@ export function ResultFilters({
           {shown === total ? `${total} commanders` : `${shown} of ${total} commanders`}
         </span>
 
+        {/* Stays bespoke, not a `Field`: a toolbar control whose label wraps the
+           select so the pair reads as one compact unit. */}
         <label className="sort-control">
           <span className="filter-label">Sort</span>
           <select

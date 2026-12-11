@@ -210,6 +210,8 @@ export function ComboFinder({ commanderNames }: { commanderNames: string[] }) {
                 this one commander — set once, applies to every combo list
                 from here on. */}
             {resultCount > combosPerPage && (
+              // Stays bespoke, not a `Field`: a toolbar control whose label wraps the
+              // select so the pair reads as one compact unit.
               <label className="sort-control">
                 <span className="filter-label">Show</span>
                 <select

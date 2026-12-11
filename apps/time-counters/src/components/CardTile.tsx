@@ -99,6 +99,8 @@ export default function CardTile({ card, onSetCount, onAdjustCount, onRemove }: 
 
           <div className={styles.counterRow}>
             {editing ? (
+              // Stays bespoke, not a `Field`: an edit-in-place number that replaces the
+              // counter itself and commits on blur — there is no room for a label.
               <input
                 autoFocus
                 className={styles.numberInput}
