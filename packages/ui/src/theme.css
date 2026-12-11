@@ -438,6 +438,82 @@ textarea {
   gap: 0.6rem 1rem;
 }
 
+/* ==========================================================================
+   Toast. A short, non-blocking message at the bottom of the viewport.
+   ========================================================================== */
+
+.mtg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 1rem));
+  transform: translateX(-50%);
+  /* Above every modal sheet (the highest is 61): a toast can be raised from
+     inside a modal, e.g. an undo offered by an action taken in one. */
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
+  background: var(--mtg-color-surface-raised);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-lg);
+  box-shadow: var(--mtg-shadow-modal);
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+}
+
+.mtg-toast-error {
+  border-color: var(--mtg-color-danger-strong);
+}
+
+.mtg-toast-text {
+  font-size: 0.85rem;
+  color: var(--mtg-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mtg-toast-action {
+  flex-shrink: 0;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--mtg-radius-sm);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mtg-color-accent-hover);
+  cursor: pointer;
+}
+
+.mtg-toast-action:hover {
+  background: var(--mtg-color-surface-hover);
+}
+
+.mtg-toast-dismiss {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.3rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--mtg-color-text-faint);
+  cursor: pointer;
+}
+
+/* The × glyph stays small; the tap target doesn't. */
+.mtg-toast-dismiss::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.mtg-toast-dismiss:hover {
+  color: var(--mtg-color-text);
+}
+
 .mtg-visually-hidden {
   position: absolute;
   width: 1px;
