@@ -68,8 +68,8 @@
    .toggle-pip's own base styling, so there's nothing to add. */
 .toggle-pip-include {
   opacity: 1;
-  border-color: #2e8c50;
-  box-shadow: 0 0 0 1px #2e8c50;
+  border-color: var(--tone-legal);
+  box-shadow: 0 0 0 1px var(--tone-legal);
 }
 
 .toggle-pip-exclude {
@@ -123,15 +123,15 @@
 /* The third mode, `toggle-chip-off`, has no rule of its own: "off" is
    .toggle-chip's own base styling, so there's nothing to add. */
 .toggle-chip-include {
-  background: rgba(46, 140, 80, 0.18);
-  border-color: #2e8c50;
-  color: #dff5e5;
+  background: color-mix(in srgb, var(--tone-legal) 18%, transparent);
+  border-color: var(--tone-legal);
+  color: var(--tone-legal-text);
 }
 
 .toggle-chip-exclude {
-  background: rgba(198, 54, 42, 0.18);
+  background: color-mix(in srgb, var(--tone-bad) 18%, transparent);
   border-color: var(--pip-r);
-  color: #ffd9d4;
+  color: var(--tone-bad-text);
 }
 
 .chip-mode-icon {

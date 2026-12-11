@@ -72,11 +72,11 @@
 }
 
 .deck-theme-status.is-complete {
-  color: #2f6b45;
+  color: var(--tone-good-ink);
 }
 
 .deck-theme-status.is-short {
-  color: #8c5a12;
+  color: var(--tone-warn-ink);
   /* The list of short slots can be long; let it wrap rather than push the
      panel wider than its grid track. */
   margin-left: auto;
@@ -117,11 +117,11 @@
 }
 
 .deck-slot.is-filled .deck-slot-mark {
-  color: #2f6b45;
+  color: var(--tone-good-ink);
 }
 
 .deck-slot.is-short .deck-slot-mark {
-  color: #8c5a12;
+  color: var(--tone-warn-ink);
 }
 
 .deck-slot-label {
@@ -140,7 +140,7 @@
    LifecycleSlot.commonlyMissing. */
 .slot-hint {
   font-size: 0.7rem;
-  color: #8c5a12;
+  color: var(--tone-warn-ink);
   cursor: help;
   border-bottom: 1px dotted currentColor;
 }
