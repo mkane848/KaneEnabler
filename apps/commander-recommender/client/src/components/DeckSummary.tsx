@@ -75,6 +75,7 @@ function Slot({ slot }: { slot: SlotStatusDTO }) {
           {!slot.filled && ` of ${slot.minimum}`}
         </span>
         {!slot.filled && slot.commonlyMissing && <CommonlyMissingHint />}
+        {slot.optional && <span className="slot-hint">optional</span>}
       </div>
       <p className="deck-slot-description">{slot.description}</p>
 
@@ -95,7 +96,7 @@ function Slot({ slot }: { slot: SlotStatusDTO }) {
 }
 
 function Theme({ theme }: { theme: DeckThemeDTO }) {
-  const shortSlots = theme.slots.filter((s) => !s.filled);
+  const shortSlots = theme.slots.filter((s) => !s.filled && !s.optional);
 
   return (
     <details className="deck-theme" open={!theme.complete}>
@@ -115,6 +116,14 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
               Missing {shortSlots.map((s) => s.label.toLowerCase()).join(', ')}
             </span>
           ))}
+        {theme.redundancy !== undefined && theme.redundancy > 0 && (
+          <span
+            className="deck-theme-count"
+            title="How many cards fill this loop's thinnest piece: lose all of them and it stops."
+          >
+            {theme.redundancy} deep
+          </span>
+        )}
       </summary>
 
       <p className="deck-theme-description">{theme.description}</p>
