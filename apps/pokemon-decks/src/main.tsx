@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
 import { ErrorBoundary } from '@mtg/ui';
-import { AuthProvider } from '@mtg/profile';
+import { AuthProvider, ProfileErrorToast } from '@mtg/profile';
 import ErrorFallback from './components/ErrorFallback';
 import { router } from './router';
 // Platform theme first: its tokens feed everything below.
@@ -29,6 +29,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     >
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+          <ProfileErrorToast />
           <RouterProvider router={router} />
         </AuthProvider>
       </QueryClientProvider>

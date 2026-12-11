@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { supabase } from './client';
+import { PROFILE_WRITE_META } from './ProfileErrorToast';
 import { fromCardRow, type CardPreferenceRow } from './rows';
 import type { CardPreference, CardPreferenceInput } from './types';
 
@@ -91,6 +92,7 @@ export function useCardPreferences(userId: string | null): UseQueryResult<CardPr
 export function useSetCardPreference() {
   const queryClient = useQueryClient();
   return useMutation<void, Error, UpsertOneVars, OptimisticContext>({
+    meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, input }) => {
       if (!supabase) throw new Error('Profiles are not configured for this deployment.');
       const { error } = await supabase.from('card_preferences').upsert(
@@ -132,6 +134,7 @@ export function useSetCardPreference() {
 export function useSetCardPreferences() {
   const queryClient = useQueryClient();
   return useMutation<void, Error, UpsertManyVars, OptimisticContext>({
+    meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, inputs }) => {
       if (!supabase) throw new Error('Profiles are not configured for this deployment.');
       if (inputs.length === 0) return;
@@ -169,6 +172,7 @@ export function useSetCardPreferences() {
 export function useRemoveCardPreference() {
   const queryClient = useQueryClient();
   return useMutation<void, Error, RemoveOneVars, OptimisticContext>({
+    meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, oracleId }) => {
       if (!supabase) throw new Error('Profiles are not configured for this deployment.');
       const { error } = await supabase
@@ -204,6 +208,7 @@ export function useRemoveCardPreference() {
 export function useRemoveCardPreferences() {
   const queryClient = useQueryClient();
   return useMutation<void, Error, RemoveManyVars, OptimisticContext>({
+    meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, oracleIds }) => {
       if (!supabase) throw new Error('Profiles are not configured for this deployment.');
       if (oracleIds.length === 0) return;

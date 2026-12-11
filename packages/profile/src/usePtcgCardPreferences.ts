@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { supabase } from './client';
+import { PROFILE_WRITE_META } from './ProfileErrorToast';
 import { fromPtcgCardRow, type PtcgCardPreferenceRow } from './rows';
 import type { PtcgCardPreference, PtcgCardPreferenceInput } from './types';
 
@@ -48,6 +49,7 @@ function useOptimisticMutation<Vars extends { userId: string }>(
 ) {
   const queryClient = useQueryClient();
   return useMutation<void, Error, Vars, OptimisticContext>({
+    meta: PROFILE_WRITE_META,
     mutationFn: write,
     onMutate: async (vars) => {
       const key = cacheKey(vars.userId);
