@@ -4,6 +4,7 @@ export { useAuth, AuthProvider } from './useAuth';
 export type { AuthResult, AuthState } from './useAuth';
 export { AccountMenu } from './AccountMenu';
 export { AuthDialog } from './AuthDialog';
+export { ProfileErrorToast } from './ProfileErrorToast';
 export {
   useCardPreferences,
   useSetCardPreference,

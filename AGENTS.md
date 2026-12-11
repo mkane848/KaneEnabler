@@ -163,6 +163,9 @@ don't skip the gate.
   user-visible changes, what was exercised in a browser.
 - **Changelog and version.** Each app changed in a user-visible way gets a `CHANGELOG.md` entry, and
   a version bump where that app's guide says so.
+- **Keep PRs small.** Aim for about 400 changed lines of code or fewer. Split anything larger into
+  stacked or sequential PRs (as the `Field` migration was); lockfiles and generated files don't
+  count.
 
 ## Safety
 

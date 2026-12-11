@@ -35,7 +35,13 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   from 4 to 5, top-20 recall from 15 to 19, and the median rank from 33 to 17. Nine decks slipped,
   by 1–57 places (Alesha and Eirdu the most, both already outside the top 1,700), as newly
   scorable commanders now compete.
-
+- The card-list box and the deck-check commander fields use the shared platform field, so each label is tied to its box for screen readers and the card-list error is announced with it. The card-list box now has a visible label.
+- **Status tints and tones are named tokens, not hand-mixed colours.** The badge, banner and
+  filter-chip tints (`rgba(198, 54, 42, 0.15)` and friends) and the status ink colours are now
+  `--tone-*` / `--ink-shade` tokens in `tokens.css`, mixed with `color-mix()`. Rendering is
+  unchanged; a future palette edit now has one place to go. Drop shadows and the dialog scrim
+  stay literal.
+- **A failed like, dislike or favourite now says so.** An error toast appears when the save fails, rather than the control silently reverting.
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one

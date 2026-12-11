@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
+import { Field, Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import { hasTimeCounter } from '@mtg/rules';
 import type { Mechanic, RoseTylerState, TrackedCard } from '../types';
 import type { TimeTravelTargetId } from '../hooks/useGameState';
@@ -147,19 +147,20 @@ export default function TimeTravelPanel({
             For each card, you may add or remove one time counter. How many times are you resolving
             Time Travel?
           </p>
-          <label className={styles.fieldLabel} htmlFor="times-count">
-            Number of times
-          </label>
-          <input
-            id="times-count"
-            autoFocus
-            className="mtg-input"
-            type="number"
-            min={1}
-            inputMode="numeric"
-            value={timesDraft}
-            onChange={(e) => setTimesDraft(e.target.value)}
-          />
+          <Field label="Number of times">
+            {(control) => (
+              <input
+                {...control}
+                autoFocus
+                className="mtg-input"
+                type="number"
+                min={1}
+                inputMode="numeric"
+                value={timesDraft}
+                onChange={(e) => setTimesDraft(e.target.value)}
+              />
+            )}
+          </Field>
           <div className={styles.actions}>
             <button type="submit" className="mtg-btn mtg-btn-primary">
               Start

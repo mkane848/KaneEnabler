@@ -5,7 +5,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { ErrorBoundary } from '@mtg/ui';
 import ErrorFallback from './components/ErrorFallback';
 import { router } from './router';
-import { AuthProvider } from '@mtg/profile';
+import { AuthProvider, ProfileErrorToast } from '@mtg/profile';
 // Platform theme first: it defines the --mtg-* tokens every stylesheet
 // below reads, and its reset must lose to anything an app sets itself.
 import '@mtg/ui/theme.css';
@@ -42,6 +42,7 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     >
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+          <ProfileErrorToast />
           <RouterProvider router={router} />
         </AuthProvider>
       </QueryClientProvider>

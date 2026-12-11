@@ -143,6 +143,9 @@ function QualifiableFacet({
       {expanded && (
         <div id={panelId} className="facet-group-panel">
           {showSearch && (
+            // Stays bespoke, not a `Field`: a compact in-panel filter whose
+            // `aria-label` is its name — a visible label per type group would
+            // be noise next to the chips it narrows.
             <input
               type="text"
               className="facet-search"
@@ -332,6 +335,8 @@ export function ResultFilters({
           {shown === total ? `${total} commanders` : `${shown} of ${total} commanders`}
         </span>
 
+        {/* Stays bespoke, not a `Field`: a toolbar control whose label wraps the
+           select so the pair reads as one compact unit. */}
         <label className="sort-control">
           <span className="filter-label">Sort</span>
           <select
