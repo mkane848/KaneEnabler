@@ -5,6 +5,7 @@ import type { Mechanic, RoseTylerState, TrackedCard } from '../types';
 import type { TimeTravelTargetId } from '../hooks/useGameState';
 import { MECHANIC_COLOR, MECHANIC_LABEL } from '../utils/counters';
 import styles from './TimeTravelPanel.module.css';
+import sheet from './ModalSheet.module.css';
 
 type Delta = -1 | 0 | 1;
 
@@ -130,7 +131,7 @@ export default function TimeTravelPanel({
   const isLastPass = remaining <= 0;
 
   return (
-    <Modal onClose={onClose} overlayClassName={styles.backdrop} contentClassName={styles.sheet}>
+    <Modal onClose={onClose} placement="bottom" contentClassName={sheet.sheet}>
       {stage === 'setup' ? (
         <form onSubmit={startPasses}>
           <div className={styles.header}>

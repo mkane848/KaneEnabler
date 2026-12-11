@@ -1,5 +1,6 @@
 import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import styles from './AboutModal.module.css';
+import sheet from './ModalSheet.module.css';
 
 // The app's home since the monorepo merge; DrWhoCompanionEDH is archived.
 const REPO_URL = 'https://github.com/mkane848/KaneEnabler/tree/main/apps/time-counters';
@@ -12,7 +13,7 @@ interface AboutModalProps {
 
 export default function AboutModal({ onClose }: AboutModalProps) {
   return (
-    <Modal onClose={onClose} overlayClassName={styles.backdrop} contentClassName={styles.sheet}>
+    <Modal onClose={onClose} placement="bottom" contentClassName={sheet.sheet}>
       <div className={styles.header}>
         <ModalTitle asChild>
           <h2 className={styles.title}>About</h2>

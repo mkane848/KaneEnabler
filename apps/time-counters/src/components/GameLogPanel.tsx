@@ -43,7 +43,7 @@ export default function GameLogPanel({ log, currentTurn, onClose }: GameLogPanel
   const groups = groupByTurn(log);
 
   return (
-    <Modal onClose={onClose} overlayClassName={styles.backdrop} contentClassName={styles.drawer}>
+    <Modal onClose={onClose} contentClassName={styles.drawer}>
       <div className={styles.header}>
         <ModalTitle asChild>
           <h2 className={styles.title}>Game Log</h2>

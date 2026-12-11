@@ -6,7 +6,7 @@ const CHANGELOG_URL =
 
 export function AboutDialog({ onClose }: { onClose: () => void }) {
   return (
-    <Modal onClose={onClose} overlayClassName="about-overlay" contentClassName="about-sheet">
+    <Modal onClose={onClose}>
       <div className="about-head">
         <ModalTitle asChild>
           <h2 className="mtg-heading about-title">Pokémon Deck Builder</h2>

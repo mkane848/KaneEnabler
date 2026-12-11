@@ -1,23 +1,9 @@
-.mtg-auth-dialog-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: var(--mtg-color-scrim);
-}
-
+/* Narrower than the default sheet; scrim, position and z-index come from @mtg/ui's Modal. */
 .mtg-auth-dialog-content {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 41;
   width: min(24rem, calc(100vw - 2rem));
   padding: 1.5rem;
-  background: var(--mtg-color-surface, transparent);
-  border: 1px solid var(--mtg-color-border, transparent);
   border-radius: 0.75rem;
-  color: var(--mtg-color-text, inherit);
   font-family: var(--mtg-font-body, inherit);
-  transform: translate(-50%, -50%);
 }
 
 .mtg-auth-dialog-title {
