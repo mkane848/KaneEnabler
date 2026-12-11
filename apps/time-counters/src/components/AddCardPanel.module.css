@@ -192,13 +192,11 @@
   margin-bottom: 0.85rem;
 }
 
-.fieldLabel {
+/* Heading for a group of buttons (not one control, so not a `Field`): the
+   shared field-label look, set on its own line like a Field's label. */
+.groupLabel {
   display: block;
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
 }
 
 .mechanicRow {
