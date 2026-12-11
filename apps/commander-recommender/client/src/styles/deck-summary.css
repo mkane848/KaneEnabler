@@ -30,11 +30,6 @@
 }
 
 .deck-theme {
-  background: var(--parchment);
-  color: var(--ink-text);
-  border: 1px solid var(--parchment-dim);
-  border-radius: 12px;
-  padding: 0.75rem 0.9rem;
 }
 
 .deck-theme > summary {

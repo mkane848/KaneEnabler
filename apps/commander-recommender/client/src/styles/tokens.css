@@ -14,7 +14,7 @@
   --ink: var(--mtg-color-bg);
   --ink-raised: var(--mtg-color-surface);
   --ink-border: var(--mtg-color-border);
-  --parchment: var(--mtg-color-text);
+  --parchment: var(--mtg-color-parchment);
   --brass: var(--mtg-color-accent);
   --brass-bright: var(--mtg-color-accent-hover);
   --text-primary: var(--mtg-color-text);
@@ -27,13 +27,13 @@
      coincidence. That token was lightened for the dark page, and the same
      change would have faded this one on parchment. --brass-ink is the brass
      that reads on parchment: --brass itself is under 3:1 there. */
-  --ink-text-muted: #6b5f4a;
-  --brass-ink: #7a5615;
+  --ink-text-muted: var(--mtg-color-ink-muted);
+  --brass-ink: var(--mtg-color-accent-on-parchment);
 
   /* A dimmer parchment for a large fill that would glare at full strength.
      No platform equivalent — nothing else on the site fills an area this
      size with the text color. */
-  --parchment-dim: #e6d9b8;
+  --parchment-dim: var(--mtg-color-parchment-dim);
 
   /* Status tones for badges, banners and filter chips — the bases the
      rgba() tints in styles/ were mixing by hand, now named so a tint is
@@ -85,13 +85,9 @@
   --font-mono: var(--mtg-font-mono);
 }
 
-/* Every surface painted --parchment. The platform's gold ring is 1.9:1 on
-   it; --brass-ink is 5.6:1 (WCAG 1.4.11). Variables inherit, so the controls
-   inside pick it up without a per-control rule. */
-.commander-card,
-.deck-theme,
-.dialog-card,
-.validity-verdict,
+/* .mtg-card-parchment surfaces set their own focus ring (the platform's gold
+   is 1.9:1 on parchment; --brass-ink is 5.6:1, WCAG 1.4.11). The textarea is
+   a control painted parchment rather than a card, so it is scoped here. */
 .upload-textarea {
   --mtg-focus-ring-color: var(--brass-ink);
 }

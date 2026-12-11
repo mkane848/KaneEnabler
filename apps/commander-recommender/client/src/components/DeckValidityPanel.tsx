@@ -161,7 +161,7 @@ function Verdict({ result }: { result: DeckValidityResponse }) {
   const { commander, deckSize, colorIdentity, singleton, legality } = result;
   return (
     <div
-      className={`validity-verdict ${result.isValid ? 'is-valid' : 'is-invalid'}`}
+      className={`mtg-card mtg-card-parchment mtg-card-pad-sm validity-verdict ${result.isValid ? 'is-valid' : 'is-invalid'}`}
       aria-live="polite"
     >
       <p className="validity-banner">

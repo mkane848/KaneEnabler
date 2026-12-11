@@ -1,9 +1,5 @@
 .commander-card {
-  background: var(--parchment);
-  color: var(--ink-text);
-  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--parchment-dim);
   display: flex;
   flex-direction: column;
   position: relative;
