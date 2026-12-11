@@ -4,6 +4,7 @@ import { useAppStore } from '../store/useAppStore';
 import { useDeckValidity } from '../api/queries';
 import { identityName } from '../lib/mtg';
 import type { DeckValidityResponse } from '../types';
+import { Status } from '@mtg/ui';
 
 /**
  * The other thing you can do with a pasted list: not "which commander fits
@@ -111,12 +112,12 @@ export function DeckValidityPanel() {
                 )}
               </Field>
             </div>
-            {formError && <p className="status-error">{formError}</p>}
+            {formError && <Status kind="error">{formError}</Status>}
             {slow && (
-              <p className="status-waking" aria-live="polite">
+              <Status kind="pending">
                 Waking the server — it sleeps after a spell of inactivity, so the first request can
                 take up to a minute.
-              </p>
+              </Status>
             )}
             <div className="validity-actions">
               <button
@@ -130,9 +131,7 @@ export function DeckValidityPanel() {
           </form>
 
           {error && (
-            <p className="status-error" role="alert">
-              {error instanceof Error ? error.message : String(error)}
-            </p>
+            <Status kind="error">{error instanceof Error ? error.message : String(error)}</Status>
           )}
           {data && <Verdict result={data} />}
         </div>

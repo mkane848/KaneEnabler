@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
-import { Field } from '@mtg/ui';
+import { Field, Status } from '@mtg/ui';
 import type { Format } from '@ptcg/rules';
 import { DeckView } from '../components/DeckView';
 import { CardArt } from '../components/CardArt';
@@ -70,8 +70,8 @@ export default function BuildPage() {
             />
           )}
         </Field>
-        {state.status === 'loading' && <p className="status">Loading card data…</p>}
-        {state.status === 'error' && <p className="status-error">{state.error.message}</p>}
+        {state.status === 'loading' && <Status kind="pending">Loading card data…</Status>}
+        {state.status === 'error' && <Status kind="error">{state.error.message}</Status>}
         {matches.length > 0 && (
           <ul className="attacker-matches" aria-label="Matching Pokémon">
             {matches.map((c) => (
@@ -96,14 +96,14 @@ export default function BuildPage() {
           </ul>
         )}
         {query.trim().length >= 2 && matches.length === 0 && ready && (
-          <p className="status">No attacker by that name in this format.</p>
+          <Status kind="empty">No attacker by that name in this format.</Status>
         )}
       </div>
       {picked && ready && !deck && (
-        <p className="status">
+        <Status kind="empty">
           Can&apos;t build around {picked.name} here: part of its evolution line isn&apos;t legal in
           this format{format === 'glc' ? ', or the line breaks a GLC rule' : ''}.
-        </p>
+        </Status>
       )}
       {deck && ready && <DeckView deck={deck} catalog={ready} showOwnership={owned.total > 0} />}
     </>

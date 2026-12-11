@@ -7,6 +7,12 @@ and version numbers follow [Semantic Versioning](https://semver.org/):
 `MAJOR.MINOR.PATCH`, where MAJOR is a breaking change to how the app is used,
 MINOR is a new capability, and PATCH is a fix with no new capability.
 
+## [1.14.1] - 2026-12-11
+
+### Fixed
+
+- Error, empty and "waking the server" lines use the platform status style: errors are now the platform red instead of the red mana-pip colour, and are announced to screen readers.
+
 ## [Unreleased]
 
 ### Added

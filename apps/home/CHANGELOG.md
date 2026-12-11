@@ -19,6 +19,9 @@ this project follows [Semantic Versioning](https://semver.org/).
 - On the profile page, Sign in is now a real button, Remove is an outlined danger button with a larger click target, and the note field uses the platform input style (a slightly lighter fill).
 - The "Commander" label on profile cards uses the shared platform badge.
 - Section headings on the landing and profile pages share one platform heading style (sizes now 1.25rem; the profile ones were 1.3rem).
+### Fixed
+
+- Loading, empty and error lines on the profile page now share the platform status style, and errors are announced to screen readers.
 
 ## [0.5.0] - 2026-11-30
 

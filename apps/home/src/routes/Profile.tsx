@@ -13,6 +13,7 @@ import { useResolvedCards } from '../hooks/useResolvedCards';
 import type { ResolvedCard } from '../api/cards';
 import { CardPreferenceRow } from '../components/CardPreferenceRow';
 import { ComboPreferenceRow } from '../components/ComboPreferenceRow';
+import { Status } from '@mtg/ui';
 
 /**
  * The "profile/browse page" from docs/handoff.md's Phase 7 — the seven
@@ -100,7 +101,7 @@ export default function Profile() {
   if (!configured) {
     return (
       <main className="mtg-page-main profile-main">
-        <p className="profile-empty">Profiles aren't configured for this deployment.</p>
+        <Status kind="empty">Profiles aren't configured for this deployment.</Status>
       </main>
     );
   }
@@ -151,7 +152,7 @@ export default function Profile() {
     <section className="profile-section">
       <h2 className="mtg-heading profile-section-title">{heading}</h2>
       {preferences.length === 0 ? (
-        <p className="profile-empty">{empty}</p>
+        <Status kind="empty">{empty}</Status>
       ) : (
         <ul className="profile-card-list">
           {preferences.map((preference) => (
@@ -175,11 +176,11 @@ export default function Profile() {
       <section className="profile-section">
         <h2 className="mtg-heading profile-section-title">{heading}</h2>
         {preferences.length === 0 ? (
-          <p className="profile-empty">
+          <Status kind="empty">
             {sentiment === 'like'
               ? 'Nothing yet — like a deck’s Pokémon in the Pokémon Deck Builder.'
               : 'Nothing yet.'}
-          </p>
+          </Status>
         ) : (
           <ul className="profile-name-list">
             {preferences.map((preference) => (
@@ -214,11 +215,11 @@ export default function Profile() {
         Deck Builder.
       </p>
 
-      {cardsLoading && <p className="profile-loading">Loading card details…</p>}
+      {cardsLoading && <Status kind="pending">Loading card details…</Status>}
       {cardsErrored && (
-        <p className="profile-error">
+        <Status kind="error">
           {cardsError instanceof Error ? cardsError.message : 'Could not load card details.'}
-        </p>
+        </Status>
       )}
 
       <div className="profile-lenses" role="group" aria-label="Filter saved cards">
@@ -246,7 +247,7 @@ export default function Profile() {
       <section className="profile-section">
         <h2 className="mtg-heading profile-section-title">Favourite combos</h2>
         {likedCombos.length === 0 ? (
-          <p className="profile-empty">Nothing favourited yet.</p>
+          <Status kind="empty">Nothing favourited yet.</Status>
         ) : (
           <ul className="profile-combo-list">
             {likedCombos.map((preference) => (
@@ -259,7 +260,7 @@ export default function Profile() {
       <section className="profile-section">
         <h2 className="mtg-heading profile-section-title">Combos you hate</h2>
         {hatedCombos.length === 0 ? (
-          <p className="profile-empty">None marked yet.</p>
+          <Status kind="empty">None marked yet.</Status>
         ) : (
           <ul className="profile-combo-list">
             {hatedCombos.map((preference) => (

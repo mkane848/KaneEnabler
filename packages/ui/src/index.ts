@@ -8,6 +8,8 @@ export { Field } from './Field';
 export type { FieldControlProps, FieldProps } from './Field';
 export { Toast } from './Toast';
 export type { ToastProps } from './Toast';
+export { Status } from './Status';
+export type { StatusProps } from './Status';
 export { NavBar } from './NavBar';
 export type { NavBarProps, NavCurrent } from './NavBar';
 export {

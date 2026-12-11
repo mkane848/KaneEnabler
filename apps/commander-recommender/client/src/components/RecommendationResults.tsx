@@ -17,6 +17,7 @@ import { CommanderCard } from './CommanderCard';
 import { DeckSummary } from './DeckSummary';
 import { ResultFilters } from './ResultFilters';
 import type { CommanderSuggestionDTO } from '../types';
+import { Status } from '@mtg/ui';
 
 const routeApi = getRouteApi('/');
 
@@ -242,9 +243,9 @@ export function RecommendationResults() {
 
   if (error) {
     return (
-      <p className="status-error">
+      <Status kind="error">
         {error instanceof Error ? error.message : 'Something went wrong.'}
-      </p>
+      </Status>
     );
   }
 
@@ -331,9 +332,9 @@ export function RecommendationResults() {
       <DeckSummary deck={result.deck} />
 
       {suggestions.length === 0 ? (
-        <p className="status-empty">
+        <Status kind="empty">
           No strong Commander synergies found yet — try uploading a larger or more varied list.
-        </p>
+        </Status>
       ) : (
         <>
           <ResultFilters
@@ -354,12 +355,12 @@ export function RecommendationResults() {
           />
 
           {filtered.length === 0 ? (
-            <p className="status-empty">
+            <Status kind="empty">
               {emptyGridReason.message}{' '}
               <button type="button" className="link-button" onClick={emptyGridReason.onAction}>
                 {emptyGridReason.action}
               </button>
-            </p>
+            </Status>
           ) : (
             <div
               ref={gridRef}
