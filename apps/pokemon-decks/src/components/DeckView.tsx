@@ -50,7 +50,7 @@ export function DeckView({
   const missingTotal = deck.missing.reduce((n, m) => n + m.need, 0);
 
   return (
-    <article className="deck-card">
+    <article className="mtg-card mtg-card-raised mtg-card-pad-sm deck-card">
       <header className="deck-head">
         <CardArt card={deck.attacker} className="deck-art" decorative />
         <div className="deck-head-text">

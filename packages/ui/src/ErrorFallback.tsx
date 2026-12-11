@@ -20,7 +20,7 @@ export interface ErrorFallbackProps {
 export function ErrorFallback({ error, onRetry, children, actions }: ErrorFallbackProps) {
   return (
     <div className="mtg-error" role="alert">
-      <div className="mtg-error-box">
+      <div className="mtg-card mtg-card-raised mtg-card-pad-lg mtg-error-box">
         <h1 className="mtg-error-title">Something went wrong</h1>
         <p className="mtg-error-body">
           {children ?? "The app hit an unexpected error and couldn't continue."}

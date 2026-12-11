@@ -70,6 +70,19 @@
   /* Ink for text placed on a solid --mtg-color-accent fill. */
   --mtg-color-accent-ink: #1c1408;
 
+  /* --- Parchment ------------------------------------------------------
+     The light surface the commander recommender's results sit on, and the
+     ink that reads on it. The platform page itself is dark, so these are
+     only ever used through .mtg-card-parchment below, which re-points the
+     text, border and focus tokens at them for everything inside. */
+  --mtg-color-parchment: #f4ecd8;
+  /* A dimmer parchment for a large fill that would glare at full strength,
+     and the border/divider colour on a parchment surface. */
+  --mtg-color-parchment-dim: #e6d9b8;
+  --mtg-color-ink-muted: #6b5f4a;
+  /* Brass that reads on parchment: --mtg-color-accent is under 3:1 there. */
+  --mtg-color-accent-on-parchment: #7a5615;
+
   /* --- Danger --------------------------------------------------------- */
   /* Muted enough not to fight the brass accent, red enough to read as
      "this removes something". */
@@ -381,6 +394,60 @@ textarea {
 }
 
 /* ==========================================================================
+   Card. The platform's one raised surface: background, border, radius and
+   padding, which used to be re-declared in every stylesheet (14px here,
+   --mtg-radius-md there). Compose with modifiers:
+
+     .mtg-card                 flat panel on the page
+     .mtg-card-raised          one step lighter, with the card shadow
+     .mtg-card-parchment       the light surface; re-scopes ink for children
+     .mtg-card-pad-{sm,md,lg}  padding; none by default, for cards whose
+                               content (an image, a header band) runs
+                               edge to edge
+   ========================================================================== */
+
+.mtg-card {
+  background: var(--mtg-color-surface);
+  color: var(--mtg-color-text);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-md);
+}
+
+.mtg-card-raised {
+  background: var(--mtg-color-surface-raised);
+  box-shadow: var(--mtg-shadow-card);
+}
+
+.mtg-card-pad-sm {
+  padding: 0.75rem 0.9rem;
+}
+
+.mtg-card-pad-md {
+  padding: 1rem 1.25rem;
+}
+
+.mtg-card-pad-lg {
+  padding: 1.5rem;
+}
+
+/* Parchment. Re-points the text, muted, faint, border and focus-ring tokens
+   at dark ink, so a .mtg-btn-ghost, .mtg-input or link placed inside reads
+   without a per-control override (parchment text on a parchment fill was
+   the bug class behind the recommender's Cancel / Previous / Next).
+   Variables inherit, so nested controls pick this up on their own. */
+.mtg-card-parchment {
+  --mtg-color-text: var(--mtg-color-text-inverse);
+  --mtg-color-text-muted: var(--mtg-color-ink-muted);
+  --mtg-color-text-faint: var(--mtg-color-ink-muted);
+  --mtg-color-border: var(--mtg-color-parchment-dim);
+  --mtg-color-border-soft: var(--mtg-color-parchment-dim);
+  --mtg-focus-ring-color: var(--mtg-color-accent-on-parchment);
+  background: var(--mtg-color-parchment);
+  border-color: var(--mtg-color-parchment-dim);
+  box-shadow: none;
+}
+
+/* ==========================================================================
    Badge. A small non-interactive label next to a name. Solid by default,
    outlined for a quieter "also true of this" mark. Interactive or
    parchment-tinted badges (the recommender's) stay local until the card
@@ -608,11 +675,7 @@ textarea {
 .mtg-error-box {
   max-width: 30rem;
   width: 100%;
-  background: var(--mtg-color-surface-raised);
-  border: 1px solid var(--mtg-color-border);
   border-radius: var(--mtg-radius-lg);
-  box-shadow: var(--mtg-shadow-modal);
-  padding: 1.75rem;
   text-align: center;
 }
 

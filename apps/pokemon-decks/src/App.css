@@ -69,11 +69,6 @@
 }
 
 .deck-card {
-  background: var(--mtg-color-surface);
-  border: 1px solid var(--mtg-color-border);
-  border-radius: var(--mtg-radius-md);
-  box-shadow: var(--mtg-shadow-card);
-  padding: 1rem 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;

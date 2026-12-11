@@ -22,7 +22,7 @@ export default function Landing() {
           </h2>
           <div className="tool-grid">
             {toolsForGame(game.id).map((tool) => (
-              <a key={tool.id} className="tool-card" href={tool.href}>
+              <a key={tool.id} className="mtg-card mtg-card-pad-lg tool-card" href={tool.href}>
                 <span className="tool-tagline">{tool.summary}</span>
                 <h3 className="tool-name">{tool.name}</h3>
                 <p className="tool-description">{tool.description}</p>
