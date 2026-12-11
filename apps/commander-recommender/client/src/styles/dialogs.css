@@ -232,7 +232,7 @@
   font-size: 1.4rem;
   line-height: 1;
   color: var(--ink-text);
-  background: rgba(244, 236, 216, 0.9);
+  background: color-mix(in srgb, var(--parchment) 90%, transparent);
   border: 1px solid var(--parchment-dim);
   border-radius: 50%;
   cursor: pointer;
@@ -294,7 +294,7 @@
   top: 0.4rem;
   right: 0.4rem;
   background: rgba(20, 16, 10, 0.75);
-  border-color: rgba(244, 236, 216, 0.4);
+  border-color: color-mix(in srgb, var(--parchment) 40%, transparent);
   color: var(--text-primary);
 }
 

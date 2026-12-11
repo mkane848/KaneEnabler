@@ -31,7 +31,7 @@
 .like-dislike-btn.is-liked {
   color: var(--pip-r);
   border-color: var(--pip-r);
-  background: rgba(198, 54, 42, 0.15);
+  background: color-mix(in srgb, var(--tone-bad) 15%, transparent);
 }
 
 /* --danger is a fill color; as label text over this tinted background it
@@ -40,7 +40,7 @@
 .like-dislike-btn.is-disliked {
   color: var(--danger-strong);
   border-color: var(--danger);
-  background: rgba(140, 47, 47, 0.15);
+  background: color-mix(in srgb, var(--mtg-color-danger) 15%, transparent);
 }
 
 /* Stays local: lives on the parchment card surface, which .mtg-btn is not
@@ -60,5 +60,5 @@
 .jank-toggle.is-active {
   color: var(--brass-ink);
   border-color: var(--brass);
-  background: rgba(184, 132, 42, 0.15);
+  background: color-mix(in srgb, var(--brass) 15%, transparent);
 }
