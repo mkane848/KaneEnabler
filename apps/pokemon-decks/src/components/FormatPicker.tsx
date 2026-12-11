@@ -22,7 +22,7 @@ export function FormatPicker({
           <button
             key={format}
             type="button"
-            className={`mtg-btn mtg-btn-sm ${format === value ? 'mtg-btn-primary' : 'mtg-btn-ghost'}`}
+            className="mtg-pill"
             aria-pressed={format === value}
             onClick={() => onChange(format)}
           >

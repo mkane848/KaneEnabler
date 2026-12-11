@@ -168,20 +168,11 @@
   font-weight: 600;
 }
 
+/* Appearance is .mtg-pill; this one is a little smaller and sits at the start of its column. */
 .profile-jank-toggle {
   align-self: flex-start;
   font-size: 0.8rem;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
   padding: 0.25rem 0.7rem;
-  cursor: pointer;
-}
-
-.profile-jank-toggle.is-active {
-  color: var(--accent-hover);
-  border-color: var(--accent);
 }
 
 /* Fill, border and focus are .mtg-input; these are the textarea's own. */
@@ -255,38 +246,12 @@
   margin-top: 2rem;
 }
 
-.profile-lens {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
-  cursor: pointer;
-  transition:
-    color 120ms ease,
-    border-color 120ms ease;
-}
-
-.profile-lens:hover {
-  color: var(--text);
-}
-
-.profile-lens.is-active {
-  color: var(--accent-hover);
-  border-color: var(--accent);
-}
-
 .profile-lens-count {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
-.profile-lens.is-active .profile-lens-count {
+.profile-lens[aria-pressed='true'] .profile-lens-count {
   color: var(--accent-hover);
 }

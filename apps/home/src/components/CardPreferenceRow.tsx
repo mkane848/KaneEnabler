@@ -75,7 +75,7 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
         {preference.sentiment === 'like' && (
           <button
             type="button"
-            className={`profile-jank-toggle${isJank ? ' is-active' : ''}`}
+            className="mtg-pill profile-jank-toggle"
             aria-pressed={isJank}
             onClick={toggleJank}
           >
