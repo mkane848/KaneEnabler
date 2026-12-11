@@ -60,6 +60,10 @@
   /* --- Accent --------------------------------------------------------- */
   --mtg-color-accent: #b8842a;
   --mtg-color-accent-hover: #dba53f;
+  /* The one focus ring colour. 7.5:1+ on the dark surfaces, but 1.9:1 on a
+     light surface — anything that paints parchment re-points this at a dark
+     ink (WCAG 1.4.11 asks 3:1). */
+  --mtg-focus-ring-color: var(--mtg-color-accent-hover);
   /* A tinted fill for a selected/active state, dark enough to keep
      --mtg-color-text legible on top of it. */
   --mtg-color-accent-soft: #3a2c12;
@@ -144,7 +148,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--mtg-color-accent-hover);
+  outline: 2px solid var(--mtg-focus-ring-color);
   outline-offset: 2px;
 }
 
@@ -318,7 +322,7 @@ textarea {
   font-size: 0.95rem;
 }
 
-.mtg-input:focus {
+.mtg-input:focus-visible {
   border-color: var(--mtg-color-accent);
 }
 

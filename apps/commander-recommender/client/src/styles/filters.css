@@ -189,10 +189,9 @@
   margin: 0;
 }
 
-/* Stays local, not .mtg-input: relies on outline: none plus a border-color
-   swap as its entire focus indicator — don't "tidy" this onto the shared
-   input or the platform focus ring reappears with a 2px offset it never
-   had (docs/control-primitives-migration.md §4a). */
+/* Stays local, not .mtg-input: dark-page field with its own sizing. Focus
+   shows the platform ring plus the brass border (it used to suppress the
+   ring and rely on the border alone — a weaker, non-uniform indicator). */
 .facet-search {
   font-family: var(--font-body);
   font-size: 0.75rem;
@@ -204,8 +203,7 @@
   max-width: 16rem;
 }
 
-.facet-search:focus {
-  outline: none;
+.facet-search:focus-visible {
   border-color: var(--brass);
 }
 
@@ -302,10 +300,9 @@
   color: var(--text-muted);
 }
 
-/* Stays local, not .mtg-input: relies on outline: none plus a border-color
-   swap as its entire focus indicator — don't "tidy" this onto the shared
-   input or the platform focus ring reappears with a 2px offset it never
-   had (docs/control-primitives-migration.md §4a). */
+/* Stays local, not .mtg-input: dark-page field with its own sizing. Focus
+   shows the platform ring plus the brass border (it used to suppress the
+   ring and rely on the border alone — a weaker, non-uniform indicator). */
 .page-jump-input {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -320,8 +317,7 @@
   text-align: center;
 }
 
-.page-jump-input:focus {
-  outline: none;
+.page-jump-input:focus-visible {
   border-color: var(--brass);
 }
 
