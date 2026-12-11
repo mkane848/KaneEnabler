@@ -19,6 +19,8 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- The like/dislike and combo favourite buttons are now the shared platform sentiment buttons: a little larger (1.75rem, up from 1.6rem), and announced as a labelled group by screen readers. Colours are unchanged.
+
 - **Giving your creatures persist or undying counts as an Aristocrats payoff.** Eirdu's back face,
   Isilu ("Each other nontoken creature you control has persist"), turns every sacrifice into a
   second use of the creature, but the engine read it only as -1/-1 counters, so she ranked #1,758

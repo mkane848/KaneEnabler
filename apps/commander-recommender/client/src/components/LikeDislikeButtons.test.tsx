@@ -7,7 +7,9 @@ const useCardPreferencesIndex = vi.fn();
 const setPreferencesMutate = vi.fn();
 const removePreferencesMutate = vi.fn();
 
-vi.mock('@mtg/profile', () => ({
+vi.mock('@mtg/profile', async (importOriginal) => ({
+  // The real SentimentButtons: it is markup, not a hook worth faking.
+  ...(await importOriginal<typeof import('@mtg/profile')>()),
   useAuth: () => useAuth(),
   useCardPreferencesIndex: () => useCardPreferencesIndex(),
   useSetCardPreferences: () => ({ mutate: setPreferencesMutate }),

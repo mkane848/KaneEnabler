@@ -1,34 +1,16 @@
-.like-dislike-row {
-  display: inline-flex;
-  gap: 0.3rem;
-}
-
-/* Stays local: icon-only, fixed-size — .mtg-btn's padding would break the
-   circle (docs/control-primitives-migration.md §2b). */
-.like-dislike-btn {
-  font-size: 0.85rem;
-  line-height: 1;
+/* Geometry is .mtg-icon-btn; the tones stay local. These sit on parchment
+   cards, so liked is the red heart (a mana-pip red) rather than the platform
+   accent, and the base colours are the card's own. */
+.mtg-sentiment-btn {
   color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--ink-border);
-  border-radius: 999px;
-  width: 1.6rem;
-  height: 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background 0.15s ease;
+  border-color: var(--ink-border);
 }
 
-.like-dislike-btn:hover {
+.mtg-sentiment-btn:hover {
   border-color: var(--brass);
 }
 
-.like-dislike-btn.is-liked {
+.mtg-sentiment-btn.is-liked {
   color: var(--pip-r);
   border-color: var(--pip-r);
   background: color-mix(in srgb, var(--tone-bad) 15%, transparent);
@@ -37,7 +19,7 @@
 /* --danger is a fill color; as label text over this tinted background it
    lands near 1.5:1 against the page, which read as "greyed out" rather
    than "disliked". --danger-strong is the same red pitched to be legible. */
-.like-dislike-btn.is-disliked {
+.mtg-sentiment-btn.is-disliked {
   color: var(--danger-strong);
   border-color: var(--danger);
   background: color-mix(in srgb, var(--mtg-color-danger) 15%, transparent);
