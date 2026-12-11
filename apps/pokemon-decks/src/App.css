@@ -23,15 +23,10 @@
   gap: 0.4rem;
 }
 
-.format-hint,
-.status {
+.format-hint {
   color: var(--mtg-color-text-muted);
   font-size: 0.9rem;
   margin: 0.4rem 0;
-}
-
-.status-error {
-  color: var(--mtg-color-danger-text);
 }
 
 .collection-form,

@@ -746,6 +746,28 @@ textarea {
   color: var(--mtg-color-text);
 }
 
+/* ==========================================================================
+   Status lines. One look for "loading", "nothing here" and "that failed", so
+   the same state doesn't change colour and size from tool to tool.
+   ========================================================================== */
+
+.mtg-status {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mtg-color-text-muted);
+  margin: 0.4rem 0;
+}
+
+/* danger-strong, not danger-text: that one is cream, for text on a red fill. */
+.mtg-status-error {
+  color: var(--mtg-color-danger-strong);
+  font-weight: 500;
+}
+
+.mtg-status-pending {
+  color: var(--mtg-color-accent-hover);
+}
+
 .mtg-visually-hidden {
   position: absolute;
   width: 1px;

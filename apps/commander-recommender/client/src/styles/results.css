@@ -1,21 +1,5 @@
 /* Results */
 
-.status-error {
-  color: var(--pip-r);
-  font-weight: 500;
-}
-
-.status-empty {
-  color: var(--text-muted);
-}
-
-.status-waking {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--brass-bright);
-  margin: 0;
-}
-
 .results-summary {
   display: flex;
   align-items: center;

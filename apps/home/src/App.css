@@ -101,17 +101,6 @@
   margin-top: 1rem;
 }
 
-.profile-loading,
-.profile-empty {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.profile-error {
-  color: var(--danger);
-  font-size: 0.9rem;
-}
-
 .profile-section {
   margin-top: 2.5rem;
 }
