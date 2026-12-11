@@ -113,6 +113,8 @@ export function CardListUpload() {
             </p>
           )}
           <div className="upload-actions">
+            {/* Stays bespoke, not a `Field`: the hidden file input is operated through
+                this button-styled label, so there is no visible text control to wrap. */}
             <label className="mtg-btn mtg-btn-ghost file-button">
               Upload .txt
               <input
