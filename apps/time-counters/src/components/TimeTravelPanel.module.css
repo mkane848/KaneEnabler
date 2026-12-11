@@ -60,13 +60,12 @@
   margin: 0.15rem 0 0.9rem;
 }
 
-.fieldLabel {
-  display: block;
+.field :global(.mtg-field-label) {
   font-size: 0.78rem;
+  font-weight: 400;
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-bottom: 0.35rem;
 }
 
 .list {

@@ -70,8 +70,11 @@ export default function Header({
         <div className={styles.turnLabelGroup}>
           <span className={styles.turnLabel}>My turn</span>
           {editing ? (
+            /* Not .mtg-input/Field: an in-place edit of the big turn number, sized to
+                the digits it replaces and labelled by the "My turn" text beside it. */
             <input
               autoFocus
+              aria-label="Turn number"
               className={styles.turnInput}
               type="number"
               min={1}

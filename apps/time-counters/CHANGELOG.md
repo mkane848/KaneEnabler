@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Form fields use the shared `Field`.** The add-card and Time Travel forms' labelled inputs
+  (names, counts, the resolve note, "Number of times") now get their label, `id` and hint wiring
+  from one component instead of hand-written `htmlFor` pairs; they look the same. The card search,
+  saga chapter, turn-number and counter-count inputs gained accessible names.
+
 ## [1.9.0] - 2026-11-30
 
 ### Changed

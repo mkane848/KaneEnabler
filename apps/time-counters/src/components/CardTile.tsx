@@ -99,8 +99,11 @@ export default function CardTile({ card, onSetCount, onAdjustCount, onRemove }: 
 
           <div className={styles.counterRow}>
             {editing ? (
+              /* Not .mtg-input/Field: an in-place edit that swaps for the counter bubble,
+                  sized to its digits; the button it replaces carries the accessible name. */
               <input
                 autoFocus
+                aria-label="Edit counter count"
                 className={styles.numberInput}
                 type="number"
                 min={0}
