@@ -16,7 +16,7 @@ export function FormatPicker({
 }) {
   return (
     <fieldset className="format-picker">
-      <legend>Format</legend>
+      <legend className="mtg-field-label">Format</legend>
       <div className="format-options">
         {FORMATS.map((format) => (
           <button

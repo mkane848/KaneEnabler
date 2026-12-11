@@ -16,7 +16,13 @@
   margin: 0 0 1.25rem;
 }
 
-.format-picker legend,
+/* A group of toggles, not one control, so it can't be a Field; the legend
+   takes Field's label look (.mtg-field-label) instead. */
+.format-picker legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
 .format-options {
   display: flex;
   flex-wrap: wrap;
