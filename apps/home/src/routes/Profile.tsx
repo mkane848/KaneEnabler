@@ -226,7 +226,7 @@ export default function Profile() {
           <button
             key={id}
             type="button"
-            className={['profile-lens', lens === id && 'is-active'].filter(Boolean).join(' ')}
+            className="mtg-pill profile-lens"
             aria-pressed={lens === id}
             onClick={() => setLens(id)}
           >

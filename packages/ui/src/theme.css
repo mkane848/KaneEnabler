@@ -355,6 +355,64 @@ textarea {
 }
 
 /* ==========================================================================
+   Pill toggle and tabs. The platform's two "which one is selected" idioms,
+   both driven by ARIA state rather than a modifier class, so the style and
+   the announcement can't disagree.
+   ========================================================================== */
+
+/* A toggle button in a row of choices. Selected is aria-pressed="true". */
+.mtg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--mtg-color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mtg-color-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.mtg-pill:hover {
+  color: var(--mtg-color-text);
+}
+
+.mtg-pill[aria-pressed='true'] {
+  color: var(--mtg-color-accent-hover);
+  border-color: var(--mtg-color-accent);
+  background: var(--mtg-color-accent-soft);
+}
+
+/* Underline tabs: a row of links to sibling views. The current one carries
+   aria-current="page", which is also what announces it. */
+.mtg-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--mtg-color-border);
+}
+
+.mtg-tabs a {
+  padding: 0.6rem 0.9rem;
+  color: var(--mtg-color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.mtg-tabs a:hover,
+.mtg-tabs a[aria-current='page'] {
+  color: var(--mtg-color-text);
+  border-bottom-color: var(--mtg-color-accent);
+}
+
+/* ==========================================================================
    Footer. Every app closes with the same attribution line; it used to be
    bespoke markup in each (and inline styles in time-counters).
    ========================================================================== */

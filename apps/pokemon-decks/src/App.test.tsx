@@ -41,6 +41,22 @@ describe('collection → decks', APP_TEST, () => {
 });
 
 describe('build around a Pokémon', APP_TEST, () => {
+  it('marks the current mode tab for assistive tech, and the format pill as pressed', async () => {
+    await renderAt('/build?format=glc');
+    const mode = screen.getByRole('navigation', { name: 'Mode' });
+    expect(within(mode).getByRole('link', { name: /Build around/ })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(within(mode).getByRole('link', { name: /From my collection/ })).not.toHaveAttribute(
+      'aria-current',
+    );
+    expect(screen.getByRole('button', { name: /Gym Leader/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
   it('builds a legal Gym Leader Challenge list from a searched attacker', async () => {
     await renderAt('/build?format=glc');
     const input = await screen.findByLabelText('Main attacker');
