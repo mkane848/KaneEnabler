@@ -1,4 +1,4 @@
-import * as Dialog from '@radix-ui/react-dialog';
+import { ModalClose, ModalTitle, TriggerModal } from '@mtg/ui';
 import type { ReactNode } from 'react';
 import { useAuth, useCardPreferencesIndex, useSetCardPreference } from '@mtg/profile';
 import { identityName, sortWubrg } from '../lib/mtg';
@@ -72,77 +72,69 @@ export function CardDetailDialog({ card, children }: Props) {
   const hasStats = power !== null && toughness !== null;
 
   return (
-    <Dialog.Root>
-      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content" aria-describedby={undefined}>
-          <div className="dialog-card">
-            {card.imageUri && (
-              <img className="dialog-art" src={card.imageUri} alt="" loading="lazy" />
-            )}
+    <TriggerModal trigger={children} contentClassName="dialog-content">
+      <div className="dialog-card">
+        {card.imageUri && <img className="dialog-art" src={card.imageUri} alt="" loading="lazy" />}
 
-            <div className="dialog-body">
-              <div className="dialog-titlebar">
-                <Dialog.Title className="dialog-name">{card.name}</Dialog.Title>
-                {card.manaCost && <ManaCost cost={card.manaCost} />}
-              </div>
-
-              {card.typeLine && <p className="dialog-type">{card.typeLine}</p>}
-
-              {card.oracleText && <p className="dialog-oracle">{card.oracleText}</p>}
-
-              {hasStats && (
-                <p className="dialog-stats">
-                  {power}/{toughness}
-                </p>
-              )}
-
-              <dl className="dialog-meta">
-                <div>
-                  <dt>Color identity</dt>
-                  <dd>
-                    <span className="dialog-pips">
-                      {card.colorIdentity.length === 0 ? (
-                        <ManaSymbol color="C" decorative />
-                      ) : (
-                        sortWubrg(card.colorIdentity).map((color) => (
-                          <ManaSymbol key={color} color={color} decorative />
-                        ))
-                      )}
-                    </span>
-                    {identityName(card.colorIdentity)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Commander</dt>
-                  <dd>Legal{card.isGameChanger ? ' · Game Changer' : ''}</dd>
-                </div>
-                {/* Bracket estimate hidden alongside the badge on each card
-                    while the calculation is being reworked. `bracket` stays
-                    on the props so restoring this needs no re-plumbing. */}
-              </dl>
-
-              {card.scryfallUri && (
-                <a
-                  className="dialog-link"
-                  href={card.scryfallUri}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  View on Scryfall — printings, rulings, prices
-                </a>
-              )}
-
-              <JankToggle oracleId={card.oracleId} />
-            </div>
+        <div className="dialog-body">
+          <div className="dialog-titlebar">
+            <ModalTitle className="dialog-name">{card.name}</ModalTitle>
+            {card.manaCost && <ManaCost cost={card.manaCost} />}
           </div>
 
-          <Dialog.Close className="dialog-close" aria-label="Close">
-            <span aria-hidden="true">×</span>
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+          {card.typeLine && <p className="dialog-type">{card.typeLine}</p>}
+
+          {card.oracleText && <p className="dialog-oracle">{card.oracleText}</p>}
+
+          {hasStats && (
+            <p className="dialog-stats">
+              {power}/{toughness}
+            </p>
+          )}
+
+          <dl className="dialog-meta">
+            <div>
+              <dt>Color identity</dt>
+              <dd>
+                <span className="dialog-pips">
+                  {card.colorIdentity.length === 0 ? (
+                    <ManaSymbol color="C" decorative />
+                  ) : (
+                    sortWubrg(card.colorIdentity).map((color) => (
+                      <ManaSymbol key={color} color={color} decorative />
+                    ))
+                  )}
+                </span>
+                {identityName(card.colorIdentity)}
+              </dd>
+            </div>
+            <div>
+              <dt>Commander</dt>
+              <dd>Legal{card.isGameChanger ? ' · Game Changer' : ''}</dd>
+            </div>
+            {/* Bracket estimate hidden alongside the badge on each card
+                    while the calculation is being reworked. `bracket` stays
+                    on the props so restoring this needs no re-plumbing. */}
+          </dl>
+
+          {card.scryfallUri && (
+            <a
+              className="dialog-link"
+              href={card.scryfallUri}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              View on Scryfall — printings, rulings, prices
+            </a>
+          )}
+
+          <JankToggle oracleId={card.oracleId} />
+        </div>
+      </div>
+
+      <ModalClose className="dialog-close" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </ModalClose>
+    </TriggerModal>
   );
 }

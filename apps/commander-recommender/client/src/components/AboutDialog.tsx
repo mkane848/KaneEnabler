@@ -1,4 +1,4 @@
-import * as Dialog from '@radix-ui/react-dialog';
+import { ModalClose, ModalTitle, TriggerModal } from '@mtg/ui';
 import type { ReactNode } from 'react';
 import { useServerMeta } from '../api/queries';
 
@@ -32,86 +32,76 @@ export function AboutDialog({ children }: { children: ReactNode }) {
     : null;
 
   return (
-    <Dialog.Root>
-      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content" aria-describedby={undefined}>
-          <div className="dialog-card about-dialog-card">
-            <div className="dialog-body">
-              <Dialog.Title className="dialog-name">Commander? I Hardly Know 'Er</Dialog.Title>
-              <p className="about-version">
-                Version {__APP_VERSION__}{' '}
-                <span className="about-build-date">· Updated {formattedBuildDate}</span>
-              </p>
+    <TriggerModal trigger={children} contentClassName="dialog-content">
+      <div className="dialog-card about-dialog-card">
+        <div className="dialog-body">
+          <ModalTitle className="dialog-name">Commander? I Hardly Know 'Er</ModalTitle>
+          <p className="about-version">
+            Version {__APP_VERSION__}{' '}
+            <span className="about-build-date">· Updated {formattedBuildDate}</span>
+          </p>
 
-              <p className="about-blurb">
-                Paste a card list, get back Commander suggestions scored against it — with an
-                explanation for each one, not just a number.
-              </p>
+          <p className="about-blurb">
+            Paste a card list, get back Commander suggestions scored against it — with an
+            explanation for each one, not just a number.
+          </p>
 
-              <dl className="dialog-meta about-credits">
-                <div>
-                  <dt>Card &amp; legality data</dt>
-                  <dd>
-                    <a href="https://scryfall.com" target="_blank" rel="noreferrer noopener">
-                      Scryfall
-                    </a>
-                    {cardDataDate && <span className="about-build-date"> · {cardDataDate}</span>}
-                  </dd>
-                </div>
-                <div>
-                  <dt>Combo data</dt>
-                  <dd>
-                    <a
-                      href="https://commanderspellbook.com"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      Commander Spellbook
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Built with</dt>
-                  <dd>Claude</dd>
-                </div>
-                <div>
-                  <dt>Source</dt>
-                  <dd>
-                    <a href={REPO_URL} target="_blank" rel="noreferrer noopener">
-                      github.com/mkane848/KaneEnabler
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-
-              <p className="about-caveat">
-                Suggestions come from card text, keywords and creature types — a heuristic, not a
-                model of how a deck actually plays. See the{' '}
-                <a
-                  href={`${REPO_URL}/blob/main/CHANGELOG.md`}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  changelog
-                </a>{' '}
-                for what's changed.
-              </p>
-
-              <p className="about-caveat">
-                Signing in is optional and only powers liked/disliked cards, jank tags, and
-                favourite combos. It stores your email and those preferences — nothing else about
-                your list or session — and nothing you mark is shown to anyone but you.
-              </p>
+          <dl className="dialog-meta about-credits">
+            <div>
+              <dt>Card &amp; legality data</dt>
+              <dd>
+                <a href="https://scryfall.com" target="_blank" rel="noreferrer noopener">
+                  Scryfall
+                </a>
+                {cardDataDate && <span className="about-build-date"> · {cardDataDate}</span>}
+              </dd>
             </div>
-          </div>
+            <div>
+              <dt>Combo data</dt>
+              <dd>
+                <a href="https://commanderspellbook.com" target="_blank" rel="noreferrer noopener">
+                  Commander Spellbook
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Built with</dt>
+              <dd>Claude</dd>
+            </div>
+            <div>
+              <dt>Source</dt>
+              <dd>
+                <a href={REPO_URL} target="_blank" rel="noreferrer noopener">
+                  github.com/mkane848/KaneEnabler
+                </a>
+              </dd>
+            </div>
+          </dl>
 
-          <Dialog.Close className="dialog-close" aria-label="Close">
-            <span aria-hidden="true">×</span>
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+          <p className="about-caveat">
+            Suggestions come from card text, keywords and creature types — a heuristic, not a model
+            of how a deck actually plays. See the{' '}
+            <a
+              href={`${REPO_URL}/blob/main/CHANGELOG.md`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              changelog
+            </a>{' '}
+            for what's changed.
+          </p>
+
+          <p className="about-caveat">
+            Signing in is optional and only powers liked/disliked cards, jank tags, and favourite
+            combos. It stores your email and those preferences — nothing else about your list or
+            session — and nothing you mark is shown to anyone but you.
+          </p>
+        </div>
+      </div>
+
+      <ModalClose className="dialog-close" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </ModalClose>
+    </TriggerModal>
   );
 }

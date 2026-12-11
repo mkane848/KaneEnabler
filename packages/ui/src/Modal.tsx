@@ -87,6 +87,56 @@ export function Modal({
   );
 }
 
+export interface TriggerModalProps extends Omit<ModalProps, 'onClose'> {
+  /** The control that opens the dialog; rendered as-is (`asChild`). */
+  trigger: ReactNode;
+  /** Controlled open state. Omit to let the dialog manage its own. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Set when the content includes a `Dialog.Description`; otherwise
+   * `aria-describedby` is suppressed so Radix doesn't warn.
+   */
+  hasDescription?: boolean;
+}
+
+/**
+ * The trigger-style counterpart to `Modal`, for a dialog that owns its own
+ * open button. Radix registers the trigger itself, so focus restoration on
+ * close needs none of `Modal`'s opener bookkeeping. Same shared scrim, sheet
+ * and z-index scale.
+ */
+export function TriggerModal({
+  trigger,
+  open,
+  onOpenChange,
+  hasDescription = false,
+  placement = 'center',
+  overlayClassName,
+  contentClassName,
+  children,
+}: TriggerModalProps) {
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className={join('mtg-modal-overlay', overlayClassName)} />
+        <Dialog.Content
+          className={join(
+            'mtg-modal-sheet',
+            placement === 'bottom' && 'mtg-modal-sheet--bottom',
+            contentClassName,
+          )}
+          {...(hasDescription ? {} : { 'aria-describedby': undefined })}
+        >
+          {children}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
 /** Re-exported so callers don't need `@radix-ui/react-dialog` as a direct dependency just for these. */
 export const ModalTitle = Dialog.Title;
 export const ModalClose = Dialog.Close;
+export const ModalDescription = Dialog.Description;
