@@ -132,7 +132,7 @@
    legible on parchment (unlike on the dark page, where the platform's
    danger-text token exists for exactly that reason). */
 .validity-verdict.is-valid .validity-banner {
-  color: #2f6b45;
+  color: var(--tone-good-ink);
 }
 
 .validity-verdict.is-invalid .validity-banner {
@@ -160,7 +160,7 @@
 }
 
 .validity-check.is-pass .validity-check-mark {
-  color: #2f6b45;
+  color: var(--tone-good-ink);
 }
 
 .validity-check.is-fail .validity-check-mark {

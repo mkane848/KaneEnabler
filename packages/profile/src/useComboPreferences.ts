@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { supabase } from './client';
+import { PROFILE_WRITE_META } from './ProfileErrorToast';
 import { fromComboRow, type ComboPreferenceRow } from './rows';
 import type { ComboPreference, ComboPreferenceInput } from './types';
 
@@ -28,6 +29,7 @@ export function useComboPreferences(userId: string | null): UseQueryResult<Combo
 export function useSetComboPreference() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, input }: { userId: string; input: ComboPreferenceInput }) => {
       if (!supabase) throw new Error('Profiles are not configured for this deployment.');
       const { error } = await supabase.from('combo_preferences').upsert(
@@ -52,6 +54,7 @@ export function useSetComboPreference() {
 export function useRemoveComboPreference() {
   const queryClient = useQueryClient();
   return useMutation({
+    meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, comboKey }: { userId: string; comboKey: string }) => {
       if (!supabase) throw new Error('Profiles are not configured for this deployment.');
       const { error } = await supabase

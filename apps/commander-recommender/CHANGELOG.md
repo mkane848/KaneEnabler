@@ -15,6 +15,13 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   label, `aria-describedby` and `aria-invalid` from `Field`, and the "Name the deck's commander"
   message is attached to the Commander input and announced as an alert, instead of floating
   under the form. The "paste a deck list first" message is unchanged.
+
+- **Status tints and tones are named tokens, not hand-mixed colours.** The badge, banner and
+  filter-chip tints (`rgba(198, 54, 42, 0.15)` and friends) and the status ink colours are now
+  `--tone-*` / `--ink-shade` tokens in `tokens.css`, mixed with `color-mix()`. Rendering is
+  unchanged; a future palette edit now has one place to go. Drop shadows and the dialog scrim
+  stay literal.
+- **A failed like, dislike or favourite now says so.** An error toast appears when the save fails, rather than the control silently reverting.
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one
