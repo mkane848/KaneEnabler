@@ -76,17 +76,6 @@
   gap: 0.9rem;
 }
 
-.validity-name-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.validity-name-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
 .validity-actions {
   display: flex;
   align-items: center;

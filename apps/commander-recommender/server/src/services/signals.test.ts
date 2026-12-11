@@ -3111,6 +3111,136 @@ describe('Tap for Value: untappers, qualified by what they can untap', () => {
   });
 });
 
+describe('Creature Variety: payoffs for creatures that share no type with yours', () => {
+  // Oracle text copied from cards.sqlite. Owner's reading of Radagast,
+  // 2026-12-05: his deck needs creatures of different types to keep hitting.
+  const variety = (signals: SignalMatch[]) => find(signals, 'creatureVariety');
+
+  it('reads Radagast and Volo as Creature Variety payoffs', () => {
+    for (const card of [
+      makeCard({
+        name: 'Radagast the Brown',
+        type_line: 'Legendary Creature — Avatar Wizard',
+        oracle_text:
+          "Whenever Radagast or another nontoken creature you control enters, look at the top X cards of your library, where X is that creature's mana value. You may reveal a creature card that doesn't share a creature type with a creature you control from among those cards and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        keywords: '[]',
+        creature_types: '["Avatar","Wizard"]',
+      }),
+      makeCard({
+        name: 'Volo, Guide to Monsters',
+        type_line: 'Legendary Creature — Human Wizard',
+        oracle_text:
+          "Whenever you cast a creature spell that doesn't share a creature type with a creature you control or a creature card in your graveyard, copy that spell. (A copy of a creature spell becomes a token.)",
+        keywords: '[]',
+        creature_types: '["Human","Wizard"]',
+      }),
+    ]) {
+      assert.deepStrictEqual(variety(signalsFor(card))?.roles, ['rewards'], card.name);
+    }
+  });
+
+  it('does not read a shared-type removal condition as a payoff', () => {
+    for (const card of [
+      makeCard({
+        name: "Rivals' Duel",
+        type_line: 'Sorcery',
+        oracle_text:
+          'Choose two target creatures that share no creature types. Those creatures fight each other. (Each deals damage equal to its power to the other.)',
+        keywords: '["Fight"]',
+        creature_types: '[]',
+      }),
+      makeCard({
+        name: 'Winnowing',
+        type_line: 'Sorcery',
+        oracle_text:
+          "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nFor each player, you choose a creature that player controls. Then each player sacrifices all other creatures they control that don't share a creature type with the chosen creature they control.",
+        keywords: '["Convoke"]',
+        creature_types: '[]',
+      }),
+    ]) {
+      assert.strictEqual(variety(signalsFor(card)), undefined, card.name);
+    }
+  });
+});
+
+describe('Aristocrats: a mass persist or undying grant is a death payoff', () => {
+  // Oracle text copied from cards.sqlite. Owner decision, 2026-12-05: Isilu's
+  // persist grant is what the "And Yet I Persist" deck sacrifices around.
+  const deathPayoff = (signals: SignalMatch[]) => find(signals, 'aristocrats');
+
+  it('reads Eirdu // Isilu, Mikaeus the Unhallowed and Cauldron of Souls as unqualified payoffs', () => {
+    for (const card of [
+      makeCard({
+        name: 'Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight',
+        type_line: 'Legendary Creature — Elemental God',
+        oracle_text:
+          "Flying, lifelink\nCreature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a creature spell pays for {1} or one mana of that creature's color.)\nAt the beginning of your first main phase, you may pay {B}. If you do, transform Eirdu.\nFlying, lifelink\nEach other nontoken creature you control has persist. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)\nAt the beginning of your first main phase, you may pay {W}. If you do, transform Isilu.",
+        keywords: '["Flying","Lifelink","Transform"]',
+        creature_types: '["Elemental","God"]',
+      }),
+      makeCard({
+        name: 'Mikaeus, the Unhallowed',
+        type_line: 'Legendary Creature — Zombie Cleric',
+        oracle_text:
+          "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever a Human deals damage to you, destroy it.\nOther non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+        keywords: '["Intimidate"]',
+        creature_types: '["Zombie","Cleric"]',
+      }),
+      makeCard({
+        name: 'Cauldron of Souls',
+        type_line: 'Artifact',
+        oracle_text:
+          "{T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        keywords: '[]',
+        creature_types: '[]',
+      }),
+    ]) {
+      const signal = deathPayoff(signalsFor(card));
+      assert.ok(signal?.roles.includes('rewards'), card.name);
+      assert.strictEqual(signal?.qualifier, undefined, card.name);
+    }
+  });
+
+  it('does not read a self-grant or a single-target trick as a payoff', () => {
+    for (const card of [
+      makeCard({
+        name: 'Wingrattle Scarecrow',
+        type_line: 'Artifact Creature — Scarecrow',
+        oracle_text:
+          "This creature has flying as long as you control a blue creature.\nThis creature has persist as long as you control a black creature. (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        keywords: '[]',
+        creature_types: '["Scarecrow"]',
+      }),
+      makeCard({
+        name: 'Endling',
+        type_line: 'Creature — Zombie Shapeshifter',
+        oracle_text:
+          "{B}: This creature gains menace until end of turn.\n{B}: This creature gains deathtouch until end of turn.\n{B}: This creature gains undying until end of turn. (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\n{1}: This creature gets +1/-1 or -1/+1 until end of turn.",
+        keywords: '[]',
+        creature_types: '["Zombie","Shapeshifter"]',
+      }),
+      makeCard({
+        name: 'Undying Evil',
+        type_line: 'Instant',
+        oracle_text:
+          "Target creature gains undying until end of turn. (When it dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+        keywords: '[]',
+        creature_types: '[]',
+      }),
+      makeCard({
+        name: 'Rhys, the Evermore',
+        type_line: 'Legendary Creature — Elf Warrior',
+        oracle_text:
+          "Flash\nWhen Rhys enters, another target creature you control gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)\n{W}, {T}: Remove any number of counters from target creature you control. Activate only as a sorcery.",
+        keywords: '["Flash"]',
+        creature_types: '["Elf","Warrior"]',
+      }),
+    ]) {
+      assert.ok(!deathPayoff(signalsFor(card))?.roles.includes('rewards'), card.name);
+    }
+  });
+});
+
 describe('Kindred: a mass effect that spares named types cares about them', () => {
   // Owner review, 2026-12-01: the Sea Monsters deck's types are the ones its
   // cards care about — "return all creatures ... except x, y, z".

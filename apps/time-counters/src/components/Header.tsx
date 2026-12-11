@@ -70,6 +70,8 @@ export default function Header({
         <div className={styles.turnLabelGroup}>
           <span className={styles.turnLabel}>My turn</span>
           {editing ? (
+            // Stays bespoke, not a `Field`: an edit-in-place number that replaces the
+            // turn counter itself and commits on blur — there is no room for a label.
             <input
               autoFocus
               className={styles.turnInput}
