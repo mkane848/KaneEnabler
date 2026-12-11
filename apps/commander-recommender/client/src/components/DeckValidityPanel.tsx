@@ -1,4 +1,5 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
+import { Field } from '@mtg/ui';
 import { useAppStore } from '../store/useAppStore';
 import { useDeckValidity } from '../api/queries';
 import { identityName } from '../lib/mtg';
@@ -81,30 +82,34 @@ export function DeckValidityPanel() {
           </p>
           <form className="validity-form" onSubmit={handleSubmit}>
             <div className="validity-names">
-              <label className="validity-name-field">
-                <span className="validity-name-label">Commander</span>
-                <input
-                  type="text"
-                  className="mtg-input validity-name-input"
-                  value={commanderName}
-                  onChange={(event) => setCommanderName(event.target.value)}
-                  placeholder="e.g. Atraxa, Praetors' Voice"
-                  spellCheck={false}
-                  autoComplete="off"
-                />
-              </label>
-              <label className="validity-name-field">
-                <span className="validity-name-label">Partner / Background (optional)</span>
-                <input
-                  type="text"
-                  className="mtg-input validity-name-input"
-                  value={secondName}
-                  onChange={(event) => setSecondName(event.target.value)}
-                  placeholder="Second card of the pair, if any"
-                  spellCheck={false}
-                  autoComplete="off"
-                />
-              </label>
+              <Field label="Commander">
+                {(control) => (
+                  <input
+                    {...control}
+                    type="text"
+                    className="mtg-input"
+                    value={commanderName}
+                    onChange={(event) => setCommanderName(event.target.value)}
+                    placeholder="e.g. Atraxa, Praetors' Voice"
+                    spellCheck={false}
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
+              <Field label="Partner / Background (optional)">
+                {(control) => (
+                  <input
+                    {...control}
+                    type="text"
+                    className="mtg-input"
+                    value={secondName}
+                    onChange={(event) => setSecondName(event.target.value)}
+                    placeholder="Second card of the pair, if any"
+                    spellCheck={false}
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
             </div>
             {formError && <p className="status-error">{formError}</p>}
             {slow && (

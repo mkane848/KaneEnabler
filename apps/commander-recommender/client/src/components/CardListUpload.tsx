@@ -1,4 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
+import { Field } from '@mtg/ui';
 import { useAppStore } from '../store/useAppStore';
 import { useRecommendations } from '../api/queries';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -90,16 +91,21 @@ export function CardListUpload() {
 
       {!collapsed && (
         <div id={panelId} className="upload-collapsible">
-          <textarea
-            id="card-list"
-            className="upload-textarea"
-            placeholder={'1 Sol Ring\n1 Arcane Signet\n1 Rampant Growth\n1 Eternal Witness\n...'}
-            value={rawList}
-            onChange={(event) => setRawList(event.target.value)}
-            rows={12}
-            spellCheck={false}
-          />
-          {validationError && <p className="status-error">{validationError}</p>}
+          <Field label="Paste your list, one card per line" error={validationError}>
+            {(control) => (
+              <textarea
+                {...control}
+                className="upload-textarea"
+                placeholder={
+                  '1 Sol Ring\n1 Arcane Signet\n1 Rampant Growth\n1 Eternal Witness\n...'
+                }
+                value={rawList}
+                onChange={(event) => setRawList(event.target.value)}
+                rows={12}
+                spellCheck={false}
+              />
+            )}
+          </Field>
           {slow && (
             <p className="status-waking" aria-live="polite">
               Waking the server — it sleeps after a spell of inactivity, so the first request can

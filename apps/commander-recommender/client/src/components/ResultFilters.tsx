@@ -143,6 +143,9 @@ function QualifiableFacet({
       {expanded && (
         <div id={panelId} className="facet-group-panel">
           {showSearch && (
+            // Stays bespoke, not a `Field`: a compact in-panel filter whose
+            // `aria-label` is its name — a visible label per type group would
+            // be noise next to the chips it narrows.
             <input
               type="text"
               className="facet-search"

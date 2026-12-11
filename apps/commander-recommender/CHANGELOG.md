@@ -11,6 +11,7 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- The card-list box and the deck-check commander fields use the shared platform field, so each label is tied to its box for screen readers and the card-list error is announced with it. The card-list box now has a visible label.
 - **Status tints and tones are named tokens, not hand-mixed colours.** The badge, banner and
   filter-chip tints (`rgba(198, 54, 42, 0.15)` and friends) and the status ink colours are now
   `--tone-*` / `--ink-shade` tokens in `tokens.css`, mixed with `color-mix()`. Rendering is
