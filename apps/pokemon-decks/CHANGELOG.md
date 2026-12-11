@@ -8,6 +8,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The "Format" heading above the format buttons now looks like the other field labels.
 - The "Your cards" and "Main attacker" fields use the shared platform field, so each label is tied to its box and the paste instructions are read out with it by screen readers. The sign-in box's email and password fields use it too.
 - A failed like/dislike now shows an error toast instead of the button silently reverting.
 - The Format picker uses the shared platform pill (selected: accent outline and soft fill, not a solid button), and the mode tabs mark the current page for screen readers.
@@ -19,6 +20,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 - The "Something went wrong" screen now uses the shared platform error screen, with a centred card and a note that your saved collection is still on this device.
 - The energy-type label beside a deck title uses the shared platform badge (a pill, upper-case).
 - Deck and About headings share the platform heading style (1.25rem, weight 600; they were 1.2 and 1.3rem).
+
 ### Fixed
 
 - Card-data load errors were drawn in cream text, not red; they now use the platform error colour and are announced to screen readers. Loading and empty lines share the same status style.
