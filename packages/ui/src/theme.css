@@ -60,6 +60,10 @@
   /* --- Accent --------------------------------------------------------- */
   --mtg-color-accent: #b8842a;
   --mtg-color-accent-hover: #dba53f;
+  /* The one focus ring colour. 7.5:1+ on the dark surfaces, but 1.9:1 on a
+     light surface — anything that paints parchment re-points this at a dark
+     ink (WCAG 1.4.11 asks 3:1). */
+  --mtg-focus-ring-color: var(--mtg-color-accent-hover);
   /* A tinted fill for a selected/active state, dark enough to keep
      --mtg-color-text legible on top of it. */
   --mtg-color-accent-soft: #3a2c12;
@@ -144,7 +148,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--mtg-color-accent-hover);
+  outline: 2px solid var(--mtg-focus-ring-color);
   outline-offset: 2px;
 }
 
@@ -318,12 +322,137 @@ textarea {
   font-size: 0.95rem;
 }
 
-.mtg-input:focus {
+.mtg-input:focus-visible {
   border-color: var(--mtg-color-accent);
 }
 
 .mtg-input::placeholder {
   color: var(--mtg-color-text-faint);
+}
+
+/* A native <select>, so mobile pickers and keyboard behaviour stay the OS's.
+   Only the closed control is drawn here, with its chevron built from two
+   gradients rather than a data-URI SVG: an SVG can't read the theme's custom
+   properties, so it would stay one colour in the Doctor Who skin. Sizes to its
+   longest option rather than filling the row, unlike .mtg-input. */
+.mtg-select {
+  appearance: none;
+  background-color: var(--mtg-color-surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--mtg-color-text-muted) 50%),
+    linear-gradient(135deg, var(--mtg-color-text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.05em) 50%,
+    calc(100% - 0.75em) 50%;
+  background-size: 0.35em 0.35em;
+  background-repeat: no-repeat;
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-sm);
+  padding: 0.6em 1.9em 0.6em 0.8em;
+  color: var(--mtg-color-text);
+  font-family: var(--mtg-font-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.mtg-select:focus {
+  border-color: var(--mtg-color-accent);
+}
+
+.mtg-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mtg-select-sm {
+  padding: 0.45em 1.9em 0.45em 0.6em;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Badge. A small non-interactive label next to a name. Solid by default,
+   outlined for a quieter "also true of this" mark. Interactive or
+   parchment-tinted badges (the recommender's) stay local until the card
+   surface primitive gives them a light-surface scope.
+   ========================================================================== */
+
+.mtg-badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--mtg-color-accent-soft);
+  color: var(--mtg-color-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mtg-badge-outline {
+  background: transparent;
+  border-color: var(--mtg-color-accent);
+  color: var(--mtg-color-accent-hover);
+}
+
+/* ==========================================================================
+   Pill toggle and tabs. The platform's two "which one is selected" idioms,
+   both driven by ARIA state rather than a modifier class, so the style and
+   the announcement can't disagree.
+   ========================================================================== */
+
+/* A toggle button in a row of choices. Selected is aria-pressed="true". */
+.mtg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--mtg-color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mtg-color-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.mtg-pill:hover {
+  color: var(--mtg-color-text);
+}
+
+.mtg-pill[aria-pressed='true'] {
+  color: var(--mtg-color-accent-hover);
+  border-color: var(--mtg-color-accent);
+  background: var(--mtg-color-accent-soft);
+}
+
+/* Underline tabs: a row of links to sibling views. The current one carries
+   aria-current="page", which is also what announces it. */
+.mtg-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--mtg-color-border);
+}
+
+.mtg-tabs a {
+  padding: 0.6rem 0.9rem;
+  color: var(--mtg-color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.mtg-tabs a:hover,
+.mtg-tabs a[aria-current='page'] {
+  color: var(--mtg-color-text);
+  border-bottom-color: var(--mtg-color-accent);
 }
 
 /* A round, fixed-size, icon-only button. .mtg-btn's padding would break the

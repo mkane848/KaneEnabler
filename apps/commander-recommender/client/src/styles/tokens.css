@@ -84,3 +84,14 @@
   --font-body: var(--mtg-font-body);
   --font-mono: var(--mtg-font-mono);
 }
+
+/* Every surface painted --parchment. The platform's gold ring is 1.9:1 on
+   it; --brass-ink is 5.6:1 (WCAG 1.4.11). Variables inherit, so the controls
+   inside pick it up without a per-control rule. */
+.commander-card,
+.deck-theme,
+.dialog-card,
+.validity-verdict,
+.upload-textarea {
+  --mtg-focus-ring-color: var(--brass-ink);
+}

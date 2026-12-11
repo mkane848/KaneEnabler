@@ -215,6 +215,7 @@ export function ComboFinder({ commanderNames }: { commanderNames: string[] }) {
               <label className="sort-control">
                 <span className="filter-label">Show</span>
                 <select
+                  className="mtg-select mtg-select-sm"
                   value={combosPerPage}
                   onChange={(event) => setCombosPerPage(Number(event.target.value))}
                 >
