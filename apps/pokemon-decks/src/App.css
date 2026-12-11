@@ -172,14 +172,9 @@
   margin: 0.2rem 0 0;
 }
 
+/* Appearance is .mtg-badge; this is only its spot beside the deck title. */
 .type-badge {
-  display: inline-block;
   margin-left: 0.5rem;
-  padding: 0.05rem 0.45rem;
-  border-radius: var(--mtg-radius-sm);
-  background: var(--mtg-color-accent-soft);
-  color: var(--mtg-color-text);
-  font-size: 0.75rem;
 }
 
 .deck-owned {

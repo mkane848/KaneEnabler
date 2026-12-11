@@ -327,6 +327,34 @@ textarea {
 }
 
 /* ==========================================================================
+   Badge. A small non-interactive label next to a name. Solid by default,
+   outlined for a quieter "also true of this" mark. Interactive or
+   parchment-tinted badges (the recommender's) stay local until the card
+   surface primitive gives them a light-surface scope.
+   ========================================================================== */
+
+.mtg-badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--mtg-color-accent-soft);
+  color: var(--mtg-color-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mtg-badge-outline {
+  background: transparent;
+  border-color: var(--mtg-color-accent);
+  color: var(--mtg-color-accent-hover);
+}
+
+/* ==========================================================================
    Footer. Every app closes with the same attribution line; it used to be
    bespoke markup in each (and inline styles in time-counters).
    ========================================================================== */
