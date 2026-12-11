@@ -1,4 +1,4 @@
-import styles from './UndoToast.module.css';
+import { Toast } from '@mtg/ui';
 
 interface ExternalChangeNoticeProps {
   change: 'updated' | 'reset';
@@ -8,7 +8,7 @@ interface ExternalChangeNoticeProps {
 /**
  * Explains a board that just changed with nobody touching it: another open
  * tab saved its game and this one adopted it (useGameState's cross-tab
- * sync). Shares UndoToast's look and spot — the two never show together,
+ * sync). Shares UndoToast's look and spot (both are the shared Toast) — the two never show together,
  * since adopting a game closes the undo window and acting here clears this.
  *
  * No auto-dismiss, unlike UndoToast: that one offers an action with a
@@ -17,15 +17,10 @@ interface ExternalChangeNoticeProps {
  */
 export default function ExternalChangeNotice({ change, onDismiss }: ExternalChangeNoticeProps) {
   return (
-    <div className={styles.toast} role="status">
-      <span className={styles.text}>
-        {change === 'reset'
-          ? 'A new game was started in another tab'
-          : 'This game was updated in another tab'}
-      </span>
-      <button type="button" className={styles.dismissBtn} onClick={onDismiss} aria-label="Dismiss">
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>
+    <Toast onDismiss={onDismiss}>
+      {change === 'reset'
+        ? 'A new game was started in another tab'
+        : 'This game was updated in another tab'}
+    </Toast>
   );
 }
