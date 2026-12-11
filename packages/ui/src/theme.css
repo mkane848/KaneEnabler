@@ -104,6 +104,17 @@
   --mtg-page-max: 60rem;
   --mtg-page-gutter: 1.5rem;
 
+  /* --- Stacking scale --------------------------------------------------
+     One scale for everything that floats over the page, so an app-level
+     toast or nav menu stacks the same way against a modal in every app.
+     Radix portals a modal's overlay and sheet as siblings, so the sheet
+     must sit above its own overlay. */
+  --mtg-z-modal-overlay: 50;
+  --mtg-z-modal: 51;
+  /* Above every modal: a toast can be raised from inside one, e.g. an undo
+     offered by an action taken in it. */
+  --mtg-z-toast: 70;
+
   color-scheme: dark;
 }
 
@@ -679,9 +690,7 @@ textarea {
   left: 50%;
   bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 1rem));
   transform: translateX(-50%);
-  /* Above every modal sheet (the highest is 61): a toast can be raised from
-     inside a modal, e.g. an undo offered by an action taken in one. */
-  z-index: 70;
+  z-index: var(--mtg-z-toast);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -775,4 +784,64 @@ textarea {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Modal. The one scrim and sheet every app's dialogs share (see @mtg/ui's
+   Modal). Wrapped in :where() so these defaults carry zero specificity: an
+   app's own overlay/content class always wins, which lets an app migrate
+   one dialog at a time.
+   ========================================================================== */
+
+:where(.mtg-modal-overlay) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mtg-z-modal-overlay);
+  background: var(--mtg-color-scrim);
+  backdrop-filter: blur(2px);
+}
+
+/* A centred card. dvh (not vh) so a mobile URL bar sliding into view shrinks
+   it instead of pushing its top and bottom off-screen. */
+:where(.mtg-modal-sheet) {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--mtg-z-modal);
+  transform: translate(-50%, -50%);
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.4rem;
+  background: var(--mtg-color-surface-raised);
+  color: var(--mtg-color-text);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-lg);
+  box-shadow: var(--mtg-shadow-modal);
+  line-height: 1.55;
+}
+
+/* Bottom sheet variant (Modal placement="bottom"). */
+:where(.mtg-modal-sheet--bottom) {
+  top: auto;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 40rem;
+  max-height: calc(100dvh - 3rem - env(safe-area-inset-top));
+  padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+}
+
+:where(.mtg-modal-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+:where(.mtg-modal-title) {
+  margin: 0;
 }
