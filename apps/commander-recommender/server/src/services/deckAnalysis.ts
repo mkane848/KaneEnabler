@@ -15,8 +15,8 @@
  *     have nine death-trigger payoffs and one sacrifice outlet" is a
  *     diagnosis, where "you have 12 Aristocrats cards" is just a count.
  */
-import { definingRequirement, type Role, type SignalMatch } from './signals';
-import { crossArchetypeSlot, lifecycleFor, type LifecycleSlot } from './lifecycle';
+import { definingRequirement, manaLoopCloses, type Role, type SignalMatch } from './signals';
+import { crossArchetypeSlot, lifecycleFor, LOOP_ARCHETYPES, type LifecycleSlot } from './lifecycle';
 import type { OwnedCard, SupportingCard } from './synergy';
 
 /** One card's contribution, with the roles it plays in this archetype. */
@@ -54,6 +54,8 @@ export interface SlotStatus {
    * must present it as a guess.
    */
   commonlyMissing: boolean;
+  /** Shown, but not required for `complete` — see `LifecycleSlot.optional`. */
+  optional: boolean;
 }
 
 export interface DeckTheme {
@@ -70,6 +72,9 @@ export interface DeckTheme {
   slots: SlotStatus[];
   /** True when every non-optional slot is filled. */
   complete: boolean;
+  /** Loops only: how many cards back the loop's thinnest required job —
+   * how many pieces it can lose and still go off. */
+  redundancy?: number;
 }
 
 export interface DeckAnalysis {
@@ -236,6 +241,7 @@ function buildSlots(
       minimum: slot.minimum,
       filled: cards.length >= slot.minimum,
       commonlyMissing: slot.commonlyMissing ?? false,
+      optional: slot.optional ?? false,
     };
   });
 }
@@ -253,6 +259,7 @@ export function analyzeDeck(
   const groups = groupByTheme(owned, signalsByCard);
 
   const themes: DeckTheme[] = [];
+  const loops: DeckTheme[] = [];
   for (const [, group] of groups) {
     // Distinct cards, not summed quantity — the same rule the rest of the
     // engine uses, and the reason ten copies of one card can't look like a
@@ -273,9 +280,29 @@ export function analyzeDeck(
 
     const spec = lifecycleFor(group.signal.archetype);
     const participants = [...distinct.values()];
+    // An untapper, a big rock and an X spell sit in half of all lists; only
+    // pieces that net mana are an engine, and nothing else in the slots can
+    // say what would make them net it — so a loop that goes nowhere is not
+    // reported at all, rather than as a phantom.
+    if (
+      group.signal.archetype === 'manaLoop' &&
+      !manaLoopCloses(
+        participants.map(({ entry }) => ({
+          oracleText: entry.row.oracle_text ?? '',
+          typeLine: entry.row.type_line ?? '',
+        })),
+      )
+    ) {
+      continue;
+    }
     const slots = spec ? buildSlots(spec.slots, group.signal.archetype, participants, groups) : [];
 
-    themes.push({
+    const required = slots.filter((s) => !s.optional);
+    const isLoop = LOOP_ARCHETYPES.has(group.signal.archetype);
+    // One missing job is a suggestion (Radagast's death loop lacks only a
+    // free outlet); two missing is a few copy spells, not a loop.
+    if (isLoop && required.filter((s) => !s.filled).length > 1) continue;
+    const theme: DeckTheme = {
       archetype: group.signal.archetype,
       qualifier: group.signal.qualifier,
       label: group.signal.label,
@@ -285,10 +312,16 @@ export function analyzeDeck(
       slots,
       // An archetype with no lifecycle spec is never "incomplete" — there is
       // no chain to break. Saying otherwise would invent a problem.
-      complete: slots.length === 0 || slots.every((s) => s.filled),
-    });
+      complete: required.every((s) => s.filled),
+    };
+    if (isLoop) theme.redundancy = Math.min(...required.map((s) => s.cards.length));
+    (isLoop ? loops : themes).push(theme);
   }
 
   themes.sort((a, b) => b.cardCount - a.cardCount || a.label.localeCompare(b.label));
-  return { themes: themes.slice(0, MAX_THEMES) };
+  // Loops are reported beside the themes, not ranked against them: a loop is
+  // a few specific pieces, so its card count says nothing about how central
+  // it is, and it must not push a real theme past MAX_THEMES.
+  loops.sort((a, b) => Number(b.complete) - Number(a.complete) || a.label.localeCompare(b.label));
+  return { themes: [...themes.slice(0, MAX_THEMES), ...loops] };
 }
