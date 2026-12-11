@@ -2,6 +2,8 @@ export { Modal, ModalTitle, ModalClose } from './Modal';
 export type { ModalProps } from './Modal';
 export { ErrorBoundary } from './ErrorBoundary';
 export type { ErrorBoundaryProps } from './ErrorBoundary';
+export { ErrorFallback } from './ErrorFallback';
+export type { ErrorFallbackProps } from './ErrorFallback';
 export { NavBar } from './NavBar';
 export type { NavBarProps, NavCurrent } from './NavBar';
 export {

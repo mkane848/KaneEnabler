@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-10
+
+### Changed
+
+- The "Something went wrong" screen now uses the shared platform error screen, so its Try again button is themed like the other tools'.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added

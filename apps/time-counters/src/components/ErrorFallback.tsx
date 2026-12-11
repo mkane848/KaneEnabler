@@ -1,5 +1,5 @@
+import { ErrorFallback as SharedErrorFallback } from '@mtg/ui';
 import { clearState } from '../utils/storage';
-import styles from './ErrorFallback.module.css';
 
 interface ErrorFallbackProps {
   error: Error;
@@ -16,30 +16,24 @@ interface ErrorFallbackProps {
  */
 export default function ErrorFallback({ error, onRetry }: ErrorFallbackProps) {
   return (
-    <div className={styles.wrap} role="alert">
-      <div className={styles.box}>
-        <h1 className={styles.title}>Something went wrong</h1>
-        <p className={styles.body}>
-          The tracker hit an unexpected error and couldn't continue. Your last save is still on this
-          device — try again first, or reset the game if that keeps happening.
-        </p>
-        <p className={styles.detail}>{error.message}</p>
-        <div className={styles.actions}>
-          <button type="button" className="mtg-btn mtg-btn-primary" onClick={onRetry}>
-            Try again
-          </button>
-          <button
-            type="button"
-            className="mtg-btn mtg-btn-danger"
-            onClick={() => {
-              clearState();
-              window.location.reload();
-            }}
-          >
-            Reset game
-          </button>
-        </div>
-      </div>
-    </div>
+    <SharedErrorFallback
+      error={error}
+      onRetry={onRetry}
+      actions={
+        <button
+          type="button"
+          className="mtg-btn mtg-btn-danger"
+          onClick={() => {
+            clearState();
+            window.location.reload();
+          }}
+        >
+          Reset game
+        </button>
+      }
+    >
+      The tracker hit an unexpected error and couldn't continue. Your last save is still on this
+      device — try again first, or reset the game if that keeps happening.
+    </SharedErrorFallback>
   );
 }
