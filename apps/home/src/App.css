@@ -98,11 +98,9 @@
 
 /* Profile page */
 
+/* Appearance is .mtg-btn; this is only the gap under the subtitle. */
 .profile-signin {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
+  margin-top: 1rem;
 }
 
 .profile-loading,
@@ -197,27 +195,17 @@
   border-color: var(--accent);
 }
 
+/* Fill, border and focus are .mtg-input; these are the textarea's own. */
 .profile-note-input {
-  width: 100%;
   min-height: 3rem;
   resize: vertical;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--mtg-radius-sm);
-  color: var(--text);
   font-family: inherit;
   font-size: 0.9rem;
-  padding: 0.5rem 0.6rem;
 }
 
+/* Appearance is .mtg-btn-danger; the rows are flex columns. */
 .profile-remove {
   align-self: flex-start;
-  background: none;
-  border: none;
-  color: var(--danger);
-  font-size: 0.85rem;
-  cursor: pointer;
-  padding: 0;
 }
 
 .profile-name-list {

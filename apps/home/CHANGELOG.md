@@ -15,6 +15,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The "Something went wrong" screen now uses the shared platform error screen, so its Try again button is themed like the other tools'.
+- On the profile page, Sign in is now a real button, Remove is an outlined danger button with a larger click target, and the note field uses the platform input style (a slightly lighter fill).
 
 ## [0.5.0] - 2026-11-30
 
