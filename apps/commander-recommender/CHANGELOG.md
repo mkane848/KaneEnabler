@@ -13,10 +13,6 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 - The like/dislike and combo favourite buttons are now the shared platform sentiment buttons: a little larger (1.75rem, up from 1.6rem), and announced as a labelled group by screen readers. Colours are unchanged.
 
-## [Unreleased]
-
-### Changed
-
 - **Status tints and tones are named tokens, not hand-mixed colours.** The badge, banner and
   filter-chip tints (`rgba(198, 54, 42, 0.15)` and friends) and the status ink colours are now
   `--tone-*` / `--ink-shade` tokens in `tokens.css`, mixed with `color-mix()`. Rendering is
