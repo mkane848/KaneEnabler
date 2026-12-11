@@ -57,7 +57,7 @@ export function DeckView({
           <h3 className="deck-title">{deck.attacker.name}</h3>
           <p className="deck-sub">
             {deck.line.map((c) => c.name).join(' → ')}
-            {deck.energyType && <span className="type-badge">{deck.energyType}</span>}
+            {deck.energyType && <span className="mtg-badge type-badge">{deck.energyType}</span>}
           </p>
         </div>
         <div className="deck-actions">

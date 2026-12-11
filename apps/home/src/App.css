@@ -168,17 +168,6 @@
   font-weight: 600;
 }
 
-.profile-card-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-hover);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-}
-
 .profile-jank-toggle {
   align-self: flex-start;
   font-size: 0.8rem;

@@ -69,7 +69,7 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
       <div className="profile-card-body">
         <div className="profile-card-heading">
           <span className="profile-card-name">{card?.name ?? preference.oracleId}</span>
-          {card?.isCommanderEligible && <span className="profile-card-badge">Commander</span>}
+          {card?.isCommanderEligible && <span className="mtg-badge mtg-badge-outline">Commander</span>}
         </div>
 
         {preference.sentiment === 'like' && (
