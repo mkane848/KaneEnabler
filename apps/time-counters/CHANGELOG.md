@@ -13,6 +13,8 @@ this project follows [Semantic Versioning](https://semver.org/).
   from one component instead of hand-written `htmlFor` pairs; they look the same. The card search,
   saga chapter, turn-number and counter-count inputs gained accessible names.
 
+- The undo and "updated in another tab" notices use the shared platform toast, which now also stops its countdown while the pointer or keyboard focus is on it.
+
 ## [1.9.0] - 2026-11-30
 
 ### Changed
