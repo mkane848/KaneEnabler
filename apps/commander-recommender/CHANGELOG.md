@@ -11,6 +11,7 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- The card-list box and the deck-check commander fields use the shared platform field, so each label is tied to its box for screen readers and the card-list error is announced with it. The card-list box now has a visible label.
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one
