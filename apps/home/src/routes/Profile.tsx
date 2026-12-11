@@ -114,7 +114,7 @@ export default function Profile() {
         <p className="mtg-page-subtitle">Sign in to see the cards and combos you've saved.</p>
         <button
           type="button"
-          className="tool-cta profile-signin"
+          className="mtg-btn mtg-btn-primary profile-signin"
           onClick={() => setDialogOpen(true)}
         >
           Sign in →
@@ -187,7 +187,7 @@ export default function Profile() {
                 <span className="profile-card-name">{preference.cardName}</span>
                 <button
                   type="button"
-                  className="profile-remove"
+                  className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
                   aria-label={`Remove ${preference.cardName}`}
                   onClick={() =>
                     removePokemonPreference.mutate({

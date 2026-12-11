@@ -86,7 +86,7 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
         {/* Stays bespoke, not a `Field`: a per-row inline note whose `aria-label`
             names it by card — a visible label on every row would be noise. */}
         <textarea
-          className="profile-note-input"
+          className="mtg-input profile-note-input"
           placeholder="Add a note…"
           aria-label={`Note for ${card?.name ?? preference.oracleId}`}
           value={note}
@@ -96,7 +96,7 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
 
         <button
           type="button"
-          className="profile-remove"
+          className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
           onClick={() => removePreference.mutate({ userId, oracleId: preference.oracleId })}
         >
           Remove
