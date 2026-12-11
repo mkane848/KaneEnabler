@@ -14,10 +14,6 @@
 }
 
 .dialog-card {
-  background: var(--parchment);
-  color: var(--ink-text);
-  border: 1px solid var(--parchment-dim);
-  border-radius: 14px;
   overflow: hidden;
 }
 

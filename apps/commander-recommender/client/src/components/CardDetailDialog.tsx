@@ -73,7 +73,7 @@ export function CardDetailDialog({ card, children }: Props) {
 
   return (
     <TriggerModal trigger={children} contentClassName="dialog-content">
-      <div className="dialog-card">
+      <div className="mtg-card mtg-card-parchment dialog-card">
         {card.imageUri && <img className="dialog-art" src={card.imageUri} alt="" loading="lazy" />}
 
         <div className="dialog-body">

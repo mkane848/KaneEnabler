@@ -33,7 +33,7 @@ export function AboutDialog({ children }: { children: ReactNode }) {
 
   return (
     <TriggerModal trigger={children} contentClassName="dialog-content">
-      <div className="dialog-card about-dialog-card">
+      <div className="mtg-card mtg-card-parchment dialog-card about-dialog-card">
         <div className="dialog-body">
           <ModalTitle className="dialog-name">Commander? I Hardly Know 'Er</ModalTitle>
           <p className="about-version">

@@ -26,7 +26,7 @@ interface Props {
 export function ConfirmDialog({ children, title, description, confirmLabel, onConfirm }: Props) {
   return (
     <TriggerModal trigger={children} contentClassName="dialog-content" hasDescription>
-      <div className="dialog-card confirm-dialog-card">
+      <div className="mtg-card mtg-card-parchment dialog-card confirm-dialog-card">
         <div className="dialog-body">
           <ModalTitle className="dialog-name">{title}</ModalTitle>
           <ModalDescription className="confirm-description">{description}</ModalDescription>

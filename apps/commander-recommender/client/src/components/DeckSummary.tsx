@@ -98,7 +98,7 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
   const shortSlots = theme.slots.filter((s) => !s.filled);
 
   return (
-    <details className="deck-theme" open={!theme.complete}>
+    <details className="mtg-card mtg-card-parchment mtg-card-pad-sm deck-theme" open={!theme.complete}>
       <summary>
         <span className="deck-theme-label">{theme.label}</span>
         <span className="deck-theme-count">
@@ -134,7 +134,7 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
 
 function FunctionGroup({ group }: { group: DeckFunctionGroupDTO }) {
   return (
-    <details className="deck-theme deck-function-group">
+    <details className="mtg-card mtg-card-parchment mtg-card-pad-sm deck-theme deck-function-group">
       <summary>
         <span className="deck-theme-label">{group.label}</span>
         <span className="deck-theme-count">
