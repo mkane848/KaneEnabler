@@ -54,7 +54,7 @@ export function DeckView({
       <header className="deck-head">
         <CardArt card={deck.attacker} className="deck-art" decorative />
         <div className="deck-head-text">
-          <h3 className="deck-title">{deck.attacker.name}</h3>
+          <h3 className="mtg-heading deck-title">{deck.attacker.name}</h3>
           <p className="deck-sub">
             {deck.line.map((c) => c.name).join(' → ')}
             {deck.energyType && <span className="mtg-badge type-badge">{deck.energyType}</span>}

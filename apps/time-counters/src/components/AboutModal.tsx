@@ -32,7 +32,7 @@ export default function AboutModal({ onClose }: AboutModalProps) {
       </p>
 
       <div className={styles.section}>
-        <h3 className={styles.sectionTitle}>Credits</h3>
+        <h3 className={`mtg-eyebrow ${styles.sectionTitle}`}>Credits</h3>
         <ul className={styles.list}>
           <li>
             Card data via{' '}

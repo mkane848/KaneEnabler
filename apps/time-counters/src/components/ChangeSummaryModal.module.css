@@ -60,11 +60,8 @@
   margin: 0.15rem 0 0.9rem;
 }
 
+/* Type is .mtg-eyebrow; this is the spacing. */
 .stepHeading {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-faint);
   margin: 0.9rem 0 0.4rem;
 }
 

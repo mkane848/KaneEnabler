@@ -18,6 +18,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 - The "Something went wrong" screen now uses the shared platform error screen, with a centred card and a note that your saved collection is still on this device.
 - The energy-type label beside a deck title uses the shared platform badge (a pill, upper-case).
+- Deck and About headings share the platform heading style (1.25rem, weight 600; they were 1.2 and 1.3rem).
 
 ## [0.4.1] - 2026-12-04
 

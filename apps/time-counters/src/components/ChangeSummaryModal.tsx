@@ -55,7 +55,7 @@ export default function ChangeSummaryModal({
 
       {groups.map((group) => (
         <div key={group.step}>
-          <h3 className={styles.stepHeading}>{STEP_LABEL[group.step]}</h3>
+          <h3 className={`mtg-eyebrow ${styles.stepHeading}`}>{STEP_LABEL[group.step]}</h3>
           <div className={styles.list}>
             {group.items.map((c, i) => (
               <div

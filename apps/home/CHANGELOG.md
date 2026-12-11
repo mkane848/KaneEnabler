@@ -18,6 +18,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 - The "Something went wrong" screen now uses the shared platform error screen, so its Try again button is themed like the other tools'.
 - On the profile page, Sign in is now a real button, Remove is an outlined danger button with a larger click target, and the note field uses the platform input style (a slightly lighter fill).
 - The "Commander" label on profile cards uses the shared platform badge.
+- Section headings on the landing and profile pages share one platform heading style (sizes now 1.25rem; the profile ones were 1.3rem).
 
 ## [0.5.0] - 2026-11-30
 

@@ -62,7 +62,7 @@ export default function CommanderTaxModal({
       </div>
 
       <section className={styles.section}>
-        <h3 className={styles.sectionTitle}>Commander tax</h3>
+        <h3 className={`mtg-eyebrow ${styles.sectionTitle}`}>Commander tax</h3>
         <p className={styles.taxBody}>
           Cast from the command zone <strong>{castCount}</strong> time{castCount === 1 ? '' : 's'}{' '}
           this game.
@@ -97,7 +97,7 @@ export default function CommanderTaxModal({
 
       {roseState && onAdjustRoseTimeCounters && onRoseAttacks && (
         <section className={styles.section}>
-          <h3 className={styles.sectionTitle}>Bad Wolf — time counters</h3>
+          <h3 className={`mtg-eyebrow ${styles.sectionTitle}`}>Bad Wolf — time counters</h3>
           <p className={styles.taxBody}>
             Rose gets +1/+1 for each time counter on her. Attacking puts a counter on her for each
             suspended card you own and each other permanent you control with a time counter on it.
@@ -136,7 +136,7 @@ export default function CommanderTaxModal({
 
       {onOpenTimeyWimey && (
         <section className={styles.section}>
-          <h3 className={styles.sectionTitle}>Timey-Wimey</h3>
+          <h3 className={`mtg-eyebrow ${styles.sectionTitle}`}>Timey-Wimey</h3>
           <p className={styles.taxBody}>
             {'{7}'}: Time travel three times. Activate only as a sorcery.
           </p>
