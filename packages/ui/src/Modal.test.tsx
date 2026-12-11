@@ -4,6 +4,28 @@ import { describe, expect, it, vi } from 'vitest';
 import { Modal, ModalClose, ModalTitle } from './Modal';
 
 describe('Modal', () => {
+  it('applies the shared overlay and sheet classes by default', () => {
+    render(
+      <Modal onClose={() => {}}>
+        <p>Hi</p>
+      </Modal>,
+    );
+    expect(screen.getByRole('dialog')).toHaveClass('mtg-modal-sheet');
+    expect(screen.getByRole('dialog')).not.toHaveClass('mtg-modal-sheet--bottom');
+    expect(document.querySelector('.mtg-modal-overlay')).not.toBeNull();
+  });
+
+  it('adds the bottom variant and keeps override classes alongside the defaults', () => {
+    render(
+      <Modal onClose={() => {}} placement="bottom" overlayClassName="o" contentClassName="c">
+        <p>Hi</p>
+      </Modal>,
+    );
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveClass('mtg-modal-sheet', 'mtg-modal-sheet--bottom', 'c');
+    expect(document.querySelector('.mtg-modal-overlay')).toHaveClass('o');
+  });
+
   it('renders its children inside a dialog', () => {
     render(
       <Modal onClose={() => {}}>
