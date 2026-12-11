@@ -2,6 +2,7 @@ import { commanderTax } from '@mtg/rules';
 import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import type { RoseTylerState } from '../types';
 import styles from './CommanderTaxModal.module.css';
+import sheet from './ModalSheet.module.css';
 
 interface CommanderTaxModalProps {
   name: string;
@@ -46,7 +47,7 @@ export default function CommanderTaxModal({
   const nextTax = commanderTax(castCount);
 
   return (
-    <Modal onClose={onClose} overlayClassName={styles.backdrop} contentClassName={styles.sheet}>
+    <Modal onClose={onClose} placement="bottom" contentClassName={sheet.sheet}>
       <div className={styles.header}>
         <div className={styles.headerMeta}>
           {imageSmall && <img className={styles.portrait} src={imageSmall} alt="" />}

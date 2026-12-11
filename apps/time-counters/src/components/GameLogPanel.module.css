@@ -1,21 +1,15 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background: var(--mtg-color-scrim);
-  backdrop-filter: blur(2px);
-  z-index: 60;
-}
-
-/*
- * Radix portals Dialog.Overlay and Dialog.Content as siblings, not
- * parent/child, so .drawer positions itself instead of relying on
- * .backdrop's old flex right-anchoring.
- */
+/* Right-hand drawer: scrim and z-index scale come from @mtg/ui's Modal. */
 .drawer {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 61;
+  left: auto;
+  transform: none;
+  max-height: none;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
   width: min(88vw, 380px);
   height: 100dvh;
   background: var(--color-surface);

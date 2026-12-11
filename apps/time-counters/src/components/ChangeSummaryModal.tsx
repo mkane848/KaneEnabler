@@ -2,6 +2,7 @@ import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import type { TurnChange, TurnStep } from '../types';
 import { chapterRoman, triggerLabel } from '../utils/counters';
 import styles from './ChangeSummaryModal.module.css';
+import sheet from './ModalSheet.module.css';
 
 interface ChangeSummaryModalProps {
   changes: TurnChange[];
@@ -36,7 +37,7 @@ export default function ChangeSummaryModal({
   })).filter((g) => g.items.length > 0);
 
   return (
-    <Modal onClose={onClose} overlayClassName={styles.backdrop} contentClassName={styles.sheet}>
+    <Modal onClose={onClose} placement="bottom" contentClassName={sheet.sheet}>
       <div className={styles.header}>
         <ModalTitle asChild>
           <h2 className={styles.title}>Turn {turn}</h2>

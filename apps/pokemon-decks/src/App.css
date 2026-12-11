@@ -230,33 +230,7 @@
   }
 }
 
-/* About dialog — the shared Modal is unstyled; these are this app's sheet. */
-.about-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: var(--mtg-color-scrim);
-}
-
-/* Radix renders the overlay and the dialog as siblings (see @mtg/ui's
-   Modal), so the sheet positions itself and stacks above the overlay. */
-.about-sheet {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 51;
-  transform: translate(-50%, -50%);
-  width: min(32rem, calc(100% - 2rem));
-  max-height: calc(100vh - 2rem);
-  overflow-y: auto;
-  padding: 1.25rem 1.4rem;
-  background: var(--mtg-color-surface-raised);
-  border: 1px solid var(--mtg-color-border);
-  border-radius: var(--mtg-radius-lg);
-  box-shadow: var(--mtg-shadow-modal);
-  line-height: 1.55;
-}
-
+/* About dialog — scrim and sheet come from @mtg/ui's Modal. */
 .about-head {
   display: flex;
   justify-content: space-between;
