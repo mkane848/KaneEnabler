@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
+import { Field } from '@mtg/ui';
 import type { Format } from '@ptcg/rules';
 import { DeckView } from '../components/DeckView';
 import { CardArt } from '../components/CardArt';
@@ -55,17 +56,20 @@ export default function BuildPage() {
         }}
       />
       <div className="build-search">
-        <label htmlFor="attacker">Main attacker</label>
-        <input
-          id="attacker"
-          className="mtg-input"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Start typing a Pokémon's name"
-          autoComplete="off"
-          disabled={!ready}
-        />
+        <Field label="Main attacker">
+          {(control) => (
+            <input
+              {...control}
+              className="mtg-input"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Start typing a Pokémon's name"
+              autoComplete="off"
+              disabled={!ready}
+            />
+          )}
+        </Field>
         {state.status === 'loading' && <p className="status">Loading card data…</p>}
         {state.status === 'error' && <p className="status-error">{state.error.message}</p>}
         {matches.length > 0 && (

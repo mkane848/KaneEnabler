@@ -4,6 +4,8 @@ export { ErrorBoundary } from './ErrorBoundary';
 export type { ErrorBoundaryProps } from './ErrorBoundary';
 export { ErrorFallback } from './ErrorFallback';
 export type { ErrorFallbackProps } from './ErrorFallback';
+export { Field } from './Field';
+export type { FieldControlProps, FieldProps } from './Field';
 export { NavBar } from './NavBar';
 export type { NavBarProps, NavCurrent } from './NavBar';
 export {

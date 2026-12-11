@@ -438,6 +438,38 @@ textarea {
   gap: 0.6rem 1rem;
 }
 
+/* ==========================================================================
+   Field: label, optional hint, one control, optional error (see Field.tsx).
+   ========================================================================== */
+
+.mtg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mtg-field-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mtg-field-hint {
+  margin: 0;
+  color: var(--mtg-color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* -strong, not -text: that one is cream, made for text on a red fill. */
+.mtg-field-error {
+  margin: 0;
+  color: var(--mtg-color-danger-strong);
+  font-size: 0.85rem;
+}
+
+.mtg-input[aria-invalid='true'] {
+  border-color: var(--mtg-color-danger-strong);
+}
+
 .mtg-visually-hidden {
   position: absolute;
   width: 1px;
