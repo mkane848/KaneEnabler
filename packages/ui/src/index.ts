@@ -1,5 +1,5 @@
-export { Modal, ModalTitle, ModalClose } from './Modal';
-export type { ModalProps } from './Modal';
+export { Modal, TriggerModal, ModalTitle, ModalClose, ModalDescription } from './Modal';
+export type { ModalProps, TriggerModalProps } from './Modal';
 export { ErrorBoundary } from './ErrorBoundary';
 export type { ErrorBoundaryProps } from './ErrorBoundary';
 export { ErrorFallback } from './ErrorFallback';

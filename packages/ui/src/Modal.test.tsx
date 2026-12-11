@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Modal, ModalClose, ModalTitle } from './Modal';
+import { Modal, ModalClose, ModalTitle, TriggerModal } from './Modal';
 
 describe('Modal', () => {
   it('applies the shared overlay and sheet classes by default', () => {
@@ -113,5 +113,26 @@ describe('Modal', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByText('Inside')).not.toBeInTheDocument();
     await waitFor(() => expect(document.activeElement).toBe(trigger));
+  });
+});
+
+describe('TriggerModal', () => {
+  it('opens from its trigger, uses the shared classes, and restores focus on close', async () => {
+    render(
+      <TriggerModal trigger={<button type="button">Open</button>} contentClassName="extra">
+        <ModalTitle>Title</ModalTitle>
+        <ModalClose asChild>
+          <button type="button">Done</button>
+        </ModalClose>
+      </TriggerModal>,
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const opener = screen.getByText('Open');
+    fireEvent.click(opener);
+    expect(screen.getByRole('dialog')).toHaveClass('mtg-modal-sheet', 'extra');
+    expect(document.querySelector('.mtg-modal-overlay')).not.toBeNull();
+    fireEvent.click(screen.getByText('Done'));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(opener).toHaveFocus());
   });
 });

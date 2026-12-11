@@ -1,4 +1,4 @@
-import * as Dialog from '@radix-ui/react-dialog';
+import { ModalClose, ModalDescription, ModalTitle, TriggerModal } from '@mtg/ui';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -25,35 +25,29 @@ interface Props {
  */
 export function ConfirmDialog({ children, title, description, confirmLabel, onConfirm }: Props) {
   return (
-    <Dialog.Root>
-      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content">
-          <div className="dialog-card confirm-dialog-card">
-            <div className="dialog-body">
-              <Dialog.Title className="dialog-name">{title}</Dialog.Title>
-              <Dialog.Description className="confirm-description">{description}</Dialog.Description>
-              <div className="confirm-actions">
-                <Dialog.Close asChild>
-                  <button type="button" className="mtg-btn mtg-btn-ghost page-button">
-                    Cancel
-                  </button>
-                </Dialog.Close>
-                <Dialog.Close asChild>
-                  <button
-                    type="button"
-                    className="mtg-btn mtg-btn-danger-solid danger-button"
-                    onClick={onConfirm}
-                  >
-                    {confirmLabel}
-                  </button>
-                </Dialog.Close>
-              </div>
-            </div>
+    <TriggerModal trigger={children} contentClassName="dialog-content" hasDescription>
+      <div className="dialog-card confirm-dialog-card">
+        <div className="dialog-body">
+          <ModalTitle className="dialog-name">{title}</ModalTitle>
+          <ModalDescription className="confirm-description">{description}</ModalDescription>
+          <div className="confirm-actions">
+            <ModalClose asChild>
+              <button type="button" className="mtg-btn mtg-btn-ghost page-button">
+                Cancel
+              </button>
+            </ModalClose>
+            <ModalClose asChild>
+              <button
+                type="button"
+                className="mtg-btn mtg-btn-danger-solid danger-button"
+                onClick={onConfirm}
+              >
+                {confirmLabel}
+              </button>
+            </ModalClose>
           </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </div>
+      </div>
+    </TriggerModal>
   );
 }
