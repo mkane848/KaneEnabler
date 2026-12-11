@@ -1,5 +1,6 @@
 import { useDeferredValue, useMemo, useState, type FormEvent } from 'react';
 import { useForm } from '@tanstack/react-form';
+import { Field } from '@mtg/ui';
 import type { CardData, Direction, Mechanic } from '../types';
 import { searchCards } from '../utils/cardCatalog';
 import { useCardCatalog } from '../hooks/useCardCatalog';
@@ -266,14 +267,19 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
 
         {searchSource && (
           <>
-            <input
-              autoFocus
-              className="mtg-input"
-              type="text"
-              placeholder={catalogLoading ? 'Loading card catalog…' : 'Search any Jeskai card…'}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
+            <Field label="Search cards">
+              {(control) => (
+                <input
+                  {...control}
+                  autoFocus
+                  className="mtg-input"
+                  type="text"
+                  placeholder={catalogLoading ? 'Loading card catalog…' : 'Search any Jeskai card…'}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+              )}
+            </Field>
             {query.trim().length > 0 && catalog && (
               <ul className={styles.results}>
                 {results.map((card) => (
@@ -327,23 +333,26 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
 
         {nameEntrySource && (
           <form onSubmit={(e) => handleManualSubmit(e, nameEntrySource)}>
-            <label className={styles.fieldLabel} htmlFor="manual-name">
-              {nameEntrySource === 'token' ? 'Token name' : 'Card name'}
-            </label>
-            <div className={styles.manualRow}>
-              <input
-                id="manual-name"
-                autoFocus
-                className="mtg-input"
-                type="text"
-                placeholder={nameEntrySource === 'token' ? 'e.g. Human Noble' : 'e.g. Ancestral Vision'}
-                value={manualName}
-                onChange={(e) => setManualName(e.target.value)}
-              />
-              <button type="submit" className="mtg-btn mtg-btn-primary mtg-btn-sm">
-                Next
-              </button>
-            </div>
+            <Field label={nameEntrySource === 'token' ? 'Token name' : 'Card name'}>
+              {(control) => (
+                <div className={styles.manualRow}>
+                  <input
+                    {...control}
+                    autoFocus
+                    className="mtg-input"
+                    type="text"
+                    placeholder={
+                      nameEntrySource === 'token' ? 'e.g. Human Noble' : 'e.g. Ancestral Vision'
+                    }
+                    value={manualName}
+                    onChange={(e) => setManualName(e.target.value)}
+                  />
+                  <button type="submit" className="mtg-btn mtg-btn-primary mtg-btn-sm">
+                    Next
+                  </button>
+                </div>
+              )}
+            </Field>
             {nameEntrySource === 'token' ? (
               <p className={styles.emptyHint}>
                 Tokens aren&apos;t cataloged cards, so there&apos;s no art or oracle text — just
@@ -420,23 +429,22 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
 
                   {values.mechanic === 'custom' && (
                     <>
-                      <div className={styles.field}>
-                        <label className={styles.fieldLabel} htmlFor="custom-label">
-                          Counter name
-                        </label>
-                        <form.Field name="customLabel">
-                          {(field) => (
-                            <input
-                              id="custom-label"
-                              className="mtg-input"
-                              type="text"
-                              placeholder="e.g. Age counter"
-                              value={field.state.value}
-                              onChange={(e) => field.handleChange(e.target.value)}
-                            />
-                          )}
-                        </form.Field>
-                      </div>
+                      <Field label="Counter name" className={styles.field}>
+                        {(control) => (
+                          <form.Field name="customLabel">
+                            {(field) => (
+                              <input
+                                {...control}
+                                className="mtg-input"
+                                type="text"
+                                placeholder="e.g. Age counter"
+                                value={field.state.value}
+                                onChange={(e) => field.handleChange(e.target.value)}
+                              />
+                            )}
+                          </form.Field>
+                        )}
+                      </Field>
 
                       <div className={styles.field}>
                         <span className={styles.fieldLabel}>Direction</span>
@@ -511,47 +519,48 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
                   )}
 
                   <div className={styles.countStartRow}>
-                    <div className={styles.field}>
-                      <label className={styles.fieldLabel} htmlFor="starting-count">
-                        {values.mechanic === 'saga'
-                          ? 'Starting lore counters'
-                          : 'Starting counters'}
-                      </label>
-                      <form.Field name="startingCount">
-                        {(field) => (
-                          <input
-                            id="starting-count"
-                            className="mtg-input"
-                            type="number"
-                            min={0}
-                            inputMode="numeric"
-                            value={field.state.value}
-                            onChange={(e) => field.handleChange(e.target.value)}
-                            required
-                          />
-                        )}
-                      </form.Field>
-                    </div>
-                    {values.direction === 'increment' && values.mechanic !== 'saga' && (
-                      <div className={styles.field}>
-                        <label className={styles.fieldLabel} htmlFor="target-count">
-                          Target count (optional)
-                        </label>
-                        <form.Field name="targetCount">
+                    <Field
+                      label={
+                        values.mechanic === 'saga' ? 'Starting lore counters' : 'Starting counters'
+                      }
+                      className={styles.field}
+                    >
+                      {(control) => (
+                        <form.Field name="startingCount">
                           {(field) => (
                             <input
-                              id="target-count"
+                              {...control}
                               className="mtg-input"
                               type="number"
-                              min={1}
+                              min={0}
                               inputMode="numeric"
-                              placeholder="Open-ended"
                               value={field.state.value}
                               onChange={(e) => field.handleChange(e.target.value)}
+                              required
                             />
                           )}
                         </form.Field>
-                      </div>
+                      )}
+                    </Field>
+                    {values.direction === 'increment' && values.mechanic !== 'saga' && (
+                      <Field label="Target count (optional)" className={styles.field}>
+                        {(control) => (
+                          <form.Field name="targetCount">
+                            {(field) => (
+                              <input
+                                {...control}
+                                className="mtg-input"
+                                type="number"
+                                min={1}
+                                inputMode="numeric"
+                                placeholder="Open-ended"
+                                value={field.state.value}
+                                onChange={(e) => field.handleChange(e.target.value)}
+                              />
+                            )}
+                          </form.Field>
+                        )}
+                      </Field>
                     )}
                   </div>
 
@@ -575,25 +584,27 @@ export default function AddCardPanel({ onAdd }: AddCardPanelProps) {
                   </div>
 
                   {values.mechanic !== 'saga' && (
-                    <div className={styles.field}>
-                      <label className={styles.fieldLabel} htmlFor="resolve-note">
-                        {resolveFieldLabel(
-                          values.direction,
-                          values.targetCount.trim() === '' ? undefined : Number(values.targetCount),
-                        )}
-                      </label>
-                      <form.Field name="resolveNote">
-                        {(field) => (
-                          <textarea
-                            id="resolve-note"
-                            className="mtg-input"
-                            rows={2}
-                            value={field.state.value}
-                            onChange={(e) => field.handleChange(e.target.value)}
-                          />
-                        )}
-                      </form.Field>
-                    </div>
+                    <Field
+                      label={resolveFieldLabel(
+                        values.direction,
+                        values.targetCount.trim() === '' ? undefined : Number(values.targetCount),
+                      )}
+                      className={styles.field}
+                    >
+                      {(control) => (
+                        <form.Field name="resolveNote">
+                          {(field) => (
+                            <textarea
+                              {...control}
+                              className="mtg-input"
+                              rows={2}
+                              value={field.state.value}
+                              onChange={(e) => field.handleChange(e.target.value)}
+                            />
+                          )}
+                        </form.Field>
+                      )}
+                    </Field>
                   )}
 
                   <div className={styles.actions}>
