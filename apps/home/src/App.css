@@ -96,13 +96,6 @@
   font-size: 0.9rem;
 }
 
-.error-fallback {
-  max-width: 30rem;
-  margin: 4rem auto;
-  text-align: center;
-  padding: 0 1.5rem;
-}
-
 /* Profile page */
 
 .profile-signin {

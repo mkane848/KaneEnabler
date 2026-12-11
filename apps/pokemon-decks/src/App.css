@@ -33,12 +33,6 @@
 }
 
 .format-picker legend,
-.collection-form label,
-.build-search label {
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
-
 .format-options {
   display: flex;
   flex-wrap: wrap;
@@ -46,7 +40,6 @@
 }
 
 .format-hint,
-.field-hint,
 .status {
   color: var(--mtg-color-text-muted);
   font-size: 0.9rem;

@@ -24,7 +24,7 @@
   font-size: 1.1rem;
   line-height: 1;
   color: var(--ink-text-muted);
-  background: rgba(244, 236, 216, 0.85);
+  background: color-mix(in srgb, var(--parchment) 85%, transparent);
   border: 1px solid var(--parchment-dim);
   border-radius: 50%;
   cursor: pointer;
@@ -312,7 +312,7 @@
   color: inherit;
   margin: 0.15rem 0 0;
   padding: 0.6rem 0.7rem;
-  background: rgba(36, 31, 22, 0.05);
+  background: color-mix(in srgb, var(--ink-shade) 5%, transparent);
   border: 1px solid var(--parchment-dim);
   border-radius: 7px;
   cursor: pointer;
@@ -322,7 +322,7 @@
 }
 
 .commander-oracle-button:hover {
-  background: rgba(36, 31, 22, 0.09);
+  background: color-mix(in srgb, var(--ink-shade) 9%, transparent);
   border-color: var(--brass);
 }
 
@@ -372,12 +372,12 @@
 }
 
 .badge-bracket {
-  background: rgba(184, 132, 42, 0.18);
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
   color: var(--brass-ink);
 }
 
 .badge-gc {
-  background: rgba(198, 54, 42, 0.15);
+  background: color-mix(in srgb, var(--tone-bad) 15%, transparent);
   color: var(--pip-r);
 }
 
@@ -385,8 +385,8 @@
    green rather than the brass/red above, so a weaker coverage pick reads as
    its own thing rather than borrowing a confident-tier color. */
 .badge-coverage {
-  background: rgba(46, 125, 50, 0.15);
-  color: #2e7d32;
+  background: color-mix(in srgb, var(--tone-good) 15%, transparent);
+  color: var(--tone-good);
 }
 
 /* Score badge + its hover/tap tooltip. Not the tooltip's containing block —
@@ -401,14 +401,14 @@
   font: inherit;
   border: none;
   cursor: pointer;
-  background: rgba(15, 106, 181, 0.15);
-  color: #0f5c9c;
+  background: color-mix(in srgb, var(--tone-info) 15%, transparent);
+  color: var(--tone-info-ink);
   transition: background 0.15s ease;
 }
 
 .badge-match:hover,
 .badge-match:focus-visible {
-  background: rgba(15, 106, 181, 0.25);
+  background: color-mix(in srgb, var(--tone-info) 25%, transparent);
 }
 
 /* A thin match is shown, but not in the colour a real one earns — the same
@@ -416,13 +416,13 @@
    said in the styling rather than only in the words. Grey, but the card's
    own muted ink: the dark page's --text-muted was under 2:1 here. */
 .badge-match.is-thin {
-  background: rgba(90, 90, 90, 0.15);
+  background: color-mix(in srgb, var(--tone-neutral) 15%, transparent);
   color: var(--ink-text-muted);
 }
 
 .badge-match.is-thin:hover,
 .badge-match.is-thin:focus-visible {
-  background: rgba(90, 90, 90, 0.25);
+  background: color-mix(in srgb, var(--tone-neutral) 25%, transparent);
 }
 
 /* Opens upward, over the card's own art and rules text, because
@@ -551,8 +551,8 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--brass-ink);
-  background: rgba(184, 132, 42, 0.12);
-  border: 1px solid rgba(184, 132, 42, 0.35);
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
   border-radius: 8px;
   padding: 0.55rem 0.8rem;
   cursor: pointer;
@@ -560,7 +560,7 @@
 }
 
 .explain-toggle:hover {
-  background: rgba(184, 132, 42, 0.22);
+  background: color-mix(in srgb, var(--brass) 22%, transparent);
 }
 
 .explain-chevron {
@@ -698,7 +698,7 @@ summary.explain-group-title::after {
   gap: 0.4rem;
   padding: 0.4rem 0.65rem;
   font-size: 0.78rem;
-  background: rgba(36, 31, 22, 0.04);
+  background: color-mix(in srgb, var(--ink-shade) 4%, transparent);
 }
 
 .support-card + .support-card {
@@ -785,7 +785,7 @@ summary.explain-group-title::after {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--pip-r);
-  background: rgba(198, 54, 42, 0.13);
+  background: color-mix(in srgb, var(--tone-bad) 13%, transparent);
   border-radius: 4px;
   padding: 0.05rem 0.25rem;
 }

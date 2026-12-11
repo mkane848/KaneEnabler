@@ -425,6 +425,174 @@ textarea {
   color: var(--mtg-color-text);
 }
 
+/* ==========================================================================
+   Error fallback. The crash screen every app shows through ErrorBoundary;
+   it replaced four bespoke versions that had drifted apart.
+   ========================================================================== */
+
+.mtg-error {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(3rem, calc(env(safe-area-inset-top) + 1.5rem))
+    max(var(--mtg-page-gutter), env(safe-area-inset-right))
+    max(3rem, calc(env(safe-area-inset-bottom) + 1.5rem))
+    max(var(--mtg-page-gutter), env(safe-area-inset-left));
+}
+
+.mtg-error-box {
+  max-width: 30rem;
+  width: 100%;
+  background: var(--mtg-color-surface-raised);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-lg);
+  box-shadow: var(--mtg-shadow-modal);
+  padding: 1.75rem;
+  text-align: center;
+}
+
+.mtg-error-title {
+  font-family: var(--mtg-font-display);
+  font-size: 1.3rem;
+  margin: 0 0 0.6rem;
+}
+
+.mtg-error-body {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mtg-color-text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.mtg-error-detail {
+  font-family: var(--mtg-font-mono);
+  font-size: 0.76rem;
+  color: var(--mtg-color-text-muted);
+  background: var(--mtg-color-bg);
+  border: 1px solid var(--mtg-color-border-soft);
+  border-radius: var(--mtg-radius-sm);
+  padding: 0.5em 0.7em;
+  margin: 0 0 1.25rem;
+  word-break: break-word;
+}
+
+.mtg-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+}
+
+/* ==========================================================================
+   Field: label, optional hint, one control, optional error (see Field.tsx).
+   ========================================================================== */
+
+.mtg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mtg-field-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mtg-field-hint {
+  margin: 0;
+  color: var(--mtg-color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* -strong, not -text: that one is cream, made for text on a red fill. */
+.mtg-field-error {
+  margin: 0;
+  color: var(--mtg-color-danger-strong);
+  font-size: 0.85rem;
+}
+
+.mtg-input[aria-invalid='true'] {
+  border-color: var(--mtg-color-danger-strong);
+}
+
+/* ==========================================================================
+   Toast. A short, non-blocking message at the bottom of the viewport.
+   ========================================================================== */
+
+.mtg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 1rem));
+  transform: translateX(-50%);
+  /* Above every modal sheet (the highest is 61): a toast can be raised from
+     inside a modal, e.g. an undo offered by an action taken in one. */
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
+  background: var(--mtg-color-surface-raised);
+  border: 1px solid var(--mtg-color-border);
+  border-radius: var(--mtg-radius-lg);
+  box-shadow: var(--mtg-shadow-modal);
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+}
+
+.mtg-toast-error {
+  border-color: var(--mtg-color-danger-strong);
+}
+
+.mtg-toast-text {
+  font-size: 0.85rem;
+  color: var(--mtg-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mtg-toast-action {
+  flex-shrink: 0;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--mtg-radius-sm);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mtg-color-accent-hover);
+  cursor: pointer;
+}
+
+.mtg-toast-action:hover {
+  background: var(--mtg-color-surface-hover);
+}
+
+.mtg-toast-dismiss {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.3rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--mtg-color-text-faint);
+  cursor: pointer;
+}
+
+/* The × glyph stays small; the tap target doesn't. */
+.mtg-toast-dismiss::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.mtg-toast-dismiss:hover {
+  color: var(--mtg-color-text);
+}
+
 .mtg-visually-hidden {
   position: absolute;
   width: 1px;

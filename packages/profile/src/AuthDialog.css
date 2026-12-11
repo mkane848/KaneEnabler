@@ -29,22 +29,7 @@
 .mtg-auth-dialog-form {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-}
-
-.mtg-auth-dialog-label {
-  margin-top: 0.5rem;
-  color: var(--mtg-color-text-muted, inherit);
-  font-size: 0.85rem;
-}
-
-.mtg-auth-dialog-input {
-  padding: 0.5rem 0.6rem;
-  background: var(--mtg-color-bg, transparent);
-  border: 1px solid var(--mtg-color-border, transparent);
-  border-radius: 0.4rem;
-  color: var(--mtg-color-text, inherit);
-  font-size: 0.95rem;
+  gap: 0.75rem;
 }
 
 .mtg-auth-dialog-error {
