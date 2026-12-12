@@ -43,6 +43,10 @@ export interface LifecycleSlot {
    * and if it doesn't, it should go.
    */
   commonlyMissing?: boolean;
+  /** The plan works without it: a loop whose payoff already wins (Blood
+   * Artist drains every lap) needs no separate finisher. Shown, but not
+   * required for `complete`. */
+  optional?: boolean;
 }
 
 export interface LifecycleSpec {
@@ -67,6 +71,109 @@ export interface LifecycleSpec {
  * grounded against real cards.
  */
 export const LIFECYCLES: LifecycleSpec[] = [
+  // Loops (owner decision, 2026-12-11) — see the loop matchers in signals.ts.
+  // Minimum 1 throughout: a loop needs each job done once, and how many
+  // cards back the weakest job is the loop's redundancy (deckAnalysis.ts).
+  {
+    archetype: 'deathLoop',
+    label: 'Death Loop',
+    slots: [
+      {
+        key: 'repeater',
+        label: 'Returner',
+        description: 'Persist or undying, so a sacrificed creature comes back.',
+        roles: ['enables'],
+        minimum: 1,
+      },
+      {
+        key: 'breaker',
+        label: 'Limit-breaker',
+        description:
+          'Cancels the counter persist or undying checks, so it comes back every time, not once.',
+        roles: ['amplifies'],
+        minimum: 1,
+        commonlyMissing: true,
+      },
+      {
+        key: 'outlet',
+        label: 'Free outlet',
+        description: 'Sacrifices it again for no mana, so the loop costs nothing per lap.',
+        roles: ['consumes'],
+        minimum: 1,
+      },
+      {
+        key: 'payoff',
+        label: 'Per-lap payoff',
+        description: 'A death or enters trigger that pays off every lap.',
+        roles: ['rewards'],
+        minimum: 1,
+      },
+    ],
+  },
+  {
+    archetype: 'copyLoop',
+    label: 'Copy Chain',
+    slots: [
+      {
+        key: 'repeater',
+        label: 'Copiers',
+        description: 'Spells and effects that copy a spell — two can copy each other.',
+        roles: ['enables'],
+        minimum: 2,
+      },
+      {
+        key: 'breaker',
+        label: 'Limit-breaker',
+        description:
+          'An extra copy per copy, buyback, or mana per copy, so the chain pays for itself.',
+        roles: ['amplifies'],
+        minimum: 1,
+        commonlyMissing: true,
+      },
+      {
+        key: 'payoff',
+        label: 'Per-lap payoff',
+        description: 'A "whenever you copy" trigger — Kalamax grows, Ral pings.',
+        roles: ['rewards'],
+        minimum: 1,
+      },
+      {
+        key: 'finisher',
+        label: 'Finisher',
+        description: "Turns a huge creature's power into damage at a player — Fling.",
+        roles: ['consumes'],
+        minimum: 1,
+        optional: true,
+      },
+    ],
+  },
+  {
+    archetype: 'manaLoop',
+    label: 'Untap Mana Engine',
+    slots: [
+      {
+        key: 'repeater',
+        label: 'Untapper',
+        description: 'Untaps a mana rock, its own or another, or hosts those abilities.',
+        roles: ['enables'],
+        minimum: 1,
+      },
+      {
+        key: 'breaker',
+        label: 'Mana rock',
+        description: 'Taps for two or more, so an untap that costs less nets mana.',
+        roles: ['amplifies'],
+        minimum: 1,
+      },
+      {
+        key: 'finisher',
+        label: 'Mana sink',
+        description: 'Turns unlimited mana into a win — an X spell or an X ability.',
+        roles: ['consumes'],
+        minimum: 1,
+      },
+    ],
+  },
   {
     archetype: 'kindred',
     label: 'Kindred',
@@ -335,6 +442,10 @@ export function crossArchetypeSlot(
 ): { archetype: string; roles: Role[] } | undefined {
   return CROSS_ARCHETYPE_SLOTS[`${archetype}.${slotKey}`];
 }
+
+/** The archetypes that are loops rather than themes — reported apart from
+ * the theme cap, and scored on whether the commander and list close them. */
+export const LOOP_ARCHETYPES = new Set(['deathLoop', 'copyLoop', 'manaLoop']);
 
 export function lifecycleFor(archetype: string): LifecycleSpec | undefined {
   return LIFECYCLES.find((spec) => spec.archetype === archetype);

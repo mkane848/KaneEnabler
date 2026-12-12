@@ -9,8 +9,9 @@
 import assert from 'node:assert';
 import { describe, it } from 'vitest';
 import type { CardRow } from '../types';
-import type { Role, SignalMatch } from './signals';
+import { ARCHETYPES, definingRequirement, type Role, type SignalMatch } from './signals';
 import { analyzeDeck } from './deckAnalysis';
+import { LOOP_ARCHETYPES } from './lifecycle';
 import type { OwnedCard } from './synergy';
 
 let counter = 0;
@@ -623,5 +624,127 @@ describe('analyzeDeck', () => {
 
   it('an empty list produces no themes rather than throwing', () => {
     assert.deepStrictEqual(analyzeDeck([], new Map()).themes, []);
+  });
+});
+
+describe('analyzeDeck: loops', () => {
+  const deathLoop = (without: string[] = []) =>
+    deckOf(
+      [
+        ['Returner', 'deathLoop', ['enables']],
+        ['Breaker', 'deathLoop', ['amplifies']],
+        ['Outlet A', 'deathLoop', ['consumes']],
+        ['Outlet B', 'deathLoop', ['consumes']],
+        ['Payoff A', 'deathLoop', ['rewards']],
+        ['Payoff B', 'deathLoop', ['rewards']],
+      ].filter(([name]) => !without.includes(name as string)) as [string, string, Role[]][],
+    );
+
+  it('an assembled loop is complete, and its redundancy is its thinnest job', () => {
+    const { owned, signals } = deathLoop();
+    const loop = analyzeDeck(owned, signals).themes.find((t) => t.archetype === 'deathLoop');
+    assert.ok(loop);
+    assert.strictEqual(loop.complete, true);
+    // One returner and one breaker, two outlets and two payoffs.
+    assert.strictEqual(loop.redundancy, 1);
+  });
+
+  it('reports a loop one job short, but not one two jobs short', () => {
+    const oneShort = deathLoop(['Breaker']);
+    const open = analyzeDeck(oneShort.owned, oneShort.signals).themes.find(
+      (t) => t.archetype === 'deathLoop',
+    );
+    assert.ok(open);
+    assert.strictEqual(open.complete, false);
+    assert.deepStrictEqual(
+      open.slots.filter((s) => !s.filled).map((s) => s.key),
+      ['breaker'],
+    );
+
+    const twoShort = deathLoop(['Breaker', 'Outlet A', 'Outlet B']);
+    assert.ok(
+      !analyzeDeck(twoShort.owned, twoShort.signals).themes.some(
+        (t) => t.archetype === 'deathLoop',
+      ),
+    );
+  });
+
+  it('a loop is reported beside the themes, never displacing one past the cap', () => {
+    // Nine ordinary themes, each bigger than the loop.
+    const ordinary = ARCHETYPES.filter(
+      (a) => !LOOP_ARCHETYPES.has(a.key) && !a.qualifiable && a.key !== 'creatureVariety',
+    )
+      .slice(0, 9)
+      .flatMap((a) => {
+        const { role, minimum } = definingRequirement(a.key, undefined);
+        return themed(a.key, Math.max(minimum, 7), [role]);
+      });
+    const { owned, signals } = deckOf([
+      ...ordinary,
+      ['Returner', 'deathLoop', ['enables']],
+      ['Breaker', 'deathLoop', ['amplifies']],
+      ['Outlet', 'deathLoop', ['consumes']],
+      ['Payoff', 'deathLoop', ['rewards']],
+    ]);
+    const { themes } = analyzeDeck(owned, signals);
+    assert.strictEqual(themes.filter((t) => !LOOP_ARCHETYPES.has(t.archetype)).length, 8);
+    assert.strictEqual(themes.at(-1)?.archetype, 'deathLoop');
+  });
+
+  it('an Untap Mana Engine is reported only when its pieces net mana', () => {
+    // Oracle text copied from cards.sqlite.
+    const TEXT: Record<string, [string, string]> = {
+      'Basalt Monolith': [
+        'Artifact',
+        "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+      ],
+      'Staff of Domination': [
+        'Artifact',
+        '{1}: Untap this artifact.\n{2}, {T}: You gain 1 life.\n{3}, {T}: Untap target creature.\n{4}, {T}: Tap target creature.\n{5}, {T}: Draw a card.',
+      ],
+      'Trazyn the Infinite': [
+        'Legendary Artifact Creature — Necron',
+        'Deathtouch\nPrismatic Gallery — As long as Trazyn is on the battlefield, it has all activated abilities of all artifact cards in your graveyard.',
+      ],
+      Exsanguinate: [
+        'Sorcery',
+        'Each opponent loses X life. You gain life equal to the life lost this way.',
+      ],
+    };
+    const engine = (names: string[]) => {
+      const built = deckOf(
+        names.map((name): [string, string, Role[]] => [
+          name,
+          'manaLoop',
+          name === 'Basalt Monolith'
+            ? ['enables', 'amplifies']
+            : name === 'Exsanguinate'
+              ? ['consumes']
+              : ['enables'],
+        ]),
+      );
+      for (const { row } of built.owned) {
+        const [typeLine, text] = TEXT[row.name] ?? ['', ''];
+        row.type_line = typeLine;
+        row.oracle_text = text;
+      }
+      return analyzeDeck(built.owned, built.signals).themes.find((t) => t.archetype === 'manaLoop');
+    };
+
+    // Basalt untaps for what it makes, and Staff's cheap untap only untaps
+    // the Staff: every slot is filled and nothing is gained.
+    assert.strictEqual(
+      engine(['Basalt Monolith', 'Staff of Domination', 'Exsanguinate']),
+      undefined,
+    );
+    // Trazyn carries both abilities from the graveyard: +2 a lap.
+    const loop = engine([
+      'Basalt Monolith',
+      'Staff of Domination',
+      'Trazyn the Infinite',
+      'Exsanguinate',
+    ]);
+    assert.ok(loop);
+    assert.strictEqual(loop.complete, true);
   });
 });

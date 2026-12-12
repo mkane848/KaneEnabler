@@ -195,7 +195,9 @@ export interface SlotStatusDTO {
   filled: boolean;
   /** The slot this archetype is *usually* short on. A low-confidence hint,
    * not a measurement — the UI has to say so. */
-  commonlyMissing: boolean;
+  commonlyMissing: boolean; /** Shown, but the plan works without it — a loop's finisher when its
+   * payoff already wins. Not required for `complete`. */
+  optional: boolean;
 }
 
 export interface DeckThemeDTO {
@@ -208,6 +210,8 @@ export interface DeckThemeDTO {
   /** Empty for archetypes with no chain to break, like keyword-care. */
   slots: SlotStatusDTO[];
   complete: boolean;
+  /** Loops only: cards backing the loop's thinnest required job. */
+  redundancy?: number;
 }
 
 /** Cards in your list doing one job — see server/src/services/cardFunctions.ts. */

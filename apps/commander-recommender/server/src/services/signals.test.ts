@@ -18,7 +18,10 @@ import {
   definingRequirement,
   detectSignals,
   hasActiveRole,
+  manaFromTap,
+  manaLoopCloses,
   stripSelfReferences,
+  untapSelfCost,
   type Role,
   type SignalMatch,
 } from './signals';
@@ -4325,5 +4328,318 @@ describe('archetypeDisplay: rebuilding a signal read back out of card_signals', 
     const display = archetypeDisplay('someRemovedArchetype', null);
     assert.strictEqual(display.label, 'someRemovedArchetype');
     assert.strictEqual(display.archetypeLabel, 'someRemovedArchetype');
+  });
+});
+
+// Loop cards for the Loops describe below. Copied from cards.sqlite by name;
+// re-copy rather than hand-edit.
+const LOOP_CARDS: Record<string, CardRow> = Object.fromEntries(
+  [
+    makeCard({
+      name: "Geralf's Messenger",
+      type_line: 'Creature — Zombie',
+      oracle_text:
+        "This creature enters tapped.\nWhen this creature enters, target opponent loses 2 life.\nUndying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+      keywords: '["Undying"]',
+      creature_types: '["Zombie"]',
+    }),
+    makeCard({
+      name: 'Wingrattle Scarecrow',
+      type_line: 'Artifact Creature — Scarecrow',
+      oracle_text:
+        "This creature has flying as long as you control a blue creature.\nThis creature has persist as long as you control a black creature. (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      keywords: '[]',
+      creature_types: '["Scarecrow"]',
+    }),
+    makeCard({
+      name: 'Rhys, the Evermore',
+      type_line: 'Legendary Creature — Elf Warrior',
+      oracle_text:
+        "Flash\nWhen Rhys enters, another target creature you control gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)\n{W}, {T}: Remove any number of counters from target creature you control. Activate only as a sorcery.",
+      keywords: '["Flash"]',
+      creature_types: '["Elf","Warrior"]',
+    }),
+    makeCard({
+      name: 'Vizier of Remedies',
+      type_line: 'Creature — Human Cleric',
+      oracle_text:
+        'If one or more -1/-1 counters would be put on a creature you control, that many -1/-1 counters minus one are put on it instead.',
+      keywords: '[]',
+      creature_types: '["Human","Cleric"]',
+    }),
+    makeCard({
+      name: "Cathars' Crusade",
+      type_line: 'Enchantment',
+      oracle_text:
+        'Whenever a creature you control enters, put a +1/+1 counter on each creature you control.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Ghave, Guru of Spores',
+      type_line: 'Legendary Creature — Fungus Shaman',
+      oracle_text:
+        'Ghave enters with five +1/+1 counters on it.\n{1}, Remove a +1/+1 counter from a creature you control: Create a 1/1 green Saproling creature token.\n{1}, Sacrifice a creature: Put a +1/+1 counter on target creature.',
+      keywords: '[]',
+      creature_types: '["Fungus","Shaman"]',
+    }),
+    makeCard({
+      name: 'Renata, Called to the Hunt',
+      type_line: 'Legendary Enchantment Creature — Demigod',
+      oracle_text:
+        "Renata's power is equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\nEach other creature you control enters with an additional +1/+1 counter on it.",
+      keywords: '[]',
+      creature_types: '["Demigod"]',
+    }),
+    makeCard({
+      name: 'Political Triumph',
+      type_line: 'Enchantment — Plan',
+      oracle_text:
+        'Whenever a creature you control enters, scry 1 and put a plan counter on this enchantment.\nWhen the fourth plan counter is put on this enchantment, sacrifice it, draw a card, and put a +1/+1 counter on each creature you control.',
+      keywords: '["Scry"]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Viscera Seer',
+      type_line: 'Creature — Vampire Wizard',
+      oracle_text:
+        'Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)',
+      keywords: '["Scry"]',
+      creature_types: '["Vampire","Wizard"]',
+    }),
+    makeCard({
+      name: 'Fleshbag Marauder',
+      type_line: 'Creature — Zombie Warrior',
+      oracle_text: 'When this creature enters, each player sacrifices a creature of their choice.',
+      keywords: '[]',
+      creature_types: '["Zombie","Warrior"]',
+    }),
+    makeCard({
+      name: 'Blood Artist',
+      type_line: 'Creature — Vampire',
+      oracle_text:
+        'Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.',
+      keywords: '[]',
+      creature_types: '["Vampire"]',
+    }),
+    makeCard({
+      name: 'Reiterate',
+      type_line: 'Instant',
+      oracle_text:
+        'Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCopy target instant or sorcery spell. You may choose new targets for the copy.',
+      keywords: '["Buyback"]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Dualcaster Mage',
+      type_line: 'Creature — Human Wizard',
+      oracle_text:
+        'Flash\nWhen this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.',
+      keywords: '["Flash"]',
+      creature_types: '["Human","Wizard"]',
+    }),
+    makeCard({
+      name: 'Twinning Staff',
+      type_line: 'Artifact',
+      oracle_text:
+        'If you would copy a spell one or more times, instead copy it that many times plus an additional time. You may choose new targets for the additional copy.\n{7}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Storm-Kiln Artist',
+      type_line: 'Creature — Dwarf Shaman',
+      oracle_text:
+        'This creature gets +1/+0 for each artifact you control.\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. (It\'s an artifact with "{T}, Sacrifice this token: Add one mana of any color.")',
+      keywords: '["Treasure","Magecraft"]',
+      creature_types: '["Dwarf","Shaman"]',
+    }),
+    makeCard({
+      name: 'Kalamax, the Stormsire',
+      type_line: 'Legendary Creature — Elemental Dinosaur',
+      oracle_text:
+        'Whenever you cast your first instant spell each turn, if Kalamax is tapped, copy that spell. You may choose new targets for the copy.\nWhenever you copy an instant spell, put a +1/+1 counter on Kalamax.',
+      keywords: '[]',
+      creature_types: '["Elemental","Dinosaur"]',
+    }),
+    makeCard({
+      name: 'Fling',
+      type_line: 'Instant',
+      oracle_text:
+        "As an additional cost to cast this spell, sacrifice a creature.\nFling deals damage equal to the sacrificed creature's power to any target.",
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Basalt Monolith',
+      type_line: 'Artifact',
+      oracle_text:
+        "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Staff of Domination',
+      type_line: 'Artifact',
+      oracle_text:
+        '{1}: Untap this artifact.\n{2}, {T}: You gain 1 life.\n{3}, {T}: Untap target creature.\n{4}, {T}: Tap target creature.\n{5}, {T}: Draw a card.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Voltaic Construct',
+      type_line: 'Artifact Creature — Golem Construct',
+      oracle_text: '{2}: Untap target artifact creature.',
+      keywords: '[]',
+      creature_types: '["Golem","Construct"]',
+    }),
+    makeCard({
+      name: 'Trazyn the Infinite',
+      type_line: 'Legendary Artifact Creature — Necron',
+      oracle_text:
+        'Deathtouch\nPrismatic Gallery — As long as Trazyn is on the battlefield, it has all activated abilities of all artifact cards in your graveyard.',
+      keywords: '["Prismatic Gallery","Deathtouch"]',
+      creature_types: '["Necron"]',
+    }),
+    makeCard({
+      name: 'Thran Dynamo',
+      type_line: 'Artifact',
+      oracle_text: '{T}: Add {C}{C}{C}.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Talisman of Progress',
+      type_line: 'Artifact',
+      oracle_text: '{T}: Add {C}.\n{T}: Add {W} or {U}. This artifact deals 1 damage to you.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Snap',
+      type_line: 'Instant',
+      oracle_text: "Return target creature to its owner's hand. Untap up to two lands.",
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Exsanguinate',
+      type_line: 'Sorcery',
+      oracle_text: 'Each opponent loses X life. You gain life equal to the life lost this way.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+    makeCard({
+      name: 'Toxic Deluge',
+      type_line: 'Sorcery',
+      oracle_text:
+        'As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.',
+      keywords: '[]',
+      creature_types: '[]',
+    }),
+  ].map((card) => [card.name, card]),
+);
+
+describe('Loops: each job of a repeatable engine', () => {
+  // Owner decision, 2026-12-11: loops are read from our own oracle-text
+  // engine, one lifecycle slot per job (lifecycle.ts).
+  const card = (name: string) => {
+    const row = LOOP_CARDS[name];
+    assert.ok(row, `${name} is in LOOP_CARDS`);
+    return row;
+  };
+  const loopRoles = (name: string, archetype: string) => rolesOf(signalsFor(card(name)), archetype);
+
+  it('Death Loop: returners, breakers, free outlets and per-lap payoffs', () => {
+    // A self-only grant still returns the creature it is on.
+    for (const name of ["Geralf's Messenger", 'Wingrattle Scarecrow']) {
+      assert.ok(loopRoles(name, 'deathLoop').includes('enables'), name);
+    }
+    for (const name of [
+      'Vizier of Remedies',
+      "Cathars' Crusade",
+      'Ghave, Guru of Spores',
+      'Renata, Called to the Hunt',
+    ]) {
+      assert.ok(loopRoles(name, 'deathLoop').includes('amplifies'), name);
+    }
+    assert.ok(loopRoles('Viscera Seer', 'deathLoop').includes('consumes'));
+    assert.ok(loopRoles('Blood Artist', 'deathLoop').includes('rewards'));
+  });
+
+  it('Death Loop: once-a-turn pieces are not loop pieces', () => {
+    // Rhys grants persist once, on entering, and removes counters at sorcery
+    // speed with {T}; Political Triumph's counters come once per plan.
+    assert.ok(!loopRoles('Rhys, the Evermore', 'deathLoop').includes('enables'));
+    assert.ok(!loopRoles('Rhys, the Evermore', 'deathLoop').includes('amplifies'));
+    assert.ok(!loopRoles('Political Triumph', 'deathLoop').includes('amplifies'));
+    // Each player sacrificing once, on entering, is not an outlet per lap.
+    assert.ok(!loopRoles('Fleshbag Marauder', 'deathLoop').includes('consumes'));
+  });
+
+  it('Copy Chain: copiers, extra copies, copy payoffs and power-damage finishers', () => {
+    for (const name of ['Reiterate', 'Dualcaster Mage', 'Twinning Staff']) {
+      assert.ok(loopRoles(name, 'copyLoop').includes('enables'), name);
+    }
+    // Buyback returns the copier; Twinning Staff adds a copy; Storm-Kiln
+    // Artist pays for the next lap.
+    for (const name of ['Reiterate', 'Twinning Staff', 'Storm-Kiln Artist']) {
+      assert.ok(loopRoles(name, 'copyLoop').includes('amplifies'), name);
+    }
+    for (const name of ['Kalamax, the Stormsire', 'Storm-Kiln Artist']) {
+      assert.ok(loopRoles(name, 'copyLoop').includes('rewards'), name);
+    }
+    // Kalamax copies "that spell", not a target: a payoff, not a copier.
+    assert.ok(!loopRoles('Kalamax, the Stormsire', 'copyLoop').includes('enables'));
+    assert.ok(loopRoles('Fling', 'copyLoop').includes('consumes'));
+  });
+
+  it('Untap Mana Engine: untappers, big rocks and sinks', () => {
+    for (const name of [
+      'Basalt Monolith',
+      'Staff of Domination',
+      'Voltaic Construct',
+      'Trazyn the Infinite',
+    ]) {
+      assert.ok(loopRoles(name, 'manaLoop').includes('enables'), name);
+    }
+    assert.ok(loopRoles('Thran Dynamo', 'manaLoop').includes('amplifies'));
+    assert.ok(!loopRoles('Thran Dynamo', 'manaLoop').includes('enables'));
+    // "Add {W} or {U}" is one mana, not two.
+    assert.ok(!loopRoles('Talisman of Progress', 'manaLoop').includes('amplifies'));
+    // Untapping lands is not untapping a rock.
+    assert.ok(!loopRoles('Snap', 'manaLoop').includes('enables'));
+    assert.ok(loopRoles('Exsanguinate', 'manaLoop').includes('consumes'));
+    // Paying X life spends life, not mana.
+    assert.ok(!loopRoles('Toxic Deluge', 'manaLoop').includes('consumes'));
+  });
+
+  it('parses tap mana and self-untap costs', () => {
+    assert.strictEqual(manaFromTap('{T}: Add {C}{C}{C}'), 3);
+    assert.strictEqual(manaFromTap('{T}: Add {W} or {U}'), 1);
+    assert.strictEqual(untapSelfCost('{3}: Untap this artifact'), 3);
+    assert.strictEqual(untapSelfCost('{1}: Untap this artifact'), 1);
+    assert.strictEqual(untapSelfCost('{T}: Add {C}{C}'), undefined);
+  });
+
+  it('an Untap Mana Engine closes only when an untap costs less than it frees', () => {
+    const closes = (...names: string[]) =>
+      manaLoopCloses(
+        names.map((name) => ({
+          oracleText: card(name).oracle_text ?? '',
+          typeLine: card(name).type_line ?? '',
+        })),
+      );
+    // Basalt taps for three and untaps for three: nothing gained.
+    assert.strictEqual(closes('Basalt Monolith'), false);
+    // Staff's {1} untap only untaps the Staff — until Trazyn carries both
+    // abilities on one permanent from the graveyard.
+    assert.strictEqual(closes('Basalt Monolith', 'Staff of Domination'), false);
+    assert.strictEqual(
+      closes('Basalt Monolith', 'Staff of Domination', 'Trazyn the Infinite'),
+      true,
+    );
+    // Voltaic Construct reaches artifact creatures only; Basalt is not one.
+    assert.strictEqual(closes('Basalt Monolith', 'Voltaic Construct'), false);
   });
 });

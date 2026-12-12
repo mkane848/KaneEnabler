@@ -3,6 +3,7 @@ import type { SignalMatch } from '../../src/services/signals';
 import {
   commanderRank,
   compareCategories,
+  describeLoop,
   lookupLabel,
   matchesFunction,
   matchesKey,
@@ -159,5 +160,30 @@ describe('commander recall', () => {
     });
     expect(recallSummary([1, null, null]).median).toBeNull();
     expect(recallSummary([]).median).toBeNull();
+  });
+});
+
+describe('describeLoop', () => {
+  const slot = (label: string, filled: boolean, optional = false) => ({ label, filled, optional });
+
+  it('states an assembled loop with its redundancy', () => {
+    expect(
+      describeLoop({
+        label: 'Death Loop',
+        complete: true,
+        redundancy: 2,
+        slots: [slot('Returner', true), slot('Free outlet', true)],
+      }),
+    ).toBe('Death Loop (assembled, 2 deep)');
+  });
+
+  it('names the missing required jobs, never an optional one', () => {
+    expect(
+      describeLoop({
+        label: 'Copy Chain',
+        complete: false,
+        slots: [slot('Copiers', true), slot('Limit-breaker', false), slot('Finisher', false, true)],
+      }),
+    ).toBe('Copy Chain (missing Limit-breaker)');
   });
 });

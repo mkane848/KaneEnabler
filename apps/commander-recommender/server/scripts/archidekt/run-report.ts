@@ -18,6 +18,7 @@ import {
   isSeeded,
 } from '../../src/db';
 import { analyzeDeck } from '../../src/services/deckAnalysis';
+import { LOOP_ARCHETYPES } from '../../src/services/lifecycle';
 import { loadCommanderPool, rankCommanders } from '../../src/services/rankCommanders';
 import { applySingletonLimits } from '../../src/services/singleton';
 import type { OwnedCard } from '../../src/services/synergy';
@@ -27,6 +28,7 @@ import { CATEGORY_MAP_PATH, DECKS_DIR, REPORT_PATH } from './paths';
 import {
   commanderRank,
   compareCategories,
+  describeLoop,
   lookupLabel,
   recallSummary,
   tagStatus,
@@ -46,6 +48,8 @@ interface DeckReport {
   tags: { tag: string; status: TagStatus }[];
   categories: CategoryComparison[];
   unclaimed: string[];
+  loops: string[];
+  assembledLoops: number;
 }
 
 function loadSnapshots(): DeckSnapshot[] {
@@ -85,6 +89,7 @@ function buildDeckReport(
   const { owned: wholeDeck } = applySingletonLimits(toOwned(inDeck));
   const signalsByCard = findSignalsByOracleIds(wholeDeck.map((e) => e.row.oracle_id));
   const themes = analyzeDeck(wholeDeck, signalsByCard).themes;
+  const loops = themes.filter((t) => LOOP_ARCHETYPES.has(t.archetype));
 
   const reportCards: ReportCard[] = inDeck
     .filter((c) => rows.has(c.oracleId))
@@ -104,7 +109,15 @@ function buildDeckReport(
       map,
       findFunctionsByOracleIds(reportCards.map((c) => c.oracleId)),
     ),
-    unclaimed: unclaimedThemes(map, ownLabels, themes),
+    // Loops get their own line below; listing them here too would only
+    // repeat it.
+    unclaimed: unclaimedThemes(
+      map,
+      ownLabels,
+      themes.filter((t) => !LOOP_ARCHETYPES.has(t.archetype)),
+    ),
+    loops: loops.map(describeLoop),
+    assembledLoops: loops.filter((t) => t.complete).length,
   };
 }
 
@@ -153,11 +166,14 @@ function render(reports: DeckReport[], map: CategoryMap): string {
   }
   out.push(`| Median rank | ${recall.median ?? 'unranked'} |`, '');
 
-  out.push('| Deck | Commander | Rank | Suggestions shown |', '| --- | --- | --- | --- |');
+  out.push(
+    '| Deck | Commander | Rank | Suggestions shown | Loops assembled |',
+    '| --- | --- | --- | --- | --- |',
+  );
   for (const r of reports) {
     const shown = `${r.selectedCount}${r.weakMatchesOnly ? ' (weak matches only)' : ''}`;
     out.push(
-      `| [${cell(r.snapshot.name)}](${r.snapshot.url}) | ${cell(r.snapshot.commanders.map((c) => c.name).join(' + '))} | ${r.rank ?? 'not scored'} | ${shown} |`,
+      `| [${cell(r.snapshot.name)}](${r.snapshot.url}) | ${cell(r.snapshot.commanders.map((c) => c.name).join(' + '))} | ${r.rank ?? 'not scored'} | ${shown} | ${r.assembledLoops} |`,
     );
   }
   out.push('');
@@ -232,6 +248,7 @@ function render(reports: DeckReport[], map: CategoryMap): string {
       out.push('- **Deck tags:** none on Archidekt');
     }
     out.push(`- **Engine themes no tag or category claims:** ${list(r.unclaimed)}`);
+    out.push(`- **Loops:** ${list(r.loops)}`);
     if (r.unresolved.length) out.push(`- **Not in cards.sqlite:** ${list(r.unresolved)}`);
     out.push('');
     if (r.categories.length) {

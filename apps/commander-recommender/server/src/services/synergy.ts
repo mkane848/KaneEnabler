@@ -8,6 +8,7 @@
  */
 import { isWithinColorIdentity } from '@mtg/rules';
 import { parseJsonArray, type CardRow } from '../types';
+import { LOOP_ARCHETYPES, lifecycleFor } from './lifecycle';
 import type { CommanderUnit } from './partners';
 import {
   buildCardFacts,
@@ -15,6 +16,7 @@ import {
   definingRequirement,
   detectSignals,
   hasActiveRole,
+  manaLoopCloses,
   signalKey,
   type CardFacts,
   type Role,
@@ -429,6 +431,48 @@ function playsDefiningRole(
   );
 }
 
+/**
+ * Whether a loop's jobs are all done between the commander and the list.
+ *
+ * A loop is not "enough cards that care" — it is one card per job (see the
+ * loop specs in lifecycle.ts), and the commander is usually one of those
+ * cards: Kalamax is the per-lap payoff, Isilu the returner, Trazyn the host
+ * that turns a self-untapping rock into an engine. So each required slot is
+ * filled by the commander's own roles or by supporters', and an Untap Mana
+ * Engine must also net mana once the commander's card is counted.
+ */
+function loopAssembles(
+  unit: CommanderUnit,
+  signal: SignalMatch,
+  supporters: OwnedCard[],
+  profile: CollectionProfile,
+): boolean {
+  const spec = lifecycleFor(signal.archetype);
+  if (!spec) return false;
+  const supporterRoles = supporters.map(
+    (entry) =>
+      ownSignalContains(
+        profile.signalsByCard.get(entry.row.oracle_id) ?? [],
+        signal.archetype,
+        signal.qualifier,
+      )?.roles ?? [],
+  );
+  const assembled = spec.slots
+    .filter((slot) => !slot.optional)
+    .every((slot) => {
+      const fills = (roles: Role[]) => slot.roles.some((role) => roles.includes(role));
+      const count = supporterRoles.filter(fills).length + (fills(signal.roles) ? 1 : 0);
+      return count >= slot.minimum;
+    });
+  if (!assembled || signal.archetype !== 'manaLoop') return assembled;
+  return manaLoopCloses(
+    [...unit.cards, ...supporters.map((entry) => entry.row)].map((card) => ({
+      oracleText: card.oracle_text ?? '',
+      typeLine: card.type_line ?? '',
+    })),
+  );
+}
+
 // Require at least this many *citable* cards — i.e. after narrowing to this
 // specific commander's own color identity, not the whole list's global
 // count — for a signal to count. A signal below this is dropped from scoring
@@ -608,6 +652,13 @@ export function scoreCommanders(
         supporters = typeDisjointCreatures(supporters, profile.factsByCard);
       }
       if (supporters.length < minSignalCount) continue;
+
+      if (LOOP_ARCHETYPES.has(signal.archetype)) {
+        if (!loopAssembles(unit, signal, supporters, profile)) continue;
+        for (const entry of supporters) citedOracleIds.add(entry.row.oracle_id);
+        matched.push({ signal, cards: supporters.map(toSupportingCard) });
+        continue;
+      }
 
       // Membership counts cards; caring makes a theme. A signal citing
       // MIN_SIGNAL_COUNT cards that all merely belong (fetchlands, but no

@@ -248,6 +248,41 @@ describe.skipIf(!isSeeded)('hand-traced corpus — real seeded database', () => 
     expect(suggestedFor99('trazyn', 'Trazyn the Infinite')).toBe(true);
   });
 
+  describe('loops (owner, 2026-12-11)', () => {
+    const loop = (deck: string, archetype: string) =>
+      load(deck).themes.find((t) => t.archetype === archetype);
+
+    it('eirdu assembles a Death Loop: persist and undying, Vizier, free outlets, drains', () => {
+      expect(loop('eirdu', 'deathLoop')?.complete).toBe(true);
+    });
+
+    it("kalamax assembles a Copy Chain, with Fling and Chandra's Ignition as finishers", () => {
+      const chain = loop('kalamax', 'copyLoop');
+      expect(chain?.complete).toBe(true);
+      expect(chain?.slots.find((s) => s.key === 'finisher')?.cards.map((c) => c.name)).toEqual(
+        expect.arrayContaining(['Fling', "Chandra's Ignition"]),
+      );
+    });
+
+    it('trazyn assembles an Untap Mana Engine through his own Prismatic Gallery', () => {
+      const engine = loop('trazyn', 'manaLoop');
+      expect(engine?.complete).toBe(true);
+      expect(engine?.slots.find((s) => s.key === 'repeater')?.cards.map((c) => c.name)).toEqual(
+        expect.arrayContaining(['Trazyn the Infinite', 'Basalt Monolith', 'Staff of Domination']),
+      );
+    });
+
+    it('kalamax is suggested for his own 99', () => {
+      expect(suggestedFor99('kalamax', 'Kalamax, the Stormsire')).toBe(true);
+    });
+
+    it('eirdu is suggested for her own 99', () => {
+      expect(suggestedFor99('eirdu', 'Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight')).toBe(
+        true,
+      );
+    });
+  });
+
   it('captain-howler has a Cycling / Discard theme', () => {
     expect(themes('captain-howler')).toContain('cyclingDiscard');
   });

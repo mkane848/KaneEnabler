@@ -1104,6 +1104,217 @@ const UNTAPPERS: Matcher[] = [
 const MASS_PERSIST_GRANT =
   /\b(?:creatures\b[^.;]*?\b(?:have|gain)|each\b[^.;]*?\bcreatures?\b[^.;]*?\b(?:has|have|gains?))\s+(?:persist|undying)\b/i;
 
+/** A creature dying, as a trigger — aristocrats' death payoffs, and a Death
+ * Loop's per-lap payoff. The two exclusions are explained at aristocrats'
+ * rewards. Plain regexes on purpose: findQualifier reads their match text. */
+const DEATH_TRIGGERS: RegExp[] = [
+  /(?:whenever|if)(?:(?!dealt damage by)[^.;])*(?<!would )\b(?:dies?|dying)\b/i,
+  /(?:whenever|if)[^.;]*is put into (?:a|your) graveyard from the battlefield/i,
+  /(?:whenever|if)[^.;]*is put into exile from the battlefield/i,
+];
+
+// ---------------------------------------------------------------------------
+// Loops (owner decision, 2026-12-11). A loop is a cycle through four jobs:
+// a repeater that turns the output back into input (`enables`), a
+// limit-breaker that removes what stops the repeat (`amplifies`), a payoff
+// that triggers every lap (`rewards`), and a finisher that turns the pile-up
+// into a win (`consumes`). Each card is matched for the job it can do;
+// whether the jobs close a cycle is a list-level question, answered by the
+// lifecycle slots (lifecycle.ts) and, for mana, by `manaLoopCloses`.
+
+/** Persist or undying it keeps having: printed, a static grant, or an
+ * activated one. A spell or an enters trigger grants it once (Undying Evil,
+ * Rhys's "When Rhys enters"), which saves one creature, not a loop. */
+function repeatsDeaths(f: CardFacts): boolean {
+  if (f.keywords.some((k) => /^(?:persist|undying)$/i.test(k))) return true;
+  if (f.cardTypes.includes('Instant') || f.cardTypes.includes('Sorcery')) return false;
+  return clauses(f.text).some(
+    (clause) =>
+      /\b(?:has|have|gains?)\s+(?:persist|undying)\b/i.test(clause) && !/^\s*when\b/i.test(clause),
+  );
+}
+
+/** A matcher anchored to the start of one ability. Role matchers test a
+ * card's whole text, where `^` would only ever see its first line. */
+function inClause(pattern: RegExp): Matcher {
+  return (f) => clauses(f.text).some((clause) => pattern.test(clause));
+}
+
+/** What stops persist or undying is the counter it checks for, so a
+ * breaker has to cancel it *every lap*, not once a turn:
+ *   - the opposite counter on each creature, from a trigger a lap fires —
+ *     enters, dies, or life gained (Cathars' Crusade, Archangel of Thune).
+ *     Attack triggers and paid activations help once a turn;
+ *   - returning creatures entering with one (Renata, Grumgully);
+ *   - preventing the counter (Vizier of Remedies);
+ *   - removing a counter from your own creature as an untapped cost
+ *     (Ghave, Quillspike, Hexavus). A {T} removal (Rhys, the Evermore) is
+ *     once a turn. */
+const DEATH_LOOP_BREAKERS: Matcher[] = [
+  inClause(
+    /^\s*whenever\b[^,]*\b(?:enters?|dies|die|gains? life)\b[^.;]*\bput (?:a|an|one) [+-]1\/[+-]1 counters? on each (?:other )?creature\b/i,
+  ),
+  /\bcreatures? you control enters? with (?:an additional|a) [+-]1\/[+-]1 counter\b/i,
+  /-1\/-1 counters? [^.;]*\bwould be put\b/i,
+  inClause(
+    /^\s*(?:\{(?!T\})[^}]+\}\s*,\s*)*remove (?:a|an|one) (?:[+-]1\/[+-]1 )?counters? from (?:a|another) creature you control\s*:/i,
+  ),
+];
+
+/** "Sacrifice a creature: ..." with nothing else in the cost — an outlet you
+ * can use every lap. Fleshbag Marauder makes each player sacrifice once. */
+const FREE_SACRIFICE_OUTLET = inClause(/^\s*sacrifice (?:a|an|another) (?:[a-z-]+ )?creature\s*:/i);
+
+/** Another creature entering, as a trigger — a persist return is an enter,
+ * so Corpse Knight pays every lap. */
+const ENTERS_TRIGGER =
+  /\bwhenever (?:a|another|one or more)(?: other)?(?: nontoken)? creatures? (?:you control )?enters?\b/i;
+
+/** Copying a target spell — the repeater of a copy chain (Reiterate,
+ * Dualcaster Mage). "Copy that spell" on a trigger copies whatever you
+ * already cast, not the stack's own copy spells. */
+const COPIES_TARGET_SPELL = /\bcopy target[^.;]*\bspell\b/i;
+
+/** Copying more than once per copy: Twinning Staff's extra copy, "copy that
+ * spell twice" (Repeated Reverberation, Increasing Vengeance). */
+const EXTRA_COPIES: RegExp[] = [
+  /\bthat many times plus an additional time\b/i,
+  /\bcopy (?:that spell|it|that spell or ability) twice\b/i,
+];
+
+/** "Whenever you copy" — a payoff every lap of a copy chain (Kalamax's
+ * counter, Ral's ping, Storm-Kiln Artist's Treasure). */
+const COPY_TRIGGER = /\bwhenever you (?:cast or )?copy\b/i;
+
+/** A creature's power turned into damage at a player — Fling, Soul's Fire,
+ * Chandra's Ignition. The finisher for a Kalamax that grew without limit. */
+const POWER_TO_PLAYER_DAMAGE =
+  /\bdamage equal to (?:its|the sacrificed creature's|that creature's) power to (?:any target|each opponent|target (?:player|opponent)|each other creature and each opponent)/i;
+
+/** Untap abilities that can reach a mana rock: its own ("{3}: Untap this
+ * artifact") or a target's ("{2}: Untap target artifact creature"). */
+const UNTAPS_ROCK: RegExp[] = [
+  /:\s*untap this (?:artifact|creature|permanent)\b/i,
+  /\buntap target (?:artifact|artifact creature|permanent|nonland permanent)\b/i,
+];
+
+/** Hosts graveyard artifacts' activated abilities — Trazyn's Prismatic
+ * Gallery. It puts every "untap this artifact" and "{T}: Add" in the yard on
+ * one permanent, which is how Basalt Monolith and Staff of Domination close
+ * a loop in his deck (owner, 2026-12-11). */
+const HOSTS_ARTIFACT_ABILITIES = /\bhas all activated abilities of all artifact cards\b/i;
+
+/** A nonland tap ability that adds two or more mana — worth untapping. */
+function tapsForTwoOrMore(f: CardFacts): boolean {
+  if (f.isLand) return false;
+  return clauses(f.text).some((clause) => manaFromTap(clause) >= 2);
+}
+
+/** Mana one "{T}: Add ..." clause adds; 0 when the clause isn't one. */
+export function manaFromTap(clause: string): number {
+  const m = /\{t\}[^:]*:\s*add ([^.;]*)/i.exec(clause);
+  if (!m) return 0;
+  // "Add {W} or {U}" and "Add {G}, {W}, or {U}" are one mana, chosen.
+  const alternatives = m[1]!.split(/\s*,\s*(?:or\s+)?|\s+or\s+/);
+  const symbols = Math.max(...alternatives.map((a) => a.match(/\{[wubrgc]\}/gi)?.length ?? 0));
+  if (symbols > 0) return symbols;
+  const words: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+  const word = /\b(one|two|three|four|five) mana\b/i.exec(m[1]!);
+  return word ? (words[word[1]!.toLowerCase()] ?? 0) : 0;
+}
+
+/** Mana an "untap this ..." ability costs; undefined when the clause isn't one. */
+export function untapSelfCost(clause: string): number | undefined {
+  const m = /^\s*((?:\{[^}]+\}\s*,?\s*)+):\s*untap this (?:artifact|creature|permanent)\b/i.exec(
+    clause,
+  );
+  // The cost group is non-optional in the pattern, so a match has it.
+  return m ? symbolCost(m[1]!) : undefined;
+}
+
+/** Generic plus coloured mana in a cost like "{2}{U}". {T}, {X} and other
+ * non-mana symbols count zero. */
+function symbolCost(cost: string): number {
+  let total = 0;
+  for (const [, symbol] of cost.matchAll(/\{([^}]+)\}/g)) {
+    if (!symbol) continue;
+    if (/^\d+$/.test(symbol)) total += Number(symbol);
+    else if (/^[wubrgc]$/i.test(symbol)) total += 1;
+  }
+  return total;
+}
+
+/** "{2}: Untap target artifact creature" — Voltaic Construct, Clock of Omens. */
+const UNTAP_TARGET_COST =
+  /^\s*((?:\{[^}]+\}\s*,?\s*)+):\s*untap target (artifact creature|artifact|nonland permanent|permanent)\b/i;
+
+/**
+ * Whether an Untap Mana Engine's pieces net mana, rather than merely sitting
+ * in the same list. Basalt Monolith alone taps for three and untaps for
+ * three: a loop that goes nowhere. It closes when some untap costs less than
+ * the mana it frees:
+ *
+ *   - one card's own untap is cheaper than its own tap (Staff-and-rock
+ *     hybrids);
+ *   - a host carries graveyard artifacts' abilities on one permanent
+ *     (Trazyn), so the cheapest "untap this artifact" pairs with the biggest
+ *     artifact "{T}: Add" — Staff of Domination's {1} with Basalt's three;
+ *   - an untap-target ability without {T} in its cost (Voltaic Construct's
+ *     "{2}: Untap target artifact creature") costs less than a rock it can
+ *     reach makes.
+ *
+ * Shared by the deck summary and the commander scorer, which passes the
+ * commander's own card alongside the list (Trazyn is the host).
+ */
+export function manaLoopCloses(cards: { oracleText: string; typeLine: string }[]): boolean {
+  const parsed = cards.map((card) => ({
+    clauses: clauses(card.oracleText.replace(/\([^)]*\)/g, ' ')),
+    typeLine: card.typeLine,
+  }));
+  const manaOf = (c: (typeof parsed)[number]) => Math.max(0, ...c.clauses.map(manaFromTap));
+  const selfUntapOf = (c: (typeof parsed)[number]) =>
+    Math.min(Infinity, ...c.clauses.map(untapSelfCost).filter((n): n is number => n !== undefined));
+
+  if (parsed.some((c) => manaOf(c) > selfUntapOf(c))) return true;
+
+  const host = parsed.some((c) => c.clauses.some((cl) => HOSTS_ARTIFACT_ABILITIES.test(cl)));
+  const artifacts = parsed.filter((c) => /\bArtifact\b/.test(c.typeLine));
+  if (
+    host &&
+    Math.max(0, ...artifacts.map(manaOf)) > Math.min(Infinity, ...artifacts.map(selfUntapOf))
+  ) {
+    return true;
+  }
+
+  for (const c of parsed) {
+    for (const clause of c.clauses) {
+      const m = UNTAP_TARGET_COST.exec(clause);
+      // Both groups are non-optional in UNTAP_TARGET_COST, so a match has them.
+      if (!m || /\{t\}/i.test(m[1]!)) continue;
+      const cost = symbolCost(m[1]!);
+      const reach = m[2]!.toLowerCase();
+      const reachable = parsed.filter((e) =>
+        reach === 'artifact creature'
+          ? /\bArtifact\b/.test(e.typeLine) && /\bCreature\b/.test(e.typeLine)
+          : reach === 'artifact'
+            ? /\bArtifact\b/.test(e.typeLine)
+            : !/\bLand\b/.test(e.typeLine),
+      );
+      if (reachable.some((e) => manaOf(e) > cost)) return true;
+    }
+  }
+  return false;
+}
+
+/** Spending a pile of mana: an X spell or X ability that hits a player,
+ * draws, or pumps — Exsanguinate, Comet Storm, Kessig Wolf Run. Paying X
+ * life (Toxic Deluge) spends life, not mana. */
+const MANA_SINKS: RegExp[] = [
+  /(?<!pay )\bX (?:damage|life)\b/i,
+  /\bdraws? X cards\b/i,
+  /\{X\}[^:]*:/i,
+];
+
 export const ARCHETYPES: ArchetypeDef[] = [
   {
     key: 'aristocrats',
@@ -1161,9 +1372,7 @@ export const ARCHETYPES: ArchetypeDef[] = [
       //     repeated across the gap so "dealt damage by" can't appear
       //     anywhere between the trigger word and the death word.
       rewards: [
-        /(?:whenever|if)(?:(?!dealt damage by)[^.;])*(?<!would )\b(?:dies?|dying)\b/i,
-        /(?:whenever|if)[^.;]*is put into (?:a|your) graveyard from the battlefield/i,
-        /(?:whenever|if)[^.;]*is put into exile from the battlefield/i,
+        ...DEATH_TRIGGERS,
         // Giving the team persist or undying makes every sacrifice come back
         // once, so it pays off deaths as surely as a death trigger does —
         // Isilu's "Each other nontoken creature you control has persist" is
@@ -1940,6 +2149,56 @@ export const ARCHETYPES: ArchetypeDef[] = [
     // removal condition, not a payoff.
     roles: {
       rewards: [/\b(?:doesn't|don't) share a creature type with a creature you control\b/i],
+    },
+  },
+  {
+    key: 'deathLoop',
+    label: 'Death Loop',
+    description:
+      'Sacrifice a creature that comes back — persist or undying — and break the counter that stops ' +
+      'it returning twice, so every lap pays a death or enters trigger again.',
+    weight: 20,
+    definingRole: 'enables',
+    roles: {
+      enables: [repeatsDeaths],
+      amplifies: DEATH_LOOP_BREAKERS,
+      rewards: [...DEATH_TRIGGERS, ENTERS_TRIGGER],
+      consumes: [FREE_SACRIFICE_OUTLET],
+    },
+  },
+  {
+    key: 'copyLoop',
+    label: 'Copy Chain',
+    description:
+      'Copy spells copying copy spells — "a copy of a copy" — with something that makes each copy ' +
+      "produce more than it costs, so a copy trigger like Kalamax's fires without limit.",
+    weight: 20,
+    definingRole: 'enables',
+    roles: {
+      enables: [COPIES_TARGET_SPELL],
+      amplifies: [
+        ...EXTRA_COPIES,
+        // Buyback puts the copier back in hand to cast again; Storm-Kiln
+        // Artist's Treasure per copy pays for it.
+        (f: CardFacts) => f.keywords.includes('Buyback') && COPIES_TARGET_SPELL.test(f.text),
+        /\bwhenever you (?:cast or )?copy[^.;]*\b(?:add|treasure)\b/i,
+      ],
+      rewards: [COPY_TRIGGER],
+      consumes: [POWER_TO_PLAYER_DAMAGE],
+    },
+  },
+  {
+    key: 'manaLoop',
+    label: 'Untap Mana Engine',
+    description:
+      'Untapping a mana rock for less than it makes — Basalt Monolith with a cheaper untap — for as ' +
+      'much mana as you like, spent on an X spell or a mana sink.',
+    weight: 20,
+    definingRole: 'enables',
+    roles: {
+      enables: [...UNTAPS_ROCK, HOSTS_ARTIFACT_ABILITIES],
+      amplifies: [tapsForTwoOrMore],
+      consumes: MANA_SINKS,
     },
   },
   {

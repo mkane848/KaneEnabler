@@ -1718,3 +1718,96 @@ describe('selecting which suggestions are worth showing', () => {
     assert.strictEqual(result.weakMatchesOnly, true);
   });
 });
+
+describe('Loops score when the commander and the list do every job between them', () => {
+  // Oracle text copied from cards.sqlite. Owner, 2026-12-11: Kalamax wants a
+  // "copy of a copy" loop that grows it without limit, and Trazyn's loops
+  // include Basalt Monolith with Staff of Domination in the graveyard.
+  const card = (name: string, type_line: string, identity: string[], oracle_text: string) =>
+    makeCard({ name, type_line, color_identity: JSON.stringify(identity), oracle_text });
+  const themeFor = (commander: CardRow, list: CardRow[], archetype: string) => {
+    const entries = list.map((c) => owned(c));
+    const units = [solo(commander)];
+    return scoreCommanders(
+      units,
+      buildCollectionProfile(entries),
+      entries,
+      candidateSignalsFor(units),
+    )[0]?.themeSupport.find((t) => t.archetype === archetype);
+  };
+
+  const kalamax = card(
+    'Kalamax, the Stormsire',
+    'Legendary Creature — Elemental Dinosaur',
+    ['G', 'R', 'U'],
+    'Whenever you cast your first instant spell each turn, if Kalamax is tapped, copy that spell. You may choose new targets for the copy.\nWhenever you copy an instant spell, put a +1/+1 counter on Kalamax.',
+  );
+  const reiterate = makeCard({
+    name: 'Reiterate',
+    type_line: 'Instant',
+    color_identity: JSON.stringify(['R']),
+    keywords: JSON.stringify(['Buyback']),
+    oracle_text:
+      'Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCopy target instant or sorcery spell. You may choose new targets for the copy.',
+  });
+  const dualcaster = card(
+    'Dualcaster Mage',
+    'Creature — Human Wizard',
+    ['R'],
+    'Flash\nWhen this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.',
+  );
+  const twincast = card(
+    'Twincast',
+    'Instant',
+    ['U'],
+    'Copy target instant or sorcery spell. You may choose new targets for the copy.',
+  );
+  const fling = card(
+    'Fling',
+    'Instant',
+    ['R'],
+    "As an additional cost to cast this spell, sacrifice a creature.\nFling deals damage equal to the sacrificed creature's power to any target.",
+  );
+
+  it('Kalamax is the per-lap payoff, so copiers and a limit-breaker make a Copy Chain', () => {
+    assert.ok(themeFor(kalamax, [reiterate, dualcaster, fling], 'copyLoop'));
+  });
+
+  it('copiers without a limit-breaker are not a Copy Chain', () => {
+    assert.strictEqual(themeFor(kalamax, [twincast, dualcaster, fling], 'copyLoop'), undefined);
+  });
+
+  const trazyn = card(
+    'Trazyn the Infinite',
+    'Legendary Artifact Creature — Necron',
+    ['B'],
+    'Deathtouch\nPrismatic Gallery — As long as Trazyn is on the battlefield, it has all activated abilities of all artifact cards in your graveyard.',
+  );
+  const basalt = card(
+    'Basalt Monolith',
+    'Artifact',
+    [],
+    "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+  );
+  const exsanguinate = card(
+    'Exsanguinate',
+    'Sorcery',
+    ['B'],
+    'Each opponent loses X life. You gain life equal to the life lost this way.',
+  );
+
+  it("Trazyn hosts Staff of Domination's untap for Basalt Monolith's mana", () => {
+    const staff = card(
+      'Staff of Domination',
+      'Artifact',
+      [],
+      '{1}: Untap this artifact.\n{2}, {T}: You gain 1 life.\n{3}, {T}: Untap target creature.\n{4}, {T}: Tap target creature.\n{5}, {T}: Draw a card.',
+    );
+    assert.ok(themeFor(trazyn, [basalt, staff, exsanguinate], 'manaLoop'));
+  });
+
+  it('pieces that never net mana are not an engine, even under Trazyn', () => {
+    const dynamo = card('Thran Dynamo', 'Artifact', [], '{T}: Add {C}{C}{C}.');
+    assert.strictEqual(themeFor(trazyn, [basalt, dynamo, exsanguinate], 'manaLoop'), undefined);
+  });
+});
