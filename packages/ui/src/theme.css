@@ -160,7 +160,7 @@ body {
   color: var(--mtg-color-text);
   font-family: var(--mtg-font-body);
   -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 button,
@@ -193,7 +193,7 @@ textarea {
    ========================================================================== */
 
 .mtg-page {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -662,7 +662,7 @@ textarea {
    ========================================================================== */
 
 .mtg-error {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;

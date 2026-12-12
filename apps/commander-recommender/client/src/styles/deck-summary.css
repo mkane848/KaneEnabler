@@ -153,7 +153,7 @@
 
 .deck-slot-cards > summary {
   font-size: 0.76rem;
-  color: #7a5a12;
+  color: var(--brass-ink);
   cursor: pointer;
 }
 
