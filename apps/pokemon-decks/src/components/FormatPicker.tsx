@@ -16,13 +16,13 @@ export function FormatPicker({
 }) {
   return (
     <fieldset className="format-picker">
-      <legend>Format</legend>
+      <legend className="mtg-field-label">Format</legend>
       <div className="format-options">
         {FORMATS.map((format) => (
           <button
             key={format}
             type="button"
-            className={`mtg-btn mtg-btn-sm ${format === value ? 'mtg-btn-primary' : 'mtg-btn-ghost'}`}
+            className="mtg-pill"
             aria-pressed={format === value}
             onClick={() => onChange(format)}
           >

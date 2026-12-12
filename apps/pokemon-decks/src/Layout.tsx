@@ -18,18 +18,18 @@ export default function Layout() {
           <p className="mtg-page-subtitle">
             Find the decks hiding in your collection, or build around one Pokémon.
           </p>
-          <nav className="mode-tabs" aria-label="Mode">
+          <nav className="mtg-tabs mode-tabs" aria-label="Mode">
             <Link
               to="/"
               search={(prev) => ({ format: prev.format ?? DEFAULT_SEARCH.format })}
-              className={building ? '' : 'active'}
+              aria-current={building ? undefined : 'page'}
             >
               From my collection
             </Link>
             <Link
               to="/build"
               search={(prev) => ({ format: prev.format ?? DEFAULT_SEARCH.format })}
-              className={building ? 'active' : ''}
+              aria-current={building ? 'page' : undefined}
             >
               Build around a Pokémon
             </Link>

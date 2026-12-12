@@ -1,33 +1,19 @@
 /* Card detail dialog */
 
-.dialog-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--mtg-color-scrim);
-  backdrop-filter: blur(2px);
-  z-index: 20;
-}
-
+/* The shared @mtg/ui Modal supplies the scrim, position, z-index scale and
+   dvh sizing. The card inside (.dialog-card) is the visible surface, so the
+   sheet itself is made transparent and padding-free. */
 .dialog-content {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   width: min(94vw, 460px);
-  /* dvh rather than vh so a mobile URL bar sliding into view shrinks this
-     instead of pushing its top and bottom off-screen. */
-  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  z-index: 21;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
   border-radius: 14px;
+  line-height: inherit;
 }
 
 .dialog-card {
-  background: var(--parchment);
-  color: var(--ink-text);
-  border: 1px solid var(--parchment-dim);
-  border-radius: 14px;
   overflow: hidden;
 }
 
@@ -49,17 +35,19 @@
 }
 
 .card-image-content {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 21;
+  /* No surface of its own: just the card scan and its footer, floating. */
+  width: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
   max-width: min(92vw, 460px);
-  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 }
 
 /* Both bounds are in viewport units rather than percentages: the dialog is
@@ -335,4 +323,28 @@
   font-weight: 500;
   font-size: 0.85rem;
   padding: 0.5rem 0.95rem;
+}
+
+/* Phone width: the close button is absolutely positioned over the card's top
+   corner, so keep the title clear of it, and let the credits stack and wrap
+   instead of running past the card's right edge. */
+.about-dialog-card .dialog-name {
+  padding-right: 2.5rem;
+}
+
+.about-credits dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .about-credits > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+
+  .about-credits dt {
+    min-width: 0;
+  }
 }

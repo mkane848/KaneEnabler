@@ -318,7 +318,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
 
   return (
     <article
-      className={`commander-card${expanded ? ' is-expanded' : ''}${isPair ? ' is-pair' : ''}`}
+      className={`mtg-card mtg-card-parchment commander-card${expanded ? ' is-expanded' : ''}${isPair ? ' is-pair' : ''}`}
     >
       {isPair ? (
         <div className="commander-image-row">

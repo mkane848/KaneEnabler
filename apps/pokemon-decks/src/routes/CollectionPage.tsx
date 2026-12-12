@@ -11,6 +11,7 @@ import { buildPool } from '../engine/pool';
 import { recommendDecks } from '../engine/recommend';
 import { loadCollectionText, saveCollectionText } from '../lib/collectionStorage';
 import { parseList } from '../lib/parseList';
+import { Status } from '@mtg/ui';
 
 const route = getRouteApi('/');
 
@@ -78,8 +79,8 @@ export default function CollectionPage() {
         </button>
       </form>
 
-      {state.status === 'loading' && <p className="status">Loading card data…</p>}
-      {state.status === 'error' && <p className="status-error">{state.error.message}</p>}
+      {state.status === 'loading' && <Status kind="pending">Loading card data…</Status>}
+      {state.status === 'error' && <Status kind="error">{state.error.message}</Status>}
 
       {result && (
         <section className="results" aria-live="polite">
@@ -116,10 +117,10 @@ export default function CollectionPage() {
             </details>
           )}
           {result.decks.length === 0 && (
-            <p className="status">
+            <Status kind="empty">
               None of these cards start a deck in this format. Try another format, or build around a
               Pokémon instead.
-            </p>
+            </Status>
           )}
           <div className="deck-grid">
             {shown.map((deck) =>

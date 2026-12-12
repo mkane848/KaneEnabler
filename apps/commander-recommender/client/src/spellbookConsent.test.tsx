@@ -127,21 +127,28 @@ describe('API policy: Spellbook is click-only', () => {
   it.each([
     ['a bare visit', '/'],
     ['a visit with filters and sort in the URL', '/?sortMode=name&sortDirection=asc'],
-  ])('makes no combo request on %s, even with results and an open panel', async (_, url) => {
-    renderApp(url);
-    await screen.findByText('1 of 1 cards matched');
+  ])(
+    'makes no combo request on %s, even with results and an open panel',
+    async (_, url) => {
+      renderApp(url);
+      await screen.findByText('1 of 1 cards matched');
 
-    // Opening the explanation panel is where ComboFinder mounts; reading it
-    // is still not asking.
-    fireEvent.click(await screen.findByRole('button', { name: 'Why this commander?' }));
-    await screen.findByRole('button', { name: 'Find combos' });
-    await act(async () => {
-      await router.invalidate();
-    });
+      // Opening the explanation panel is where ComboFinder mounts; reading it
+      // is still not asking.
+      fireEvent.click(await screen.findByRole('button', { name: 'Why this commander?' }));
+      await screen.findByRole('button', { name: 'Find combos' });
+      await act(async () => {
+        await router.invalidate();
+      });
 
-    expect(fetchCombos).not.toHaveBeenCalled();
-    expect(spellbookRequests()).toEqual([]);
-  });
+      expect(fetchCombos).not.toHaveBeenCalled();
+      expect(spellbookRequests()).toEqual([]);
+      // The first case pays the app's cold render. Alone it takes well under a
+      // second, but CI runs it beside the other packages' suites and it has
+      // exceeded vitest's default 5s there, failing unrelated PRs.
+    },
+    20_000,
+  );
 
   it('asks exactly once, after the click', async () => {
     renderApp('/');

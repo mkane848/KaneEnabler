@@ -1,4 +1,5 @@
 import {
+  SentimentButtons,
   useAuth,
   useCardPreferencesIndex,
   useRemoveCardPreferences,
@@ -48,25 +49,16 @@ export function LikeDislikeButtons({ oracleIds }: { oracleIds: string[] }) {
   }
 
   return (
-    <div className="like-dislike-row">
-      <button
-        type="button"
-        className={`like-dislike-btn${current === 'like' ? ' is-liked' : ''}`}
-        aria-pressed={current === 'like'}
-        aria-label={current === 'like' ? 'Remove like' : 'Like this commander'}
-        onClick={() => toggle('like')}
-      >
-        ♥
-      </button>
-      <button
-        type="button"
-        className={`like-dislike-btn${current === 'dislike' ? ' is-disliked' : ''}`}
-        aria-pressed={current === 'dislike'}
-        aria-label={current === 'dislike' ? 'Remove dislike' : 'Dislike this commander'}
-        onClick={() => toggle('dislike')}
-      >
-        ✕
-      </button>
-    </div>
+    <SentimentButtons
+      value={current}
+      onToggle={toggle}
+      labels={{
+        like: 'Like this commander',
+        unlike: 'Remove like',
+        dislike: 'Dislike this commander',
+        undislike: 'Remove dislike',
+      }}
+      groupLabel="Your take on this commander"
+    />
   );
 }

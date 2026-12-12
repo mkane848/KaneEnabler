@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CommanderBanner from './CommanderBanner';
+import NewGameConfirmModal from './NewGameConfirmModal';
 import type { CommanderId } from '../types';
 import styles from './Header.module.css';
 
@@ -22,6 +23,7 @@ export default function Header({
 }: HeaderProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(String(turn));
+  const [confirmingReset, setConfirmingReset] = useState(false);
 
   function startEditing() {
     setDraft(String(turn));
@@ -34,14 +36,6 @@ export default function Header({
       onSetTurn(Math.round(parsed));
     }
     setEditing(false);
-  }
-
-  function handleReset() {
-    if (
-      window.confirm('Start a new game? This clears every tracked card and resets the turn to 1.')
-    ) {
-      onReset();
-    }
   }
 
   return (
@@ -60,7 +54,11 @@ export default function Header({
           <button type="button" className={styles.logBtn} onClick={onOpenLog}>
             Game Log
           </button>
-          <button type="button" className={styles.resetBtn} onClick={handleReset}>
+          <button
+            type="button"
+            className={styles.resetBtn}
+            onClick={() => setConfirmingReset(true)}
+          >
             New game
           </button>
         </div>
@@ -103,6 +101,9 @@ export default function Header({
           Next turn →
         </button>
       </div>
+      {confirmingReset && (
+        <NewGameConfirmModal onClose={() => setConfirmingReset(false)} onConfirm={onReset} />
+      )}
     </header>
   );
 }

@@ -1,4 +1,4 @@
-import * as Dialog from '@radix-ui/react-dialog';
+import { ModalClose, ModalTitle, TriggerModal } from '@mtg/ui';
 import { useEffect, useState, type ReactNode } from 'react';
 
 interface Props {
@@ -56,47 +56,46 @@ export function CardImageDialog({
   const currentName = showBack && backName ? backName : name;
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="card-image-content" aria-describedby={undefined}>
-          <Dialog.Title className="visually-hidden">{currentName}</Dialog.Title>
+    <TriggerModal
+      trigger={children}
+      open={open}
+      onOpenChange={setOpen}
+      contentClassName="card-image-content"
+    >
+      <ModalTitle className="visually-hidden">{currentName}</ModalTitle>
 
-          {/* Keyed on the face so the browser treats a flip as a new image
+      {/* Keyed on the face so the browser treats a flip as a new image
               rather than swapping the src underneath a decoded one, which
               can otherwise show the previous face for a frame. */}
-          <img key={currentUri} className="card-image-full" src={currentUri} alt={currentName} />
+      <img key={currentUri} className="card-image-full" src={currentUri} alt={currentName} />
 
-          <div className="card-image-footer">
-            <span className="card-image-name">{currentName}</span>
-            {canFlip && (
-              <button
-                type="button"
-                className="mtg-btn mtg-btn-ghost card-image-flip"
-                onClick={() => setShowBack((b) => !b)}
-                aria-label={`Flip to ${showBack ? name : (backName ?? 'the other face')}`}
-              >
-                <span aria-hidden="true">⇄</span> Flip
-              </button>
-            )}
-            {scryfallUri && (
-              <a
-                className="card-image-link"
-                href={scryfallUri}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                Scryfall
-              </a>
-            )}
-          </div>
+      <div className="card-image-footer">
+        <span className="card-image-name">{currentName}</span>
+        {canFlip && (
+          <button
+            type="button"
+            className="mtg-btn mtg-btn-ghost card-image-flip"
+            onClick={() => setShowBack((b) => !b)}
+            aria-label={`Flip to ${showBack ? name : (backName ?? 'the other face')}`}
+          >
+            <span aria-hidden="true">⇄</span> Flip
+          </button>
+        )}
+        {scryfallUri && (
+          <a
+            className="card-image-link"
+            href={scryfallUri}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Scryfall
+          </a>
+        )}
+      </div>
 
-          <Dialog.Close className="dialog-close card-image-close" aria-label="Close">
-            <span aria-hidden="true">×</span>
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+      <ModalClose className="dialog-close card-image-close" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </ModalClose>
+    </TriggerModal>
   );
 }

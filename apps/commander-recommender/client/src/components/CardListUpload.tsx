@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { Field } from '@mtg/ui';
+import { Field, Status } from '@mtg/ui';
 import { useAppStore } from '../store/useAppStore';
 import { useRecommendations } from '../api/queries';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -107,10 +107,10 @@ export function CardListUpload() {
             )}
           </Field>
           {slow && (
-            <p className="status-waking" aria-live="polite">
+            <Status kind="pending">
               Waking the server — it sleeps after a spell of inactivity, so the first request can
               take up to a minute.
-            </p>
+            </Status>
           )}
           <div className="upload-actions">
             {/* Stays bespoke, not a `Field`: the hidden file input is operated through

@@ -1,0 +1,23 @@
+/* The time-counters bottom sheet: themed with this app's per-theme custom
+   properties. Position, scrim, z-index scale and dvh sizing come from @mtg/ui
+   (Modal placement="bottom"). */
+.sheet {
+  max-width: 640px;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: 20px 20px 0 0;
+  padding: 1.1rem 1.1rem 1.5rem;
+  box-shadow: var(--shadow-modal);
+  animation: slideUp 220ms ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}

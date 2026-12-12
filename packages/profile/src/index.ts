@@ -2,6 +2,8 @@ export { supabase } from './client';
 export { comboKey } from './comboKey';
 export { useAuth, AuthProvider } from './useAuth';
 export type { AuthResult, AuthState } from './useAuth';
+export { SentimentButtons } from './SentimentButtons';
+export type { SentimentButtonsProps } from './SentimentButtons';
 export { AccountMenu } from './AccountMenu';
 export { AuthDialog } from './AuthDialog';
 export { ProfileErrorToast } from './ProfileErrorToast';
