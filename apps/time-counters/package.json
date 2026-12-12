@@ -24,7 +24,7 @@
     "@mtg/profile": "workspace:*",
     "@mtg/rules": "workspace:*",
     "@mtg/ui": "workspace:*",
-    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-form": "^1.33.6",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
