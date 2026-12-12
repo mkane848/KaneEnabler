@@ -46,11 +46,7 @@ export function AuthDialog({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <Modal
-      onClose={onClose}
-      overlayClassName="mtg-auth-dialog-overlay"
-      contentClassName="mtg-auth-dialog-content"
-    >
+    <Modal onClose={onClose} contentClassName="mtg-auth-dialog-content">
       <ModalTitle asChild>
         <h2 className="mtg-auth-dialog-title">
           {mode === 'sign-in' ? 'Sign in' : 'Create an account'}

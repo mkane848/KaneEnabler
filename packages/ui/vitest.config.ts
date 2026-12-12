@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     ...baseTestConfig,
     environment: 'jsdom',
+    // Card.test.tsx reads theme.css as text; by default vitest blanks CSS imports.
+    css: { include: [/theme\.css/] },
     setupFiles: ['./src/test/setup.ts'],
     exclude: ['**/node_modules/**', '**/dist/**'],
     coverage: {

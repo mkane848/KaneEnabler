@@ -10,6 +10,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 - The add-card, token and Time Travel forms use the shared platform field, so every label is tied to its box for screen readers. The card search box now has a visible label.
 - The undo and "updated in another tab" notices use the shared platform toast, which now also stops its countdown while the pointer or keyboard focus is on it.
+- The small uppercase labels in the About, Commander tax and Turn summary dialogs share one platform style; the Turn summary step labels are now the brighter muted text colour, which reads better on the raised dialog.
 
 ## [1.9.0] - 2026-11-30
 

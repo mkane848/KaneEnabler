@@ -1,4 +1,5 @@
 import {
+  SentimentButtons,
   comboKey,
   useAuth,
   useComboPreferencesIndex,
@@ -44,25 +45,17 @@ export function ComboFavoriteButton({ combo }: { combo: ComboDTO }) {
   }
 
   return (
-    <span className="like-dislike-row combo-favorite-row">
-      <button
-        type="button"
-        className={`like-dislike-btn${current === 'like' ? ' is-liked' : ''}`}
-        aria-pressed={current === 'like'}
-        aria-label={current === 'like' ? 'Remove from favourites' : 'Favourite this combo'}
-        onClick={() => toggle('like')}
-      >
-        ♥
-      </button>
-      <button
-        type="button"
-        className={`like-dislike-btn${current === 'dislike' ? ' is-disliked' : ''}`}
-        aria-pressed={current === 'dislike'}
-        aria-label={current === 'dislike' ? 'Remove from hated combos' : 'Mark as a combo you hate'}
-        onClick={() => toggle('dislike')}
-      >
-        ✕
-      </button>
-    </span>
+    <SentimentButtons
+      className="combo-favorite-row"
+      value={current}
+      onToggle={toggle}
+      groupLabel="Your take on this combo"
+      labels={{
+        like: 'Favourite this combo',
+        unlike: 'Remove from favourites',
+        dislike: 'Mark as a combo you hate',
+        undislike: 'Remove from hated combos',
+      }}
+    />
   );
 }

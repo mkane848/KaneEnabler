@@ -33,10 +33,8 @@
   margin-top: 2.5rem;
 }
 
+/* Type is .mtg-heading; this one is deliberately quieter than the page title. */
 .tool-section-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
   margin: 0 0 1rem;
   color: var(--text-muted);
 }
@@ -51,10 +49,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--mtg-radius-md);
-  padding: 1.5rem;
   text-decoration: none;
   color: inherit;
   transition:
@@ -98,22 +92,9 @@
 
 /* Profile page */
 
+/* Appearance is .mtg-btn; this is only the gap under the subtitle. */
 .profile-signin {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.profile-loading,
-.profile-empty {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.profile-error {
-  color: var(--danger);
-  font-size: 0.9rem;
+  margin-top: 1rem;
 }
 
 .profile-section {
@@ -121,8 +102,6 @@
 }
 
 .profile-section-title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
   margin: 0 0 1rem;
 }
 
@@ -170,54 +149,24 @@
   font-weight: 600;
 }
 
-.profile-card-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-hover);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-}
-
+/* Appearance is .mtg-pill; this one is a little smaller and sits at the start of its column. */
 .profile-jank-toggle {
   align-self: flex-start;
   font-size: 0.8rem;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
   padding: 0.25rem 0.7rem;
-  cursor: pointer;
 }
 
-.profile-jank-toggle.is-active {
-  color: var(--accent-hover);
-  border-color: var(--accent);
-}
-
+/* Fill, border and focus are .mtg-input; these are the textarea's own. */
 .profile-note-input {
-  width: 100%;
   min-height: 3rem;
   resize: vertical;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--mtg-radius-sm);
-  color: var(--text);
   font-family: inherit;
   font-size: 0.9rem;
-  padding: 0.5rem 0.6rem;
 }
 
+/* Appearance is .mtg-btn-danger; the rows are flex columns. */
 .profile-remove {
   align-self: flex-start;
-  background: none;
-  border: none;
-  color: var(--danger);
-  font-size: 0.85rem;
-  cursor: pointer;
-  padding: 0;
 }
 
 .profile-name-list {
@@ -278,38 +227,12 @@
   margin-top: 2rem;
 }
 
-.profile-lens {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem;
-  cursor: pointer;
-  transition:
-    color 120ms ease,
-    border-color 120ms ease;
-}
-
-.profile-lens:hover {
-  color: var(--text);
-}
-
-.profile-lens.is-active {
-  color: var(--accent-hover);
-  border-color: var(--accent);
-}
-
 .profile-lens-count {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
-.profile-lens.is-active .profile-lens-count {
+.profile-lens[aria-pressed='true'] .profile-lens-count {
   color: var(--accent-hover);
 }

@@ -40,7 +40,7 @@ export function ComboPreferenceRow({
       )}
       <button
         type="button"
-        className="profile-remove"
+        className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
         onClick={() => removePreference.mutate({ userId, comboKey: preference.comboKey })}
       >
         Remove

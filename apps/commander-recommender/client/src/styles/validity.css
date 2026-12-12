@@ -99,13 +99,8 @@
   opacity: 0.6;
 }
 
-/* The verdict card: parchment, like every other results surface in this app. */
+/* The verdict card is a .mtg-card-parchment; only its tone lives here. */
 .validity-verdict {
-  background: var(--parchment);
-  color: var(--ink-text);
-  border: 1px solid var(--parchment-dim);
-  border-radius: 12px;
-  padding: 0.9rem 1rem;
 }
 
 .validity-banner {

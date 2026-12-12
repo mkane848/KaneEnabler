@@ -17,12 +17,12 @@ export default function Landing() {
 
       {GAMES.map((game) => (
         <section key={game.id} className="tool-section" aria-labelledby={`game-${game.id}`}>
-          <h2 id={`game-${game.id}`} className="tool-section-title">
+          <h2 id={`game-${game.id}`} className="mtg-heading tool-section-title">
             {game.label}
           </h2>
           <div className="tool-grid">
             {toolsForGame(game.id).map((tool) => (
-              <a key={tool.id} className="tool-card" href={tool.href}>
+              <a key={tool.id} className="mtg-card mtg-card-pad-lg tool-card" href={tool.href}>
                 <span className="tool-tagline">{tool.summary}</span>
                 <h3 className="tool-name">{tool.name}</h3>
                 <p className="tool-description">{tool.description}</p>

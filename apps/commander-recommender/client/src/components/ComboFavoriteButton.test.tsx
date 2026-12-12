@@ -8,7 +8,9 @@ const useComboPreferencesIndex = vi.fn();
 const setMutate = vi.fn();
 const removeMutate = vi.fn();
 
-vi.mock('@mtg/profile', () => ({
+vi.mock('@mtg/profile', async (importOriginal) => ({
+  // The real SentimentButtons: it is markup, not a hook worth faking.
+  ...(await importOriginal<typeof import('@mtg/profile')>()),
   comboKey: (cards: string[]) => [...cards].sort().join('|'),
   useAuth: () => useAuth(),
   useComboPreferencesIndex: () => useComboPreferencesIndex(),

@@ -340,6 +340,7 @@ export function ResultFilters({
         <label className="sort-control">
           <span className="filter-label">Sort</span>
           <select
+            className="mtg-select mtg-select-sm"
             value={sortMode}
             onChange={(event) => onSortModeChange(event.target.value as SortMode)}
           >

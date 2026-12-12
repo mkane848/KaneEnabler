@@ -9,12 +9,19 @@ this project follows [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - A failed like, dislike or removal now shows an error toast instead of the control silently reverting.
+- The profile page's filter pills and the "favourite jank card" toggle use the shared platform pill: the selected one now has a soft accent fill as well as the accent outline.
 
 ## [0.5.1] - 2026-12-10
 
 ### Changed
 
 - The "Something went wrong" screen now uses the shared platform error screen, so its Try again button is themed like the other tools'.
+- On the profile page, Sign in is now a real button, Remove is an outlined danger button with a larger click target, and the note field uses the platform input style (a slightly lighter fill).
+- The "Commander" label on profile cards uses the shared platform badge.
+- Section headings on the landing and profile pages share one platform heading style (sizes now 1.25rem; the profile ones were 1.3rem).
+### Fixed
+
+- Loading, empty and error lines on the profile page now share the platform status style, and errors are announced to screen readers.
 
 ## [0.5.0] - 2026-11-30
 
