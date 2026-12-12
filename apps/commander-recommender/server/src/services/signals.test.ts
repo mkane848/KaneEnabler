@@ -18,13 +18,11 @@ import {
   definingRequirement,
   detectSignals,
   hasActiveRole,
-  manaFromTap,
-  manaLoopCloses,
   stripSelfReferences,
-  untapSelfCost,
   type Role,
   type SignalMatch,
 } from './signals';
+import { manaFromTap, manaLoopCloses, untapSelfCost } from './loops';
 
 let counter = 0;
 function makeCard(overrides: Partial<CardRow> = {}): CardRow {

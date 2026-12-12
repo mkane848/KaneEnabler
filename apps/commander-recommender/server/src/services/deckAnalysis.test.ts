@@ -11,7 +11,7 @@ import { describe, it } from 'vitest';
 import type { CardRow } from '../types';
 import { ARCHETYPES, definingRequirement, type Role, type SignalMatch } from './signals';
 import { analyzeDeck } from './deckAnalysis';
-import { LOOP_ARCHETYPES } from './lifecycle';
+import { LOOP_ARCHETYPES } from './loops';
 import type { OwnedCard } from './synergy';
 
 let counter = 0;
