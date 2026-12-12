@@ -1810,4 +1810,49 @@ describe('Loops score when the commander and the list do every job between them'
     const dynamo = card('Thran Dynamo', 'Artifact', [], '{T}: Add {C}{C}{C}.');
     assert.strictEqual(themeFor(trazyn, [basalt, dynamo, exsanguinate], 'manaLoop'), undefined);
   });
+
+  // Wilhelt's text and the altars' are copied from cards.sqlite. The
+  // recaster carries Gravecrawler's recast line with the test's own cost.
+  const wilhelt = card(
+    'Wilhelt, the Rotcleaver',
+    'Legendary Creature — Zombie Warrior',
+    ['U', 'B'],
+    "Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie " +
+      'creature token with decayed.\n' +
+      'At the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.',
+  );
+  const recaster = makeCard({
+    name: 'Recaster',
+    type_line: 'Creature — Zombie',
+    color_identity: JSON.stringify(['B']),
+    mana_cost: '{B}',
+    oracle_text:
+      "This creature can't block.\nYou may cast this card from your graveyard as long as you " +
+      'control a Zombie.',
+  });
+  // A third card, as every theme needs three in the list.
+  const bloodArtist = card(
+    'Blood Artist',
+    'Creature — Vampire',
+    ['B'],
+    'Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.',
+  );
+
+  it("Wilhelt is the per-lap payoff when an altar pays for the recaster's return", () => {
+    const phyrexian = card(
+      'Phyrexian Altar',
+      'Artifact',
+      [],
+      'Sacrifice a creature: Add one mana of any color.',
+    );
+    assert.ok(themeFor(wilhelt, [recaster, phyrexian, bloodArtist], 'recastLoop'));
+  });
+
+  it("colourless from Ashnod's Altar can't pay a black return", () => {
+    const ashnods = card("Ashnod's Altar", 'Artifact', [], 'Sacrifice a creature: Add {C}{C}.');
+    assert.strictEqual(
+      themeFor(wilhelt, [recaster, ashnods, bloodArtist], 'recastLoop'),
+      undefined,
+    );
+  });
 });

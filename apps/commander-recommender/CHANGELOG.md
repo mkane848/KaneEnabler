@@ -24,6 +24,13 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   untap for Basalt Monolith. On the owner's decks, Kalamax went from #52 to #3, Eirdu from #159 to
   #15, and Trazyn from #248 to #7.
 
+- **Recast Loop.** A creature you can cast or return from your graveyard, sacrificed to an outlet
+  that makes enough mana to bring it back, with a death or enters payoff: Gravecrawler with
+  Phyrexian Altar. The outlet has to pay the return's colours as well as its amount, so Ashnod's
+  Altar's colourless mana doesn't loop Gravecrawler. Every loop is now one entry built from the
+  same four jobs (something that repeats, something that lifts the limit, a payoff, a spender) and
+  an optional check that a lap pays for itself, so a new loop is one short entry.
+
 - **Creature Variety.** Radagast the Brown and Volo, Guide to Monsters reward creatures that share
   no type with the ones you already have. These are now matched against your list's creatures that
   each bring a new type: ten Elves count as one, and changelings never count. Radagast used to

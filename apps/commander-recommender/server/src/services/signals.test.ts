@@ -22,7 +22,7 @@ import {
   type Role,
   type SignalMatch,
 } from './signals';
-import { manaFromTap, manaLoopCloses, untapSelfCost } from './loops';
+import { manaFromTap, manaLoopCloses, recastLoopCloses, untapSelfCost } from './loops';
 
 let counter = 0;
 function makeCard(overrides: Partial<CardRow> = {}): CardRow {
@@ -4639,5 +4639,71 @@ describe('Loops: each job of a repeatable engine', () => {
     );
     // Voltaic Construct reaches artifact creatures only; Basalt is not one.
     assert.strictEqual(closes('Basalt Monolith', 'Voltaic Construct'), false);
+  });
+
+  // Gravecrawler and the two altars: oracle text copied from cards.sqlite
+  // (repeated from the Recursion and Aristocrats tests above).
+  const GRAVECRAWLER_TEXT =
+    "This creature can't block.\nYou may cast this card from your graveyard as long as you " +
+    'control a Zombie.';
+  const ASHNODS = 'Sacrifice a creature: Add {C}{C}.';
+  const PHYREXIAN = 'Sacrifice a creature: Add one mana of any color.';
+
+  it('Recast Loop: a creature cast from the graveyard, a mana outlet and a payoff', () => {
+    const gravecrawler = makeCard({
+      name: 'Gravecrawler',
+      type_line: 'Creature — Zombie',
+      oracle_text: GRAVECRAWLER_TEXT,
+    });
+    assert.ok(rolesOf(signalsFor(gravecrawler), 'recastLoop').includes('enables'));
+    for (const [name, text] of [
+      ["Ashnod's Altar", ASHNODS],
+      ['Phyrexian Altar', PHYREXIAN],
+    ] as const) {
+      const altar = makeCard({ name, type_line: 'Artifact', oracle_text: text });
+      assert.ok(rolesOf(signalsFor(altar), 'recastLoop').includes('amplifies'), name);
+    }
+    assert.ok(rolesOf(signalsFor(card('Blood Artist')), 'recastLoop').includes('rewards'));
+    // A sacrifice outlet that makes no mana doesn't pay for a return.
+    assert.ok(!rolesOf(signalsFor(card('Viscera Seer')), 'recastLoop').includes('amplifies'));
+    // The same permission on a sorcery is not a creature to sacrifice.
+    const theirNumber = makeCard({
+      name: 'Their Number Is Legion',
+      type_line: 'Sorcery',
+      oracle_text:
+        'Create X tapped 2/2 black Necron Warrior artifact creature tokens, then you gain life equal to ' +
+        'the number of artifacts you control. Exile Their Number Is Legion.\n' +
+        'You may cast this card from your graveyard.',
+    });
+    assert.ok(!rolesOf(signalsFor(theirNumber), 'recastLoop').includes('enables'));
+  });
+
+  it('a Recast Loop closes only when one sacrifice pays for the next return', () => {
+    // The mana costs and the activated return are the test's own; no real
+    // card's cost is copied here.
+    const recaster = (manaCost: string) => ({
+      oracleText: GRAVECRAWLER_TEXT,
+      typeLine: 'Creature — Zombie',
+      manaCost,
+    });
+    const returner = (cost: string) => ({
+      oracleText: `${cost}: Return this card from your graveyard to the battlefield tapped.`,
+      typeLine: 'Creature — Skeleton',
+      manaCost: '{1}{B}',
+    });
+    const altar = (oracleText: string) => ({ oracleText, typeLine: 'Artifact', manaCost: '{2}' });
+
+    // Any colour pays a one-mana black cost; two colourless can't.
+    assert.strictEqual(recastLoopCloses([recaster('{B}'), altar(PHYREXIAN)]), true);
+    assert.strictEqual(recastLoopCloses([recaster('{B}'), altar(ASHNODS)]), false);
+    // Two colourless pays a generic two; one of any colour doesn't.
+    assert.strictEqual(recastLoopCloses([returner('{2}'), altar(ASHNODS)]), true);
+    assert.strictEqual(recastLoopCloses([returner('{2}'), altar(PHYREXIAN)]), false);
+    // {1}{B} needs a black mana and one more: neither altar alone gives both.
+    assert.strictEqual(recastLoopCloses([returner('{1}{B}'), altar(ASHNODS)]), false);
+    assert.strictEqual(recastLoopCloses([returner('{1}{B}'), altar(PHYREXIAN)]), false);
+    // No outlet, or no returner, is no loop.
+    assert.strictEqual(recastLoopCloses([recaster('{B}')]), false);
+    assert.strictEqual(recastLoopCloses([altar(PHYREXIAN)]), false);
   });
 });
