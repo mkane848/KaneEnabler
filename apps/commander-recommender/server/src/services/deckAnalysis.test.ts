@@ -747,4 +747,32 @@ describe('analyzeDeck: loops', () => {
     assert.ok(loop);
     assert.strictEqual(loop.complete, true);
   });
+
+  it('a Recast Loop is reported only when the outlet pays for the return', () => {
+    // Gravecrawler's line and the altars' text are copied from cards.sqlite;
+    // the recaster's mana cost is the test's own.
+    const recast = (outletText: string) => {
+      const built = deckOf([
+        ['Recaster', 'recastLoop', ['enables']],
+        ['Altar', 'recastLoop', ['amplifies']],
+        ['Payoff', 'recastLoop', ['rewards']],
+      ]);
+      for (const { row } of built.owned) {
+        if (row.name === 'Recaster') {
+          row.type_line = 'Creature — Zombie';
+          row.mana_cost = '{B}';
+          row.oracle_text =
+            'You may cast this card from your graveyard as long as you control a Zombie.';
+        } else if (row.name === 'Altar') {
+          row.type_line = 'Artifact';
+          row.oracle_text = outletText;
+        }
+      }
+      return analyzeDeck(built.owned, built.signals).themes.find(
+        (t) => t.archetype === 'recastLoop',
+      );
+    };
+    assert.strictEqual(recast('Sacrifice a creature: Add {C}{C}.'), undefined);
+    assert.strictEqual(recast('Sacrifice a creature: Add one mana of any color.')?.complete, true);
+  });
 });

@@ -562,7 +562,8 @@ server/                Express + TS + better-sqlite3
 
      **Loops** (added 2026-12-11, owner decision). Three archetypes describe
      an engine that repeats rather than a pile of cards: `deathLoop` (Death
-     Loop), `copyLoop` (Copy Chain) and `manaLoop` (Untap Mana Engine).
+     Loop), `copyLoop` (Copy Chain), `manaLoop` (Untap Mana Engine) and
+     `recastLoop` (Recast Loop).
      Each one is read from our own oracle-text engine, and no Commander
      Spellbook data is involved, so there is no traffic change. A loop is
      one card per job, and each job is a lifecycle slot. Every loop is one

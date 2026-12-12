@@ -233,6 +233,85 @@ const MANA_SINKS: RegExp[] = [
 // The pattern
 // ---------------------------------------------------------------------------
 
+/** A creature that comes back from the graveyard for mana, every time:
+ * cast from the graveyard (Gravecrawler), or an activated return. A
+ * one-shot — flashback, unearth, a single "return it" spell — exiles or
+ * spends the card, so only creatures with the permanent permission count.
+ * Gravecrawler's "as long as you control a Zombie" isn't checked: a Zombie
+ * deck has one, and others will read it on the card. */
+const RECASTS_SELF = /\byou may cast this card from your graveyard\b/i;
+const RETURNS_SELF_FOR_MANA =
+  /^\s*((?:\{[^}]+\}\s*,?\s*)+):\s*return this card from your graveyard to the battlefield\b/i;
+
+function comesBackForMana(f: CardFacts): boolean {
+  if (!f.cardTypes.includes('Creature')) return false;
+  return RECASTS_SELF.test(f.text) || clauses(f.text).some((cl) => RETURNS_SELF_FOR_MANA.test(cl));
+}
+
+/** "Sacrifice a creature: Add ..." with nothing else in the cost — each lap's
+ * death pays for the next lap's return (Ashnod's Altar, Phyrexian Altar). */
+const SACRIFICE_FOR_MANA =
+  /^\s*sacrifice (?:a|an|another) (?:[a-z-]+ )?creature\s*:\s*add ([^.;]*)/i;
+
+/** The mana one lap's sacrifice can add, as symbols a cost is paid from:
+ * W U B R G or C, or `*` for "any color". One pool per choice the card
+ * offers ("{B} or {R}" is two pools). */
+function manaFromSacrifice(clause: string): string[][] {
+  const m = SACRIFICE_FOR_MANA.exec(clause);
+  if (!m) return [];
+  // The capture group is non-optional in the pattern, so a match has it.
+  const added = m[1]!;
+  if (/\bany colou?r\b/i.test(added)) return [Array<string>(manaAdded(added)).fill('*')];
+  return added
+    .split(/\s*,\s*(?:or\s+)?|\s+or\s+/)
+    .map((choice) =>
+      [...choice.matchAll(/\{([wubrgc])\}/gi)].map((match) => match[0].slice(1, -1).toUpperCase()),
+    )
+    .filter((pool) => pool.length > 0);
+}
+
+/** Whether `pool` can pay `cost` ("{1}{B}"): each coloured symbol from a
+ * matching or any-colour mana, then the generic part from what is left. A
+ * hybrid, Phyrexian or X symbol can't be read, so the cost isn't payable —
+ * a missed loop is cheaper than a phantom one. */
+function canPay(cost: string, pool: string[]): boolean {
+  const left = [...pool];
+  let generic = 0;
+  for (const [, symbol] of cost.matchAll(/\{([^}]+)\}/g)) {
+    if (!symbol) continue;
+    if (/^\d+$/.test(symbol)) generic += Number(symbol);
+    else if (/^[wubrgc]$/i.test(symbol)) {
+      const exact = left.indexOf(symbol.toUpperCase());
+      const index = exact >= 0 ? exact : left.indexOf('*');
+      if (index < 0 || (exact < 0 && symbol.toUpperCase() === 'C')) return false;
+      left.splice(index, 1);
+    } else return false;
+  }
+  return left.length >= generic;
+}
+
+/** A Recast Loop closes when one sacrifice pays for the creature's next
+ * return: Gravecrawler ({B}) with Phyrexian Altar (one of any colour) does;
+ * with Ashnod's Altar ({C}{C}) it doesn't, as colourless can't pay {B}.
+ * Each lap uses one outlet and one returner, so the best single pair counts. */
+export function recastLoopCloses(cards: LoopCard[]): boolean {
+  const lapCosts: string[] = [];
+  const yields: string[][] = [];
+  for (const card of cards) {
+    const cardClauses = clauses(card.oracleText);
+    if (/\bCreature\b/.test(card.typeLine)) {
+      if (RECASTS_SELF.test(card.oracleText) && card.manaCost) lapCosts.push(card.manaCost);
+      for (const clause of cardClauses) {
+        const m = RETURNS_SELF_FOR_MANA.exec(clause);
+        // The cost group is non-optional in the pattern, so a match has it.
+        if (m) lapCosts.push(m[1]!);
+      }
+    }
+    for (const clause of cardClauses) yields.push(...manaFromSacrifice(clause));
+  }
+  return lapCosts.some((cost) => yields.some((pool) => canPay(cost, pool)));
+}
+
 /** The jobs every loop is made of, and the signal role each one is read as.
  * Fixed here rather than per loop, so a card's role means the same thing in
  * every loop. */
@@ -423,6 +502,43 @@ export const LOOPS: LoopPattern[] = [
     // An untapper, a big rock and an X spell sit in half of all lists; only
     // pieces that net mana are an engine.
     lapCheck: manaLoopCloses,
+  },
+  {
+    key: 'recastLoop',
+    label: 'Recast Loop',
+    description:
+      'A creature you can bring back from the graveyard for mana, sacrificed to an outlet that makes ' +
+      'that much mana back, so it dies and returns as often as you like — Gravecrawler with ' +
+      'Phyrexian Altar.',
+    resource: 'creature',
+    weight: 20,
+    jobs: [
+      {
+        kind: 'repeater',
+        key: 'repeater',
+        label: 'Returner',
+        description: 'A creature you may cast or return from your graveyard, again and again.',
+        matchers: [comesBackForMana],
+      },
+      {
+        kind: 'breaker',
+        key: 'breaker',
+        label: 'Mana outlet',
+        description: 'Sacrifices it for at least the mana its return costs, so each lap is free.',
+        matchers: [inClause(SACRIFICE_FOR_MANA)],
+        commonlyMissing: true,
+      },
+      {
+        kind: 'payoff',
+        key: 'payoff',
+        label: 'Per-lap payoff',
+        description: 'A death or enters trigger that pays off every lap.',
+        matchers: [...DEATH_TRIGGERS, ENTERS_TRIGGER],
+      },
+    ],
+    // A returner and a sacrifice outlet sit in most graveyard lists; only a
+    // pair where the outlet pays for the return goes round.
+    lapCheck: recastLoopCloses,
   },
 ];
 
