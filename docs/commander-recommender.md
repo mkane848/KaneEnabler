@@ -363,6 +363,12 @@ server/                Express + TS + better-sqlite3
                                  needs fodder + an outlet + a payoff) — the roles signals.ts
                                  assigns say what a card *does*; this says what a working deck
                                  *needs*, which is what makes a missing-piece diagnosis possible
+      loops.ts                  the loop catalog: one entry per loop (Death Loop, Copy Chain...),
+                                 each built from the same jobs (repeater, breaker, payoff,
+                                 spender) plus an optional lap check. signals.ts and lifecycle.ts
+                                 both take their loop entries from here
+      textPatterns.ts           clause splitting and trigger patterns that signals.ts and
+                                 loops.ts both read; a leaf, so neither imports the other's values
       packages.ts               fills the holes deckAnalysis.ts finds: every card playing the
                                  missing role, in the list's own colors — a fit heuristic, not a
                                  play-rate-ranked "best card" suggestion
@@ -559,7 +565,9 @@ server/                Express + TS + better-sqlite3
      Loop), `copyLoop` (Copy Chain) and `manaLoop` (Untap Mana Engine).
      Each one is read from our own oracle-text engine, and no Commander
      Spellbook data is involved, so there is no traffic change. A loop is
-     one card per job, and each job is a lifecycle slot (`lifecycle.ts`):
+     one card per job, and each job is a lifecycle slot. Every loop is one
+     entry in `loops.ts`, built from the same four jobs, and `signals.ts`
+     and `lifecycle.ts` both take their loop entries from it:
 
      - **Repeater** (`enables`): persist or undying, a copy-target-spell
        copier, or an untap.
@@ -574,10 +582,11 @@ server/                Express + TS + better-sqlite3
      with `loopAssembles`. Every required slot must be filled by the
      supporters' roles plus the commander's own, because the commander is
      usually a piece: Kalamax is the payoff, Isilu the returner, Trazyn the
-     host. `MIN_SIGNAL_COUNT` still applies. An Untap Mana Engine must also
-     net mana (`signals.ts`'s `manaLoopCloses`, with the commander's card
-     counted): Basalt Monolith alone untaps for what it makes; under Trazyn
-     with Staff of Domination it nets two a lap.
+     host. `MIN_SIGNAL_COUNT` still applies. A loop with a lap check must
+     also pass it (`loops.ts`'s `loopCloses`, with the commander's card
+     counted). An Untap Mana Engine's check is that it nets mana: Basalt
+     Monolith alone untaps for what it makes; under Trazyn with Staff of
+     Domination it nets two a lap.
 
      `analyzeDeck` reports loops after the capped themes, never in place of
      one. It reports a loop only when at most one required job is missing,

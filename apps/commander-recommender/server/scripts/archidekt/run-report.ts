@@ -18,7 +18,7 @@ import {
   isSeeded,
 } from '../../src/db';
 import { analyzeDeck } from '../../src/services/deckAnalysis';
-import { LOOP_ARCHETYPES } from '../../src/services/lifecycle';
+import { LOOP_ARCHETYPES } from '../../src/services/loops';
 import { loadCommanderPool, rankCommanders } from '../../src/services/rankCommanders';
 import { applySingletonLimits } from '../../src/services/singleton';
 import type { OwnedCard } from '../../src/services/synergy';

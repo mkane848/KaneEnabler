@@ -15,8 +15,9 @@
  *     have nine death-trigger payoffs and one sacrifice outlet" is a
  *     diagnosis, where "you have 12 Aristocrats cards" is just a count.
  */
-import { definingRequirement, manaLoopCloses, type Role, type SignalMatch } from './signals';
-import { crossArchetypeSlot, lifecycleFor, LOOP_ARCHETYPES, type LifecycleSlot } from './lifecycle';
+import { definingRequirement, type Role, type SignalMatch } from './signals';
+import { crossArchetypeSlot, lifecycleFor, type LifecycleSlot } from './lifecycle';
+import { asLoopCard, LOOP_ARCHETYPES, loopCloses } from './loops';
 import type { OwnedCard, SupportingCard } from './synergy';
 
 /** One card's contribution, with the roles it plays in this archetype. */
@@ -280,17 +281,13 @@ export function analyzeDeck(
 
     const spec = lifecycleFor(group.signal.archetype);
     const participants = [...distinct.values()];
-    // An untapper, a big rock and an X spell sit in half of all lists; only
-    // pieces that net mana are an engine, and nothing else in the slots can
-    // say what would make them net it — so a loop that goes nowhere is not
-    // reported at all, rather than as a phantom.
+    // A loop whose lap gives back less than it costs goes nowhere (Basalt
+    // Monolith alone), and nothing in the slots can say what would fix it —
+    // so it is not reported at all, rather than as a phantom.
     if (
-      group.signal.archetype === 'manaLoop' &&
-      !manaLoopCloses(
-        participants.map(({ entry }) => ({
-          oracleText: entry.row.oracle_text ?? '',
-          typeLine: entry.row.type_line ?? '',
-        })),
+      !loopCloses(
+        group.signal.archetype,
+        participants.map(({ entry }) => asLoopCard(entry.row)),
       )
     ) {
       continue;

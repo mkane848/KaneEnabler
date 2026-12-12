@@ -8,7 +8,8 @@
  */
 import { isWithinColorIdentity } from '@mtg/rules';
 import { parseJsonArray, type CardRow } from '../types';
-import { LOOP_ARCHETYPES, lifecycleFor } from './lifecycle';
+import { lifecycleFor } from './lifecycle';
+import { asLoopCard, LOOP_ARCHETYPES, loopCloses } from './loops';
 import type { CommanderUnit } from './partners';
 import {
   buildCardFacts,
@@ -16,7 +17,6 @@ import {
   definingRequirement,
   detectSignals,
   hasActiveRole,
-  manaLoopCloses,
   signalKey,
   type CardFacts,
   type Role,
@@ -435,11 +435,12 @@ function playsDefiningRole(
  * Whether a loop's jobs are all done between the commander and the list.
  *
  * A loop is not "enough cards that care" — it is one card per job (see the
- * loop specs in lifecycle.ts), and the commander is usually one of those
+ * loop specs in loops.ts), and the commander is usually one of those
  * cards: Kalamax is the per-lap payoff, Isilu the returner, Trazyn the host
  * that turns a self-untapping rock into an engine. So each required slot is
- * filled by the commander's own roles or by supporters', and an Untap Mana
- * Engine must also net mana once the commander's card is counted.
+ * filled by the commander's own roles or by supporters', and a loop with a
+ * lap check (an Untap Mana Engine must net mana) must pass it once the
+ * commander's card is counted.
  */
 function loopAssembles(
   unit: CommanderUnit,
@@ -464,12 +465,12 @@ function loopAssembles(
       const count = supporterRoles.filter(fills).length + (fills(signal.roles) ? 1 : 0);
       return count >= slot.minimum;
     });
-  if (!assembled || signal.archetype !== 'manaLoop') return assembled;
-  return manaLoopCloses(
-    [...unit.cards, ...supporters.map((entry) => entry.row)].map((card) => ({
-      oracleText: card.oracle_text ?? '',
-      typeLine: card.type_line ?? '',
-    })),
+  return (
+    assembled &&
+    loopCloses(
+      signal.archetype,
+      [...unit.cards, ...supporters.map((entry) => entry.row)].map(asLoopCard),
+    )
   );
 }
 
