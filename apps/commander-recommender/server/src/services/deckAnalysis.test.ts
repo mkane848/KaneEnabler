@@ -751,7 +751,9 @@ describe('analyzeDeck: loops', () => {
   it('a Recast Loop is reported only when the outlet pays for the return', () => {
     // Gravecrawler's line and the altars' text are copied from cards.sqlite;
     // the recaster's mana cost is the test's own.
-    const recast = (outletText: string) => {
+    const GRAVECRAWLER_LINE =
+      'You may cast this card from your graveyard as long as you control a Zombie.';
+    const recast = (outletText: string, recasterText = GRAVECRAWLER_LINE) => {
       const built = deckOf([
         ['Recaster', 'recastLoop', ['enables']],
         ['Altar', 'recastLoop', ['amplifies']],
@@ -761,8 +763,7 @@ describe('analyzeDeck: loops', () => {
         if (row.name === 'Recaster') {
           row.type_line = 'Creature — Zombie';
           row.mana_cost = '{B}';
-          row.oracle_text =
-            'You may cast this card from your graveyard as long as you control a Zombie.';
+          row.oracle_text = recasterText;
         } else if (row.name === 'Altar') {
           row.type_line = 'Artifact';
           row.oracle_text = outletText;
@@ -774,5 +775,14 @@ describe('analyzeDeck: loops', () => {
     };
     assert.strictEqual(recast('Sacrifice a creature: Add {C}{C}.'), undefined);
     assert.strictEqual(recast('Sacrifice a creature: Add one mana of any color.')?.complete, true);
+    // Storied Veteran (text from cards.sqlite) comes back with a finality
+    // counter: exiled the next time it dies, so it never laps.
+    assert.strictEqual(
+      recast(
+        'Sacrifice a creature: Add one mana of any color.',
+        "This creature can't block.\nYou may cast this card from your graveyard. If you do, it enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)",
+      ),
+      undefined,
+    );
   });
 });

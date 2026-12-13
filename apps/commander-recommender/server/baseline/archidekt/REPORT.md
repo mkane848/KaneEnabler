@@ -10,7 +10,7 @@ the commander the owner actually built around lands among every scored unit.
 
 | Measure | Decks |
 | --- | --- |
-| Rank ≤ 1 | 5 / 33 (15%) |
+| Rank ≤ 1 | 6 / 33 (18%) |
 | Rank ≤ 5 | 12 / 33 (36%) |
 | Rank ≤ 20 | 22 / 33 (67%) |
 | Median rank | 15 |
@@ -19,7 +19,7 @@ the commander the owner actually built around lands among every scored unit.
 | --- | --- | --- | --- | --- |
 | ['Til The Cat Lady Sings](https://archidekt.com/decks/13960215) | Y'shtola, Night's Blessed | 1 | 1653 | 0 |
 | [Alesha, Size Matters](https://archidekt.com/decks/10079701) | Alesha, Who Smiles at Death | 3056 | 2385 | 0 |
-| [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 15 | 2200 | 1 |
+| [And Yet I Persist](https://archidekt.com/decks/19626155) | Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight | 17 | 2200 | 1 |
 | [Big Miss Yeet](https://archidekt.com/decks/20800109) | Bre of Clan Stoutarm | 396 | 1661 | 0 |
 | [Can't Touch This](https://archidekt.com/decks/10101031) | Shadrix Silverquill | 18 | 2195 | 0 |
 | [Catti-brie, Sassy Equipment](https://archidekt.com/decks/9794179) | Catti-brie of Mithral Hall | 1 | 1791 | 0 |
@@ -49,7 +49,7 @@ the commander the owner actually built around lands among every scored unit.
 | [Take Me to Church](https://archidekt.com/decks/7679479) | Giada, Font of Hope | 15 | 1842 | 0 |
 | [Tentacle Nightmare](https://archidekt.com/decks/7377789) | The Watcher in the Water | 271 | 2208 | 0 |
 | [Who Let the Dogs Out](https://archidekt.com/decks/10835375) | Sophia, Dogged Detective | 2 | 1670 | 0 |
-| [Zombo Combo](https://archidekt.com/decks/7381823) | Wilhelt, the Rotcleaver | 2 | 1896 | 0 |
+| [Zombo Combo](https://archidekt.com/decks/7381823) | Wilhelt, the Rotcleaver | 1 | 1908 | 1 |
 
 ## Owner vocabulary
 
@@ -144,7 +144,7 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [And Yet I Persist](https://archidekt.com/decks/19626155)
 
 - **Commander:** Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight
-- **Commander rank:** 15
+- **Commander rank:** 17
 - **Deck tags:** none on Archidekt
 - **Engine themes no tag or category claims:** Flying
 - **Loops:** Death Loop (assembled, 2 deep)
@@ -752,10 +752,10 @@ _(broader)_: the label means more than its engine keys (card draw is a subset of
 ### [Zombo Combo](https://archidekt.com/decks/7381823)
 
 - **Commander:** Wilhelt, the Rotcleaver
-- **Commander rank:** 2
+- **Commander rank:** 1
 - **Deck tags:** Zombies (detected)
 - **Engine themes no tag or category claims:** Aristocrats (Zombie), Aristocrats, Mill
-- **Loops:** —
+- **Loops:** Recast Loop (assembled, 2 deep)
 
 | Category | Agrees | Owner only | Engine only |
 | --- | --- | --- | --- |

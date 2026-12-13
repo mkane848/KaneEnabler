@@ -7,12 +7,6 @@ and version numbers follow [Semantic Versioning](https://semver.org/):
 `MAJOR.MINOR.PATCH`, where MAJOR is a breaking change to how the app is used,
 MINOR is a new capability, and PATCH is a fix with no new capability.
 
-## [1.14.1] - 2026-12-11
-
-### Fixed
-
-- Error, empty and "waking the server" lines use the platform status style: errors are now the platform red instead of the red mana-pip colour, and are announced to screen readers.
-
 ## [Unreleased]
 
 ### Added
@@ -36,17 +30,19 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   Altar's colourless mana doesn't loop Gravecrawler. Every loop is now one entry built from the
   same four jobs (something that repeats, something that lifts the limit, a payoff, a spender) and
   an optional check that a lap pays for itself, so a new loop is one short entry.
-
 - **Creature Variety.** Radagast the Brown and Volo, Guide to Monsters reward creatures that share
   no type with the ones you already have. These are now matched against your list's creatures that
   each bring a new type: ten Elves count as one, and changelings never count. Radagast used to
   produce no signal at all. He now ranks #17 for the owner's Radagast deck and is suggested for
   his own corpus 99.
+- **Corpus regression suite (developer tooling).** `corpus.integration.test.ts` runs the 20
+  hand-traced decks through the real pipeline. It checks that every card resolves and that each
+  deck's known themes, outlets and amplifiers still hold. It runs weekly against a freshly seeded
+  database in `scryfall-fetch-check.yml`.
 
 ### Changed
 
 - The like/dislike and combo favourite buttons are now the shared platform sentiment buttons: a little larger (1.75rem, up from 1.6rem), and announced as a labelled group by screen readers. Colours are unchanged.
-
 - **Giving your creatures persist or undying counts as an Aristocrats payoff.** Eirdu's back face,
   Isilu ("Each other nontoken creature you control has persist"), turns every sacrifice into a
   second use of the creature, but the engine read it only as -1/-1 counters, so she ranked #1,758
@@ -77,16 +73,6 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   longer suppress the ring in favour of a border swap alone. Platform text inputs show their
   accent border on keyboard focus only.
 - The Sort and Show dropdowns use the platform select style (a custom chevron, and the same fill as the platform's other fields, one step lighter than before).
-
-## [Unreleased]
-
-### Changed
-
-- **Status tints and tones are named tokens, not hand-mixed colours.** The badge, banner and
-  filter-chip tints (`rgba(198, 54, 42, 0.15)` and friends) and the status ink colours are now
-  `--tone-*` / `--ink-shade` tokens in `tokens.css`, mixed with `color-mix()`. Rendering is
-  unchanged; a future palette edit now has one place to go. Drop shadows and the dialog scrim
-  stay literal.
 - **Partner and Background pairs no longer outrank a commander just by having two cards.** A pair
   is now scored on its two strongest themes only. Its other themes are still listed, and marked
   "not counted (pair)" in the score breakdown. Two cards' themes added together always beat one
@@ -96,18 +82,22 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Fixed
 
+- **A creature that comes back only once no longer counts as a Recast Loop.** Storied Veteran
+  returns with a finality counter, so it is exiled the next time it dies, and Ashen Ghoul's return
+  works only during your upkeep. Both used to complete a Recast Loop with Phyrexian Altar. Across
+  the legal pool, nine such returners are now excluded (six finality counters, three upkeep-only
+  returns), and Gravecrawler with Phyrexian Altar is the only pair that closes.
 - **Card names typed without accents now resolve.** "Troll of Khazad-dum", "Barad-dur" and
   "Nazgul" used to come back as unrecognised. Many decklist exports, such as MTGO and Archidekt,
   write accented names in plain ASCII; seven cards in one real Sauron deck were dropped this way.
   Each accented name, and each accented face name, now has a diacritic-free alias in the name index
   (`cardNames.ts`, import v12).
 
-### Added
+## [1.14.1] - 2026-12-11
 
-- **Corpus regression suite (developer tooling).** `corpus.integration.test.ts` runs the 20
-  hand-traced decks through the real pipeline. It checks that every card resolves and that each
-  deck's known themes, outlets and amplifiers still hold. It runs weekly against a freshly seeded
-  database in `scryfall-fetch-check.yml`.
+### Fixed
+
+- Error, empty and "waking the server" lines use the platform status style: errors are now the platform red instead of the red mana-pip colour, and are announced to screen readers.
 
 ## [1.14.0] — 2026-12-04
 

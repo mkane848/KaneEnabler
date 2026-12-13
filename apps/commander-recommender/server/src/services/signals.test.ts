@@ -4706,4 +4706,42 @@ describe('Loops: each job of a repeatable engine', () => {
     assert.strictEqual(recastLoopCloses([recaster('{B}')]), false);
     assert.strictEqual(recastLoopCloses([altar(PHYREXIAN)]), false);
   });
+
+  it('a creature that comes back only once is not a Recast Loop returner', () => {
+    // Oracle text copied from cards.sqlite. Both pass a mana-only lap check
+    // with Phyrexian Altar, but neither goes round: Storied Veteran returns
+    // with a finality counter and is exiled the next time it dies, and Ashen
+    // Ghoul's return works only during your upkeep.
+    const once = [
+      makeCard({
+        name: 'Storied Veteran',
+        type_line: 'Creature — Klingon Advisor',
+        mana_cost: '{B}',
+        oracle_text:
+          "This creature can't block.\nYou may cast this card from your graveyard. If you do, it enters with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)",
+      }),
+      makeCard({
+        name: 'Ashen Ghoul',
+        type_line: 'Creature — Zombie',
+        mana_cost: '{3}{B}',
+        oracle_text:
+          'Haste\n{B}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if three or more creature cards are above this card.',
+      }),
+    ];
+    for (const row of once) {
+      assert.ok(!rolesOf(signalsFor(row), 'recastLoop').includes('enables'), row.name);
+      assert.strictEqual(
+        recastLoopCloses([
+          {
+            oracleText: row.oracle_text ?? '',
+            typeLine: row.type_line ?? '',
+            manaCost: row.mana_cost ?? '',
+          },
+          { oracleText: PHYREXIAN, typeLine: 'Artifact', manaCost: '{2}' },
+        ]),
+        false,
+        row.name,
+      );
+    }
+  });
 });
