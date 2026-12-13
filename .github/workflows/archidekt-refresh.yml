@@ -18,6 +18,7 @@ on:
         default: ''
 
 permissions:
+  actions: write # dispatch ci.yml on the PR branch (see ci.yml's trigger comment)
   contents: write
   pull-requests: write
 
@@ -60,6 +61,7 @@ jobs:
           git add apps/commander-recommender/server/baseline
           git commit -m "data: refresh Archidekt baseline decks"
           git push -u origin "$branch"
+          gh workflow run ci.yml --ref "$branch"
           gh pr create \
             --title "data: refresh Archidekt baseline decks" \
             --body "Re-imported the owner's public Commander decks from Archidekt (only decks whose updatedAt moved were fetched). Regenerate REPORT.md on this branch before merging: pnpm --filter mtg-recommender-server run prepare-data && pnpm --filter mtg-recommender-server run report:baseline"

@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The data-refresh workflows open their PRs with GITHUB_TOKEN, and GitHub
+  # never starts pull_request workflows for those. workflow_dispatch is the
+  # one event GITHUB_TOKEN may trigger, so each refresh workflow dispatches
+  # this on its branch; the run's checks land on the PR's head commit.
+  workflow_dispatch:
 
 permissions:
   contents: read
