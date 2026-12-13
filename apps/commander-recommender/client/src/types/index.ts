@@ -95,6 +95,9 @@ export interface CommanderCardDTO {
   /** Second face of a transform/modal DFC — null for single-faced cards. */
   backImageUri: string | null;
   backName: string | null;
+  /** The front face's art alone, for cropped banners; credit `artist` with it. */
+  artCropUri?: string | null;
+  artist?: string | null;
   colorIdentity: string[];
   typeLine: string | null;
   oracleText: string | null;

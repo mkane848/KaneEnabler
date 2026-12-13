@@ -23,6 +23,11 @@ don't look like network changes. They look like refactors.
 | Backoff    | On 429 or 503, retry with exponential backoff and jitter — or don't retry at all.                                                                                                                                                                                                                                                                       |
 | Images     | Image URLs come from the bulk data (recommender `image_uri`, time-counters `imageSmall` via `@mtg/card-model`'s `frontImageUri`) and the visitor's browser loads them straight from Scryfall's image CDN; nothing is re-hosted. Lazy in the recommender, so only cards on screen are requested. Recorded 2026-11-28; the practice predates this policy. |
 
+**Image crops:** never crop a full card image, because that clips the artist and copyright
+line, which Scryfall's image rules forbid. A cropped banner uses the `art_crop` image with the
+artist and copyright credited beside it (the recommender's `CardArt`); a small thumbnail shows the
+whole card. Added 2026-12-13.
+
 **Enforced in:** `packages/scryfall` (`@mtg/scryfall`) — the bulk-data snapshot fetch/cache
 mechanics (`ensureOracleCardsSnapshot`) and the `User-Agent` formatter (`buildUserAgent`) both apps'
 fetch scripts use. Not a hard rule that every Scryfall call routes through it: each app's own

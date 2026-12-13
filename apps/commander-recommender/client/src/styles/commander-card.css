@@ -52,7 +52,9 @@
 
 /* The cropped hero shot is what the grid wants — the whole card is a tap
    away in the dialog, which is the only place it can be shown at its own
-   proportions without either distorting it or dictating the card's height. */
+   proportions without either distorting it or dictating the card's height.
+   The crop is Scryfall's art-only image, never the full card cut down: their
+   image rules forbid clipping the artist and copyright line (see CardArt). */
 .commander-art-trigger {
   display: block;
   width: 100%;
@@ -71,6 +73,23 @@
   object-fit: cover;
   object-position: top;
   transition: transform 0.2s ease;
+}
+
+.commander-image.is-whole-card,
+.dialog-art.is-whole-card {
+  object-fit: contain;
+  background: var(--ink-raised);
+}
+
+/* Scryfall asks that an art crop credit its artist and copyright in the same
+   view. Sits under the art, never on it. */
+.art-credit {
+  display: block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--ink-text-muted);
+  text-align: left;
 }
 
 .commander-art-trigger:hover .commander-image {
