@@ -68,9 +68,9 @@ const TIME_COUNTER_TEXT = /suspend|vanishing|fading|time counter|fade counter|ti
  * did. That replaces a 7-day file-mtime heuristic that was wrong in both
  * directions: it happily served a week-old copy after Scryfall had
  * published something new, and forced a full re-download of a file that
- * hadn't changed. Deploys are unaffected either way: Render builds from a
- * clean checkout with no .cache directory, so the download always happens
- * there and a deployed catalog is never stale.
+ * hadn't changed. Render's build cache keeps this .cache directory between
+ * platform deploys (its build logs say "Reusing cached bulk file"), so a
+ * copy under 24 hours old is reused there too.
  */
 async function fetchBulkCards(force) {
   await mkdir(CACHE_DIR, { recursive: true });
@@ -78,6 +78,9 @@ async function fetchBulkCards(force) {
     destPath: BULK_CACHE_PATH,
     headers: await scryfallHeaders(),
     force,
+    // Scryfall asks for at least 24 hours of caching:
+    // https://scryfall.com/docs/api/rate-limits
+    minAgeMs: 24 * 60 * 60 * 1000,
   });
 
   if (result.downloaded) {

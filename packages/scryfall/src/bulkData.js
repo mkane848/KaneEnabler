@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip } from 'node:zlib';
-import { diskHasSnapshot, writeSidecar } from './snapshot.js';
+import { diskHasSnapshot, readSidecar, writeSidecar } from './snapshot.js';
 
 /**
  * Builds the "what went wrong" half of a failure message.
@@ -101,10 +101,26 @@ export async function downloadBulkFile(url, headers, destPath) {
  * sidecar is written only once the file is fully on disk, so an interrupted
  * download can never leave it claiming a snapshot that isn't really there.
  *
- * @param {{ destPath: string, headers: Record<string, string>, force?: boolean }} opts
+ * `minAgeMs` is Scryfall's own caching ask ("cache the data you download
+ * ... at least for 24 hours", https://scryfall.com/docs/api/rate-limits):
+ * a copy on disk fetched less than that long ago is reused as is, without
+ * even the listing request. Scryfall publishes a new snapshot every 12
+ * hours, so without it a busy day of deploys could pull the file twice.
+ *
+ * @param {{ destPath: string, headers: Record<string, string>, force?: boolean, minAgeMs?: number, now?: () => number }} opts
  * @returns {Promise<{ downloaded: boolean, updatedAt: string, compressedSize?: number }>}
  */
-export async function ensureOracleCardsSnapshot({ destPath, headers, force = false }) {
+export async function ensureOracleCardsSnapshot({
+  destPath,
+  headers,
+  force = false,
+  minAgeMs = 0,
+  now = Date.now,
+}) {
+  if (!force && minAgeMs > 0) {
+    const fresh = freshSidecar(destPath, minAgeMs, now());
+    if (fresh) return { downloaded: false, updatedAt: fresh.updatedAt };
+  }
   const entry = await fetchOracleCardsEntry(headers);
   if (!force && diskHasSnapshot(destPath, entry.updatedAt)) {
     return { downloaded: false, updatedAt: entry.updatedAt, compressedSize: entry.compressedSize };
@@ -116,4 +132,20 @@ export async function ensureOracleCardsSnapshot({ destPath, headers, force = fal
     fetchedAt: new Date().toISOString(),
   });
   return { downloaded: true, updatedAt: entry.updatedAt, compressedSize: entry.compressedSize };
+}
+
+/**
+ * The sidecar of a complete copy on disk fetched within the last `minAgeMs`,
+ * or null. An unreadable `fetchedAt` counts as stale, never as fresh.
+ *
+ * @param {string} destPath
+ * @param {number} minAgeMs
+ * @param {number} nowMs
+ */
+function freshSidecar(destPath, minAgeMs, nowMs) {
+  const sidecar = readSidecar(destPath);
+  if (!sidecar || !diskHasSnapshot(destPath, sidecar.updatedAt)) return null;
+  const fetchedAt = Date.parse(sidecar.fetchedAt);
+  if (Number.isNaN(fetchedAt) || nowMs - fetchedAt >= minAgeMs) return null;
+  return sidecar;
 }

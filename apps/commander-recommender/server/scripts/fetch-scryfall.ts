@@ -1,15 +1,33 @@
 import fs, { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { buildUserAgent, describeFailure, ensureOracleCardsSnapshot } from '@mtg/scryfall';
+import {
+  buildUserAgent,
+  describeFailure,
+  ensureOracleCardsSnapshot,
+  sidecarPathFor,
+} from '@mtg/scryfall';
 
 const DATA_DIR = path.join(__dirname, '..', 'data');
+// Where downloads are kept between runs. On Render that is $XDG_CACHE_HOME,
+// the one directory its build cache saves for us: data/ starts empty on
+// every deploy, which used to mean a full 24MB bulk download per build, even
+// three builds minutes apart. Scryfall asks for at least 24 hours of caching
+// (https://scryfall.com/docs/api/rate-limits). Locally and in CI there is no
+// XDG_CACHE_HOME, so the cache simply is data/, as before.
+const CACHE_DIR = process.env.XDG_CACHE_HOME
+  ? path.join(process.env.XDG_CACHE_HOME, 'commander-recommender-scryfall')
+  : DATA_DIR;
 // JSONL, not JSON: Scryfall's bulk endpoint now publishes newline-delimited
 // JSON, gzipped.
-const OUTPUT_PATH = path.join(DATA_DIR, 'oracle-cards.jsonl');
-// Small companion file — see fetchFlavorNames below for why this isn't part
-// of the bulk download.
-const FLAVOR_NAMES_PATH = path.join(DATA_DIR, 'flavor-names.json');
-const CREATURE_TYPES_PATH = path.join(DATA_DIR, 'creature-types.json');
+const BULK_FILE = 'oracle-cards.jsonl';
+// Small companion files — see fetchFlavorNames below for why these aren't
+// part of the bulk download.
+const FLAVOR_NAMES_FILE = 'flavor-names.json';
+const CREATURE_TYPES_FILE = 'creature-types.json';
+const DAY_MS = 24 * 60 * 60 * 1000;
+// /cards/search allows 2 requests a second, not the general 10
+// (https://scryfall.com/docs/api/rate-limits).
+const SEARCH_DELAY_MS = 500;
 
 // __dirname, not import.meta.url: this app has no "type": "module", so tsc
 // (node16 module resolution) compiles this file as CommonJS and rejects
@@ -34,48 +52,58 @@ const SCRYFALL_HEADERS = {
 async function main() {
   const force = process.argv.includes('--force');
 
-  // Reuse is decided by comparing the *published* snapshot against the one
-  // on disk (@mtg/scryfall's ensureOracleCardsSnapshot), not by how old the
-  // file is — that replaced a 7-day file-mtime heuristic, which was wrong in
-  // both directions: it happily served a week-old copy after Scryfall had
-  // published something new, and forced a full re-download of a file that
-  // hadn't changed.
-  //
-  // It has no effect on a deploy either way: the build starts from a clean
-  // checkout with no data directory, so there is nothing to reuse and the
-  // download always happens. See docs/card-data-strategy.md for what it
-  // would take to change that.
+  // A copy fetched in the last 24 hours is reused outright. Past that,
+  // reuse is decided by comparing the *published* snapshot against the one
+  // on disk (@mtg/scryfall's ensureOracleCardsSnapshot), so an unchanged
+  // file is never downloaded twice. On Render the copy survives between
+  // deploys in CACHE_DIR (see above).
   console.log('Checking Scryfall for the current Oracle Cards snapshot...');
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  for (const dir of new Set([DATA_DIR, CACHE_DIR])) {
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   }
+  const cached = (file: string) => path.join(CACHE_DIR, file);
   const result = await ensureOracleCardsSnapshot({
-    destPath: OUTPUT_PATH,
+    destPath: cached(BULK_FILE),
     headers: SCRYFALL_HEADERS,
     force,
+    minAgeMs: DAY_MS,
   });
 
   if (!result.downloaded) {
     console.log(
-      `Already have the current snapshot (published ${result.updatedAt}). Skipping download.\n` +
+      `Reusing the cached snapshot (published ${result.updatedAt}). Skipping download.\n` +
         'Pass --force to download it again anyway.',
     );
   } else {
     const sizeMb = result.compressedSize
       ? `~${(result.compressedSize / 1024 / 1024).toFixed(1)}MB compressed`
       : 'size unknown';
-    const written = fs.statSync(OUTPUT_PATH).size;
+    const written = fs.statSync(cached(BULK_FILE)).size;
     console.log(
       `Downloaded Oracle Cards (updated ${result.updatedAt}, ${sizeMb}), ` +
-        `saved to ${OUTPUT_PATH} (${(written / 1024 / 1024).toFixed(1)}MB uncompressed).`,
+        `saved to ${cached(BULK_FILE)} (${(written / 1024 / 1024).toFixed(1)}MB uncompressed).`,
     );
   }
 
-  // Still fetch the re-skin names / creature types if we've never got them.
-  // Skipping the bulk download must not mean permanently skipping a
-  // companion file that didn't exist when that copy was downloaded.
-  if (!fs.existsSync(FLAVOR_NAMES_PATH)) await fetchFlavorNames();
-  if (!fs.existsSync(CREATURE_TYPES_PATH)) await fetchCreatureTypes();
+  // The companion files follow the bulk file: fetched when missing, and
+  // again whenever a new snapshot came down, so a long-lived cache can't
+  // keep serving last month's re-skin names.
+  if (result.downloaded || !fs.existsSync(cached(FLAVOR_NAMES_FILE))) {
+    await fetchFlavorNames(cached(FLAVOR_NAMES_FILE));
+  }
+  if (result.downloaded || !fs.existsSync(cached(CREATURE_TYPES_FILE))) {
+    await fetchCreatureTypes(cached(CREATURE_TYPES_FILE));
+  }
+
+  // import-scryfall reads data/ (the bulk file's sidecar included, to record
+  // which snapshot the database came from), so copy across when the cache
+  // lives elsewhere.
+  if (CACHE_DIR !== DATA_DIR) {
+    const files = [BULK_FILE, sidecarPathFor(BULK_FILE), FLAVOR_NAMES_FILE, CREATURE_TYPES_FILE];
+    for (const file of files) {
+      if (fs.existsSync(cached(file))) fs.copyFileSync(cached(file), path.join(DATA_DIR, file));
+    }
+  }
 }
 
 /**
@@ -92,7 +120,7 @@ async function main() {
  * One 30KB request against an endpoint we already use, and it stays correct
  * as new types are printed — which a hand-maintained denylist would not.
  */
-async function fetchCreatureTypes() {
+async function fetchCreatureTypes(destPath: string) {
   console.log('Fetching the creature-type catalog...');
 
   const res = await fetch('https://api.scryfall.com/catalog/creature-types', {
@@ -110,8 +138,8 @@ async function fetchCreatureTypes() {
     );
   }
 
-  fs.writeFileSync(CREATURE_TYPES_PATH, JSON.stringify(body.data, null, 2));
-  console.log(`Saved ${body.data.length} creature types to ${CREATURE_TYPES_PATH}.`);
+  fs.writeFileSync(destPath, JSON.stringify(body.data, null, 2));
+  console.log(`Saved ${body.data.length} creature types to ${destPath}.`);
 }
 
 /**
@@ -127,7 +155,7 @@ async function fetchCreatureTypes() {
  * bulk file: that file is one row per printing and three times the size, to
  * recover a few hundred names. This is ~3 requests.
  */
-async function fetchFlavorNames() {
+async function fetchFlavorNames(destPath: string) {
   console.log('Fetching re-skinned card names...');
 
   const entries: { flavor_name: string; oracle_id: string }[] = [];
@@ -156,14 +184,12 @@ async function fetchFlavorNames() {
       }
     }
     url = page.has_more ? (page.next_page ?? null) : null;
-    // Scryfall asks for 50-100ms between requests. See
-    // https://scryfall.com/docs/api — this is the whole reason it's polite
-    // to page rather than hammer.
-    if (url) await new Promise((resolve) => setTimeout(resolve, 100));
+    // /cards/search is limited to 2 requests a second — see SEARCH_DELAY_MS.
+    if (url) await new Promise((resolve) => setTimeout(resolve, SEARCH_DELAY_MS));
   }
 
-  fs.writeFileSync(FLAVOR_NAMES_PATH, JSON.stringify(entries, null, 2));
-  console.log(`Saved ${entries.length} re-skinned names to ${FLAVOR_NAMES_PATH}.`);
+  fs.writeFileSync(destPath, JSON.stringify(entries, null, 2));
+  console.log(`Saved ${entries.length} re-skinned names to ${destPath}.`);
 }
 
 main().catch((err) => {
