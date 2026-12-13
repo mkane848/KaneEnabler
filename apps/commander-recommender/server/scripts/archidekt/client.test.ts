@@ -79,14 +79,20 @@ describe('createArchidektClient', () => {
   it('spaces requests at least minIntervalMs apart', async () => {
     handler = (_req, res) => json(res, 200, { id: 1 });
     const c = client(120);
+    // The spacing is timed from when the client sends, but measured here on
+    // arrival. The first fetch() also pays for undici's lazy load and a new
+    // connection, so it arrives late and shrinks the first gap (down to ~100ms
+    // on a loaded CI runner). Warm up first and measure only the requests
+    // that share the warm connection.
+    await c.getDeck(0);
     await c.getDeck(1);
     await c.getDeck(2);
     await c.getDeck(3);
-    expect(seen).toHaveLength(3);
+    expect(seen).toHaveLength(4);
     // A few ms of slack for timer granularity on a loaded CI runner.
-    expect(seen[1]!.at - seen[0]!.at).toBeGreaterThanOrEqual(110); // three requests seen above
-    expect(seen[2]!.at - seen[1]!.at).toBeGreaterThanOrEqual(110);
-    expect(c.requestCount).toBe(3);
+    expect(seen[2]!.at - seen[1]!.at).toBeGreaterThanOrEqual(110); // four requests seen above
+    expect(seen[3]!.at - seen[2]!.at).toBeGreaterThanOrEqual(110);
+    expect(c.requestCount).toBe(4);
   });
 
   it('stops on 429 with Retry-After and does not retry', async () => {
