@@ -1,6 +1,7 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { Field, Status } from '@mtg/ui';
 import { useAppStore } from '../store/useAppStore';
+import { useSlowAfter } from '../lib/useSlowAfter';
 import { useRecommendations } from '../api/queries';
 import { ConfirmDialog } from './ConfirmDialog';
 
@@ -25,21 +26,17 @@ export function CardListUpload() {
   // stays undefined) leaves the list open to fix and resubmit, and re-editing
   // the box afterward doesn't get yanked shut again until the *next* load
   // actually completes.
-  useEffect(() => {
+  // Compared during render (React's "adjusting state when a prop changes"
+  // pattern) rather than in an effect, which would paint once expanded first.
+  const [seenData, setSeenData] = useState<typeof data>(undefined);
+  if (data !== seenData) {
+    setSeenData(data);
     if (data) setCollapsed(true);
-  }, [data]);
+  }
 
   // A request that runs past a few seconds is almost always the free instance
   // waking up. Say so, rather than leaving a spinner to look like a hang.
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    if (!isFetching) {
-      setSlow(false);
-      return;
-    }
-    const timer = setTimeout(() => setSlow(true), 4000);
-    return () => clearTimeout(timer);
-  }, [isFetching]);
+  const slow = useSlowAfter(isFetching);
 
   async function handleFile(file: File) {
     const text = await file.text();

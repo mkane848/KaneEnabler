@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSetCardPreference, useRemoveCardPreference } from '@mtg/profile';
 import type { CardPreference } from '@mtg/profile';
 import type { ResolvedCard } from '../api/cards';
@@ -31,9 +31,7 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
   const note = draft ?? storedNote;
   const isJank = preference.tags.includes('jank');
 
-  useEffect(() => {
-    if (draft !== null && storedNote === draft) setDraft(null);
-  }, [draft, storedNote]);
+  if (draft !== null && storedNote === draft) setDraft(null);
 
   function toggleJank() {
     const tags = isJank
@@ -69,7 +67,9 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
       <div className="profile-card-body">
         <div className="profile-card-heading">
           <span className="profile-card-name">{card?.name ?? preference.oracleId}</span>
-          {card?.isCommanderEligible && <span className="mtg-badge mtg-badge-outline">Commander</span>}
+          {card?.isCommanderEligible && (
+            <span className="mtg-badge mtg-badge-outline">Commander</span>
+          )}
         </div>
 
         {preference.sentiment === 'like' && (

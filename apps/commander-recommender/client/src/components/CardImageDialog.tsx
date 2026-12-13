@@ -1,5 +1,5 @@
 import { ModalClose, ModalTitle, TriggerModal } from '@mtg/ui';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 interface Props {
   name: string;
@@ -43,9 +43,10 @@ export function CardImageDialog({
   // was left last time. The dialog's content unmounts on close, but this
   // component does not, so the state needs resetting explicitly.
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) setShowBack(false);
-  }, [open]);
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    if (!next) setShowBack(false);
+  }
 
   // Without an image there is nothing to open, so the trigger stays inert
   // rather than becoming a button that opens an empty modal.
@@ -59,7 +60,7 @@ export function CardImageDialog({
     <TriggerModal
       trigger={children}
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       contentClassName="card-image-content"
     >
       <ModalTitle className="visually-hidden">{currentName}</ModalTitle>

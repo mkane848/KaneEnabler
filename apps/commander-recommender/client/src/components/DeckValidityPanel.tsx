@@ -1,6 +1,7 @@
-import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Field } from '@mtg/ui';
 import { useAppStore } from '../store/useAppStore';
+import { useSlowAfter } from '../lib/useSlowAfter';
 import { useDeckValidity } from '../api/queries';
 import { identityName } from '../lib/mtg';
 import type { DeckValidityResponse } from '../types';
@@ -29,15 +30,7 @@ export function DeckValidityPanel() {
 
   // Same wake-up honesty as the upload panel: past a few seconds it's almost
   // always the free instance stirring, not a hang.
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    if (!isFetching) {
-      setSlow(false);
-      return;
-    }
-    const timer = setTimeout(() => setSlow(true), 4000);
-    return () => clearTimeout(timer);
-  }, [isFetching]);
+  const slow = useSlowAfter(isFetching);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();

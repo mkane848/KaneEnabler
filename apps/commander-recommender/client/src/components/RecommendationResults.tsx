@@ -102,28 +102,34 @@ const ESTIMATED_ROW_HEIGHT = 460;
  */
 function useGridColumns() {
   const [columns, setColumns] = useState(1);
-  const elementRef = useRef<HTMLDivElement | null>(null);
+  // How far down the page the grid's top edge sits. Kept in state, measured
+  // here, rather than read off a ref during render (stale, and what
+  // react-hooks/refs forbids).
+  const [offsetTop, setOffsetTop] = useState(0);
   const observerRef = useRef<ResizeObserver | null>(null);
 
   const ref = useCallback((el: HTMLDivElement | null) => {
     observerRef.current?.disconnect();
-    elementRef.current = el;
     if (!el) return;
 
-    const measure = (width: number) => {
-      setColumns(Math.max(1, Math.floor((width + GRID_GAP) / (MIN_CARD_WIDTH + GRID_GAP))));
+    const measure = () => {
+      setColumns(
+        Math.max(1, Math.floor((el.clientWidth + GRID_GAP) / (MIN_CARD_WIDTH + GRID_GAP))),
+      );
+      setOffsetTop(el.offsetTop);
     };
-    measure(el.clientWidth);
+    measure();
 
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry) measure(entry.contentRect.width);
-    });
+    // The grid's own width sets the column count; the page's height also
+    // changes whenever anything above the grid (filters, panels) grows or
+    // shrinks, which moves offsetTop without resizing the grid.
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
+    observer.observe(document.documentElement);
     observerRef.current = observer;
   }, []);
 
-  return { ref, columns, elementRef };
+  return { ref, columns, offsetTop };
 }
 
 export function RecommendationResults() {
@@ -226,19 +232,18 @@ export function RecommendationResults() {
 
   // The whole page scrolls (no inner scroll pane — see .mtg-page-main in
   // index.css), so this virtualizes against the window rather than a fixed-
-  // height container. gridElementRef doubles as both the column-count
-  // probe inside useGridColumns and the scrollMargin anchor below:
-  // offsetTop is how far down the page the grid's own top edge sits, which
-  // is what lets the virtualizer place rows at the right point in real page
-  // coordinates.
-  const { ref: gridRef, columns: columnCount, elementRef: gridElementRef } = useGridColumns();
+  // height container. useGridColumns measures both the column count and the
+  // scrollMargin anchor below: offsetTop is how far down the page the grid's
+  // own top edge sits, which is what lets the virtualizer place rows at the
+  // right point in real page coordinates.
+  const { ref: gridRef, columns: columnCount, offsetTop: gridOffsetTop } = useGridColumns();
   const rowCount = Math.ceil(sorted.length / columnCount);
 
   const rowVirtualizer = useWindowVirtualizer({
     count: rowCount,
     estimateSize: () => ESTIMATED_ROW_HEIGHT,
     overscan: 3,
-    scrollMargin: gridElementRef.current?.offsetTop ?? 0,
+    scrollMargin: gridOffsetTop,
   });
 
   if (error) {

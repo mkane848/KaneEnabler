@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { usePreferencesStore, COMBOS_PAGE_SIZE_OPTIONS } from '../store/usePreferencesStore';
 import { useCombos } from '../api/queries';
@@ -24,7 +24,11 @@ function ComboList({
   const [pageIndex, setPageIndex] = useState(0);
   // A shorter list, or a changed page-size preference, can leave pageIndex
   // pointing past the end — land back on page 1 rather than an empty page.
-  useEffect(() => setPageIndex(0), [combos, pageSize]);
+  const [pagedFor, setPagedFor] = useState({ combos, pageSize });
+  if (pagedFor.combos !== combos || pagedFor.pageSize !== pageSize) {
+    setPagedFor({ combos, pageSize });
+    setPageIndex(0);
+  }
 
   const pageCount = Math.max(1, Math.ceil(combos.length / pageSize));
   const clampedIndex = Math.min(pageIndex, pageCount - 1);
@@ -123,9 +127,11 @@ export function ComboFinder({ commanderNames }: { commanderNames: string[] }) {
   // every new `data` reference, which covers both the first fetch and a
   // "Try again" refetch.
   const [resultsVisible, setResultsVisible] = useState(true);
-  useEffect(() => {
+  const [shownFor, setShownFor] = useState(data);
+  if (data !== shownFor) {
+    setShownFor(data);
     if (data) setResultsVisible(true);
-  }, [data]);
+  }
 
   // `data` is served from cache even while disabled, so collapsing this panel
   // and reopening it shows the previous answer instead of asking again.
