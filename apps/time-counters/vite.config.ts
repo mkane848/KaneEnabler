@@ -1,14 +1,25 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import babel from '@rolldown/plugin-babel';
+import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 
 const pkg = JSON.parse(
   readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'),
 );
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // React Compiler, first app in the monorepo to get it (smallest, no
+    // backend, and `npx react-compiler-healthcheck` compiles all 20 of its
+    // components plus the 33 in @mtg/ui and @mtg/profile, which Vite resolves
+    // to source and so compiles here too). Existing useMemo/useCallback stay:
+    // the compiler keeps their guarantees, and removing them is a separate
+    // change worth measuring. Tests run through it as well, since
+    // vitest.config.ts merges this config.
+    babel({ presets: [reactCompilerPreset()] }),
+  ],
   // Unset (the default '/') for this app's own standalone deploy; the
   // combined-platform build (scripts/build-platform.mjs at the repo root)
   // sets this to '/time-counters/' so the app's assets and its own
