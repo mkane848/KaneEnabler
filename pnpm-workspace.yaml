@@ -24,16 +24,16 @@ catalog:
   # hand-pinned per this file's own header comment, now that it's shared.
   '@tanstack/react-query': ^5.108.7
   '@tanstack/react-router': ^1.171.0
-  '@testing-library/jest-dom': ^6.9.1
+  '@testing-library/jest-dom': ^8.0.0
   '@testing-library/react': ^16.3.3
   '@types/node': ^22.18.0
   '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@vitejs/plugin-react': ^6.3.1
-  '@vitest/coverage-v8': ^4.1.10
+  '@vitest/coverage-v8': ^5.1.2
   babel-plugin-react-compiler: ^1.0.0
   eslint: ^9.18.0
-  jsdom: ^27.4.0
+  jsdom: ^31.2.0
   prettier: ^3.10.2
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -49,4 +49,4 @@ catalog:
   # closes and bump back to 7.
   typescript: ^6.0.3
   vite: ^8.4.2
-  vitest: ^4.1.10
+  vitest: ^5.1.2
