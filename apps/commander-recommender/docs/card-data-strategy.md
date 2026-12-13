@@ -54,8 +54,14 @@ new, and forced a full re-download of a file that hadn't changed.
 
 Render's free plan has an **ephemeral build filesystem**. Every deploy starts
 with no `data/` directory, so there is nothing to compare against and nothing
-to reuse. The skip logic above is a local-development win; it does not and
-cannot help a deploy without somewhere persistent to keep state.
+to reuse there.
+
+The one exception is the bulk _download_. Render's build cache saves
+`$XDG_CACHE_HOME` between builds, so `fetch-scryfall.ts` keeps the Scryfall
+files there and copies them into `data/`. A copy under 24 hours old is reused
+without asking Scryfall at all (their caching ask), and an older one only when
+Scryfall hasn't published a new snapshot. The database itself is still
+rebuilt from that file on every deploy.
 
 That is the constraint every option below is really about.
 

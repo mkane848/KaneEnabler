@@ -12,6 +12,7 @@ import {
 } from './bulkData.js';
 
 const HEADERS = { 'User-Agent': 'test/1.0 (test)', Accept: 'application/json' };
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * @param {unknown} body
@@ -274,6 +275,54 @@ describe('ensureOracleCardsSnapshot', () => {
     expect(result.downloaded).toBe(true);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fs.readFileSync(destPath, 'utf8')).toBe('{"id":"1"}\n{"id":"2"}\n');
+  });
+
+  it('reuses a copy fetched within minAgeMs without asking Scryfall at all', async () => {
+    stubListingThenDownload('2026-08-01T00:00:00Z', '{"id":"1"}\n');
+    await ensureOracleCardsSnapshot({ destPath, headers: HEADERS });
+    const fetchedAt = Date.parse(/** @type {string} */ (readSidecar(destPath)?.fetchedAt));
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const result = await ensureOracleCardsSnapshot({
+      destPath,
+      headers: HEADERS,
+      minAgeMs: DAY_MS,
+      now: () => fetchedAt + DAY_MS - 1,
+    });
+    expect(result).toEqual({ downloaded: false, updatedAt: '2026-08-01T00:00:00Z' });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('checks Scryfall again once the copy is older than minAgeMs', async () => {
+    stubListingThenDownload('2026-08-01T00:00:00Z', '{"id":"1"}\n');
+    await ensureOracleCardsSnapshot({ destPath, headers: HEADERS });
+    const fetchedAt = Date.parse(/** @type {string} */ (readSidecar(destPath)?.fetchedAt));
+
+    const fetchMock = stubListingThenDownload('2026-08-02T00:00:00Z', '{"id":"2"}\n');
+    const result = await ensureOracleCardsSnapshot({
+      destPath,
+      headers: HEADERS,
+      minAgeMs: DAY_MS,
+      now: () => fetchedAt + DAY_MS,
+    });
+    expect(result.downloaded).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores minAgeMs when the data file is missing', async () => {
+    stubListingThenDownload('2026-08-01T00:00:00Z', '{"id":"1"}\n');
+    await ensureOracleCardsSnapshot({ destPath, headers: HEADERS });
+    fs.rmSync(destPath);
+
+    const fetchMock = stubListingThenDownload('2026-08-01T00:00:00Z', '{"id":"1"}\n');
+    const result = await ensureOracleCardsSnapshot({
+      destPath,
+      headers: HEADERS,
+      minAgeMs: DAY_MS,
+    });
+    expect(result.downloaded).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('downloads when the published snapshot has changed since the last one on disk', async () => {
