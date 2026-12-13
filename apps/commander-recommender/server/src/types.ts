@@ -48,6 +48,11 @@ export interface CardRow {
   // existed, which reads as "no back face" either way.
   back_image_uri: string | null;
   back_name: string | null;
+  // The front face's art alone and its artist, for cropped banners (Scryfall
+  // doesn't allow cropping the full card image). Optional for the same
+  // older-database reason as back_image_uri.
+  art_crop_uri?: string | null;
+  artist?: string | null;
 }
 
 /** Decodes one of CardRow's `JSON string[]` columns (colors, color_identity, keywords, creature_types). */

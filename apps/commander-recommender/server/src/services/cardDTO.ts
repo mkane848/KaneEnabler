@@ -7,6 +7,8 @@ export interface CardDTO {
   imageUri: string | null;
   backImageUri: string | null;
   backName: string | null;
+  artCropUri: string | null;
+  artist: string | null;
   colorIdentity: string[];
   typeLine: string | null;
   oracleText: string | null;
@@ -26,6 +28,8 @@ export function toCardDTO(row: CardRow): CardDTO {
     imageUri: row.image_uri,
     backImageUri: row.back_image_uri ?? null,
     backName: row.back_name ?? null,
+    artCropUri: row.art_crop_uri ?? null,
+    artist: row.artist ?? null,
     colorIdentity: parseJsonArray(row.color_identity),
     typeLine: row.type_line,
     oracleText: row.oracle_text,

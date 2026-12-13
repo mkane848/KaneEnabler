@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ComboFinder } from './ComboFinder';
+import { CardArt } from './CardArt';
 import { CardDetailDialog } from './CardDetailDialog';
 import { CardImageDialog } from './CardImageDialog';
 import { LikeDislikeButtons } from './LikeDislikeButtons';
@@ -216,7 +217,7 @@ function CommanderArt({ card }: { card: CommanderCardDTO }) {
         className="commander-art-trigger"
         aria-label={`Show the full card for ${card.name}`}
       >
-        <img className="commander-image" src={card.imageUri} alt={card.name} loading="lazy" />
+        <CardArt card={card} className="commander-image" alt={card.name} />
       </button>
     </CardImageDialog>
   );

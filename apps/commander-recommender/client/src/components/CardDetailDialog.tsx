@@ -2,6 +2,7 @@ import { ModalClose, ModalTitle, TriggerModal } from '@mtg/ui';
 import type { ReactNode } from 'react';
 import { useAuth, useCardPreferencesIndex, useSetCardPreference } from '@mtg/profile';
 import { identityName, sortWubrg } from '../lib/mtg';
+import { CardArt } from './CardArt';
 import { ManaSymbol } from './ManaSymbol';
 import { ManaCost } from './ManaCost';
 import type { BracketEstimateDTO, CommanderCardDTO } from '../types';
@@ -74,7 +75,7 @@ export function CardDetailDialog({ card, children }: Props) {
   return (
     <TriggerModal trigger={children} contentClassName="dialog-content">
       <div className="mtg-card mtg-card-parchment dialog-card">
-        {card.imageUri && <img className="dialog-art" src={card.imageUri} alt="" loading="lazy" />}
+        <CardArt card={card} className="dialog-art" alt="" />
 
         <div className="dialog-body">
           <div className="dialog-titlebar">

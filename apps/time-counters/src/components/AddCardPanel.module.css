@@ -151,11 +151,12 @@
 }
 
 .selectedThumb {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
+  /* The whole card, scaled down: a round crop clipped its artist and
+     copyright line, which Scryfall's image rules forbid. */
+  height: 44px;
+  aspect-ratio: 63 / 88;
+  border-radius: 3px;
+  object-fit: contain;
   border: 1px solid var(--color-border);
   flex-shrink: 0;
 }

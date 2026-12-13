@@ -157,7 +157,12 @@ db.exec(`
     -- Second face of a true two-sided card (transform/modal_dfc), so the art
     -- preview can offer a flip. NULL for everything else.
     back_image_uri TEXT,
-    back_name TEXT
+    back_name TEXT,
+    -- The front face's art alone, with its artist. Scryfall's image rules
+    -- don't allow cropping a full card image (that clips the artist and
+    -- copyright line), so a cropped banner uses this and credits the artist.
+    art_crop_uri TEXT,
+    artist TEXT
   );
   CREATE INDEX idx_cards_name_lower ON cards(name_lower);
   CREATE INDEX idx_cards_commander_eligible ON cards(is_commander_eligible);
@@ -295,14 +300,14 @@ const insert = db.prepare(`
     power, toughness, scryfall_uri,
     legality_commander, game_changer, is_legendary, is_commander_eligible, is_changeling,
     partner_ability, partner_target, is_background, image_uri,
-    back_image_uri, back_name
+    back_image_uri, back_name, art_crop_uri, artist
   ) VALUES (
     @oracle_id, @name, @name_lower, @mana_cost, @cmc, @type_line, @oracle_text,
     @colors, @color_identity, @keywords, @creature_types,
     @power, @toughness, @scryfall_uri,
     @legality_commander, @game_changer, @is_legendary, @is_commander_eligible, @is_changeling,
     @partner_ability, @partner_target, @is_background, @image_uri,
-    @back_image_uri, @back_name
+    @back_image_uri, @back_name, @art_crop_uri, @artist
   )
 `);
 
@@ -335,6 +340,8 @@ const insertMany = db.transaction((rows: any[]) => {
     // indexing is a wider and separate question; see services/cardNames.ts.
     const backImageUri: string | null = backFaceImageUri(card, 'normal');
     const backName: string | null = backFaceName(card);
+    const artCropUri: string | null = frontImageUri(card, 'art_crop');
+    const artist: string | null = card.artist ?? card.card_faces?.[0]?.artist ?? null;
 
     // Eligibility reads the front face only — see services/eligibility.ts.
     // Westvale Abbey's joined type_line ("Land // Legendary Creature —
@@ -388,6 +395,8 @@ const insertMany = db.transaction((rows: any[]) => {
       image_uri: imageUri,
       back_image_uri: backImageUri,
       back_name: backName,
+      art_crop_uri: artCropUri,
+      artist,
     });
     imported++;
 
