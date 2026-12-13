@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write # dispatch ci.yml on the PR branch (see ci.yml's trigger comment)
   contents: write
   pull-requests: write
 
@@ -58,6 +59,7 @@ jobs:
           git add packages/rules/data
           git commit -m "data: refresh vendored Comprehensive Rules to $version"
           git push -u origin "cr-refresh-$version"
+          gh workflow run ci.yml --ref "cr-refresh-$version"
           gh pr create \
             --title "data: refresh vendored Comprehensive Rules to $version" \
             --body "The monthly check found a newer official CR revision. Ingested from Wizards' own .txt and cross-checked against the Academy Ruins API: rule set and rule text match exactly (see packages/rules/scripts/ingest-cr.mjs for what is gated vs warned). Review the diff for changes to rules the primitives cite — the snapshot integrity tests already passed."

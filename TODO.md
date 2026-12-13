@@ -89,6 +89,9 @@ proxy.
       their branch and then fail ("GitHub Actions is not permitted to create or approve pull
       requests"), as the 2026-12-03 Pokémon refresh did. Dashboard-only — the setting can't be
       changed from a session.
+- [ ] **Require CI on `main`:** once the refresh workflows dispatch `ci.yml` on their branches,
+      every PR gets the `Lint, typecheck, test, build` check, refresh PRs included, so it can be
+      made a required status check (branch ruleset on `main`). Dashboard-only too.
 
 ## Repo housekeeping
 
