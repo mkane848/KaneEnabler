@@ -42,6 +42,11 @@ services:
         source: /profile
         destination: /index.html
     envVars:
+      # Render otherwise reads package.json's engines range (>=22) and takes
+      # the newest Node it has, so a new major would land here unannounced.
+      # Keep in step with .node-version, which CI reads.
+      - key: NODE_VERSION
+        value: '26'
       - key: SERVER_HOST
         fromService:
           name: mtg-recommender-server
@@ -71,6 +76,27 @@ services:
     # trying to relink /usr/bin/pnpm.
     buildCommand: pnpm install --frozen-lockfile && pnpm run prepare-data && pnpm run build
     startCommand: pnpm start
+    # Without a health check Render switches traffic as soon as the port
+    # opens; with one, a boot that fails after that keeps the old build live.
+    healthCheckPath: /api/health
+    # rootDir alone only redeploys on changes under the server folder, but the
+    # server runs @mtg/rules and builds with card-model and scryfall, all
+    # outside it, and installs from the root lockfile. List them so a fix
+    # there reaches production on its own. Each build runs prepare-data,
+    # which checks Scryfall's bulk-data metadata (docs/api-policy.md).
+    buildFilter:
+      paths:
+        - apps/commander-recommender/server/**
+        - packages/rules/**
+        - packages/card-model/**
+        - packages/scryfall/**
+        - packages/config/**
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
     envVars:
       - key: NODE_ENV
         value: production
+      # Same pin as kaneenabler-platform above; keep in step with .node-version.
+      - key: NODE_VERSION
+        value: '26'
