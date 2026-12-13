@@ -272,6 +272,20 @@ describe.skipIf(!isSeeded)('hand-traced corpus — real seeded database', () => 
       );
     });
 
+    it('wilhelt assembles a Recast Loop: Gravecrawler with Phyrexian Altar', () => {
+      // Owner, 2026-12-12. Ashnod's Altar is in the list too, but its
+      // colourless mana can't recast Gravecrawler; the loop closes on
+      // Phyrexian Altar.
+      const recast = loop('wilhelt', 'recastLoop');
+      expect(recast?.complete).toBe(true);
+      expect(recast?.slots.find((s) => s.key === 'repeater')?.cards.map((c) => c.name)).toContain(
+        'Gravecrawler',
+      );
+      expect(recast?.slots.find((s) => s.key === 'breaker')?.cards.map((c) => c.name)).toContain(
+        'Phyrexian Altar',
+      );
+    });
+
     it('kalamax is suggested for his own 99', () => {
       expect(suggestedFor99('kalamax', 'Kalamax, the Stormsire')).toBe(true);
     });

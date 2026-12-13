@@ -243,9 +243,24 @@ const RECASTS_SELF = /\byou may cast this card from your graveyard\b/i;
 const RETURNS_SELF_FOR_MANA =
   /^\s*((?:\{[^}]+\}\s*,?\s*)+):\s*return this card from your graveyard to the battlefield\b/i;
 
+/** A return that can't repeat every lap: it comes back with a finality
+ * counter (Storied Veteran — exiled the next time it dies), or only once a
+ * turn (Ashen Ghoul's "Activate only during your upkeep"). The limit sits in
+ * the next sentence of the same ability, so this reads whole lines, not
+ * clauses. */
+const ONCE_ONLY_RETURN =
+  /\bfinality counter\b|\bactivate only (?:during your upkeep|once each turn)\b/i;
+
+/** The card's ability lines that can bring it back every lap. */
+function everyLapLines(text: string): string[] {
+  return text.split('\n').filter((line) => !ONCE_ONLY_RETURN.test(line));
+}
+
 function comesBackForMana(f: CardFacts): boolean {
   if (!f.cardTypes.includes('Creature')) return false;
-  return RECASTS_SELF.test(f.text) || clauses(f.text).some((cl) => RETURNS_SELF_FOR_MANA.test(cl));
+  return everyLapLines(f.text).some(
+    (line) => RECASTS_SELF.test(line) || clauses(line).some((cl) => RETURNS_SELF_FOR_MANA.test(cl)),
+  );
 }
 
 /** "Sacrifice a creature: Add ..." with nothing else in the cost — each lap's
@@ -300,8 +315,11 @@ export function recastLoopCloses(cards: LoopCard[]): boolean {
   for (const card of cards) {
     const cardClauses = clauses(card.oracleText);
     if (/\bCreature\b/.test(card.typeLine)) {
-      if (RECASTS_SELF.test(card.oracleText) && card.manaCost) lapCosts.push(card.manaCost);
-      for (const clause of cardClauses) {
+      const lapLines = everyLapLines(card.oracleText);
+      if (card.manaCost && lapLines.some((line) => RECASTS_SELF.test(line))) {
+        lapCosts.push(card.manaCost);
+      }
+      for (const clause of lapLines.flatMap(clauses)) {
         const m = RETURNS_SELF_FOR_MANA.exec(clause);
         // The cost group is non-optional in the pattern, so a match has it.
         if (m) lapCosts.push(m[1]!);
