@@ -7,7 +7,7 @@ and version numbers follow [Semantic Versioning](https://semver.org/):
 `MAJOR.MINOR.PATCH`, where MAJOR is a breaking change to how the app is used,
 MINOR is a new capability, and PATCH is a fix with no new capability.
 
-## [Unreleased]
+## [1.15.0] - 2026-12-14
 
 ### Added
 
@@ -79,9 +79,18 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   card's, so pairs filled 59% of the places above the commanders real decks were built around. On
   the owner's 33 Archidekt decks, the real commander now ranks in the top 20 for 15 decks (was
   11), and the median rank went from 60 to 33. No deck ranked worse.
+- **Commander banners show the card's art with its artist credited.** The banners and the card
+  detail dialog used to cut the full card image down to its top part, which hid the artist name
+  and copyright line. They now show Scryfall's art-only crop with an "Art by" line naming the
+  artist and "© Wizards of the Coast" under it, as Scryfall's image rules ask. A card with no art
+  crop shows the whole card, letterboxed. The importer stores each card's art crop and artist
+  (import v18).
 
 ### Fixed
 
+- **The About dialog no longer clips on phones.** At phone widths its title ran under the close
+  button and the Source link ran past the card's edge. The title now keeps clear of the button, and
+  the credits stack and wrap on narrow screens.
 - **A creature that comes back only once no longer counts as a Recast Loop.** Storied Veteran
   returns with a finality counter, so it is exiled the next time it dies, and Ashen Ghoul's return
   works only during your upkeep. Both used to complete a Recast Loop with Phyrexian Altar. Across
