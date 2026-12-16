@@ -1,0 +1,47 @@
+# Performance tests
+
+`.github/workflows/perf.yml` measures the combined static site on every PR that touches `apps/`,
+`packages/`, the lockfile or `scripts/perf/`, and on every push to `main`. It is report-only: the
+numbers go in the job summary and a sticky PR comment, and the job fails only when a scenario can't
+run at all.
+
+## What it measures
+
+Chromium on a slow-phone profile (4x CPU slowdown, Lighthouse's slow-4G throttle, a 412 px wide
+screen), 7 runs per build, medians reported:
+
+- **Load:** FCP, LCP, TBT (blocking time after first paint), CLS and JavaScript bytes transferred.
+- **Interactions:** for each scripted step, the slowest event it produced (the measure INP uses;
+  0 means everything finished under 16 ms) and, where the step waits for something to appear, how
+  long that took.
+
+Scenarios (`scripts/perf/perf-test.mjs`): Home, Commander Recommender (landing only, its server is
+not running), Time Counters with a saved game of 40 suspended cards (Next turn, close the summary,
+expand a card, add a counter, open Add a card and search the 16k-card catalog), and Pokémon Decks
+with a saved 120-line collection (first recommendations on load, then edit and Find decks).
+
+## Reading the PR comment
+
+On a PR, the base and head builds run alternately on the same runner, and each metric gets a
+Mann-Whitney p-value. A change is marked **better** or **worse** only when p < 0.05, so a
+difference smaller than run-to-run noise is never called out. Absolute numbers drift between runner
+machines; the side-by-side difference doesn't. A second table compares time-counters built with
+the React Compiler off and on (`REACT_COMPILER=off` in `apps/time-counters/vite.config.ts`).
+
+## No external traffic (hard rule 1)
+
+The browser can reach only the local server: every other host fails to resolve, so card images
+from Scryfall and TCGdex never load, and Supabase is never called. `scripts/perf/build.mjs` never
+runs `fetch-cards`; time-counters gets a generated catalog of the real one's size and shape instead
+(`scripts/perf/fixtures.mjs`). `/api` answers 503.
+
+## Running it locally
+
+```sh
+pnpm build:perf            # dist-perf/
+pnpm perf                  # report in .perf/report.md
+PERF_SCENARIO='time counters' PERF_RUNS=11 pnpm perf --base ../other-checkout/dist-perf
+```
+
+`PERF_TRACE=1` saves a Chrome trace of the first head run per scenario (open it in the Performance
+panel). The workflow uploads results, report and traces as the `perf-results` artifact.

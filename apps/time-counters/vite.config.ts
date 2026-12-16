@@ -17,8 +17,9 @@ export default defineConfig({
     // to source and so compiles here too). Existing useMemo/useCallback stay:
     // the compiler keeps their guarantees, and removing them is a separate
     // change worth measuring. Tests run through it as well, since
-    // vitest.config.ts merges this config.
-    babel({ presets: [reactCompilerPreset()] }),
+    // vitest.config.ts merges this config. REACT_COMPILER=off leaves it out,
+    // only so the performance tests can measure what it buys (docs/performance.md).
+    ...(process.env.REACT_COMPILER === 'off' ? [] : [babel({ presets: [reactCompilerPreset()] })]),
   ],
   // Unset (the default '/') for this app's own standalone deploy; the
   // combined-platform build (scripts/build-platform.mjs at the repo root)
