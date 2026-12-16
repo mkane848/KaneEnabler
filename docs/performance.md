@@ -43,5 +43,6 @@ pnpm perf                  # report in .perf/report.md
 PERF_SCENARIO='time counters' PERF_RUNS=11 pnpm perf --base ../other-checkout/dist-perf
 ```
 
-`PERF_TRACE=1` saves a Chrome trace of the first head run per scenario (open it in the Performance
+`PERF_BUDGET_MIN` (20 in CI) stops starting new rounds after that many minutes, so a slow runner
+still reports. `PERF_TRACE=1` saves a Chrome trace of the first head run per scenario (open it in the Performance
 panel). The workflow uploads results, report and traces as the `perf-results` artifact.
