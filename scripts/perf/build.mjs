@@ -8,8 +8,7 @@
 //   (fixtures.mjs), so the search and load cost is the same from run to run and build to build.
 // - No VITE_API_URL, so the recommender calls /api on the perf server, which answers 503.
 //
-// REACT_COMPILER=off in the environment builds time-counters without the React Compiler, for the
-// compiler on/off comparison; the other apps don't run it yet.
+// PERF_DIST sets the output folder, for comparing two builds of the same checkout.
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
