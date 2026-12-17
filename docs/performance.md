@@ -37,6 +37,15 @@ machines; the side-by-side difference doesn't.
   time), and no interaction got measurably faster; every one was already 160 ms or less. Worth
   trying again only on a screen with heavy re-renders, measured the same way.
 
+- **Pokémon Decks scoring (2026-12-17): fixed.** The worst measured slowdown: about 2 s of blocking
+  on load and on Find decks. A CPU profile put ~80% of `recommendDecks` in re-reading every Basic
+  Pokémon's ability text once per attacker, and most of the rest in re-sorting every Trainer per
+  role. Working those out once per pool (#194) took TBT from 2283 to 344 ms and Find decks from
+  2416 to 288 ms (p < 0.01), with every recommended deck unchanged. Separately, the page re-scored
+  the collection on every keystroke in the box (its memo was keyed on an object `useCatalog`
+  rebuilds each render); the old "Edit collection" step used `fill()`, which sends no key events,
+  so it always read 0. Typing it key by key showed 1288 ms per key, 48 ms after the fix (#195).
+
 ## No external traffic (hard rule 1)
 
 The browser can reach only the local server: every other host fails to resolve, so card images
