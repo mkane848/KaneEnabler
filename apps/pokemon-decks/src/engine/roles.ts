@@ -92,6 +92,11 @@ export const ENERGY_SYMBOLS: Readonly<Record<string, string>> = {
   Metal: '{M}',
 };
 
+/** "Lightning Energy", "Lightning Pokémon": the spelled-out form, compiled once per type. */
+const SPELLED_TYPE = Object.keys(ENERGY_SYMBOLS).map(
+  (type) => [type, new RegExp(`\\b${type} (?:Energy|Pokémon)\\b`)] as const,
+);
+
 /**
  * The Energy types a card's abilities are tied to ({C} aside). Pawmot's Energy
  * search only finds {L} Energy, so it does a job only in a deck that runs
@@ -101,11 +106,11 @@ export const ENERGY_SYMBOLS: Readonly<Record<string, string>> = {
  */
 export function abilityTypes(card: PtcgCard): string[] {
   const text = (card.abilities ?? []).map((a) => a.effect).join('\n');
-  return Object.keys(ENERGY_SYMBOLS).filter(
-    (type) =>
+  return SPELLED_TYPE.filter(
+    ([type, spelled]) =>
       text.includes(ENERGY_SYMBOLS[type]!) || // keys come from the same record
-      new RegExp(`\\b${type} (?:Energy|Pokémon)\\b`).test(text),
-  );
+      spelled.test(text),
+  ).map(([type]) => type);
 }
 
 /** Every bit of rules text a card prints: Trainer/Energy effect, abilities, attack effects. */
