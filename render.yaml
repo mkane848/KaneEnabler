@@ -22,6 +22,18 @@ services:
     # comments describe doesn't apply here regardless.
     buildCommand: pnpm install --frozen-lockfile && VITE_API_URL="https://${SERVER_HOST}.onrender.com" node scripts/build-platform.mjs
     staticPublishPath: dist-platform
+    # Commits that touch only docs, Markdown or CI config skip the deploy: no
+    # build step reads any of them (the About dialogs link to CHANGELOG.md on
+    # GitHub rather than bundling it). A commit that also touches code still
+    # deploys, since Render skips only when every changed file is ignored.
+    # render.yaml itself always syncs, whatever this says.
+    buildFilter:
+      ignoredPaths:
+        - '**/*.md'
+        - docs/**
+        - .github/**
+        - apps/commander-recommender/.github/**
+        - LICENSE
     # Each tool is a single-page app with client-side routes (/profile,
     # /pokemon/build, …). Without these, a refresh or a shared link to any of
     # them is a 404, since no such file exists. Render never applies a rule
@@ -94,6 +106,11 @@ services:
         - package.json
         - pnpm-lock.yaml
         - pnpm-workspace.yaml
+      # Ignored wins over paths: a Markdown-only change inside the folders
+      # above (a README, the archidekt baseline report) doesn't rebuild, and
+      # so doesn't re-check Scryfall either.
+      ignoredPaths:
+        - '**/*.md'
     envVars:
       - key: NODE_ENV
         value: production
