@@ -232,3 +232,32 @@ describe('buildDeck — Gym Leader Challenge', () => {
     expect(buildDeck(realCard(catalog, 'sv05-104'), pool)).toBeNull(); // Gengar ex
   });
 });
+
+// buildDeck works out each pool's card-only facts once and reuses them for every
+// attacker (recommendDecks builds hundreds of decks per collection). A build must
+// come out the same whatever the pool built before it, owned cards or not.
+describe('buildDeck — reused pool work', () => {
+  it.each(['standard', 'glc'] as const)('builds the same list in a used pool (%s)', (format) => {
+    const catalog = testCatalog(format);
+    // Feraligatr in GLC, Gengar ex in Standard.
+    const attacker = realCard(catalog, format === 'glc' ? 'svp-089' : 'sv05-104');
+    const owned = summarizeOwned(
+      [
+        { card: realCard(catalog, 'sv05-104'), count: 2 }, // Gengar ex
+        { card: realCard(catalog, 'svp-089'), count: 1 }, // Feraligatr
+        { card: realCard(catalog, 'sv05-144'), count: 4 }, // Buddy-Buddy Poffin
+      ],
+      buildPool(catalog, format).energyTypes,
+    );
+    const fresh = (options = {}) => buildDeck(attacker, buildPool(catalog, format), options);
+
+    const used = buildPool(catalog, format);
+    const others = [...used.pokemonByName.values()].map((prints) => prints.at(-1)!).slice(0, 150);
+    for (const card of others) {
+      buildDeck(card, used, { owned });
+      buildDeck(card, used);
+    }
+    expect(buildDeck(attacker, used)).toEqual(fresh());
+    expect(buildDeck(attacker, used, { owned })).toEqual(fresh({ owned }));
+  });
+});
