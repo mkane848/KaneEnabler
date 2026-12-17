@@ -25,8 +25,14 @@ with a saved 120-line collection (first recommendations on load, then edit and F
 On a PR, the base and head builds run alternately on the same runner, and each metric gets a
 Mann-Whitney p-value. A change is marked **better** or **worse** only when p < 0.05, so a
 difference smaller than run-to-run noise is never called out. Absolute numbers drift between runner
-machines; the side-by-side difference doesn't. A second table compares time-counters built with
-the React Compiler off and on (`REACT_COMPILER=off` in `apps/time-counters/vite.config.ts`).
+machines; the side-by-side difference doesn't.
+
+## Results that changed a decision
+
+- **React Compiler on time-counters (2026-12-16): turned off.** Compared off and on in the same
+  run, three times: the compiler added 6.9 kB of JS and 36 to 44 ms to first paint (p < 0.01 each
+  time), and no interaction got measurably faster; every one was already 160 ms or less. Worth
+  trying again only on a screen with heavy re-renders, measured the same way.
 
 ## No external traffic (hard rule 1)
 

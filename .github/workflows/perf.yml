@@ -3,7 +3,7 @@ name: Performance
 # Measures load and interaction speed of the combined static site (scripts/perf, see
 # docs/performance.md). On a PR it builds the PR and its base side by side on one runner and
 # alternates their runs, so the report shows what the PR itself changed, with a p-value per metric.
-# It also times time-counters with the React Compiler off and on. Report-only: it fails only when a
+# Report-only: it fails only when a
 # scenario cannot run at all, never on a number. No request leaves the runner during a measurement
 # (hard rule 1): the browser can only reach the local server, and no step runs fetch-cards.
 on:
@@ -47,12 +47,6 @@ jobs:
       - name: Build head
         working-directory: head
         run: pnpm install --frozen-lockfile && pnpm build:perf
-      - name: Build head without the React Compiler
-        working-directory: head
-        env:
-          REACT_COMPILER: 'off'
-          PERF_DIST: ../../dist-perf-no-compiler/
-        run: node scripts/perf/build.mjs
       # The PR's own measuring scripts build and time both sides, so a change to the scripts can't
       # show up as a change in the app, and the PR that adds them still gets a comparison.
       - name: Build base
@@ -77,10 +71,7 @@ jobs:
           BASE_ARGS: ${{ github.event_name == 'pull_request' && '--base ../base/dist-perf' || '' }}
         run: |
           PERF_OUT="$OUT/site" node scripts/perf/perf-test.mjs $BASE_ARGS
-          PERF_OUT="$OUT/compiler" PERF_SCENARIO='time counters' node scripts/perf/perf-test.mjs \
-            --base dist-perf-no-compiler --base-name 'compiler off' --head-name 'compiler on' \
-            --title 'Time Counters: React Compiler off vs on'
-          { echo 'report<<PERF_REPORT_EOF'; cat "$OUT/site/report.md" "$OUT/compiler/report.md"; echo 'PERF_REPORT_EOF'; } >> "$GITHUB_OUTPUT"
+          { echo 'report<<PERF_REPORT_EOF'; cat "$OUT/site/report.md"; echo 'PERF_REPORT_EOF'; } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
