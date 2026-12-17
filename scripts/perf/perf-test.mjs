@@ -11,7 +11,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { pokemonCollection, savedGame } from './fixtures.mjs';
+import { pokemonCollection, recommenderResponse, savedGame } from './fixtures.mjs';
 import { runSuite } from './runner.mjs';
 import { serveDir } from './serve.mjs';
 
@@ -30,13 +30,38 @@ const COLLECTION = pokemonCollection(
   path.join(repoRoot, 'apps/pokemon-decks/public/data/series/sv.json'),
 );
 
+// The recommender's reply, served to the page in place of the server (which needs the Scryfall
+// database). Only /api/recommend is answered; everything else under /api still gets 503.
+const { names: RECOMMENDER_LIST, ...RECOMMENDATIONS } = recommenderResponse();
+const RECOMMENDATIONS_BODY = JSON.stringify(RECOMMENDATIONS);
+const serveRecommendations = (context) =>
+  context.route('**/api/recommend', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: RECOMMENDATIONS_BODY }),
+  );
+
 const press = (name) => (page) => page.getByRole('button', { name }).first().click();
 const escape = (page) => page.keyboard.press('Escape');
 const DIALOG = '[role="dialog"]';
 
 const SCENARIOS = [
   { name: 'Home', path: '/', ready: 'h1' },
+  // Signed out: the signed-in page needs Supabase, which the perf browser can't reach. build.mjs
+  // gives the build a placeholder Supabase address so profiles count as configured.
+  { name: 'Profile (signed out)', path: '/profile', ready: 'h1' },
   { name: 'Commander Recommender', path: '/recommender/', ready: 'h1' },
+  {
+    name: 'Commander Recommender results (400 commanders)',
+    path: '/recommender/',
+    ready: 'textarea',
+    routes: serveRecommendations,
+    steps: [
+      { name: 'Paste a 60-card list', act: (p) => p.locator('textarea').fill(RECOMMENDER_LIST.join('\n')) },
+      // The reply arrives without network delay, so this is parsing, rehydrating and first render.
+      { name: 'Suggest Commanders', act: press('Suggest Commanders'), ready: '.suggestion-grid-row' },
+      { name: 'Filter to white', act: (p) => p.locator('[aria-label^="White:"]').first().click() },
+      { name: 'Reverse sort', act: (p) => p.locator('[aria-label^="Sort "]').first().click() },
+    ],
+  },
   {
     name: 'Time Counters (40 cards in play)',
     path: '/time-counters/',
@@ -88,6 +113,20 @@ const SCENARIOS = [
       },
       // Scoring runs in render, inside the click's own event, so this is the recommender's cost.
       { name: 'Find decks', act: press('Find decks') },
+    ],
+  },
+  {
+    name: 'Pokémon Decks build (pick an attacker)',
+    path: '/pokemon/build',
+    ready: 'input[type="search"]:enabled',
+    init: { fn: seedStorage, arg: ['pokemon-decks:collection:v1', COLLECTION] },
+    steps: [
+      {
+        name: 'Search attackers',
+        act: (p) => p.locator('input[type="search"]').pressSequentially('Pika', { delay: 80 }),
+        ready: '.attacker-option',
+      },
+      { name: 'Pick an attacker (builds the deck)', act: (p) => p.locator('.attacker-option').first().click() },
     ],
   },
 ];

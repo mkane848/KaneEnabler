@@ -15,10 +15,13 @@ screen), 7 runs per build, medians reported:
   0 means everything finished under 16 ms) and, where the step waits for something to appear, how
   long that took.
 
-Scenarios (`scripts/perf/perf-test.mjs`): Home, Commander Recommender (landing only, its server is
-not running), Time Counters with a saved game of 40 suspended cards (Next turn, close the summary,
+Scenarios (`scripts/perf/perf-test.mjs`): Home, Profile (signed out; signing in needs Supabase),
+Commander Recommender landing, Commander Recommender results (a 60-card list pasted and a generated
+400-commander reply, then a colour filter and a sort; the reply arrives with no network delay, so this
+times the client's own work), Time Counters with a saved game of 40 suspended cards (Next turn, close the summary,
 expand a card, add a counter, open Add a card and search the 16k-card catalog), and Pokémon Decks
-with a saved 120-line collection (first recommendations on load, then edit and Find decks).
+with a saved 120-line collection (first recommendations on load, then edit and Find decks), and its
+build page (search for an attacker, then pick one so the deck is built).
 
 ## Reading the PR comment
 
@@ -48,7 +51,8 @@ machines; the side-by-side difference doesn't.
 The browser can reach only the local server: every other host fails to resolve, so card images
 from Scryfall and TCGdex never load, and Supabase is never called. `scripts/perf/build.mjs` never
 runs `fetch-cards`; time-counters gets a generated catalog of the real one's size and shape instead
-(`scripts/perf/fixtures.mjs`). `/api` answers 503.
+(`scripts/perf/fixtures.mjs`). `/api` answers 503, except `/api/recommend` in the results scenario,
+which the browser answers itself from `recommenderResponse()` in the same file.
 
 ## Running it locally
 

@@ -63,6 +63,7 @@ async function runOnce(browser, target, scenario, tracePath) {
   try {
     await context.addInitScript(collector);
     if (scenario.init) await context.addInitScript(scenario.init.fn, scenario.init.arg);
+    if (scenario.routes) await scenario.routes(context);
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.enable');
@@ -184,7 +185,8 @@ function report(results, targets, runs) {
 }
 
 /**
- * targets: [{ name, url }] (one, or two to compare). scenarios: [{ name, path, ready, steps?, init? }].
+ * targets: [{ name, url }] (one, or two to compare). scenarios: [{ name, path, ready, steps?, init?, routes? }].
+ * routes(context) can answer chosen requests with fixtures (Playwright's context.route).
  * Writes results.json and report.md to outDir, and the report to the GitHub job summary when set.
  */
 export async function runSuite({ title, targets, scenarios, runs, outDir }) {

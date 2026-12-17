@@ -78,3 +78,126 @@ export function pokemonCollection(seriesFile, lines = 120) {
     return `${1 + Math.floor(rand() * 4)} ${names[(i * 13) % names.length]}`;
   }).join('\n');
 }
+
+const THEMES = ['tokens', 'counters', 'spellslinger', 'artifacts', 'graveyard', 'lifegain', 'blink', 'voltron'];
+const KINDRED = ['Human', 'Wizard', 'Elf', 'Goblin', 'Dragon', 'Zombie', 'Soldier', 'Spirit'];
+const KEYWORDS = ['Flying', 'Lifelink', 'Haste', 'Trample', 'Deathtouch', 'Ward'];
+const WUBRG = ['W', 'U', 'B', 'R', 'G'];
+
+const card = (name, i) => ({
+  name,
+  quantity: 1,
+  typeLine: TYPES[i % TYPES.length],
+  isGameChanger: i % 17 === 0,
+  manaValue: i % 7,
+  manaCost: COSTS[i % COSTS.length],
+  imageUri: null,
+  backImageUri: null,
+  backName: null,
+  scryfallUri: null,
+});
+
+/**
+ * A stand-in for POST /api/recommend's reply, in its wire shape (`cardIndex` plus positions), sized
+ * like the measured list that client/src/types/index.ts cites: ~26k citations of the pasted cards
+ * spread over a few hundred commanders. Built here because the real one needs the Scryfall database.
+ */
+export function recommenderResponse({ listSize = 60, commanders = 400, alsoPlayable = 24 } = {}) {
+  const rand = prng(1993);
+  const names = Array.from(
+    { length: listSize },
+    (_, i) => `${FIRST[i % FIRST.length]} ${SECOND[(i * 7 + 3) % SECOND.length]} ${i}`,
+  );
+  const cardIndex = names.map(card);
+  const cite = (n) => Array.from({ length: n }, () => Math.floor(rand() * listSize));
+  const suggestion = (i) => {
+    const colors = WUBRG.filter(() => rand() < 0.45);
+    const themes = [0, 1, 2].map((k) => THEMES[(i + k * 3) % THEMES.length]);
+    const commander = {
+      ...card(`${FIRST[(i * 5) % FIRST.length]} ${SECOND[(i * 11) % SECOND.length]}, the ${i}th`, i),
+      oracleId: `perf-commander-${i}`,
+      colorIdentity: colors,
+      typeLine: 'Legendary Creature — Human Wizard',
+      oracleText: 'Whenever you cast a noncreature spell, create a 1/1 token.',
+      power: '2',
+      toughness: '3',
+    };
+    return {
+      unitId: commander.oracleId,
+      cards: [commander],
+      colorIdentity: colors,
+      score: Math.round(1000 - i * 2 - rand() * 2),
+      evidence: i < 200 ? 'strong' : 'moderate',
+      matchedThemes: themes,
+      matchedCreatureTypes: [KINDRED[i % KINDRED.length]],
+      matchedKeywords: [KEYWORDS[i % KEYWORDS.length]],
+      includedCardCount: 30 + (i % 25),
+      poolSize: 30 + (i % 25),
+      themeSupport: themes.map((key) => ({
+        key,
+        label: key,
+        description: `Plays into ${key}.`,
+        cards: cite(15),
+        archetype: key,
+        archetypeLabel: key,
+        points: 10,
+      })),
+      kindredSupport: [{ type: KINDRED[i % KINDRED.length], cards: cite(10), points: 5 }],
+      keywordSupport: [{ keyword: KEYWORDS[i % KEYWORDS.length], cards: cite(10), points: 3 }],
+      gameChangerCards: cite(i % 3),
+      gameChangerCount: i % 3,
+      bracket: { label: 'Upgraded', range: 'Bracket 3', note: '' },
+    };
+  };
+  const slotCard = (i) => ({ ...card(names[i % listSize], i), roles: ['is'] });
+  return {
+    totalParsed: listSize,
+    totalMatched: listSize,
+    ignoredCopies: 0,
+    notFound: [],
+    banned: [],
+    weakMatchesOnly: false,
+    deck: {
+      themes: THEMES.slice(0, 6).map((key, t) => ({
+        archetype: key,
+        label: key,
+        description: `Plays into ${key}.`,
+        cardCount: 12,
+        cards: Array.from({ length: 12 }, (_, i) => slotCard(t * 7 + i)),
+        slots: [0, 1, 2].map((s) => ({
+          key: `${key}-${s}`,
+          label: `Step ${s + 1}`,
+          description: '',
+          cards: Array.from({ length: 4 }, (_, i) => slotCard(t + s * 4 + i)),
+          suggestions: [],
+          minimum: 2,
+          filled: s < 2,
+          commonlyMissing: s === 2,
+          optional: false,
+        })),
+        complete: t % 2 === 0,
+      })),
+      functions: ['ramp', 'draw', 'removal'].map((group, g) => ({
+        group,
+        label: group,
+        count: 8,
+        functions: [
+          {
+            key: group,
+            label: group,
+            cards: Array.from({ length: 8 }, (_, i) => card(names[(g * 8 + i) % listSize], i)),
+          },
+        ],
+      })),
+    },
+    cardIndex,
+    suggestions: Array.from({ length: commanders }, (_, i) => suggestion(i)),
+    alsoPlayable: Array.from({ length: alsoPlayable }, (_, i) => ({
+      ...suggestion(commanders + i),
+      evidence: 'thin',
+      coverageReason: i % 2 ? 'owned' : 'covers',
+      coveredCards: cite(4),
+    })),
+    names,
+  };
+}
