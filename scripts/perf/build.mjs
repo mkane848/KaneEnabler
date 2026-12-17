@@ -21,7 +21,15 @@ function build(filter, appDir, subpath) {
   execFileSync('pnpm', ['--filter', filter, 'run', 'build'], {
     cwd: repoRoot,
     stdio: 'inherit',
-    env: { ...process.env, VITE_BASE_PATH: `/${subpath}`, VITE_API_URL: '' },
+    env: {
+      ...process.env,
+      VITE_BASE_PATH: `/${subpath}`,
+      VITE_API_URL: '',
+      // Turns profiles on so the signed-out pages render as they do live. With no saved session,
+      // Supabase's client makes no request, and this address is a closed local port in any case.
+      VITE_SUPABASE_URL: 'http://127.0.0.1:9',
+      VITE_SUPABASE_PUBLISHABLE_KEY: 'perf-placeholder',
+    },
   });
   cpSync(new URL(`../../apps/${appDir}/dist/`, import.meta.url), `${outDir}/${subpath}`, {
     recursive: true,

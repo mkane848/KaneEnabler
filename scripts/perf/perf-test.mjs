@@ -45,7 +45,8 @@ const DIALOG = '[role="dialog"]';
 
 const SCENARIOS = [
   { name: 'Home', path: '/', ready: 'h1' },
-  // Signed out: the signed-in page needs Supabase, which the perf browser can't reach.
+  // Signed out: the signed-in page needs Supabase, which the perf browser can't reach. build.mjs
+  // gives the build a placeholder Supabase address so profiles count as configured.
   { name: 'Profile (signed out)', path: '/profile', ready: 'h1' },
   { name: 'Commander Recommender', path: '/recommender/', ready: 'h1' },
   {
