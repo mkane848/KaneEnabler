@@ -17,6 +17,7 @@
   "devDependencies": {
     "@mtg/config": "workspace:*",
     "eslint": "catalog:",
+    "playwright": "catalog:",
     "prettier": "catalog:",
     "turbo": "^2.11.14",
     "typescript": "catalog:"
