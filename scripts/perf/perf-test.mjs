@@ -47,7 +47,9 @@ const SCENARIOS = [
   { name: 'Home', path: '/', ready: 'h1' },
   // Signed out: the signed-in page needs Supabase, which the perf browser can't reach. build.mjs
   // gives the build a placeholder Supabase address so profiles count as configured.
-  { name: 'Profile (signed out)', path: '/profile', ready: 'h1' },
+  // Ready on the Sign in button, not the title: the title is drawn while the session check is still
+  // running, and the page is only finished once that check says signed out.
+  { name: 'Profile (signed out)', path: '/profile', ready: '.profile-signin' },
   { name: 'Commander Recommender', path: '/recommender/', ready: 'h1' },
   {
     name: 'Commander Recommender results (400 commanders)',

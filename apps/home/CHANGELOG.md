@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The profile page no longer jumps as it loads: its title and frame are drawn while your sign-in is checked, so the footer stays at the bottom of the screen instead of dropping down once the check finishes.
+
 ### Changed
 
 - A failed like, dislike or removal now shows an error toast instead of the control silently reverting.
