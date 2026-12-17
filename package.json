@@ -12,7 +12,9 @@
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:perf": "node scripts/perf/build.mjs",
+    "perf": "node scripts/perf/perf-test.mjs"
   },
   "devDependencies": {
     "@mtg/config": "workspace:*",

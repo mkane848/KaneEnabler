@@ -21,6 +21,7 @@ directory name).
 <file>` inside the app (omit `run` for watch mode).
 - Combined static site: `node scripts/build-platform.mjs` → `dist-platform/` — what the
   `kaneenabler-platform` Render service runs. Only needed when debugging that build.
+- Performance tests: `pnpm build:perf && pnpm perf` — see [`docs/performance.md`](./docs/performance.md).
 - Card-data fetch scripts (`prepare-data`, `fetch-cards`) hit Scryfall — read
   [`docs/api-policy.md`](./docs/api-policy.md) before touching them.
 
@@ -97,6 +98,7 @@ working in that app; this file covers only what's shared:
 | [`docs/color-filter-semantics.md`](./docs/color-filter-semantics.md)             | Colour-pip subset semantics brief (shipped)                                                                                   |
 | [`docs/control-primitives-migration.md`](./docs/control-primitives-migration.md) | Moving bespoke controls onto `@mtg/ui` (shipped)                                                                              |
 | [`docs/state-machine-audit.md`](./docs/state-machine-audit.md)                   | State-machine audit: confirmed defects, product decisions, phased fix plan (shipped; D9 multi-tab sync shipped via issue #92) |
+| [`docs/performance.md`](./docs/performance.md)                                   | Automated performance tests: what `perf.yml` measures and how to read its PR comment                                          |
 | [`TODO.md`](./TODO.md)                                                           | Remaining manual and dashboard-only tasks                                                                                     |
 
 **Where truth lives:** [`docs/handoff.md`](./docs/handoff.md) is the phase plan and the record of
