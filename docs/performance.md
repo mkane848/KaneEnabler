@@ -46,6 +46,18 @@ machines; the side-by-side difference doesn't.
   rebuilds each render); the old "Edit collection" step used `fill()`, which sends no key events,
   so it always read 0. Typing it key by key showed 1288 ms per key, 48 ms after the fix (#195).
 
+- **Profile page layout shift (2026-12-17): fixed.** The page rendered nothing while the sign-in
+  check ran, so with no `<main>` to take the free height the footer sat right under the nav, then
+  dropped to the bottom of the screen once the check said signed out: CLS 0.314 on the slow phone,
+  the worst of any page. Keeping the `<main>` and the title in place during the check took it to
+  0.000 (p < 0.01), with nothing else measurably slower (#196). The signed-in page can't be measured
+  here (no Supabase), so its later shifts as preferences load are untested.
+
+- **Supabase client on every page (2026-12-17): noted, not changed.** With profiles configured,
+  `@supabase/supabase-js` adds about 55 kB of JS to each app's first load (Home 120.9 → 176.0 kB)
+  and roughly 350 ms to first paint. Loading it later would change when the session check runs,
+  which hard rule 1 says to confirm with the owner first.
+
 ## No external traffic (hard rule 1)
 
 The browser can reach only the local server: every other host fails to resolve, so card images
