@@ -13,6 +13,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 - A failed like/dislike now shows an error toast instead of the button silently reverting.
 - The Format picker uses the shared platform pill (selected: accent outline and soft fill, not a solid button), and the mode tabs mark the current page for screen readers.
 
+### Fixed
+
+- Typing in "Your cards" no longer freezes the page after every key: the collection was re-scored on each keystroke, not only on Find decks.
+
 ## [0.4.2] - 2026-12-10
 
 ### Changed

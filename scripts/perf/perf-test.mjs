@@ -75,7 +75,17 @@ const SCENARIOS = [
     ready: '.results-summary',
     init: { fn: seedStorage, arg: ['pokemon-decks:collection:v1', COLLECTION] },
     steps: [
-      { name: 'Edit collection', act: (p) => p.locator('textarea').fill(`${COLLECTION}\n4 Pikachu`) },
+      // Typed key by key, as a player would: each keystroke is its own interaction and the step
+      // reports the slowest. (A fill() makes no key events, so it can't show typing cost.)
+      {
+        name: 'Edit collection',
+        act: async (p) => {
+          const box = p.locator('textarea');
+          await box.focus();
+          await p.keyboard.press('Control+End');
+          await box.pressSequentially('\n4 Mew', { delay: 80 });
+        },
+      },
       // Scoring runs in render, inside the click's own event, so this is the recommender's cost.
       { name: 'Find decks', act: press('Find decks') },
     ],
