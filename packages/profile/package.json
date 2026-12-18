@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./vite": "./src/vitePlugin.ts",
     "./AccountMenu.css": "./src/AccountMenu.css",
     "./AuthDialog.css": "./src/AuthDialog.css"
   },

@@ -2,13 +2,16 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { supabasePreload } from '@mtg/profile/vite';
 
 const pkg = JSON.parse(
   readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'),
 );
 
 export default defineConfig({
-  plugins: [react()],
+  // supabasePreload starts the sign-in library's download while the page loads (see
+  // packages/profile/src/vitePlugin.ts).
+  plugins: [react(), supabasePreload()],
   // '/' for a standalone run; the combined platform build
   // (scripts/build-platform.mjs at the repo root) sets '/pokemon/'. The card
   // snapshot is fetched through import.meta.env.BASE_URL for the same reason.
