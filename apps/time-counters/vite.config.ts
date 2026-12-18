@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { supabasePreload } from '@mtg/profile/vite';
 
 const pkg = JSON.parse(
   readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'),
@@ -13,6 +14,9 @@ export default defineConfig({
     // (docs/performance.md) showed it adding 6.9 kB of JS and about 40 ms to
     // first paint on a slow phone, with no measurable gain on any interaction.
     react(),
+    // Starts the sign-in library's download while the page loads (see
+    // packages/profile/src/vitePlugin.ts).
+    supabasePreload(),
   ],
   // Unset (the default '/') for this app's own standalone deploy; the
   // combined-platform build (scripts/build-platform.mjs at the repo root)
