@@ -106,7 +106,19 @@ export default function Profile() {
     );
   }
 
-  if (loading) return null;
+  // While the session check is in flight, keep the page's frame in place: the
+  // <main> takes the free height (theme.css's .mtg-page > main), so the footer
+  // already sits where it will end up, and the title both states share is
+  // already drawn. Rendering nothing here left the footer right under the nav
+  // until the check resolved, then dropped it to the bottom of the screen
+  // (docs/performance.md).
+  if (loading) {
+    return (
+      <main className="mtg-page-main profile-main" aria-busy="true">
+        <h1 className="mtg-page-title">Your profile</h1>
+      </main>
+    );
+  }
 
   if (!user) {
     return (

@@ -87,7 +87,9 @@ const SCENARIOS = [
     routes: fakeSupabase,
   },
   // build.mjs gives the build a placeholder Supabase address so profiles count as configured.
-  { name: 'Profile (signed out)', path: '/profile', ready: 'h1' },
+  // Ready on the Sign in button, not the title: the title is drawn while the session check is still
+  // running, and the page is only finished once that check says signed out.
+  { name: 'Profile (signed out)', path: '/profile', ready: '.profile-signin' },
   // Ready is when the saved cards are on the page, so it includes reading them from Supabase.
   {
     name: 'Profile (signed in, 40 cards)',

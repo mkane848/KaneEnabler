@@ -49,6 +49,14 @@ machines; the side-by-side difference doesn't.
   rebuilds each render); the old "Edit collection" step used `fill()`, which sends no key events,
   so it always read 0. Typing it key by key showed 1288 ms per key, 48 ms after the fix (#195).
 
+- **Profile page layout shift (2026-12-17): fixed.** The page rendered nothing while the sign-in
+  check ran, so with no `<main>` to take the free height the footer sat right under the nav, then
+  dropped to the bottom of the screen once the check said signed out: CLS 0.314 on the slow phone,
+  the worst of any page. Keeping the `<main>` and the title in place during the check took it to
+  0.000 (p < 0.01), with nothing else measurably slower (#196). This fixes the signed-out page only;
+  the signed-in page's shifts as saved cards load are a separate cause ("Profile (signed in, 40
+  cards)" measures them).
+
 ## No external traffic (hard rule 1)
 
 The browser can reach only the local server: every other host fails to resolve, so card images

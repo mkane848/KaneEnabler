@@ -89,10 +89,13 @@ describe('Profile', () => {
     expect(screen.getByText(/configured for this deployment/i)).toBeInTheDocument();
   });
 
-  it('renders nothing while the initial session check is in flight', () => {
+  it('keeps the page frame and title, and nothing else, while the session check is in flight', () => {
     useAuth.mockReturnValue({ user: null, loading: true, configured: true });
-    const { container } = render(<Profile />);
-    expect(container).toBeEmptyDOMElement();
+    render(<Profile />);
+    // The <main> holds the footer at the bottom of the screen until the check resolves.
+    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('heading', { level: 1, name: 'Your profile' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /sign in/i })).not.toBeInTheDocument();
   });
 
   it('prompts to sign in when signed out, and opens the auth dialog', () => {
