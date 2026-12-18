@@ -9,9 +9,10 @@ const deleteEq1 = vi.fn();
 const deleteEq2 = vi.fn();
 const from = vi.fn();
 
-vi.mock('./client', () => ({ supabase: null }));
+vi.mock('./client', () => ({ supabaseConfigured: false, loadSupabase: null }));
 
 import * as clientModule from './client';
+import { setFakeSupabase } from './test/fakeClient';
 import {
   usePtcgCardPreferences,
   useRemovePtcgCardPreference,
@@ -20,7 +21,7 @@ import {
 import type { PtcgCardPreferenceRow } from './rows';
 import type { PtcgCardPreference } from './types';
 
-const FAKE_SUPABASE = { from } as unknown as NonNullable<(typeof clientModule)['supabase']>;
+const FAKE_SUPABASE = { from };
 
 let queryClient: QueryClient;
 function wrapper({ children }: { children: ReactNode }) {
@@ -32,7 +33,7 @@ beforeEach(() => {
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
   for (const fn of [from, select, upsert, deleteEq1, deleteEq2]) fn.mockReset();
-  vi.mocked(clientModule).supabase = FAKE_SUPABASE;
+  setFakeSupabase(clientModule, FAKE_SUPABASE);
   from.mockImplementation(() => ({ select, upsert, delete: () => ({ eq: deleteEq1 }) }));
   deleteEq1.mockImplementation(() => ({ eq: deleteEq2 }));
 });
@@ -60,7 +61,7 @@ const KEY = ['ptcg-card-preferences', 'user-1'];
 describe('usePtcgCardPreferences', () => {
   it('does not query when signed out or unconfigured', () => {
     renderHook(() => usePtcgCardPreferences(null), { wrapper });
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     renderHook(() => usePtcgCardPreferences('user-1'), { wrapper });
     expect(from).not.toHaveBeenCalled();
   });
@@ -132,7 +133,7 @@ describe('useSetPtcgCardPreference', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useSetPtcgCardPreference(), { wrapper });
     result.current.mutate({ userId: 'user-1', input: { cardName: 'Iono', sentiment: 'like' } });
     await waitFor(() => expect(result.current.isError).toBe(true));
@@ -159,7 +160,7 @@ describe('useRemovePtcgCardPreference', () => {
     result.current.mutate({ userId: 'user-1', cardName: 'Gengar ex' });
     await waitFor(() => expect(result.current.error?.message).toBe('network down'));
 
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const second = renderHook(() => useRemovePtcgCardPreference(), { wrapper }).result;
     second.current.mutate({ userId: 'user-1', cardName: 'Gengar ex' });
     await waitFor(() =>

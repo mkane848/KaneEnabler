@@ -1,33 +1,55 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-// `supabase` is computed once, at module evaluation time, from
-// import.meta.env — so exercising both branches means re-importing the
-// module fresh under each env, not just calling an exported function.
+// `supabaseConfigured` is computed once, at module evaluation time, from
+// import.meta.env, and importing a configured module starts loading the
+// client — so each case re-imports the module fresh under its own env.
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.doUnmock('@supabase/supabase-js');
   vi.resetModules();
 });
 
+function configure(url: string, key: string) {
+  vi.stubEnv('VITE_SUPABASE_URL', url);
+  vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', key);
+}
+
 describe('supabase client', () => {
-  it('is null when VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY are unset', async () => {
-    vi.stubEnv('VITE_SUPABASE_URL', '');
-    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', '');
-    const { supabase } = await import('./client');
-    expect(supabase).toBeNull();
+  it('is off when VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY are unset', async () => {
+    configure('', '');
+    const { supabaseConfigured, loadSupabase } = await import('./client');
+    expect(supabaseConfigured).toBe(false);
+    await expect(loadSupabase()).rejects.toThrow('Profiles are not configured');
   });
 
-  it('is null when only one of the two vars is set', async () => {
-    vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co');
-    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', '');
-    const { supabase } = await import('./client');
-    expect(supabase).toBeNull();
+  it('is off when only one of the two vars is set', async () => {
+    configure('https://example.supabase.co', '');
+    const { supabaseConfigured } = await import('./client');
+    expect(supabaseConfigured).toBe(false);
   });
 
-  it('is a real client when both vars are set', async () => {
-    vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co');
-    vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
-    const { supabase } = await import('./client');
-    expect(supabase).not.toBeNull();
-    expect(supabase!.from).toBeInstanceOf(Function);
+  it('loads one real client when both vars are set', async () => {
+    configure('https://example.supabase.co', 'sb_publishable_test');
+    const { supabaseConfigured, loadSupabase } = await import('./client');
+    expect(supabaseConfigured).toBe(true);
+    const client = await loadSupabase();
+    expect(client.from).toBeInstanceOf(Function);
+    await expect(loadSupabase()).resolves.toBe(client);
+  });
+
+  it('tries again after a failed load instead of failing for good', async () => {
+    configure('https://example.supabase.co', 'sb_publishable_test');
+    const createClient = vi
+      .fn()
+      .mockImplementationOnce(() => {
+        throw new TypeError('Failed to fetch dynamically imported module');
+      })
+      .mockReturnValue({ from: () => {} });
+    vi.doMock('@supabase/supabase-js', () => ({ createClient }));
+    const { loadSupabase } = await import('./client');
+    // The module's own start-up load took the failure.
+    await vi.waitFor(() => expect(createClient).toHaveBeenCalledTimes(1));
+    await expect(loadSupabase()).resolves.toEqual({ from: expect.any(Function) });
+    expect(createClient).toHaveBeenCalledTimes(2);
   });
 });

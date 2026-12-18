@@ -9,9 +9,10 @@ const deleteEq1 = vi.fn();
 const deleteEq2 = vi.fn();
 const from = vi.fn();
 
-vi.mock('./client', () => ({ supabase: null }));
+vi.mock('./client', () => ({ supabaseConfigured: false, loadSupabase: null }));
 
 import * as clientModule from './client';
+import { setFakeSupabase } from './test/fakeClient';
 import {
   useComboPreferences,
   useRemoveComboPreference,
@@ -19,7 +20,7 @@ import {
 } from './useComboPreferences';
 import type { ComboPreferenceRow } from './rows';
 
-const FAKE_SUPABASE = { from } as unknown as NonNullable<(typeof clientModule)['supabase']>;
+const FAKE_SUPABASE = { from };
 
 function wrapper({ children }: { children: ReactNode }) {
   const queryClient = new QueryClient({
@@ -34,7 +35,7 @@ beforeEach(() => {
   upsert.mockReset();
   deleteEq1.mockReset();
   deleteEq2.mockReset();
-  vi.mocked(clientModule).supabase = FAKE_SUPABASE;
+  setFakeSupabase(clientModule, FAKE_SUPABASE);
 
   from.mockImplementation(() => ({
     select,
@@ -62,7 +63,7 @@ describe('useComboPreferences', () => {
   });
 
   it('does not query when Supabase is not configured', () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     renderHook(() => useComboPreferences('user-1'), { wrapper });
     expect(from).not.toHaveBeenCalled();
   });
@@ -149,7 +150,7 @@ describe('useSetComboPreference', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useSetComboPreference(), { wrapper });
 
     result.current.mutate({
@@ -177,7 +178,7 @@ describe('useRemoveComboPreference', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useRemoveComboPreference(), { wrapper });
 
     result.current.mutate({ userId: 'user-1', comboKey: 'combo-key-1' });

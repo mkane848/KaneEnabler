@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
-import { supabase } from './client';
+import { loadSupabase, supabaseConfigured } from './client';
 import { PROFILE_WRITE_META } from './ProfileErrorToast';
 import { fromCardRow, type CardPreferenceRow } from './rows';
 import type { CardPreference, CardPreferenceInput } from './types';
@@ -70,13 +70,12 @@ export function useCardPreferences(userId: string | null): UseQueryResult<CardPr
   return useQuery({
     queryKey: [QUERY_KEY, userId],
     queryFn: async () => {
-      // `enabled` below guarantees TanStack Query never invokes queryFn while
-      // supabase is null.
-      const { data, error } = await supabase!.from('card_preferences').select('*');
+      const supabase = await loadSupabase();
+      const { data, error } = await supabase.from('card_preferences').select('*');
       if (error) throw new Error(error.message);
       return (data as CardPreferenceRow[]).map(fromCardRow);
     },
-    enabled: supabase != null && userId != null,
+    enabled: supabaseConfigured && userId != null,
   });
 }
 
@@ -94,7 +93,7 @@ export function useSetCardPreference() {
   return useMutation<void, Error, UpsertOneVars, OptimisticContext>({
     meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, input }) => {
-      if (!supabase) throw new Error('Profiles are not configured for this deployment.');
+      const supabase = await loadSupabase();
       const { error } = await supabase.from('card_preferences').upsert(
         {
           user_id: userId,
@@ -136,7 +135,7 @@ export function useSetCardPreferences() {
   return useMutation<void, Error, UpsertManyVars, OptimisticContext>({
     meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, inputs }) => {
-      if (!supabase) throw new Error('Profiles are not configured for this deployment.');
+      const supabase = await loadSupabase();
       if (inputs.length === 0) return;
       const { error } = await supabase.from('card_preferences').upsert(
         inputs.map((input) => ({
@@ -174,7 +173,7 @@ export function useRemoveCardPreference() {
   return useMutation<void, Error, RemoveOneVars, OptimisticContext>({
     meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, oracleId }) => {
-      if (!supabase) throw new Error('Profiles are not configured for this deployment.');
+      const supabase = await loadSupabase();
       const { error } = await supabase
         .from('card_preferences')
         .delete()
@@ -210,7 +209,7 @@ export function useRemoveCardPreferences() {
   return useMutation<void, Error, RemoveManyVars, OptimisticContext>({
     meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, oracleIds }) => {
-      if (!supabase) throw new Error('Profiles are not configured for this deployment.');
+      const supabase = await loadSupabase();
       if (oracleIds.length === 0) return;
       const { error } = await supabase
         .from('card_preferences')
