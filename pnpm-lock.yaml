@@ -149,7 +149,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -277,7 +277,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -344,7 +344,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -417,7 +417,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -488,8 +488,8 @@ importers:
   packages/config:
     dependencies:
       '@eslint/js':
-        specifier: ^9.18.0
-        version: 9.39.5
+        specifier: ^10.0.1
+        version: 10.0.1(eslint@9.39.5)
       eslint-config-prettier:
         specifier: ^9.1.0
         version: 9.1.2(eslint@9.39.5)
@@ -770,6 +770,10 @@ packages:
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
+  '@babel/runtime@7.29.19':
+    resolution: {integrity: sha512-+JezpAGYSxs8/Yd+4fNxF/LkLzqd/YXn6RGpTsU4peX1EhXkUUYJ/A4fgEDh74BRCaznV/1jaN7ovUS+xN/Hbg==}
+    engines: {node: '>=6.9.0'}
+
   '@babel/template@7.29.17':
     resolution: {integrity: sha512-D4nOLKOzIBwn7/Z78h3UPEwzFObmPVTukBJ9+63BijgMVeLj6mQ77FJb6YCZ4QBo6VjAk/yj4QnpKusTcBy6vA==}
     engines: {node: '>=6.9.0'}
@@ -971,6 +975,15 @@ packages:
   '@eslint/eslintrc@3.3.6':
     resolution: {integrity: sha512-l2Ul9PrHsPCKcEY/ac7VgFj9D80C7S68sOKc618SyHDPK36s1XcFebXY0iTzUVn4Yq+YbwvSnDmCz9yxjX+QrA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@eslint/js@10.0.1':
+    resolution: {integrity: sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+    peerDependencies:
+      eslint: ^10.0.0
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 
   '@eslint/js@9.39.5':
     resolution: {integrity: sha512-QywQuszQh77pIXCsq998c8hbhSTI/azTty1Z6N53dmAudKHhy573j3yvRLsX2BSp8YpLtoCEG8E9DJe+8zUh4A==}
@@ -3190,6 +3203,8 @@ snapshots:
 
   '@babel/runtime@7.29.17': {}
 
+  '@babel/runtime@7.29.19': {}
+
   '@babel/template@7.29.17':
     dependencies:
       '@babel/code-frame': 7.29.17
@@ -3331,6 +3346,10 @@ snapshots:
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
       - supports-color
+
+  '@eslint/js@10.0.1(eslint@9.39.5)':
+    optionalDependencies:
+      eslint: 9.39.5
 
   '@eslint/js@9.39.5': {}
 
@@ -3659,14 +3678,14 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.4.0':
     optional: true
 
-  '@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
     dependencies:
       '@babel/core': 7.29.19
       artichokie: 0.4.6
       picomatch: 4.0.7
       rolldown: 1.4.0
     optionalDependencies:
-      '@babel/runtime': 7.29.17
+      '@babel/runtime': 7.29.19
       vite: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
     optional: true
 
@@ -3774,7 +3793,7 @@ snapshots:
   '@testing-library/dom@10.4.1':
     dependencies:
       '@babel/code-frame': 7.29.17
-      '@babel/runtime': 7.29.17
+      '@babel/runtime': 7.29.19
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
@@ -4008,12 +4027,12 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
       vite: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
     optionalDependencies:
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.19)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
       babel-plugin-react-compiler: 1.0.0
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
