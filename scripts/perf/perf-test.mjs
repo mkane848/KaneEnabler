@@ -11,7 +11,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { pokemonCollection, recommenderResponse, savedGame } from './fixtures.mjs';
+import { pokemonCollection, recommenderResponse, savedGame, signedInProfile } from './fixtures.mjs';
 import { runSuite } from './runner.mjs';
 import { serveDir } from './serve.mjs';
 
@@ -39,15 +39,63 @@ const serveRecommendations = (context) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: RECOMMENDATIONS_BODY }),
   );
 
+// A stand-in for Supabase, so signed-in pages can be timed without leaving the machine (hard
+// rule 1). The perf build points at a closed local port (build.mjs); this answers that address
+// from fixtures with the profile's rows, and the recommender's /api/cards with the cards they name.
+// The session comes from localStorage, as it does for a returning visitor, so no auth call is made.
+const PROFILE = signedInProfile();
+const SUPABASE_ORIGIN = 'http://127.0.0.1:9';
+const signedIn = { fn: seedStorage, arg: PROFILE.session };
+const fakeSupabase = async (context) => {
+  await context.route(`${SUPABASE_ORIGIN}/**`, (route) => {
+    const request = route.request();
+    const headers = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+      // A wildcard doesn't cover Authorization, so echo what the preflight asks for.
+      'access-control-allow-headers': request.headers()['access-control-request-headers'] ?? '*',
+    };
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    const table = new URL(request.url()).pathname.replace('/rest/v1/', '');
+    const rows = request.method() === 'GET' ? PROFILE.tables[table] : undefined;
+    return route.fulfill({
+      status: rows ? 200 : 404,
+      headers: { ...headers, 'content-type': 'application/json' },
+      body: JSON.stringify(rows ?? {}),
+    });
+  });
+  const cards = JSON.stringify({ cards: PROFILE.cards });
+  await context.route('**/api/cards?*', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: cards }),
+  );
+};
+
 const press = (name) => (page) => page.getByRole('button', { name }).first().click();
 const escape = (page) => page.keyboard.press('Escape');
 const DIALOG = '[role="dialog"]';
 
 const SCENARIOS = [
   { name: 'Home', path: '/', ready: 'h1' },
-  // Signed out: the signed-in page needs Supabase, which the perf browser can't reach. build.mjs
-  // gives the build a placeholder Supabase address so profiles count as configured.
+  // Signed in, Ready is when the account menu shows the visitor as signed in. At the slow-phone
+  // width it sits inside the closed nav panel, so it's in the page but not visible.
+  {
+    name: 'Home (signed in)',
+    path: '/',
+    ready: '.mtg-account-menu',
+    readyState: 'attached',
+    init: signedIn,
+    routes: fakeSupabase,
+  },
+  // build.mjs gives the build a placeholder Supabase address so profiles count as configured.
   { name: 'Profile (signed out)', path: '/profile', ready: 'h1' },
+  // Ready is when the saved cards are on the page, so it includes reading them from Supabase.
+  {
+    name: 'Profile (signed in, 40 cards)',
+    path: '/profile',
+    ready: '.profile-card-row',
+    init: signedIn,
+    routes: fakeSupabase,
+  },
   { name: 'Commander Recommender', path: '/recommender/', ready: 'h1' },
   {
     name: 'Commander Recommender results (400 commanders)',
