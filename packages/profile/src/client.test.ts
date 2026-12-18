@@ -53,3 +53,16 @@ describe('supabase client', () => {
     expect(createClient).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('hasSavedSession', () => {
+  afterEach(() => localStorage.clear());
+
+  it('is true only when a supabase-js session key is stored', async () => {
+    configure('', '');
+    const { hasSavedSession } = await import('./client');
+    localStorage.setItem('theme', 'dark');
+    expect(hasSavedSession()).toBe(false);
+    localStorage.setItem('sb-abcdefgh-auth-token', '{}');
+    expect(hasSavedSession()).toBe(true);
+  });
+});

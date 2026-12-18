@@ -34,6 +34,23 @@ export function loadSupabase(): Promise<SupabaseClient> {
   return client;
 }
 
+/**
+ * Whether this browser holds a saved Supabase session (supabase-js's default
+ * storage key, `sb-<project>-auth-token`), read without loading the client.
+ * A page can then lay itself out for a signed-in visitor while the session
+ * check is still running. Same test as vitePlugin.ts's preload script.
+ */
+export function hasSavedSession(): boolean {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      if (/^sb-.+-auth-token$/.test(localStorage.key(i) ?? '')) return true;
+    }
+  } catch {
+    // Storage can be blocked (privacy settings); then there's nothing saved to go by.
+  }
+  return false;
+}
+
 // Start the download as soon as an app starts, not when the first component
 // asks: the session check then runs about when it did with a static import,
 // and an email sign-in link's token in the URL is read straight away.

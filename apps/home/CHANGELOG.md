@@ -8,6 +8,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Signed in, the profile page no longer jumps as your saved cards and combos load: it draws them all at once when they've arrived, keeps the footer below the screen until then, and holds each card's image space while card details load.
 - The profile page no longer jumps as it loads: its title and frame are drawn while your sign-in is checked, so the footer stays at the bottom of the screen instead of dropping down once the check finishes.
 
 ### Changed
