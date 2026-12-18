@@ -201,3 +201,54 @@ export function recommenderResponse({ listSize = 60, commanders = 400, alsoPlaya
     names,
   };
 }
+
+const b64url = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+
+/**
+ * A signed-in visitor of the perf build's placeholder Supabase project (build.mjs): the session
+ * supabase-js keeps in localStorage, and the rows and resolved cards their profile page reads. The
+ * session is a day from expiry, so the client never tries to refresh it, and the token is never
+ * checked by anything but the page's own route handler.
+ */
+export function signedInProfile({ cards = 40, combos = 8, pokemon = 12 } = {}) {
+  const rand = prng(2005);
+  const pick = (xs) => xs[Math.floor(rand() * xs.length)];
+  const userId = '00000000-0000-4000-8000-000000000001';
+  const user = { id: userId, aud: 'authenticated', role: 'authenticated', email: 'perf@example.invalid' };
+  const expiresAt = Math.floor(Date.now() / 1000) + 86400;
+  const session = {
+    access_token: `${b64url({ alg: 'HS256', typ: 'JWT' })}.${b64url({ sub: userId, exp: expiresAt, role: 'authenticated' })}.perf`,
+    refresh_token: 'perf-refresh',
+    token_type: 'bearer',
+    expires_in: 86400,
+    expires_at: expiresAt,
+    user,
+  };
+  const created = '2026-12-01T00:00:00Z';
+  const sentiment = (i) => (i % 4 === 3 ? 'dislike' : 'like');
+  const oracleIds = Array.from({ length: cards }, (_, i) => `${i.toString(16).padStart(8, '0')}-perf-oracle`);
+  return {
+    // supabase-js names its storage key after the project host's first label: 127.0.0.1 -> "127".
+    session: ['sb-127-auth-token', JSON.stringify(session)],
+    tables: {
+      card_preferences: oracleIds.map((oracleId, i) => ({
+        id: `card-${i}`, user_id: userId, oracle_id: oracleId, sentiment: sentiment(i),
+        tags: i % 5 === 0 ? ['jank'] : [], note: null, created_at: created,
+      })),
+      combo_preferences: Array.from({ length: combos }, (_, i) => ({
+        id: `combo-${i}`, user_id: userId, combo_key: `perf-combo-${i}`, sentiment: sentiment(i), spellbook_id: null,
+        snapshot: { permalink: null, cards: [`${pick(FIRST)} ${pick(SECOND)}`, `${pick(FIRST)} ${pick(SECOND)}`], produces: ['Infinite mana'], description: null },
+        fetched_at: created, created_at: created,
+      })),
+      ptcg_card_preferences: Array.from({ length: pokemon }, (_, i) => ({
+        id: `ptcg-${i}`, user_id: userId, card_name: `${pick(FIRST)} ${pick(SECOND)} ${i}`, sentiment: sentiment(i),
+        tags: [], note: null, created_at: created,
+      })),
+    },
+    // What the recommender's /api/cards answers for those ids. No images: nothing would load them.
+    cards: oracleIds.map((oracleId, i) => ({
+      oracleId, name: `${pick(FIRST)} ${pick(SECOND)} ${i}`, imageUri: null, backImageUri: null, backName: null,
+      typeLine: pick(TYPES), scryfallUri: null, isCommanderEligible: i % 3 === 0,
+    })),
+  };
+}

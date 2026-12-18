@@ -9,18 +9,19 @@ const signInWithPassword = vi.fn();
 const signOut = vi.fn();
 const unsubscribe = vi.fn();
 
-// Mocked per-test via vi.mocked(supabaseModule).supabase — see beforeEach.
-// useAuth reads `supabase` at call time (not module-load time), so
-// reassigning the mocked export between tests works the same way a real
-// deployment toggling VITE_SUPABASE_URL on/off would.
-vi.mock('./client', () => ({ supabase: null }));
+// Pointed at a fake per test with setFakeSupabase — see beforeEach. useAuth
+// reads the client module's exports at call time (not module-load time), so
+// swapping them between tests works the same way a real deployment toggling
+// VITE_SUPABASE_URL on/off would.
+vi.mock('./client', () => ({ supabaseConfigured: false, loadSupabase: null }));
 
 import * as clientModule from './client';
+import { setFakeSupabase } from './test/fakeClient';
 import { AuthProvider, useAuth } from './useAuth';
 
 const FAKE_SUPABASE = {
   auth: { getSession, onAuthStateChange, signUp, signInWithPassword, signOut },
-} as unknown as NonNullable<(typeof clientModule)['supabase']>;
+};
 
 beforeEach(() => {
   getSession.mockReset().mockResolvedValue({ data: { session: null } });
@@ -33,7 +34,7 @@ beforeEach(() => {
 
 describe('useAuth — not configured', () => {
   it('reports configured: false and never calls Supabase', () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
     expect(result.current.configured).toBe(false);
     expect(result.current.loading).toBe(false);
@@ -42,7 +43,7 @@ describe('useAuth — not configured', () => {
   });
 
   it('signIn/signUp resolve with a "not configured" error instead of throwing', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
     await expect(result.current.signIn('a@b.com', 'pw')).resolves.toEqual({
       error: 'Profiles are not configured for this deployment.',
@@ -55,7 +56,7 @@ describe('useAuth — not configured', () => {
   });
 
   it('signOut is a silent no-op', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
     await expect(result.current.signOut()).resolves.toBeUndefined();
     expect(signOut).not.toHaveBeenCalled();
@@ -66,7 +67,7 @@ describe('useAuth — configured', () => {
   const USER = { id: 'user-1', email: 'a@b.com' };
 
   beforeEach(() => {
-    vi.mocked(clientModule).supabase = FAKE_SUPABASE;
+    setFakeSupabase(clientModule, FAKE_SUPABASE);
   });
 
   it('starts loading, then resolves the initial session', async () => {
@@ -201,6 +202,8 @@ describe('useAuth — configured', () => {
 
     const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
     expect(result.current.loading).toBe(true);
+    // The client loads asynchronously, so the subscription lands a tick later.
+    await waitFor(() => expect(onAuthStateChange).toHaveBeenCalled());
 
     act(() => {
       authCallback('SIGNED_IN', { user: OTHER });
@@ -217,6 +220,48 @@ describe('useAuth — configured', () => {
     });
 
     expect(result.current.user).toEqual(OTHER);
+  });
+});
+
+describe('useAuth — client fails to load', () => {
+  beforeEach(() => {
+    // What a dropped connection or a stale deploy's missing chunk looks like.
+    Object.assign(clientModule, {
+      supabaseConfigured: true,
+      loadSupabase: () => Promise.reject(new TypeError('Failed to fetch dynamically imported module')),
+    });
+  });
+
+  it('stops loading and reads as signed out', async () => {
+    const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.user).toBeNull();
+    expect(result.current.configured).toBe(true);
+  });
+
+  it('signIn and signUp report it as a form error instead of throwing', async () => {
+    const { result } = renderHook(() => useAuth(), { wrapper: AuthProvider });
+    const cantLoad = { error: "Couldn't load sign-in. Check your connection and try again." };
+    await expect(result.current.signIn('a@b.com', 'pw')).resolves.toEqual(cantLoad);
+    await expect(result.current.signUp('a@b.com', 'pw')).resolves.toEqual(cantLoad);
+  });
+});
+
+describe('useAuth — unmounted before the client loads', () => {
+  it('never subscribes', async () => {
+    let finishLoading!: (client: unknown) => void;
+    Object.assign(clientModule, {
+      supabaseConfigured: true,
+      loadSupabase: () =>
+        new Promise((resolve) => {
+          finishLoading = resolve;
+        }),
+    });
+    const { unmount } = renderHook(() => useAuth(), { wrapper: AuthProvider });
+    unmount();
+    await act(async () => finishLoading(FAKE_SUPABASE));
+    expect(getSession).not.toHaveBeenCalled();
+    expect(onAuthStateChange).not.toHaveBeenCalled();
   });
 });
 

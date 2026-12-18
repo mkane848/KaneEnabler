@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
-import { supabase } from './client';
+import { loadSupabase, supabaseConfigured } from './client';
 import { PROFILE_WRITE_META } from './ProfileErrorToast';
 import { fromComboRow, type ComboPreferenceRow } from './rows';
 import type { ComboPreference, ComboPreferenceInput } from './types';
@@ -11,13 +11,12 @@ export function useComboPreferences(userId: string | null): UseQueryResult<Combo
   return useQuery({
     queryKey: [QUERY_KEY, userId],
     queryFn: async () => {
-      // `enabled` below guarantees TanStack Query never invokes queryFn while
-      // supabase is null.
-      const { data, error } = await supabase!.from('combo_preferences').select('*');
+      const supabase = await loadSupabase();
+      const { data, error } = await supabase.from('combo_preferences').select('*');
       if (error) throw new Error(error.message);
       return (data as ComboPreferenceRow[]).map(fromComboRow);
     },
-    enabled: supabase != null && userId != null,
+    enabled: supabaseConfigured && userId != null,
   });
 }
 
@@ -31,7 +30,7 @@ export function useSetComboPreference() {
   return useMutation({
     meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, input }: { userId: string; input: ComboPreferenceInput }) => {
-      if (!supabase) throw new Error('Profiles are not configured for this deployment.');
+      const supabase = await loadSupabase();
       const { error } = await supabase.from('combo_preferences').upsert(
         {
           user_id: userId,
@@ -56,7 +55,7 @@ export function useRemoveComboPreference() {
   return useMutation({
     meta: PROFILE_WRITE_META,
     mutationFn: async ({ userId, comboKey }: { userId: string; comboKey: string }) => {
-      if (!supabase) throw new Error('Profiles are not configured for this deployment.');
+      const supabase = await loadSupabase();
       const { error } = await supabase
         .from('combo_preferences')
         .delete()

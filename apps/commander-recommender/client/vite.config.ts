@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { supabasePreload } from '@mtg/profile/vite';
 
 // The root package.json's version is the single source of truth for the
 // app's version (see CHANGELOG.md) — read it once at build time rather than
@@ -30,7 +31,9 @@ function getBuildDate(): string {
 }
 
 export default defineConfig({
-  plugins: [react()],
+  // supabasePreload starts the sign-in library's download while the page loads (see
+  // packages/profile/src/vitePlugin.ts).
+  plugins: [react(), supabasePreload()],
   // Unset (the default '/') for this app's own standalone deploy; the
   // combined-platform build (scripts/build-platform.mjs at the repo root)
   // sets this to '/recommender/' so assets and router.tsx's basepath
