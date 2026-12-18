@@ -57,6 +57,16 @@ machines; the side-by-side difference doesn't.
   the signed-in page's shifts as saved cards load are a separate cause ("Profile (signed in, 40
   cards)" measures them).
 
+- **Signed-in profile layout shift (2026-12-18): fixed.** Signed in, each section drew its empty
+  state while the three saved lists loaded, then the rows pushed everything under them down; a
+  "Loading card details…" line then appeared above the filter pills and went again, and the footer
+  dropped from the bottom of the screen to the end of the lists. CLS 0.752 on the slow phone.
+  Drawing the lists once all three have arrived, keeping the footer below the screen meanwhile (and
+  during the session check when a session is saved), and announcing the card-details load without
+  drawing it took it to 0.007 (p < 0.01), with nothing else measurably slower (#201). The fixture
+  has no card images, so the always-present thumbnail slot that keeps the text still when an image
+  arrives isn't measured here.
+
 ## No external traffic (hard rule 1)
 
 The browser can reach only the local server: every other host fails to resolve, so card images

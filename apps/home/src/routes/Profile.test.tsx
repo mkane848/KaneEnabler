@@ -13,8 +13,10 @@ const removeCardPreference = vi.fn();
 const removeComboPreference = vi.fn();
 const usePtcgCardPreferences = vi.fn();
 const removePtcgCardPreference = vi.fn();
+const hasSavedSession = vi.fn();
 
 vi.mock('@mtg/profile', () => ({
+  hasSavedSession: () => hasSavedSession(),
   useAuth: () => useAuth(),
   useCardPreferences: () => useCardPreferences(),
   useComboPreferences: () => useComboPreferences(),
@@ -80,6 +82,7 @@ beforeEach(() => {
   useComboPreferences.mockReturnValue({ data: [] });
   usePtcgCardPreferences.mockReturnValue({ data: [] });
   useResolvedCards.mockReturnValue({ data: [], isLoading: false, isError: false, error: null });
+  hasSavedSession.mockReturnValue(false);
 });
 
 describe('Profile', () => {
@@ -96,6 +99,45 @@ describe('Profile', () => {
     expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true');
     expect(screen.getByRole('heading', { level: 1, name: 'Your profile' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /sign in/i })).not.toBeInTheDocument();
+  });
+
+  it('makes the frame a screen tall during the check when a session is saved', () => {
+    useAuth.mockReturnValue({ user: null, loading: true, configured: true });
+    hasSavedSession.mockReturnValue(true);
+    render(<Profile />);
+    // The signed-in page is taller than the screen, so the footer waits below it.
+    expect(screen.getByRole('main')).toHaveClass('profile-main-tall');
+  });
+
+  it('keeps the frame short during the check when no session is saved', () => {
+    useAuth.mockReturnValue({ user: null, loading: true, configured: true });
+    render(<Profile />);
+    expect(screen.getByRole('main')).not.toHaveClass('profile-main-tall');
+  });
+
+  it('draws no section until all three saved lists have arrived', () => {
+    useAuth.mockReturnValue({ user: { id: 'user-1' }, loading: false, configured: true });
+    useCardPreferences.mockReturnValue({ data: [CARD_PREFERENCE], isPending: false });
+    usePtcgCardPreferences.mockReturnValue({ data: undefined, isPending: true });
+    render(<Profile />);
+
+    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('main')).toHaveClass('profile-main-tall');
+    expect(screen.getByText(/loading your saved cards/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Liked cards' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Nothing favourited yet.')).not.toBeInTheDocument();
+  });
+
+  it('shows each saved card as loading, not as its id, while card details load', () => {
+    useAuth.mockReturnValue({ user: { id: 'user-1' }, loading: false, configured: true });
+    useCardPreferences.mockReturnValue({ data: [CARD_PREFERENCE] });
+    useResolvedCards.mockReturnValue({ data: undefined, isLoading: true, isError: false });
+    render(<Profile />);
+
+    expect(screen.getByText('Loading card…')).toBeInTheDocument();
+    expect(screen.queryByText('oracle-sol-ring')).not.toBeInTheDocument();
+    // Still announced, but out of the layout so nothing below it moves when it goes.
+    expect(screen.getByText('Loading card details…')).toHaveClass('mtg-visually-hidden');
   });
 
   it('prompts to sign in when signed out, and opens the auth dialog', () => {
