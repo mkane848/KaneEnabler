@@ -11,6 +11,8 @@
  * - FCP, LCP: first and largest contentful paint (ms after navigation start).
  * - TBT: total blocking time, the sum of each long task's time over 50 ms after FCP, until the
  *   page has had no long task for a second.
+ * - Ready: when the scenario's `ready` selector first matched, so a page that fills in after its
+ *   first paint (a signed-in profile reading its rows) is timed to its content, not to its shell.
  * - CLS: layout shift during load.
  * - JS kB: script bytes transferred (gzip), what the network throttle charges for.
  * - "<step>: interaction": the longest Event Timing entry the step produced, the same measure INP
@@ -48,6 +50,17 @@ function collector() {
   watch('event', (e) => { if (e.interactionId) p.events.push([e.interactionId, e.duration]); }, { durationThreshold: 16 });
 }
 
+/* Runs in the page after collector(): notes when `selector` first matches. Watching the DOM
+   rather than polling from the runner times the page itself, whenever the runner looks. */
+function readyWatch(selector) {
+  const found = () => document.querySelector(selector) && ((window.__perf.ready = performance.now()), true);
+  new MutationObserver((_, observer) => found() && observer.disconnect()).observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true, // a selector can start matching on an attribute, e.g. `:enabled`
+  });
+}
+
 /** Waits until the page has gone a second without a long task (at most 15 s). */
 async function settle(page) {
   await page
@@ -62,6 +75,7 @@ async function runOnce(browser, target, scenario, tracePath) {
   const context = await browser.newContext(PROFILE.context);
   try {
     await context.addInitScript(collector);
+    await context.addInitScript(readyWatch, scenario.ready);
     if (scenario.init) await context.addInitScript(scenario.init.fn, scenario.init.arg);
     if (scenario.routes) await scenario.routes(context);
     const page = await context.newPage();
@@ -84,7 +98,7 @@ async function runOnce(browser, target, scenario, tracePath) {
         .getEntriesByType('resource')
         .filter((r) => /\.m?js(\?|$)/.test(r.name))
         .reduce((t, r) => t + r.transferSize, 0);
-      return { fcp, lcp: p.lcp, tbt, cls: p.cls, jsKB: js / 1024 };
+      return { fcp, lcp: p.lcp, ready: p.ready ?? 0, tbt, cls: p.cls, jsKB: js / 1024 };
     });
 
     for (const step of scenario.steps ?? []) {
@@ -144,7 +158,7 @@ export function mannWhitneyP(a, b) {
 }
 
 const fmt = (key, v) => (key === 'cls' ? v.toFixed(3) : key === 'jsKB' ? v.toFixed(1) : String(Math.round(v)));
-const LABEL = { fcp: 'FCP (ms)', lcp: 'LCP (ms)', tbt: 'TBT (ms)', cls: 'CLS', jsKB: 'JS transferred (kB)' };
+const LABEL = { fcp: 'FCP (ms)', lcp: 'LCP (ms)', ready: 'Ready (ms)', tbt: 'TBT (ms)', cls: 'CLS', jsKB: 'JS transferred (kB)' };
 const label = (key) => LABEL[key] ?? `${key} (ms)`;
 /* Differences this small are rounding, whatever the p-value says. */
 const floor = (key) => (key === 'cls' ? 0.005 : key === 'jsKB' ? 0.5 : 2);

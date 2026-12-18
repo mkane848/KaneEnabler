@@ -10,12 +10,15 @@ run at all.
 Chromium on a slow-phone profile (4x CPU slowdown, Lighthouse's slow-4G throttle, a 412 px wide
 screen), 7 runs per build, medians reported:
 
-- **Load:** FCP, LCP, TBT (blocking time after first paint), CLS and JavaScript bytes transferred.
+- **Load:** FCP, LCP, Ready (when the scenario's own content first appears, such as a signed-in
+  profile's saved cards), TBT (blocking time after first paint), CLS and JavaScript bytes
+  transferred.
 - **Interactions:** for each scripted step, the slowest event it produced (the measure INP uses;
   0 means everything finished under 16 ms) and, where the step waits for something to appear, how
   long that took.
 
-Scenarios (`scripts/perf/perf-test.mjs`): Home, Profile (signed out; signing in needs Supabase),
+Scenarios (`scripts/perf/perf-test.mjs`): Home and Profile, each signed out and signed in (the
+signed-in profile reads 40 saved cards, 8 combos and 12 Pokémon cards),
 Commander Recommender landing, Commander Recommender results (a 60-card list pasted and a generated
 400-commander reply, then a colour filter and a sort; the reply arrives with no network delay, so this
 times the client's own work), Time Counters with a saved game of 40 suspended cards (Next turn, close the summary,
@@ -49,7 +52,10 @@ machines; the side-by-side difference doesn't.
 ## No external traffic (hard rule 1)
 
 The browser can reach only the local server: every other host fails to resolve, so card images
-from Scryfall and TCGdex never load, and Supabase is never called. `scripts/perf/build.mjs` never
+from Scryfall and TCGdex never load, and Supabase is never called. The perf build points Supabase at
+a closed local port; the signed-in scenarios seed a saved session in localStorage and answer that
+address from `signedInProfile()` in `fixtures.mjs`, so signed-in pages are timed with no real
+project behind them. `scripts/perf/build.mjs` never
 runs `fetch-cards`; time-counters gets a generated catalog of the real one's size and shape instead
 (`scripts/perf/fixtures.mjs`). `/api` answers 503, except `/api/recommend` in the results scenario,
 which the browser answers itself from `recommenderResponse()` in the same file.
