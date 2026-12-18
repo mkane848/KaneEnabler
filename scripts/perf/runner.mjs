@@ -86,7 +86,9 @@ async function runOnce(browser, target, scenario, tracePath) {
     if (tracePath) await browser.startTracing(page, { path: tracePath, screenshots: true });
 
     await page.goto(target.url + scenario.path, { waitUntil: 'load', timeout: 120000 });
-    await page.locator(scenario.ready).first().waitFor({ state: 'visible', timeout: 60000 });
+    // readyState 'attached' is for an element that's in the page but hidden at this width, like the
+    // account menu inside the closed mobile nav panel.
+    await page.locator(scenario.ready).first().waitFor({ state: scenario.readyState ?? 'visible', timeout: 60000 });
     // A page that keeps retrying a blocked host never goes network-idle; that's no reason to fail.
     await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
     await settle(page);
