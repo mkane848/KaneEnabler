@@ -31,7 +31,7 @@ test('lists every tool, and each card opens its tool', async ({ page }) => {
   await expect(page).toHaveScreenshot('landing.png', { fullPage: true });
 
   await page.locator('main a', { hasText: 'Pokémon Deck Builder' }).click();
-  await expect(page).toHaveURL(/\/pokemon\/$/);
+  await expect(page).toHaveURL(/\/pokemon\/(\?.*)?$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
@@ -46,7 +46,7 @@ test('the nav opens and reaches each tool', async ({ page, isMobile }) => {
   await expect(page).toHaveScreenshot('nav-open.png');
 
   await tools.getByRole('link', { name: /Time Counters/ }).click();
-  await expect(page).toHaveURL(/\/time-counters\/$/);
+  await expect(page).toHaveURL(/\/time-counters\/(\?.*)?$/);
 });
 
 test('signed out, the nav offers Sign in', async ({ page, isMobile }) => {
