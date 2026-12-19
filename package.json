@@ -21,7 +21,7 @@
     "eslint": "catalog:",
     "playwright": "catalog:",
     "prettier": "catalog:",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.16",
     "typescript": "catalog:"
   }
 }

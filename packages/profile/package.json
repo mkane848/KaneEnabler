@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@mtg/ui": "workspace:*",
-    "@supabase/supabase-js": "^2.120.0"
+    "@supabase/supabase-js": "^2.120.1"
   },
   "peerDependencies": {
     "@tanstack/react-query": "^5.108.7",
