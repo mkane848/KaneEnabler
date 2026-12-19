@@ -14,10 +14,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:perf": "node scripts/perf/build.mjs",
-    "perf": "node scripts/perf/perf-test.mjs"
+    "perf": "node scripts/perf/perf-test.mjs",
+    "ui:check": "playwright test -c tests/ui"
   },
   "devDependencies": {
     "@mtg/config": "workspace:*",
+    "@playwright/test": "catalog:",
     "eslint": "catalog:",
     "playwright": "catalog:",
     "prettier": "catalog:",

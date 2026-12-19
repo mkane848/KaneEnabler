@@ -22,6 +22,8 @@ directory name).
 - Combined static site: `node scripts/build-platform.mjs` → `dist-platform/` — what the
   `kaneenabler-platform` Render service runs. Only needed when debugging that build.
 - Performance tests: `pnpm build:perf && pnpm perf` — see [`docs/performance.md`](./docs/performance.md).
+- UI checks (does each page work and look right): `pnpm build:perf && pnpm ui:check` — see
+  [`docs/ui-checks.md`](./docs/ui-checks.md).
 - Card-data fetch scripts (`prepare-data`, `fetch-cards`) hit Scryfall — read
   [`docs/api-policy.md`](./docs/api-policy.md) before touching them.
 
@@ -99,6 +101,7 @@ working in that app; this file covers only what's shared:
 | [`docs/control-primitives-migration.md`](./docs/control-primitives-migration.md) | Moving bespoke controls onto `@mtg/ui` (shipped)                                                                              |
 | [`docs/state-machine-audit.md`](./docs/state-machine-audit.md)                   | State-machine audit: confirmed defects, product decisions, phased fix plan (shipped; D9 multi-tab sync shipped via issue #92) |
 | [`docs/performance.md`](./docs/performance.md)                                   | Automated performance tests: what `perf.yml` measures and how to read its PR comment                                          |
+| [`docs/ui-checks.md`](./docs/ui-checks.md)                                       | UI checks: what `ui.yml` checks, and how to accept a screenshot change                                                        |
 | [`TODO.md`](./TODO.md)                                                           | Remaining manual and dashboard-only tasks                                                                                     |
 
 **Where truth lives:** [`docs/handoff.md`](./docs/handoff.md) is the phase plan and the record of

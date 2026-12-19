@@ -1,0 +1,105 @@
+name: UI checks
+
+# Does each page work and look right? Playwright drives the combined static site, built the way the
+# performance tests build it, on a phone-sized and a laptop-sized screen: it clicks through each
+# page's main actions and compares screenshots with the ones committed in tests/ui/__screenshots__.
+# No request leaves the runner (hard rule 1). See docs/ui-checks.md.
+#
+# To accept a change in how a page looks, add the `update-screenshots` label to the PR: the
+# update job makes new screenshots on the same kind of runner and commits them to the PR's branch.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      [
+        'apps/**',
+        'packages/**',
+        'pnpm-lock.yaml',
+        'scripts/perf/**',
+        'tests/ui/**',
+        '.github/workflows/ui.yml',
+      ]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-${{ github.ref }}-${{ github.event.action == 'labeled' }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile && pnpm build:perf
+      # Google's apt repo on the runner image can break `apt-get update`, which --with-deps runs.
+      - run: sudo rm -f /etc/apt/sources.list.d/google-chrome* /etc/apt/sources.list.d/google.*
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm ui:check
+      # The HTML report shows each failed screenshot next to the committed one and the difference.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: ui-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  update-screenshots:
+    # Same-repo PRs only: this job can push, and runs the PR's code to make the screenshots.
+    if: >-
+      github.event.action == 'labeled' && github.event.label.name == 'update-screenshots' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile && pnpm build:perf
+      - run: sudo rm -f /etc/apt/sources.list.d/google-chrome* /etc/apt/sources.list.d/google.*
+      - run: pnpm exec playwright install --with-deps chromium
+      # Rewrites only the screenshots that changed; a page that stops working still fails here.
+      - run: pnpm ui:check --update-snapshots=changed
+      - name: Commit the new screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git add tests/ui/__screenshots__
+          if git diff --cached --quiet; then echo 'Screenshots unchanged.'; else
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update UI screenshots'
+            git push origin "HEAD:$BRANCH"
+            # A push made with this job's token starts no workflows, so start the checks on the new
+            # commit by hand (both workflows take workflow_dispatch).
+            gh workflow run ci.yml --ref "$BRANCH"
+            gh workflow run ui.yml --ref "$BRANCH" || echo 'ui.yml is not on main yet; push again to re-check.'
+          fi
+      - name: Remove the label
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update-screenshots" || true
