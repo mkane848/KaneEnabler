@@ -12,63 +12,24 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { pokemonCollection, recommenderResponse, savedGame, signedInProfile } from './fixtures.mjs';
+import { fakeSupabase, seedStorage, serveRecommendations } from './fakes.mjs';
 import { runSuite } from './runner.mjs';
 import { serveDir } from './serve.mjs';
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url));
 
-/* Runs in the page before the app, to start it from a saved state. */
-function seedStorage([key, value]) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    /* about:blank has no storage */
-  }
-}
-
 const COLLECTION = pokemonCollection(
   path.join(repoRoot, 'apps/pokemon-decks/public/data/series/sv.json'),
 );
 
-// The recommender's reply, served to the page in place of the server (which needs the Scryfall
-// database). Only /api/recommend is answered; everything else under /api still gets 503.
+// The recommender's reply, served to the page in place of the server (fakes.mjs).
 const { names: RECOMMENDER_LIST, ...RECOMMENDATIONS } = recommenderResponse();
-const RECOMMENDATIONS_BODY = JSON.stringify(RECOMMENDATIONS);
-const serveRecommendations = (context) =>
-  context.route('**/api/recommend', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: RECOMMENDATIONS_BODY }),
-  );
+const serveRecommendationsRoutes = (context) => serveRecommendations(context, RECOMMENDATIONS);
 
-// A stand-in for Supabase, so signed-in pages can be timed without leaving the machine (hard
-// rule 1). The perf build points at a closed local port (build.mjs); this answers that address
-// from fixtures with the profile's rows, and the recommender's /api/cards with the cards they name.
-// The session comes from localStorage, as it does for a returning visitor, so no auth call is made.
+// A signed-in visitor, answered by a stand-in for Supabase (fakes.mjs).
 const PROFILE = signedInProfile();
-const SUPABASE_ORIGIN = 'http://127.0.0.1:9';
 const signedIn = { fn: seedStorage, arg: PROFILE.session };
-const fakeSupabase = async (context) => {
-  await context.route(`${SUPABASE_ORIGIN}/**`, (route) => {
-    const request = route.request();
-    const headers = {
-      'access-control-allow-origin': '*',
-      'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
-      // A wildcard doesn't cover Authorization, so echo what the preflight asks for.
-      'access-control-allow-headers': request.headers()['access-control-request-headers'] ?? '*',
-    };
-    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    const table = new URL(request.url()).pathname.replace('/rest/v1/', '');
-    const rows = request.method() === 'GET' ? PROFILE.tables[table] : undefined;
-    return route.fulfill({
-      status: rows ? 200 : 404,
-      headers: { ...headers, 'content-type': 'application/json' },
-      body: JSON.stringify(rows ?? {}),
-    });
-  });
-  const cards = JSON.stringify({ cards: PROFILE.cards });
-  await context.route('**/api/cards?*', (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: cards }),
-  );
-};
+const fakeSupabaseRoutes = (context) => fakeSupabase(context, PROFILE);
 
 const press = (name) => (page) => page.getByRole('button', { name }).first().click();
 const escape = (page) => page.keyboard.press('Escape');
@@ -84,7 +45,7 @@ const SCENARIOS = [
     ready: '.mtg-account-menu',
     readyState: 'attached',
     init: signedIn,
-    routes: fakeSupabase,
+    routes: fakeSupabaseRoutes,
   },
   // build.mjs gives the build a placeholder Supabase address so profiles count as configured.
   // Ready on the Sign in button, not the title: the title is drawn while the session check is still
@@ -96,14 +57,14 @@ const SCENARIOS = [
     path: '/profile',
     ready: '.profile-card-row',
     init: signedIn,
-    routes: fakeSupabase,
+    routes: fakeSupabaseRoutes,
   },
   { name: 'Commander Recommender', path: '/recommender/', ready: 'h1' },
   {
     name: 'Commander Recommender results (400 commanders)',
     path: '/recommender/',
     ready: 'textarea',
-    routes: serveRecommendations,
+    routes: serveRecommendationsRoutes,
     steps: [
       { name: 'Paste a 60-card list', act: (p) => p.locator('textarea').fill(RECOMMENDER_LIST.join('\n')) },
       // The reply arrives without network delay, so this is parsing, rehydrating and first render.
