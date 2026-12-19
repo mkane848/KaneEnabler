@@ -3,6 +3,8 @@ import { test as base, expect } from '@playwright/test';
 
 /** Card images come from here; the browser can't reach it, so the stand-in below answers. */
 export const IMAGE_HOST = 'https://cards.scryfall.io';
+// The Pokémon Deck Builder's card pictures (its TCGdex snapshot), answered the same way.
+const IMAGE_HOSTS = [IMAGE_HOST, 'https://assets.tcgdex.net'];
 
 // A plain card-sized picture, so a row with an image shows one in screenshots.
 const CARD_ART =
@@ -12,9 +14,11 @@ const CARD_ART =
 
 export const test = base.extend({
   context: async ({ context }, use) => {
-    await context.route(`${IMAGE_HOST}/**`, (route) =>
-      route.fulfill({ contentType: 'image/svg+xml', body: CARD_ART }),
-    );
+    for (const host of IMAGE_HOSTS) {
+      await context.route(`${host}/**`, (route) =>
+        route.fulfill({ contentType: 'image/svg+xml', body: CARD_ART }),
+      );
+    }
     await use(context);
   },
   // Fails the check if the page threw or logged an error. A resource the browser couldn't load
