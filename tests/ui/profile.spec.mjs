@@ -68,9 +68,9 @@ test.describe('signed in, 40 saved cards', () => {
     const shift = await page.evaluate(() => window.__cls);
     expect(shift, 'layout shift on screen when card details arrived').toBeLessThan(0.02);
 
-    // Rows below the screen may still grow when a long name wraps or a Commander badge appears,
-    // which moves the rows under them. Recorded, not enforced: nobody sees it unless they scrolled
-    // while loading. The figure is in the report.
+    // Rows below the screen too: a name keeps to one line and the Commander badge sits beside
+    // Remove, so no row grows when its details arrive and none moves, on screen or below it.
+    // The server can take a minute to wake, long enough to scroll down while rows still load.
     const after = await tops();
     const moved = Math.max(...after.map((top, i) => Math.abs(top - (before[i] ?? top))));
     test
@@ -79,6 +79,7 @@ test.describe('signed in, 40 saved cards', () => {
     console.log(
       `[${test.info().project.name}] rows below the screen moved up to ${moved.toFixed(1)} px`,
     );
+    expect(moved, 'rows below the screen moved when card details arrived (px)').toBeLessThan(1);
     await expectFitsWidth(page);
   });
 
