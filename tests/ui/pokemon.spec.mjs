@@ -38,6 +38,19 @@ test('the build page builds a deck around a picked Pokémon', async ({ page }) =
   await search.fill('Pika');
   const options = page.locator('.attacker-option');
   await expect(options.first()).toBeVisible();
+  // Every match has its thumbnail slot, picture or not, the same size, so the names line up.
+  // The first Pikachu in Standard has no picture in the snapshot.
+  const thumbs = options.locator('.attacker-thumb');
+  await expect(thumbs).toHaveCount(await options.count());
+  await expect(options.first().locator('span.card-art-empty')).toHaveCount(1);
+  const widths = await thumbs.evaluateAll((els) =>
+    els.map((el) => el.getBoundingClientRect().width),
+  );
+  expect(new Set(widths).size, `thumbnail widths: ${widths.join(', ')}`).toBe(1);
+  const lefts = await options
+    .locator('.attacker-text')
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().left));
+  expect(new Set(lefts).size, `name positions: ${lefts.join(', ')}`).toBe(1);
   await options.first().click();
   await expect(options.first()).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.deck-head')).toBeVisible();
