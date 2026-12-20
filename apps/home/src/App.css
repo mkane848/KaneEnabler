@@ -159,12 +159,19 @@
 
 .profile-card-heading {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  min-width: 0;
 }
 
 .profile-card-name {
   font-weight: 600;
+}
+
+/* In a saved-card row the name keeps to one line (CardPreferenceRow). */
+.profile-card-heading .profile-card-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .profile-card-name-pending {
@@ -190,6 +197,12 @@
 /* Appearance is .mtg-btn-danger; the rows are flex columns. */
 .profile-remove {
   align-self: flex-start;
+}
+
+.profile-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .profile-name-list {

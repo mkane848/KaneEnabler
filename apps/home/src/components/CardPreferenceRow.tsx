@@ -71,14 +71,17 @@ export function CardPreferenceRow({ userId, preference, card, resolving = false 
         {card?.imageUri && <img src={card.imageUri} alt="" />}
       </div>
       <div className="profile-card-body">
+        {/* One line, whatever the name: "Loading card…" and the name it turns
+            into take the same height, so the rows under it don't move when card
+            details arrive. A name too long for the line ends in "…" and shows
+            whole on hover. */}
         <div className="profile-card-heading">
           {card || !resolving ? (
-            <span className="profile-card-name">{card?.name ?? preference.oracleId}</span>
+            <span className="profile-card-name" title={card?.name ?? preference.oracleId}>
+              {card?.name ?? preference.oracleId}
+            </span>
           ) : (
             <span className="profile-card-name profile-card-name-pending">Loading card…</span>
-          )}
-          {card?.isCommanderEligible && (
-            <span className="mtg-badge mtg-badge-outline">Commander</span>
           )}
         </div>
 
@@ -104,13 +107,20 @@ export function CardPreferenceRow({ userId, preference, card, resolving = false 
           onBlur={saveNote}
         />
 
-        <button
-          type="button"
-          className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
-          onClick={() => removePreference.mutate({ userId, oracleId: preference.oracleId })}
-        >
-          Remove
-        </button>
+        {/* The Commander badge sits beside Remove, not beside the name: there it
+            neither takes the name's room nor makes the row taller when it appears. */}
+        <div className="profile-card-footer">
+          <button
+            type="button"
+            className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
+            onClick={() => removePreference.mutate({ userId, oracleId: preference.oracleId })}
+          >
+            Remove
+          </button>
+          {card?.isCommanderEligible && (
+            <span className="mtg-badge mtg-badge-outline">Commander</span>
+          )}
+        </div>
       </div>
     </li>
   );
