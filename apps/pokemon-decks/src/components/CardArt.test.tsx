@@ -24,11 +24,17 @@ describe('CardArt', () => {
     expect(container.querySelector('img')).toHaveAttribute('alt', '');
   });
 
-  it('renders nothing when TCGdex has no image, or the image fails to load', () => {
-    const { container, rerender } = render(<CardArt card={{ ...card, image: undefined }} />);
+  it('keeps an empty slot of the same class when TCGdex has no image, or the image fails', () => {
+    const { container, rerender } = render(
+      <CardArt card={{ ...card, image: undefined }} className="deck-art" />,
+    );
     expect(container.querySelector('img')).toBeNull();
-    rerender(<CardArt card={card} />);
+    const slot = container.querySelector('span.deck-art.card-art-empty');
+    expect(slot).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(<CardArt card={card} className="deck-art" />);
     fireEvent.error(container.querySelector('img')!); // rendered: the card has an image
     expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('span.deck-art.card-art-empty')).not.toBeNull();
   });
 });

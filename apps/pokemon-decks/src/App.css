@@ -103,6 +103,13 @@
   flex-shrink: 0;
 }
 
+/* CardArt's stand-in when a card has no picture: the size comes from the
+   class beside it (.deck-art, .attacker-thumb), so the slot stays. */
+.card-art-empty {
+  display: block;
+  background: var(--mtg-color-bg);
+}
+
 .deck-title {
   margin: 0;
 }

@@ -17,6 +17,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- A Pokémon with no picture keeps an empty card-shaped space where the picture would be, in the main attacker list and at the top of a deck, so its name lines up with the others'. The same space stays if a picture fails to load, instead of the text moving over.
 - Typing in "Your cards" no longer freezes the page after every key: the collection was re-scored on each keystroke, not only on Find decks.
 
 ## [0.4.2] - 2026-12-10

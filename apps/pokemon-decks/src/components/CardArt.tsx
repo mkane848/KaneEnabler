@@ -5,8 +5,10 @@ import type { PtcgCard } from '@ptcg/rules';
  * A card's picture, loaded by the visitor's browser straight from TCGdex's
  * image CDN — the same arrangement as the Magic tools and Scryfall's
  * (docs/api-policy.md). Lazy, so only cards actually on screen are
- * requested; and nothing at all when TCGdex has no image or the request
- * fails, since every place this is used already says the card's name.
+ * requested. When TCGdex has no image, or the request fails, an empty slot
+ * of the same size stands in for it: every place this is used already says
+ * the card's name, and the text beside it then lines up with its neighbours'
+ * instead of moving over into the picture's place.
  */
 export function CardArt({
   card,
@@ -19,7 +21,9 @@ export function CardArt({
   decorative?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  if (!card.image || failed) return null;
+  if (!card.image || failed) {
+    return <span className={`card-art-empty ${className ?? ''}`.trimEnd()} aria-hidden="true" />;
+  }
   return (
     <img
       className={className}
