@@ -38,8 +38,8 @@ async function resolveFile(root, pathname) {
   return null;
 }
 
-/** Serves `dir` on a free local port. Returns { url, close }. */
-export async function serveDir(dir) {
+/** Serves `dir` on `port` (a free one by default). Returns { url, close }. */
+export async function serveDir(dir, port = 0) {
   const root = path.resolve(dir);
   const gzipped = new Map();
   const server = http.createServer(async (req, res) => {
@@ -57,6 +57,6 @@ export async function serveDir(dir) {
     }
     res.writeHead(200, headers).end(body);
   });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise((r) => server.close(r)) };
 }
