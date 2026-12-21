@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import babel from '@rolldown/plugin-babel';
-import react, { reactCompilerPreset } from '@vitejs/plugin-react';
+import react from '@vitejs/plugin-react';
+import { supabasePreload } from '@mtg/profile/vite';
 
 const pkg = JSON.parse(
   readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'),
@@ -10,15 +10,13 @@ const pkg = JSON.parse(
 
 export default defineConfig({
   plugins: [
+    // No React Compiler: it was on here (December 2026) until the performance tests
+    // (docs/performance.md) showed it adding 6.9 kB of JS and about 40 ms to
+    // first paint on a slow phone, with no measurable gain on any interaction.
     react(),
-    // React Compiler, first app in the monorepo to get it (smallest, no
-    // backend, and `npx react-compiler-healthcheck` compiles all 20 of its
-    // components plus the 33 in @mtg/ui and @mtg/profile, which Vite resolves
-    // to source and so compiles here too). Existing useMemo/useCallback stay:
-    // the compiler keeps their guarantees, and removing them is a separate
-    // change worth measuring. Tests run through it as well, since
-    // vitest.config.ts merges this config.
-    babel({ presets: [reactCompilerPreset()] }),
+    // Starts the sign-in library's download while the page loads (see
+    // packages/profile/src/vitePlugin.ts).
+    supabasePreload(),
   ],
   // Unset (the default '/') for this app's own standalone deploy; the
   // combined-platform build (scripts/build-platform.mjs at the repo root)

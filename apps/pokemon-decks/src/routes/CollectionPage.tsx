@@ -26,13 +26,17 @@ export default function CollectionPage() {
   const [showDisliked, setShowDisliked] = useState(false);
   const sentiments = useCardSentiments();
 
+  // Keyed on the catalog, not `state`: useCatalog returns a new state object
+  // every render, so typing in the box re-scored the whole collection on each
+  // keystroke. The pool is built once per catalog and format, not per search.
+  const catalog = state.status === 'ready' ? state.catalog : null;
+  const pool = useMemo(() => (catalog ? buildPool(catalog, format) : null), [catalog, format]);
   const result = useMemo(() => {
-    if (state.status !== 'ready' || !submitted.trim()) return null;
-    const parsed = parseList(submitted, state.catalog);
-    const pool = buildPool(state.catalog, format);
+    if (!catalog || !pool || !submitted.trim()) return null;
+    const parsed = parseList(submitted, catalog);
     const owned = summarizeOwned(parsed.entries, pool.energyTypes);
     return { parsed, decks: recommendDecks(pool, owned) };
-  }, [state, submitted, format]);
+  }, [catalog, pool, submitted]);
 
   // Hidden, not re-scored — the Commander Recommender's rule for dislikes
   // (docs/handoff.md, Phase 7): a preference filters and annotates only.

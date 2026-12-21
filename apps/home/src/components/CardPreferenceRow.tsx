@@ -8,6 +8,8 @@ interface Props {
   preference: CardPreference;
   /** Undefined while the batch lookup is still loading, or if the oracle_id no longer resolves. */
   card: ResolvedCard | undefined;
+  /** True while the batch lookup is in flight: the name shows as loading, not as an id. */
+  resolving?: boolean;
 }
 
 /**
@@ -19,7 +21,7 @@ interface Props {
  * the note field is new here — the schema always had it, but no UI ever
  * exposed it for editing before this page.
  */
-export function CardPreferenceRow({ userId, preference, card }: Props) {
+export function CardPreferenceRow({ userId, preference, card, resolving = false }: Props) {
   const setPreference = useSetCardPreference();
   const removePreference = useRemoveCardPreference();
   // Show the stored note until the user edits, then keep their draft so a
@@ -63,12 +65,23 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
 
   return (
     <li className="profile-card-row">
-      {card?.imageUri && <img className="profile-card-thumb" src={card.imageUri} alt="" />}
+      {/* The slot is always there, image or not, so the text beside it doesn't
+          move over when the image arrives with the card's details. */}
+      <div className="profile-card-thumb">
+        {card?.imageUri && <img src={card.imageUri} alt="" />}
+      </div>
       <div className="profile-card-body">
+        {/* One line, whatever the name: "Loading card…" and the name it turns
+            into take the same height, so the rows under it don't move when card
+            details arrive. A name too long for the line ends in "…" and shows
+            whole on hover. */}
         <div className="profile-card-heading">
-          <span className="profile-card-name">{card?.name ?? preference.oracleId}</span>
-          {card?.isCommanderEligible && (
-            <span className="mtg-badge mtg-badge-outline">Commander</span>
+          {card || !resolving ? (
+            <span className="profile-card-name" title={card?.name ?? preference.oracleId}>
+              {card?.name ?? preference.oracleId}
+            </span>
+          ) : (
+            <span className="profile-card-name profile-card-name-pending">Loading card…</span>
           )}
         </div>
 
@@ -94,13 +107,20 @@ export function CardPreferenceRow({ userId, preference, card }: Props) {
           onBlur={saveNote}
         />
 
-        <button
-          type="button"
-          className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
-          onClick={() => removePreference.mutate({ userId, oracleId: preference.oracleId })}
-        >
-          Remove
-        </button>
+        {/* The Commander badge sits beside Remove, not beside the name: there it
+            neither takes the name's room nor makes the row taller when it appears. */}
+        <div className="profile-card-footer">
+          <button
+            type="button"
+            className="mtg-btn mtg-btn-danger mtg-btn-sm profile-remove"
+            onClick={() => removePreference.mutate({ userId, oracleId: preference.oracleId })}
+          >
+            Remove
+          </button>
+          {card?.isCommanderEligible && (
+            <span className="mtg-badge mtg-badge-outline">Commander</span>
+          )}
+        </div>
       </div>
     </li>
   );

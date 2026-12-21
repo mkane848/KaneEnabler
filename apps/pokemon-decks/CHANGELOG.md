@@ -8,10 +8,17 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Pages paint sooner on a slow phone: the sign-in library (Supabase) now downloads alongside the page instead of holding up its first paint.
+- Finding decks from a collection is about eight times faster (more in Expanded, GLC and Unlimited), so the page no longer freezes while it scores. The recommended decks are the same.
 - The "Format" heading above the format buttons now looks like the other field labels.
 - The "Your cards" and "Main attacker" fields use the shared platform field, so each label is tied to its box and the paste instructions are read out with it by screen readers. The sign-in box's email and password fields use it too.
 - A failed like/dislike now shows an error toast instead of the button silently reverting.
 - The Format picker uses the shared platform pill (selected: accent outline and soft fill, not a solid button), and the mode tabs mark the current page for screen readers.
+
+### Fixed
+
+- A Pokémon with no picture keeps an empty card-shaped space where the picture would be, in the main attacker list and at the top of a deck, so its name lines up with the others'. The same space stays if a picture fails to load, instead of the text moving over.
+- Typing in "Your cards" no longer freezes the page after every key: the collection was re-scored on each keystroke, not only on Find decks.
 
 ## [0.4.2] - 2026-12-10
 

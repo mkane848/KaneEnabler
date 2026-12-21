@@ -1,4 +1,4 @@
-export { supabase } from './client';
+export { hasSavedSession, loadSupabase, supabaseConfigured } from './client';
 export { comboKey } from './comboKey';
 export { useAuth, AuthProvider } from './useAuth';
 export type { AuthResult, AuthState } from './useAuth';

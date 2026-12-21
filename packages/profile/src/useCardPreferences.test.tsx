@@ -10,9 +10,10 @@ const deleteEq2 = vi.fn();
 const deleteIn = vi.fn();
 const from = vi.fn();
 
-vi.mock('./client', () => ({ supabase: null }));
+vi.mock('./client', () => ({ supabaseConfigured: false, loadSupabase: null }));
 
 import * as clientModule from './client';
+import { setFakeSupabase } from './test/fakeClient';
 import {
   useCardPreferences,
   useRemoveCardPreference,
@@ -23,7 +24,7 @@ import {
 import type { CardPreferenceRow } from './rows';
 import type { CardPreference } from './types';
 
-const FAKE_SUPABASE = { from } as unknown as NonNullable<(typeof clientModule)['supabase']>;
+const FAKE_SUPABASE = { from };
 
 function wrapper({ children }: { children: ReactNode }) {
   const queryClient = new QueryClient({
@@ -39,7 +40,7 @@ beforeEach(() => {
   deleteEq1.mockReset();
   deleteEq2.mockReset();
   deleteIn.mockReset();
-  vi.mocked(clientModule).supabase = FAKE_SUPABASE;
+  setFakeSupabase(clientModule, FAKE_SUPABASE);
 
   // .from(table).select(...) — awaited directly.
   // .from(table).upsert(obj, opts) — awaited directly.
@@ -69,7 +70,7 @@ describe('useCardPreferences', () => {
   });
 
   it('does not query when Supabase is not configured', () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     renderHook(() => useCardPreferences('user-1'), { wrapper });
     expect(from).not.toHaveBeenCalled();
   });
@@ -141,7 +142,7 @@ describe('useSetCardPreference', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useSetCardPreference(), { wrapper });
 
     result.current.mutate({ userId: 'user-1', input: { oracleId: 'oracle-1', sentiment: 'like' } });
@@ -176,7 +177,7 @@ describe('useRemoveCardPreference', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useRemoveCardPreference(), { wrapper });
 
     result.current.mutate({ userId: 'user-1', oracleId: 'oracle-1' });
@@ -230,7 +231,7 @@ describe('useSetCardPreferences', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useSetCardPreferences(), { wrapper });
     result.current.mutate({ userId: 'user-1', inputs: [{ oracleId: 'a', sentiment: 'like' }] });
     await waitFor(() => expect(result.current.isError).toBe(true));
@@ -259,7 +260,7 @@ describe('useRemoveCardPreferences', () => {
   });
 
   it('throws when Supabase is not configured', async () => {
-    vi.mocked(clientModule).supabase = null;
+    setFakeSupabase(clientModule, null);
     const { result } = renderHook(() => useRemoveCardPreferences(), { wrapper });
     result.current.mutate({ userId: 'user-1', oracleIds: ['a'] });
     await waitFor(() => expect(result.current.isError).toBe(true));

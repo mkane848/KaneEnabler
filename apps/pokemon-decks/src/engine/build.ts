@@ -263,36 +263,14 @@ function pickAbilitySupport(
     ...(energyType ? [energyType] : []),
     ...line.flatMap((c) => c.types ?? []),
   ]);
-  const rank = (role: Role) => SUPPORT_ROLES.indexOf(role);
-  const candidates = [...pool.pokemonByName.values()]
-    .map((prints) => prints[prints.length - 1]!) // map values are never empty
-    .filter((c) => !used.has(c.name) && isBasicPokemon(c) && !isAceSpec(c))
-    .filter((c) => {
-      const text = abilityText(c);
-      if (NARROW_ABILITY.some((re) => re.test(text))) return false;
-      const types = abilityTypes(c);
-      return types.length === 0 || types.some((t) => deckTypes.has(t));
-    })
-    .map((card) => {
-      // Energy attached only "to this Pokémon" (Bloodmoon Ursaluna,
-      // sv08.5-054) or "to it" (Darkrai ◇, sm5-77) powers that card's own
-      // attacks: an attacker, not support.
-      const selfOnly = /\battach[^.]*\bto (?:this Pokémon|it)\b/i.test(abilityText(card));
-      const jobs = rolesOf({ ...card, attacks: [] }).filter(
-        (r) => rank(r) >= 0 && !(r === 'energyAccel' && selfOnly),
-      );
-      jobs.sort((a, b) => rank(a) - rank(b));
-      return { card, job: jobs[0], strength: abilityStrength(card) };
-    })
-    .filter((c): c is typeof c & { job: Role } => c.job !== undefined)
-    .sort(
-      (a, b) =>
-        Math.min(own(b.card), 1) - Math.min(own(a.card), 1) ||
-        rank(a.job) - rank(b.job) ||
-        b.strength - a.strength ||
-        Number(hasRuleBox(a.card)) - Number(hasRuleBox(b.card)) ||
-        a.card.name.localeCompare(b.card.name),
-    );
+  const candidates = ownedFirst(
+    poolIndex(pool).support.filter(
+      (c) =>
+        !used.has(c.card.name) &&
+        (c.types.length === 0 || c.types.some((t) => deckTypes.has(t))),
+    ),
+    own,
+  );
 
   const picked: PtcgCard[] = [];
   const perJob = new Map<Role, number>();
@@ -330,35 +308,138 @@ function pickPartners(
   own: (card: PtcgCard) => number,
 ): PtcgCard[] {
   const maxCost = bestAttack(attacker)?.cost.length ?? 0;
-  return [...pool.pokemonByName.values()]
-    .map((prints) => prints[prints.length - 1]!) // map values are never empty
-    .filter(
-      (c) =>
-        !used.has(c.name) &&
-        isBasicPokemon(c) &&
-        !isAceSpec(c) &&
-        !isRadiant(c) &&
-        !isPrismStar(c) &&
-        (c.types ?? []).includes(energyType),
-    )
+  const fits = poolIndex(pool).partners.filter(
+    (c) =>
+      !used.has(c.card.name) &&
+      (c.card.types ?? []).includes(energyType) &&
+      c.attack.cost.length <= maxCost &&
+      c.attack.cost.every((t) => t === energyType || t === 'Colorless'),
+  );
+  return ownedFirst(fits, own)
+    .slice(0, MAX_PARTNERS)
+    .map((c) => c.card);
+}
+
+interface SupportCandidate {
+  card: PtcgCard;
+  /** The ability's most valuable job (see SUPPORT_ROLES). */
+  job: Role;
+  strength: number;
+  /** Energy types the ability is tied to; empty for any deck. */
+  types: string[];
+}
+
+interface PartnerCandidate {
+  card: PtcgCard;
+  attack: NonNullable<ReturnType<typeof bestAttack>>;
+}
+
+interface GlcCandidate {
+  card: PtcgCard;
+  /** How many jobs its abilities do. */
+  jobs: number;
+  hit: number;
+}
+
+/**
+ * The parts of each pick that depend only on the card, worked out once per
+ * pool: reading ability text is most of a build's cost, and recommendDecks
+ * builds a deck for every attacker in the format. Each list is already in its
+ * pick order apart from ownership, which ownedFirst applies per build.
+ */
+interface PoolIndex {
+  support: SupportCandidate[];
+  partners: PartnerCandidate[];
+  glcSupport: GlcCandidate[];
+  /** Trainers that do each role, best default pick first (see trainerQuality). */
+  trainersByRole: Map<Role, PoolTrainer[]>;
+}
+
+const poolIndexes = new WeakMap<Pool, PoolIndex>();
+
+function poolIndex(pool: Pool): PoolIndex {
+  const cached = poolIndexes.get(pool);
+  if (cached) return cached;
+  // The newest print of each name; map values are never empty.
+  const newest = [...pool.pokemonByName.values()].map((prints) => prints[prints.length - 1]!);
+  const rank = (role: Role) => SUPPORT_ROLES.indexOf(role);
+
+  const support = newest
+    .filter((c) => isBasicPokemon(c) && !isAceSpec(c))
+    .filter((c) => !NARROW_ABILITY.some((re) => re.test(abilityText(c))))
+    .map((card) => {
+      // Energy attached only "to this Pokémon" (Bloodmoon Ursaluna,
+      // sv08.5-054) or "to it" (Darkrai ◇, sm5-77) powers that card's own
+      // attacks: an attacker, not support.
+      const selfOnly = /\battach[^.]*\bto (?:this Pokémon|it)\b/i.test(abilityText(card));
+      const jobs = rolesOf({ ...card, attacks: [] }).filter(
+        (r) => rank(r) >= 0 && !(r === 'energyAccel' && selfOnly),
+      );
+      jobs.sort((a, b) => rank(a) - rank(b));
+      return { card, job: jobs[0], strength: abilityStrength(card), types: abilityTypes(card) };
+    })
+    .filter((c): c is SupportCandidate => c.job !== undefined)
+    .sort(
+      (a, b) =>
+        rank(a.job) - rank(b.job) ||
+        b.strength - a.strength ||
+        Number(hasRuleBox(a.card)) - Number(hasRuleBox(b.card)) ||
+        a.card.name.localeCompare(b.card.name),
+    );
+
+  const partners = newest
+    .filter((c) => isBasicPokemon(c) && !isAceSpec(c) && !isRadiant(c) && !isPrismStar(c))
     .map((card) => ({ card, attack: bestAttack(card) }))
     .filter(
-      (c): c is typeof c & { attack: NonNullable<typeof c.attack> } =>
-        c.attack !== undefined &&
-        damageValue(c.attack.damage) > 0 &&
-        c.attack.cost.length <= maxCost &&
-        c.attack.cost.every((t) => t === energyType || t === 'Colorless'),
+      (c): c is PartnerCandidate => c.attack !== undefined && damageValue(c.attack.damage) > 0,
     )
     .sort(
       (a, b) =>
-        Math.min(own(b.card), 1) - Math.min(own(a.card), 1) ||
         damageValue(b.attack.damage) - damageValue(a.attack.damage) ||
         a.attack.cost.length - b.attack.cost.length ||
         Number(hasRuleBox(a.card)) - Number(hasRuleBox(b.card)) ||
         a.card.name.localeCompare(b.card.name),
-    )
-    .slice(0, MAX_PARTNERS)
-    .map((c) => c.card);
+    );
+
+  const glcSupport = newest
+    .filter((c) => isBasicPokemon(c) && !hasRuleBox(c))
+    .map((card) => ({
+      card,
+      jobs: rolesOf({ ...card, attacks: [] }).length,
+      hit: damageValue(bestAttack(card)?.damage),
+    }))
+    .sort((a, b) => b.jobs - a.jobs || b.hit - a.hit || a.card.name.localeCompare(b.card.name));
+
+  const trainersByRole = new Map<Role, PoolTrainer[]>();
+  for (const t of pool.trainers) {
+    for (const role of t.roles) {
+      const list = trainersByRole.get(role);
+      if (list) list.push(t);
+      else trainersByRole.set(role, [t]);
+    }
+  }
+  for (const [role, list] of trainersByRole) {
+    const quality = new Map(list.map((t) => [t, trainerQuality(t, role)]));
+    // Every entry has a quality: the map was built from this list.
+    list.sort(
+      (a, b) => quality.get(b)! - quality.get(a)! || a.card.name.localeCompare(b.card.name),
+    );
+  }
+
+  const index = { support, partners, glcSupport, trainersByRole };
+  poolIndexes.set(pool, index);
+  return index;
+}
+
+/**
+ * Owned cards first, keeping each list's own order otherwise — the same order
+ * as sorting by ownership and then by the list's own keys.
+ */
+function ownedFirst<T extends { card: PtcgCard }>(
+  list: readonly T[],
+  own: (card: PtcgCard) => number,
+): T[] {
+  return [...list.filter((c) => own(c.card) > 0), ...list.filter((c) => own(c.card) <= 0)];
 }
 
 export interface BuildOptions {
@@ -399,28 +480,12 @@ export function buildDeck(
   // do a job first, then the hardest hitters. Owned ones first throughout.
   if (glc) {
     const deckType = sharedPokemonTypes(line.map((card) => ({ card, count: 1 })));
-    const support = [...pool.pokemonByName.values()]
-      .map((prints) => prints[prints.length - 1]!) // map values are never empty
-      .filter(
-        (c) =>
-          !used.has(c.name) &&
-          isBasicPokemon(c) &&
-          !hasRuleBox(c) &&
-          (c.types ?? []).some((t) => deckType.includes(t)),
-      )
-      .map((c) => ({
-        card: c,
-        jobs: rolesOf({ ...c, attacks: [] }).length,
-        hit: damageValue(bestAttack(c)?.damage),
-      }))
-      .sort(
-        (a, b) =>
-          Math.min(own(b.card), 1) - Math.min(own(a.card), 1) ||
-          b.jobs - a.jobs ||
-          b.hit - a.hit ||
-          a.card.name.localeCompare(b.card.name),
-      )
-      .slice(0, shape.supportPokemon);
+    const support = ownedFirst(
+      poolIndex(pool).glcSupport.filter(
+        (c) => !used.has(c.card.name) && (c.card.types ?? []).some((t) => deckType.includes(t)),
+      ),
+      own,
+    ).slice(0, shape.supportPokemon);
     for (const { card } of support) {
       add(card, 1, 'support');
       used.add(card.name);
@@ -461,10 +526,9 @@ export function buildDeck(
   /** Adds up to `want` copies for the role, at most `maxNames` names; returns copies added. */
   const fillRole = (role: Role, want: number, minPrints = 0, maxNames = Infinity) => {
     const overflow = minPrints > 0;
-    const options = pool.trainers
+    const options = (poolIndex(pool).trainersByRole.get(role) ?? [])
       .filter(
         (t) =>
-          t.roles.includes(role) &&
           t.printCount >= minPrints &&
           // Overflow never adds Stadiums or Tools: a deck wants a few, not a playset more.
           !(overflow && (t.card.trainerType === 'Stadium' || t.card.trainerType === 'Tool')) &&
@@ -476,12 +540,8 @@ export function buildDeck(
           !(aceSpecUsed && isAceSpec(t.card)) &&
           !(t.card.trainerType === 'Supporter' && supporters >= shape.maxSupporters),
       )
-      .sort(
-        (a, b) =>
-          Math.min(own(b.card), limit) - Math.min(own(a.card), limit) ||
-          trainerQuality(b, role) - trainerQuality(a, role) ||
-          a.card.name.localeCompare(b.card.name),
-      );
+      // Already in quality order (see poolIndex); the sort is stable.
+      .sort((a, b) => Math.min(own(b.card), limit) - Math.min(own(a.card), limit));
     let added = 0;
     let names = 0;
     for (const t of options) {

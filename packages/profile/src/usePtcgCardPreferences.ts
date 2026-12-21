@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
-import { supabase } from './client';
+import { loadSupabase, supabaseConfigured } from './client';
 import { PROFILE_WRITE_META } from './ProfileErrorToast';
 import { fromPtcgCardRow, type PtcgCardPreferenceRow } from './rows';
 import type { PtcgCardPreference, PtcgCardPreferenceInput } from './types';
@@ -13,8 +13,6 @@ import type { PtcgCardPreference, PtcgCardPreferenceInput } from './types';
 
 const TABLE = 'ptcg_card_preferences';
 const QUERY_KEY = 'ptcg-card-preferences';
-const NOT_CONFIGURED = 'Profiles are not configured for this deployment.';
-
 const cacheKey = (userId: string): [string, string] => [QUERY_KEY, userId];
 
 interface OptimisticContext {
@@ -28,13 +26,12 @@ export function usePtcgCardPreferences(
   return useQuery({
     queryKey: [QUERY_KEY, userId],
     queryFn: async () => {
-      // `enabled` below guarantees TanStack Query never invokes queryFn while
-      // supabase is null.
-      const { data, error } = await supabase!.from(TABLE).select('*');
+      const supabase = await loadSupabase();
+      const { data, error } = await supabase.from(TABLE).select('*');
       if (error) throw new Error(error.message);
       return (data as PtcgCardPreferenceRow[]).map(fromPtcgCardRow);
     },
-    enabled: supabase != null && userId != null,
+    enabled: supabaseConfigured && userId != null,
   });
 }
 
@@ -71,7 +68,7 @@ function useOptimisticMutation<Vars extends { userId: string }>(
 export function useSetPtcgCardPreference() {
   return useOptimisticMutation<{ userId: string; input: PtcgCardPreferenceInput }>(
     async ({ userId, input }) => {
-      if (!supabase) throw new Error(NOT_CONFIGURED);
+      const supabase = await loadSupabase();
       const { error } = await supabase.from(TABLE).upsert(
         {
           user_id: userId,
@@ -104,7 +101,7 @@ export function useSetPtcgCardPreference() {
 export function useRemovePtcgCardPreference() {
   return useOptimisticMutation<{ userId: string; cardName: string }>(
     async ({ userId, cardName }) => {
-      if (!supabase) throw new Error(NOT_CONFIGURED);
+      const supabase = await loadSupabase();
       const { error } = await supabase
         .from(TABLE)
         .delete()

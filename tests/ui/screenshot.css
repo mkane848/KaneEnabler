@@ -1,0 +1,5 @@
+/* Applied only while a screenshot is taken: hides what changes without the page changing, so a
+   version bump doesn't make every screenshot differ. */
+.mtg-footer-version {
+  visibility: hidden;
+}

@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-platform/
+dist-perf*/
+.perf/
 coverage/
 .turbo/
 *.tsbuildinfo
@@ -9,3 +11,5 @@ coverage/
 .env
 .env.*
 !.env.example
+test-results/
+playwright-report/

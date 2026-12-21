@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  hasSavedSession,
   useAuth,
   useCardPreferences,
   useComboPreferences,
@@ -33,6 +34,10 @@ import { Status } from '@mtg/ui';
  * from the counts.
  */
 
+const SUBTITLE =
+  "Everything you've liked, disliked, and tagged in the Commander Recommender and the Pokémon " +
+  'Deck Builder.';
+
 type CardLens = 'all' | 'commanders' | 'jank';
 
 const LENSES: { id: CardLens; label: string }[] = [
@@ -63,9 +68,15 @@ export default function Profile() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [lens, setLens] = useState<CardLens>('all');
 
-  const { data: cardPreferences } = useCardPreferences(user?.id ?? null);
-  const { data: comboPreferences } = useComboPreferences(user?.id ?? null);
-  const { data: pokemonPreferences } = usePtcgCardPreferences(user?.id ?? null);
+  const { data: cardPreferences, isPending: cardPreferencesPending } = useCardPreferences(
+    user?.id ?? null,
+  );
+  const { data: comboPreferences, isPending: combosPending } = useComboPreferences(
+    user?.id ?? null,
+  );
+  const { data: pokemonPreferences, isPending: pokemonPending } = usePtcgCardPreferences(
+    user?.id ?? null,
+  );
   const removePokemonPreference = useRemovePtcgCardPreference();
 
   const oracleIds = useMemo(
@@ -106,7 +117,24 @@ export default function Profile() {
     );
   }
 
-  if (loading) return null;
+  // While the session check is in flight, keep the page's frame in place: the
+  // <main> takes the free height (theme.css's .mtg-page > main), so the footer
+  // already sits where it will end up, and the title both states share is
+  // already drawn. Rendering nothing here left the footer right under the nav
+  // until the check resolved, then dropped it to the bottom of the screen
+  // (docs/performance.md). A visitor with a saved session will almost always
+  // get the signed-in page, which is taller than the screen, so for them the
+  // frame is a screen tall and the footer waits below it instead.
+  if (loading) {
+    return (
+      <main
+        className={`mtg-page-main profile-main${hasSavedSession() ? ' profile-main-tall' : ''}`}
+        aria-busy="true"
+      >
+        <h1 className="mtg-page-title">Your profile</h1>
+      </main>
+    );
+  }
 
   if (!user) {
     return (
@@ -121,6 +149,19 @@ export default function Profile() {
           Sign in →
         </button>
         {dialogOpen && <AuthDialog onClose={() => setDialogOpen(false)} />}
+      </main>
+    );
+  }
+
+  // Draw the lists once, when all three have arrived. Drawing each section's
+  // empty state first and then its rows pushed everything under it down, the
+  // signed-in page's biggest layout shift (docs/performance.md).
+  if (cardPreferencesPending || combosPending || pokemonPending) {
+    return (
+      <main className="mtg-page-main profile-main profile-main-tall" aria-busy="true">
+        <h1 className="mtg-page-title">Your profile</h1>
+        <p className="mtg-page-subtitle">{SUBTITLE}</p>
+        <Status kind="pending">Loading your saved cards and combos…</Status>
       </main>
     );
   }
@@ -161,6 +202,7 @@ export default function Profile() {
               userId={user.id}
               preference={preference}
               card={cardByOracleId.get(preference.oracleId)}
+              resolving={cardsLoading}
             />
           ))}
         </ul>
@@ -210,12 +252,15 @@ export default function Profile() {
   return (
     <main className="mtg-page-main profile-main">
       <h1 className="mtg-page-title">Your profile</h1>
-      <p className="mtg-page-subtitle">
-        Everything you've liked, disliked, and tagged in the Commander Recommender and the Pokémon
-        Deck Builder.
-      </p>
+      <p className="mtg-page-subtitle">{SUBTITLE}</p>
 
-      {cardsLoading && <Status kind="pending">Loading card details…</Status>}
+      {/* Announced, not drawn: a line here would push the whole page down and
+          back up again. Each row shows its own name as loading instead. */}
+      {cardsLoading && (
+        <Status kind="pending" className="mtg-visually-hidden">
+          Loading card details…
+        </Status>
+      )}
       {cardsErrored && (
         <Status kind="error">
           {cardsError instanceof Error ? cardsError.message : 'Could not load card details.'}
