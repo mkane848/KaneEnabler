@@ -25,8 +25,8 @@ catalogs:
       specifier: ^16.3.3
       version: 16.3.3
     '@types/node':
-      specifier: ^22.18.0
-      version: 22.20.1
+      specifier: ^26.6.12
+      version: 26.6.12
     '@types/react':
       specifier: ^19.3.3
       version: 19.3.3
@@ -146,7 +146,7 @@ importers:
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -155,7 +155,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -170,10 +170,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: 'catalog:'
-        version: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   apps/commander-recommender/server:
     dependencies:
@@ -216,7 +216,7 @@ importers:
         version: 5.0.6
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@types/supertest':
         specifier: ^7.2.1
         version: 7.2.1
@@ -237,7 +237,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   apps/home:
     dependencies:
@@ -274,7 +274,7 @@ importers:
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -283,7 +283,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -301,10 +301,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: 'catalog:'
-        version: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   apps/pokemon-decks:
     dependencies:
@@ -341,7 +341,7 @@ importers:
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -350,7 +350,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -368,10 +368,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: 'catalog:'
-        version: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   apps/time-counters:
     dependencies:
@@ -414,7 +414,7 @@ importers:
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -423,7 +423,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: 'catalog:'
-        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -441,10 +441,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: 'catalog:'
-        version: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/api-client:
     devDependencies:
@@ -453,7 +453,7 @@ importers:
         version: link:../config
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -468,7 +468,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/card-model:
     devDependencies:
@@ -489,7 +489,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/config:
     dependencies:
@@ -517,7 +517,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/mana:
     devDependencies:
@@ -541,7 +541,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/profile:
     dependencies:
@@ -593,7 +593,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/ptcg-rules:
     devDependencies:
@@ -602,7 +602,7 @@ importers:
         version: link:../config
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -614,7 +614,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/rules:
     devDependencies:
@@ -623,7 +623,7 @@ importers:
         version: link:../config
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -635,7 +635,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/scryfall:
     devDependencies:
@@ -644,7 +644,7 @@ importers:
         version: link:../config
       '@types/node':
         specifier: 'catalog:'
-        version: 22.20.1
+        version: 26.6.12
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(vitest@5.1.2)
@@ -659,7 +659,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   packages/ui:
     dependencies:
@@ -705,7 +705,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
 packages:
 
@@ -1621,8 +1621,8 @@ packages:
   '@types/methods@1.1.4':
     resolution: {integrity: sha512-ymXWVrDiCxTBE3+RIrrP533E70eA+9qu7zdWoHuOmGujkYtzf4HQF96b8nwHLqhuf4ykX61IGRIB38CC6/sImQ==}
 
-  '@types/node@22.20.1':
-    resolution: {integrity: sha512-EANqOCF9QFyra+4pfxUcX9STKJpCLjMbObVzljIJomAWSnuSIEAvyzEU53GaajbXJEgdh0iEcPL+DGvpUd4k1Q==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/qs@6.15.1':
     resolution: {integrity: sha512-GZHUBZR9hckSUhrxmp1nG6NwdpM9fCunJwyThLW1X3AyHgd9IlHb6VANpQQqDr2o/qQp6McZ3y/IA2rVzKzSbw==}
@@ -2907,8 +2907,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   undici@8.14.1:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
@@ -3674,7 +3674,7 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.4.0':
     optional: true
 
-  '@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))':
     dependencies:
       '@babel/core': 7.29.19
       artichokie: 0.4.6
@@ -3682,7 +3682,7 @@ snapshots:
       rolldown: 1.4.0
     optionalDependencies:
       '@babel/runtime': 7.29.17
-      vite: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
@@ -3807,7 +3807,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -3841,12 +3841,12 @@ snapshots:
 
   '@types/better-sqlite3@7.6.13':
     dependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/body-parser@1.19.6':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3856,17 +3856,17 @@ snapshots:
   '@types/compression@1.8.1':
     dependencies:
       '@types/express': 5.0.6
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/cookiejar@2.1.5': {}
 
   '@types/cors@2.8.19':
     dependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/deep-eql@4.0.2': {}
 
@@ -3874,7 +3874,7 @@ snapshots:
 
   '@types/express-serve-static-core@5.1.3':
     dependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -3891,9 +3891,9 @@ snapshots:
 
   '@types/methods@1.1.4': {}
 
-  '@types/node@22.20.1':
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
   '@types/qs@6.15.1': {}
 
@@ -3909,18 +3909,18 @@ snapshots:
 
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/serve-static@2.2.0':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
 
   '@types/superagent@8.1.11':
     dependencies:
       '@types/cookiejar': 2.1.5
       '@types/methods': 1.1.4
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
       form-data: 4.0.7
 
   '@types/supertest@7.2.1':
@@ -4023,12 +4023,12 @@ snapshots:
       '@typescript-eslint/types': 8.75.0
       eslint-visitor-keys: 5.0.1
 
-  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@vitejs/plugin-react@6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
     optionalDependencies:
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.19)(@babel/runtime@7.29.17)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
       babel-plugin-react-compiler: 1.0.0
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
@@ -4041,7 +4041,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+      vitest: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
 
   '@vitest/istanbul-lib-coverage@2.1.2': {}
 
@@ -4049,14 +4049,14 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 2.1.2
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))':
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
 
   '@vitest/spy@5.1.2': {}
 
@@ -5199,7 +5199,7 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
   undici@8.14.1: {}
 
@@ -5236,7 +5236,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15):
+  vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -5244,16 +5244,16 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
       tsx: 4.23.15
 
-  vitest@5.1.2(@types/node@22.20.1)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)):
+  vitest@5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@31.2.0(@noble/hashes@1.8.2))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15))
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -5264,10 +5264,10 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@22.20.1)(esbuild@0.28.2)(tsx@4.23.15)
+      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 22.20.1
+      '@types/node': 26.6.12
       '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
       jsdom: 31.2.0(@noble/hashes@1.8.2)
     transitivePeerDependencies:
