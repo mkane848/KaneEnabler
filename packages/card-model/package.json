@@ -20,7 +20,7 @@
     "@mtg/config": "workspace:*",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
-    "globals": "^15.14.0",
+    "globals": "^17.15.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
