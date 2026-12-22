@@ -45,6 +45,6 @@ catalog:
   # /issues/10940). This still resolves the original problem (one TS
   # version workspace-wide instead of two majors); revisit once that issue
   # closes and bump back to 7.
-  typescript: ^6.0.3
+  typescript: ^7.0.2
   vite: ^8.4.2
   vitest: ^5.1.2
