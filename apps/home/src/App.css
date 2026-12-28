@@ -196,7 +196,19 @@
 
 /* Appearance is .mtg-btn-danger; the rows are flex columns. */
 .profile-remove {
+  position: relative;
   align-self: flex-start;
+}
+
+/* The button stays its small size, but the tap target around it is 44px tall —
+   an invisible hit area, as on time-counters' CardTile. It reaches further down
+   than up because Remove has no undo: the note field or combo link just above
+   must keep its own taps, and there is only the row's padding below. */
+.profile-remove::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0 auto;
+  height: max(44px, 100% + 7px);
 }
 
 .profile-card-footer {
