@@ -21,7 +21,7 @@
   border-radius: 50%;
   overflow: hidden;
   background: var(--disc-a);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--pip-shadow);
 }
 
 /* Hybrids are split corner to corner, each half tinted by its own symbol,

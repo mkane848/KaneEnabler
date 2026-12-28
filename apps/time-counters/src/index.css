@@ -33,6 +33,7 @@
   --pip-s-ink: rgba(20, 16, 10, 0.82);
   --pip-generic: #b3aaa1;
   --pip-generic-ink: rgba(20, 16, 10, 0.82);
+  --pip-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
 
   /* Mechanic badge colors are likewise shared across themes — Suspend
      reading as gold and Vanishing as blue is a mental model worth keeping

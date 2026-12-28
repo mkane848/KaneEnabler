@@ -208,7 +208,7 @@
   border-radius: 50%;
   overflow: hidden;
   background: var(--pip-bg-a);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--pip-shadow);
 }
 
 .pip svg {
@@ -466,7 +466,7 @@
   border: 1px solid var(--ink-border);
   border-radius: 8px;
   padding: 0.55rem 0.7rem;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-tooltip);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.12s ease;
@@ -762,7 +762,7 @@ summary.explain-group-title::after {
   max-width: 60vw;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-hover-preview);
   line-height: 0;
 }
 
