@@ -69,6 +69,9 @@
   --mtg-color-accent-soft: #3a2c12;
   /* Ink for text placed on a solid --mtg-color-accent fill. */
   --mtg-color-accent-ink: #1c1408;
+  /* The accent as text: a link or the current page number. Re-pointed on
+     parchment, where the bright brass is under 2:1. */
+  --mtg-color-accent-text: var(--mtg-color-accent-hover);
 
   /* --- Parchment ------------------------------------------------------
      The light surface the commander recommender's results sit on, and the
@@ -430,7 +433,7 @@ textarea {
   padding: 1.5rem;
 }
 
-/* Parchment. Re-points the text, muted, faint, border and focus-ring tokens
+/* Parchment. Re-points the text, accent-text, border and focus-ring tokens
    at dark ink, so a .mtg-btn-ghost, .mtg-input or link placed inside reads
    without a per-control override (parchment text on a parchment fill was
    the bug class behind the recommender's Cancel / Previous / Next).
@@ -439,6 +442,7 @@ textarea {
   --mtg-color-text: var(--mtg-color-text-inverse);
   --mtg-color-text-muted: var(--mtg-color-ink-muted);
   --mtg-color-text-faint: var(--mtg-color-ink-muted);
+  --mtg-color-accent-text: var(--mtg-color-accent-on-parchment);
   --mtg-color-border: var(--mtg-color-parchment-dim);
   --mtg-color-border-soft: var(--mtg-color-parchment-dim);
   --mtg-focus-ring-color: var(--mtg-color-accent-on-parchment);

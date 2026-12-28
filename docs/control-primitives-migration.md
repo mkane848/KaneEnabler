@@ -229,7 +229,8 @@ confirm dialog's Cancel and the combo finder's Previous/Next. `.link-button` is 
 "Hide results". `--text-primary` _is_ the parchment colour, so Cancel, Previous and Next had no
 visible label at all, and several labels beside them sat at 1.9–2.4:1. This predates the platform
 theme. The tokens have always been equal. They now take the parchment ink the rest of each card
-uses, via a surface-scoped block at the end of `filters.css`.
+uses. That was a surface-scoped block at the end of `filters.css`; since #128 they read the
+`--mtg-color-*` tokens instead, which `.mtg-card-parchment` re-points.
 
 Two further findings were design calls, so they went to the repo owner, who approved both:
 
