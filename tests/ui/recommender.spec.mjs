@@ -44,3 +44,17 @@ test('a pasted list gets suggestions that filter and sort', async ({ page, conte
     'first-row-filtered.png',
   );
 });
+
+test('an "Also playable" card names the cards it covers', async ({ page, context }) => {
+  await serveRecommendations(context, REPLY);
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+
+  // The longest badge there is, beside a thin match's grey score.
+  const card = page.locator('.coverage-grid .commander-card').filter({ hasText: 'Covers' }).first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('.badge-coverage')).toBeVisible();
+  await expectFitsWidth(page);
+  await expect(card).toHaveScreenshot('also-playable-card.png');
+});
