@@ -133,4 +133,43 @@ test.describe('signed in, 40 saved cards', () => {
     await expect(rows).toHaveCount(commanders);
     await expect(rows.getByText('Commander', { exact: true })).toHaveCount(commanders);
   });
+
+  // No screenshot shows this: the area is invisible (App.css, .profile-remove::before).
+  test('Remove has a 44px tap area that leaves its neighbours alone', async ({ page, context }) => {
+    const combos = PROFILE.tables.combo_preferences.map((row) => ({
+      ...row,
+      snapshot: { ...row.snapshot, permalink: 'https://commanderspellbook.com/combo/perf' },
+    }));
+    const tables = { ...PROFILE.tables, combo_preferences: combos };
+    await fakeSupabase(context, { ...PROFILE, tables }, { cards: CARDS });
+    await page.goto('/profile');
+
+    // What sits just above Remove in each kind of row, if it can be tapped.
+    for (const [row, above] of [
+      ['.profile-card-row', '.profile-note-input'],
+      ['.profile-combo-row', '.profile-combo-link'],
+      ['.profile-name-row', null],
+    ]) {
+      const first = page.locator(row).first();
+      await expect(first).toBeVisible();
+      const { tapHeight, aboveKept } = await first.evaluate((el, selector) => {
+        const button = el.querySelector('.profile-remove');
+        button.scrollIntoView({ block: 'center' });
+        const box = button.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        let tapHeight = 0;
+        for (let y = box.top - 30; y < box.bottom + 30; y += 0.5) {
+          if (document.elementFromPoint(x, y) === button) tapHeight += 0.5;
+        }
+        const neighbour = selector && el.querySelector(selector);
+        const edge = neighbour?.getBoundingClientRect();
+        const aboveKept =
+          !neighbour ||
+          document.elementFromPoint(edge.left + box.width / 2, edge.bottom - 1) === neighbour;
+        return { tapHeight, aboveKept };
+      }, above);
+      expect(tapHeight, `${row}: height that taps Remove (px)`).toBeGreaterThanOrEqual(43.5);
+      expect(aboveKept, `${row}: ${above} still takes its own taps`).toBe(true);
+    }
+  });
 });
