@@ -58,3 +58,93 @@ test('an "Also playable" card names the cards it covers', async ({ page, context
   await expectFitsWidth(page);
   await expect(card).toHaveScreenshot('also-playable-card.png');
 });
+
+// Text colours on the light (parchment) cards, where a dark-page colour would be close to invisible.
+const INK = 'rgb(36, 31, 22)';
+const MUTED_INK = 'rgb(107, 95, 74)';
+const BRASS_INK = 'rgb(122, 86, 21)';
+const LIGHT_LINE = 'rgb(230, 217, 184)';
+const BRASS = 'rgb(184, 132, 42)';
+
+test('controls on a light card are readable in every state', async ({ page, context }) => {
+  const combos = Array.from({ length: 120 }, (_, i) => ({
+    id: `ui-combo-${i}`,
+    permalink: null,
+    cards: [`Combo Piece ${i}`, 'Second Piece'],
+    produces: ['Infinite mana'],
+    description: null,
+    missing: [],
+  }));
+  await context.route('**/api/combos', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ready: combos, almost: [], cached: false, searchedCardCount: 60 }),
+    }),
+  );
+  // One unfilled step with more cards to suggest than it shows at first.
+  const reply = structuredClone(REPLY);
+  const theme = reply.deck.themes.find((t) => !t.complete);
+  theme.slots.find((s) => !s.filled).suggestions = reply.cardIndex
+    .slice(0, 8)
+    .map((card, i) => ({ ...card, oracleId: `ui-suggestion-${i}`, alsoFits: [] }));
+  await serveRecommendations(context, reply);
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+
+  const showMore = page.locator('.deck-theme').getByRole('button', { name: 'Show 3 more' });
+  await expect(showMore).toHaveCSS('color', BRASS_INK);
+  await showMore.hover();
+  await expect(showMore).toHaveCSS('color', BRASS_INK);
+
+  const card = page.locator('.suggestion-grid-row .commander-card').first();
+  await card.getByRole('button', { name: 'Why this commander?' }).click();
+  await card.getByRole('button', { name: 'Find combos' }).click();
+  await expect(card.getByRole('button', { name: 'Hide results' })).toHaveCSS('color', BRASS_INK);
+  await expect(card.locator('.filter-label')).toHaveCSS('color', MUTED_INK);
+
+  const pager = card.getByRole('navigation', { name: 'Combo pages' });
+  const previous = pager.getByRole('button', { name: 'Previous' });
+  await expect(previous).toBeDisabled();
+  await expect(previous).toHaveCSS('color', INK);
+  await expect(previous).toHaveCSS('opacity', '0.5');
+  await expect(previous).toHaveCSS('border-top-color', LIGHT_LINE);
+  const next = pager.getByRole('button', { name: 'Next' });
+  await expect(next).toHaveCSS('color', INK);
+  await expect(next).toHaveCSS('border-top-color', LIGHT_LINE);
+  await next.hover();
+  await expect(next).toHaveCSS('border-top-color', BRASS);
+  await expect(next).toHaveCSS('color', INK);
+  await next.focus();
+  await expect(next).toHaveCSS('color', INK);
+
+  const current = pager.getByRole('button', { name: 'Page 1', exact: true });
+  await expect(current).toHaveCSS('color', BRASS_INK);
+  await current.hover();
+  await expect(current).toHaveCSS('color', BRASS_INK);
+  const second = pager.getByRole('button', { name: 'Page 2', exact: true });
+  await expect(second).toHaveCSS('color', MUTED_INK);
+  await second.hover();
+  await expect(second).toHaveCSS('color', INK);
+  await expect(pager.locator('.page-gap').first()).toHaveCSS('color', MUTED_INK);
+  await expect(pager.locator('.page-jump')).toHaveCSS('color', MUTED_INK);
+  await expect(pager.locator('.page-jump-input')).toHaveCSS('color', INK);
+  await expectFitsWidth(page);
+});
+
+test('the same controls keep their light text on the dark page', async ({ page }) => {
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill('Sol Ring');
+  const clear = page.getByRole('button', { name: 'Clear', exact: true });
+  await expect(clear).toHaveCSS('color', 'rgb(244, 236, 216)');
+
+  await clear.click();
+  const cancel = page.getByRole('dialog').getByRole('button', { name: 'Cancel' });
+  await expect(cancel).toBeFocused();
+  await expect(cancel).toHaveCSS('color', INK);
+  await expect(cancel).toHaveCSS('border-top-color', LIGHT_LINE);
+  await cancel.hover();
+  await expect(cancel).toHaveCSS('border-top-color', BRASS);
+  await expect(cancel).toHaveCSS('color', INK);
+});
