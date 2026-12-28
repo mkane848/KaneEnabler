@@ -603,8 +603,10 @@ textarea {
 }
 
 /* Small caps-style label over a group. text-muted, not text-faint: faint
-   is under 4:1 on the raised modal surfaces these sit on. */
+   is under 4:1 on the raised modal surfaces these sit on. The typeface is
+   set because time-counters gives every h1 to h3 the display one. */
 .mtg-eyebrow {
+  font-family: var(--mtg-font-body);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
