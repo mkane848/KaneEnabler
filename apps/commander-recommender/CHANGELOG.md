@@ -14,6 +14,9 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 - The Game Changer, "In your list" and "Covers" badges on a commander card use the shared platform
   badge: the same tints, in the site's regular typeface and a little bolder. The score badge looks
   the same.
+- The "What this list is doing" and "Also playable" headings are slightly larger, and the small
+  headings inside a commander card's reasons use the site's regular typeface. Both come from the
+  shared platform styles.
 
 ## [1.15.0] - 2026-12-21
 

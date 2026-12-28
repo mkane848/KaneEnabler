@@ -142,7 +142,7 @@ export function ComboFinder({ commanderNames }: { commanderNames: string[] }) {
   return (
     <section className="explain-section">
       <div className="explain-section-header">
-        <h4 className="explain-heading">Combos</h4>
+        <h4 className="mtg-eyebrow explain-heading">Combos</h4>
         {data && !isFetching && resultCount > 0 && (
           <button
             type="button"

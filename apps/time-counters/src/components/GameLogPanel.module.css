@@ -41,10 +41,6 @@
   flex-shrink: 0;
 }
 
-.title {
-  font-size: 1.1rem;
-}
-
 .empty {
   margin-top: 1rem;
   font-size: 0.85rem;
@@ -65,16 +61,11 @@
   gap: 0.5rem;
 }
 
+/* Type is .mtg-eyebrow; this is the row and its rule. */
 .turnHeading {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--color-border-soft);
 }

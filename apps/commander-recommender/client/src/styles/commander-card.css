@@ -590,11 +590,8 @@
   gap: 0.55rem;
 }
 
+/* Type is .mtg-eyebrow, in the cards' accent ink. */
 .explain-heading {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--brass-ink);
   margin: 0;
 }

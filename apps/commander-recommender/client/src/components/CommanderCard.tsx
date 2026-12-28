@@ -436,7 +436,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
                 face now, so repeating it would just push the reasoning down. */}
             {kindredSupport.length > 0 && (
               <section className="explain-section">
-                <h4 className="explain-heading">Kindred overlap</h4>
+                <h4 className="mtg-eyebrow explain-heading">Kindred overlap</h4>
                 {kindredSupport.map((kindred) => (
                   <details key={kindred.type} className="explain-group">
                     <summary className="explain-group-title">
@@ -455,7 +455,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
 
             {themeSupport.length > 0 && (
               <section className="explain-section">
-                <h4 className="explain-heading">Themes you're already building</h4>
+                <h4 className="mtg-eyebrow explain-heading">Themes you're already building</h4>
                 {themeSupport.map((theme) => (
                   <details key={theme.key} className="explain-group">
                     <summary className="explain-group-title">
@@ -471,7 +471,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
 
             {keywordSupport.length > 0 && (
               <section className="explain-section">
-                <h4 className="explain-heading">Shared keywords</h4>
+                <h4 className="mtg-eyebrow explain-heading">Shared keywords</h4>
                 {keywordSupport.map((kw) => (
                   <details key={kw.keyword} className="explain-group">
                     <summary className="explain-group-title">
@@ -490,7 +490,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
 
             {suggestion.gameChangerCards.length > 0 && (
               <section className="explain-section">
-                <h4 className="explain-heading">Game Changers</h4>
+                <h4 className="mtg-eyebrow explain-heading">Game Changers</h4>
                 {/* Collapsed like the signal groups above, so no one section
                     is left stretching the panel on its own. */}
                 <details className="explain-group">

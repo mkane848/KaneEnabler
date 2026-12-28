@@ -8,8 +8,6 @@
 
 .mtg-auth-dialog-title {
   margin: 0 0 1rem;
-  font-family: var(--mtg-font-display, inherit);
-  font-size: 1.3rem;
 }
 
 .mtg-auth-dialog-form {

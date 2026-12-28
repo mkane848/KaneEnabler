@@ -23,8 +23,8 @@
   flex-shrink: 0;
 }
 
+/* Type is .mtg-heading; a long card name stays on one line. */
 .title {
-  font-size: 1.1rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

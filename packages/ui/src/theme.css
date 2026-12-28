@@ -597,6 +597,11 @@ textarea {
   line-height: 1.25;
 }
 
+/* A heading inside a section that already has one. */
+.mtg-heading-sm {
+  font-size: 1rem;
+}
+
 /* Small caps-style label over a group. text-muted, not text-faint: faint
    is under 4:1 on the raised modal surfaces these sit on. */
 .mtg-eyebrow {
