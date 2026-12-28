@@ -449,9 +449,8 @@ textarea {
 
 /* ==========================================================================
    Badge. A small non-interactive label next to a name. Solid by default,
-   outlined for a quieter "also true of this" mark. Interactive or
-   parchment-tinted badges (the recommender's) stay local until the card
-   surface primitive gives them a light-surface scope.
+   outlined for a quieter "also true of this" mark. The fill is for the dark
+   page: on parchment the recommender adds its own tones (commander-card.css).
    ========================================================================== */
 
 .mtg-badge {

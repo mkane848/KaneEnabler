@@ -7,6 +7,14 @@ and version numbers follow [Semantic Versioning](https://semver.org/):
 `MAJOR.MINOR.PATCH`, where MAJOR is a breaking change to how the app is used,
 MINOR is a new capability, and PATCH is a fix with no new capability.
 
+## [Unreleased]
+
+### Changed
+
+- The Game Changer, "In your list" and "Covers" badges on a commander card use the shared platform
+  badge: the same tints, in the site's regular typeface and a little bolder. The score badge looks
+  the same.
+
 ## [1.15.0] - 2026-12-21
 
 ### Added

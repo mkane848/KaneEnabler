@@ -376,21 +376,8 @@
   position: relative;
 }
 
-.badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  font-weight: 500;
-}
-
-.badge-bracket {
-  background: color-mix(in srgb, var(--brass) 18%, transparent);
-  color: var(--brass-ink);
-}
-
+/* Shape and type are .mtg-badge. What stays here is the tones: tints mixed to
+   read on parchment, where the platform badge's dark fill would not. */
 .badge-gc {
   background: color-mix(in srgb, var(--tone-bad) 15%, transparent);
   color: var(--pip-r);
@@ -400,6 +387,11 @@
    green rather than the brass/red above, so a weaker coverage pick reads as
    its own thing rather than borrowing a confident-tier color. */
 .badge-coverage {
+  /* Names every card it covers, so it wraps inside a narrow card. On one line
+     this radius is still a full pill; over several, a pill's corners would cut
+     into the text. */
+  white-space: normal;
+  border-radius: var(--mtg-radius-md);
   background: color-mix(in srgb, var(--tone-good) 15%, transparent);
   color: var(--tone-good);
 }
@@ -410,10 +402,11 @@
   display: inline-block;
 }
 
-/* Stays local: text, not a button — padding: 0 and inheriting type is the
-   point (docs/control-primitives-migration.md §2b). */
+/* The one badge that is a button, and the card's headline number: it keeps the
+   card's own type size and a taller tap target than a label needs. */
 .badge-match {
   font: inherit;
+  padding-block: 0.25rem;
   border: none;
   cursor: pointer;
   background: color-mix(in srgb, var(--tone-info) 15%, transparent);
