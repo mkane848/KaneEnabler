@@ -387,8 +387,11 @@
    green rather than the brass/red above, so a weaker coverage pick reads as
    its own thing rather than borrowing a confident-tier color. */
 .badge-coverage {
-  /* Names every card it covers, so it wraps inside a narrow card. */
+  /* Names every card it covers, so it wraps inside a narrow card. On one line
+     this radius is still a full pill; over several, a pill's corners would cut
+     into the text. */
   white-space: normal;
+  border-radius: var(--mtg-radius-md);
   background: color-mix(in srgb, var(--tone-good) 15%, transparent);
   color: var(--tone-good);
 }
