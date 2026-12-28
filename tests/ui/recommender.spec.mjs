@@ -184,7 +184,10 @@ test('small labels on light cards read clearly', async ({ page, context }) => {
       body: JSON.stringify({ ready: [], almost, cached: false, searchedCardCount: 60 }),
     }),
   );
-  await serveRecommendations(context, REPLY);
+  // Every card on the Game Changers list, so the first one shown has the label.
+  const reply = structuredClone(REPLY);
+  for (const card of reply.cardIndex) card.isGameChanger = true;
+  await serveRecommendations(context, reply);
   await page.goto('/recommender/');
   await page.locator('textarea').fill(names.join('\n'));
   await page.getByRole('button', { name: 'Suggest Commanders' }).click();
