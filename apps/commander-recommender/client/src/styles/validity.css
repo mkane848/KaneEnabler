@@ -1,15 +1,11 @@
 /* Deck-validity panel — "is this finished deck legal?".
-   The frame mirrors upload.css's dark-page panel (same surface, border,
-   radius, label and collapse-toggle anatomy); the verdict card is parchment,
+   The frame mirrors upload.css's dark-page panel (.mtg-card, with the same
+   label and collapse-toggle anatomy); the verdict card is parchment,
    the app's results surface, so its marks reuse deck-summary.css's filled/
    short vocabulary. Controls sit on the dark frame, so they use the shared
    .mtg-btn / .mtg-input primitives (docs/control-primitives-migration.md). */
 
 .validity-panel {
-  background: var(--ink-raised);
-  border: 1px solid var(--ink-border);
-  border-radius: 14px;
-  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;

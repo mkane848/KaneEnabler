@@ -48,7 +48,7 @@ export function DeckValidityPanel() {
   }
 
   return (
-    <section className="validity-panel" aria-label="Check a finished deck">
+    <section className="mtg-card mtg-card-pad-lg validity-panel" aria-label="Check a finished deck">
       <button
         type="button"
         className="validity-collapse-toggle"

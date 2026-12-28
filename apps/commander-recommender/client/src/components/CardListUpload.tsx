@@ -67,7 +67,7 @@ export function CardListUpload() {
   const lineCount = rawList.split(/\r?\n/).filter((line) => line.trim()).length;
 
   return (
-    <form className="upload-panel" onSubmit={handleSubmit}>
+    <form className="mtg-card mtg-card-pad-lg upload-panel" onSubmit={handleSubmit}>
       <button
         type="button"
         className="upload-collapse-toggle"

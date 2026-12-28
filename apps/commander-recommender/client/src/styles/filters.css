@@ -1,9 +1,6 @@
 /* Filters */
 
 .filter-bar {
-  background: var(--ink-raised);
-  border: 1px solid var(--ink-border);
-  border-radius: 12px;
   padding: 1rem 1.1rem;
   margin-bottom: 1.5rem;
   display: flex;
@@ -320,8 +317,9 @@
 }
 
 .page-jump-input::placeholder {
-  color: var(--text-muted);
-  opacity: 0.6;
+  color: var(--mtg-color-text-muted);
+  /* Firefox fades placeholders on its own. */
+  opacity: 1;
 }
 
 /* Migrated onto .mtg-btn .mtg-btn-ghost — this rule now holds only its

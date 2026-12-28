@@ -264,7 +264,7 @@ export function RecommendationResults() {
           than a ranking, and presenting them silently would imply a
           confidence the scoring never had. */}
       {result.weakMatchesOnly && result.suggestions.length > 0 && (
-        <p className="weak-match-note">
+        <p className="mtg-card weak-match-note">
           No commander matched this list strongly — nothing turned up a deep synergy or more than
           one shared theme. These are the closest few; treat them as a starting point rather than a
           ranking. Adding more cards that pull in the same direction will sharpen this.
