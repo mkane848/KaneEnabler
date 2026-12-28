@@ -11,7 +11,6 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
-    "lint:colors": "node scripts/check-css-colors.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:perf": "node scripts/perf/build.mjs",

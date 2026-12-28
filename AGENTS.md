@@ -12,9 +12,9 @@ Run from the repo root unless noted. Turborepo fans each task out per package; a
 directory name).
 
 - Install: `pnpm install` — one root `pnpm-lock.yaml`, one workspace.
-- Full gate: `pnpm turbo run lint typecheck test build` and `pnpm lint:colors` (what CI runs).
-- Colours: `pnpm lint:colors` fails on a colour hard-coded in a stylesheet. Name it in a token file
-  (`scripts/check-css-colors.mjs` lists them) and read it with `var()`.
+- Full gate: `pnpm turbo run lint typecheck test build`, then `node scripts/check-css-colors.mjs`
+  (what CI runs). The second fails on a colour hard-coded in a stylesheet: name it in a token file
+  (the script lists them) and read it with `var()`.
 - One task everywhere: `pnpm turbo run test` (or `build`, `typecheck`, `lint`).
 - One package: `pnpm turbo run test --filter mtg-recommender-server`.
 - Dev servers: `pnpm dev` (all, persistent + uncached) or `pnpm --filter <package-name> dev`.
@@ -152,8 +152,8 @@ Before calling work finished:
 
 1. Focused checks for the changed area: `pnpm --filter <package-name> exec vitest run <file>` and
    `pnpm --filter <package-name> run typecheck`.
-2. The full gate: `pnpm turbo run lint typecheck test build` and `pnpm lint:colors` — the same
-   commands `ci.yml` runs on every push and PR.
+2. The full gate: `pnpm turbo run lint typecheck test build`, then
+   `node scripts/check-css-colors.mjs` — the same commands `ci.yml` runs on every push and PR.
 3. For user-visible changes, actually run the app (`pnpm dev`). A clean typecheck and passing tests
    are necessary, not sufficient — they don't catch a CSS rule that silently stopped applying.
 
