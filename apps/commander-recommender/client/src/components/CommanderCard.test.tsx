@@ -202,7 +202,7 @@ describe('CommanderCard', () => {
         })}
       />,
     );
-    expect(screen.getByText('2 Game Changers')).toBeInTheDocument();
+    expect(screen.getByText('2 Game Changers')).toHaveClass('mtg-badge');
   });
 
   it('"Why this commander?" only appears when there is a reason to show, and expands the explain panel', () => {
@@ -242,7 +242,7 @@ describe('CommanderCard', () => {
 
   it('an \'owned\' coverage pick is badged "In your list"', () => {
     render(<CommanderCard suggestion={makeAlsoPlayableSuggestion({ coverageReason: 'owned' })} />);
-    expect(screen.getByText('In your list')).toBeInTheDocument();
+    expect(screen.getByText('In your list')).toHaveClass('mtg-badge');
   });
 
   it("a 'covers' coverage pick names the cards it rescues", () => {
@@ -254,7 +254,7 @@ describe('CommanderCard', () => {
         })}
       />,
     );
-    expect(screen.getByText('Covers Tergrid, God of Fright')).toBeInTheDocument();
+    expect(screen.getByText('Covers Tergrid, God of Fright')).toHaveClass('mtg-badge');
   });
 
   it("the dismiss button dismisses this suggestion's unitId", () => {

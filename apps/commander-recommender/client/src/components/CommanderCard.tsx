@@ -34,11 +34,11 @@ function isCoveragePick(suggestion: CardSuggestion): suggestion is AlsoPlayableS
  * here at all, per docs/recommendation-coverage.md. */
 function CoverageBadge({ suggestion }: { suggestion: AlsoPlayableSuggestionDTO }) {
   if (suggestion.coverageReason === 'owned') {
-    return <span className="badge badge-coverage">In your list</span>;
+    return <span className="mtg-badge badge-coverage">In your list</span>;
   }
   const names = suggestion.coveredCards.map((c) => c.name);
   if (names.length === 0) return null;
-  return <span className="badge badge-coverage">Covers {names.join(', ')}</span>;
+  return <span className="mtg-badge badge-coverage">Covers {names.join(', ')}</span>;
 }
 
 /** One signal's contribution to the score, flattened out of the three
@@ -147,7 +147,7 @@ function ScoreBadge({ suggestion }: { suggestion: CommanderSuggestionDTO }) {
     <span className={`match-badge-wrap${open ? ' is-open' : ''}`}>
       <button
         type="button"
-        className={`badge badge-match${suggestion.evidence === 'thin' ? ' is-thin' : ''}`}
+        className={`mtg-badge badge-match${suggestion.evidence === 'thin' ? ' is-thin' : ''}`}
         aria-describedby={tooltipId}
         onClick={() => setOpen((o) => !o)}
         onBlur={() => setOpen(false)}
@@ -387,7 +387,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
               the Game Changer count below, so restoring this is a one-line
               change rather than a re-plumb. */}
           {suggestion.gameChangerCount > 0 && (
-            <span className="badge badge-gc">
+            <span className="mtg-badge badge-gc">
               {suggestion.gameChangerCount} Game Changer
               {suggestion.gameChangerCount === 1 ? '' : 's'}
             </span>
