@@ -23,7 +23,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: var(--mtg-color-text-muted);
   min-width: 4.5rem;
 }
 
@@ -251,7 +251,7 @@
 .link-button {
   font-family: var(--font-body);
   font-size: 0.8rem;
-  color: var(--brass-bright);
+  color: var(--mtg-color-accent-text);
   background: none;
   border: none;
   padding: 0;
@@ -269,7 +269,12 @@
   color: var(--text-muted);
 }
 
-/* Pagination */
+/* Pagination. These controls, .filter-label and .link-button also sit on
+   parchment cards (the confirm dialog, the combo finder, the deck summary),
+   so their text reads the platform's --mtg-color-* names, which
+   .mtg-card-parchment re-points at dark ink. This app's own aliases
+   (--text-primary, --brass-bright) are resolved once at :root and would stay
+   parchment-coloured there. */
 
 .pagination {
   display: flex;
@@ -290,7 +295,7 @@
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--mtg-color-text-muted);
 }
 
 /* Stays local, not .mtg-input: dark-page field with its own sizing. Focus
@@ -299,7 +304,7 @@
 .page-jump-input {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-primary);
+  color: var(--mtg-color-text);
   background: transparent;
   border: 1px solid var(--ink-border);
   border-radius: 6px;
@@ -330,7 +335,7 @@
   font-weight: 500;
   font-size: 0.85rem;
   padding: 0.5rem 0.95rem;
-  color: var(--text-primary);
+  color: var(--mtg-color-text);
 }
 
 .page-status {
@@ -356,7 +361,7 @@
 .page-number {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--mtg-color-text-muted);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -372,11 +377,11 @@
 
 .page-number:hover {
   border-color: var(--ink-border);
-  color: var(--text-primary);
+  color: var(--mtg-color-text);
 }
 
 .page-number.is-current {
-  color: var(--brass-bright);
+  color: var(--mtg-color-accent-text);
   border-color: var(--brass);
   font-weight: 600;
 }
@@ -384,7 +389,7 @@
 .page-gap {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--mtg-color-text-muted);
   padding: 0 0.1rem;
 }
 
@@ -417,31 +422,4 @@
   .sort-control select {
     flex: 1;
   }
-}
-
-/* On parchment. The controls above were written for the dark page, but three
-   parchment surfaces reuse them: the confirm dialog's Cancel, the combo
-   finder's pager and "Hide results", and the deck summary's "Show more".
-   --text-primary *is* the parchment colour, so there they rendered as
-   parchment on parchment: Cancel, Previous and Next had no visible label at
-   all. These swap in the ink the rest of each card already uses
-   (commander-card.css, combos.css). The specificity is deliberate:
-   .mtg-btn-ghost's hover sets its own text colour at (0,3,0). */
-:is(.commander-card, .dialog-card, .deck-theme) .page-button,
-:is(.commander-card, .dialog-card, .deck-theme) .page-button:hover:not(:disabled),
-:is(.commander-card, .dialog-card, .deck-theme) .page-jump-input,
-:is(.commander-card, .dialog-card, .deck-theme) .page-number:hover {
-  color: var(--ink-text);
-}
-
-:is(.commander-card, .dialog-card, .deck-theme) .page-number,
-:is(.commander-card, .dialog-card, .deck-theme) .page-gap,
-:is(.commander-card, .dialog-card, .deck-theme) .page-jump,
-:is(.commander-card, .dialog-card, .deck-theme) .filter-label {
-  color: var(--ink-text-muted);
-}
-
-:is(.commander-card, .dialog-card, .deck-theme) .link-button,
-:is(.commander-card, .dialog-card, .deck-theme) .page-number.is-current {
-  color: var(--brass-ink);
 }
