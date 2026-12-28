@@ -17,6 +17,12 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 - The "What this list is doing" and "Also playable" headings are slightly larger, and the small
   headings inside a commander card's reasons use the site's regular typeface. Both come from the
   shared platform styles.
+- The "Complete" and "Missing" labels on a theme, the "GC" label beside a card and a combo's missing
+  cards use the shared platform badge.
+
+### Fixed
+
+- Red and green label text on the light cards is darker, so it is easier to read.
 
 ## [1.15.0] - 2026-12-21
 

@@ -41,6 +41,7 @@
      pips below: a "good" green must not follow mana. -ink variants are for
      text on parchment, -text for text on a dark tinted chip. */
   --tone-bad: #c6362a;
+  --tone-bad-ink: #9f281e;
   --tone-bad-text: #ffd9d4;
   --tone-good: #2e7d32;
   --tone-good-ink: #2f6b45;

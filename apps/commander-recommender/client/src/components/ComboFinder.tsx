@@ -54,7 +54,9 @@ function ComboList({
             )}
 
             {showMissing && combo.missing.length > 0 && (
-              <p className="combo-missing">Missing: {combo.missing.join(', ')}</p>
+              <p className="mtg-badge badge-gc combo-missing">
+                Missing: {combo.missing.join(', ')}
+              </p>
             )}
 
             {/* Steps can run to a full paragraph of rules text — collapsed by

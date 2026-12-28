@@ -113,9 +113,11 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
             and saying "incomplete" would invent a problem. */}
         {theme.slots.length > 0 &&
           (theme.complete ? (
-            <span className="deck-theme-status is-complete">Complete</span>
+            <span className="mtg-badge mtg-badge-outline deck-theme-status is-complete">
+              Complete
+            </span>
           ) : (
-            <span className="deck-theme-status is-short">
+            <span className="mtg-badge mtg-badge-outline deck-theme-status is-short">
               Missing {shortSlots.map((s) => s.label.toLowerCase()).join(', ')}
             </span>
           ))}

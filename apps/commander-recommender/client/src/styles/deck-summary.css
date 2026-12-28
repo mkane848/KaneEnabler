@@ -53,14 +53,10 @@
   color: var(--ink-text-muted);
 }
 
+/* Shape and type are .mtg-badge-outline, in this surface's tones. */
 .deck-theme-status {
   margin-left: auto;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.15rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
+  border-color: currentColor;
 }
 
 .deck-theme-status.is-complete {
@@ -70,8 +66,10 @@
 .deck-theme-status.is-short {
   color: var(--tone-warn-ink);
   /* The list of short slots can be long; let it wrap rather than push the
-     panel wider than its grid track. */
-  margin-left: auto;
+     panel wider than its grid track. In sentence case, like .combo-missing,
+     because it is read rather than scanned. */
+  white-space: normal;
+  border-radius: var(--mtg-radius-md);
   text-transform: none;
   letter-spacing: 0;
 }
