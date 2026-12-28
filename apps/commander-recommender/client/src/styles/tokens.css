@@ -8,8 +8,8 @@
    `var(--ink)` / `var(--brass)` need no edit, while there is still exactly
    one place a platform color is defined.
 
-   Only genuinely app-specific tokens (the mana pips) hold literal values
-   here now. */
+   Only genuinely app-specific tokens (status tones, mana pips, shadows) hold
+   literal values here now. */
 :root {
   --ink: var(--mtg-color-bg);
   --ink-raised: var(--mtg-color-surface);
@@ -75,6 +75,15 @@
   --pip-s-ink: rgba(20, 16, 10, 0.82);
   --pip-generic: #b3aaa1;
   --pip-generic-ink: rgba(20, 16, 10, 0.82);
+  --pip-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+
+  /* Shadows under what floats over the results, and the fill that keeps the
+     close button readable on top of card art. */
+  --shadow-tooltip: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-hover-preview: 0 10px 24px rgba(0, 0, 0, 0.45);
+  --shadow-card-image: 0 18px 44px rgba(12, 10, 7, 0.6);
+  --card-image-close-bg: rgba(20, 16, 10, 0.75);
+  --card-image-close-bg-hover: rgba(20, 16, 10, 0.9);
 
   --danger: var(--mtg-color-danger);
   --danger-text: var(--mtg-color-danger-text);
