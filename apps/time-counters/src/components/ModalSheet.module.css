@@ -5,7 +5,7 @@
   max-width: 640px;
   background: var(--color-surface);
   border-color: var(--color-border);
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   padding: 1.1rem 1.1rem 1.5rem;
   box-shadow: var(--shadow-modal);
   animation: slideUp 220ms ease;

@@ -8,7 +8,7 @@
   padding: 0.4rem 0.6rem;
   text-decoration: none;
   border: none;
-  border-radius: 0.4rem;
+  border-radius: var(--mtg-radius-sm, 0.5rem);
   background: none;
   color: var(--mtg-color-text, inherit);
   font-size: 0.95rem;

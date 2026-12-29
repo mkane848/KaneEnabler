@@ -2,7 +2,7 @@
 .mtg-auth-dialog-content {
   width: min(24rem, calc(100vw - 2rem));
   padding: 1.5rem;
-  border-radius: 0.75rem;
+  border-radius: var(--mtg-radius-md, 0.75rem);
   font-family: var(--mtg-font-body, inherit);
 }
 
