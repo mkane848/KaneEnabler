@@ -147,6 +147,7 @@ test('controls on a light card are readable in every state', async ({ page, cont
   await expect(pager.locator('.page-gap').first()).toHaveCSS('color', MUTED_INK);
   await expect(pager.locator('.page-jump')).toHaveCSS('color', MUTED_INK);
   await expect(pager.locator('.page-jump-input')).toHaveCSS('color', INK);
+  await expect(pager.locator('.page-jump')).toHaveScreenshot('page-jump.png');
   await expectFitsWidth(page);
 });
 
@@ -209,4 +210,13 @@ test('small labels on light cards read clearly', async ({ page, context }) => {
   await card.getByRole('button', { name: 'Find combos' }).click();
   await expect(card.locator('.combo-item')).toHaveScreenshot('combo-missing.png');
   await expectFitsWidth(page);
+});
+
+test('a list with only weak matches says so', async ({ page, context }) => {
+  await serveRecommendations(context, { ...REPLY, weakMatchesOnly: true });
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+  const note = page.getByText('No commander matched this list strongly');
+  await expect(note).toHaveScreenshot('weak-match-note.png');
 });

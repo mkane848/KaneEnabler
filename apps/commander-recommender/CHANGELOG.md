@@ -19,10 +19,13 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
   shared platform styles.
 - The "Complete" and "Missing" labels on a theme, the "GC" label beside a card and a combo's missing
   cards use the shared platform badge.
+- The list, deck check, filter and "weak matches" panels use the shared platform card, so their
+  corners match the rest of the site.
 
 ### Fixed
 
 - Red and green label text on the light cards is darker, so it is easier to read.
+- The page number hint in a "Go to" box is no longer nearly invisible on a light card.
 
 ## [1.15.0] - 2026-12-21
 

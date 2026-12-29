@@ -221,7 +221,7 @@ export function ResultFilters({
   }
 
   return (
-    <div className="filter-bar">
+    <div className="mtg-card filter-bar">
       <div className="filter-row">
         <span className="filter-label" id="filter-colors-label">
           Colors

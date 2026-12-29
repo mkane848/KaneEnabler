@@ -1,10 +1,6 @@
 /* Upload panel */
 
 .upload-panel {
-  background: var(--ink-raised);
-  border: 1px solid var(--ink-border);
-  border-radius: 14px;
-  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
