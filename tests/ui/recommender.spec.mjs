@@ -227,7 +227,12 @@ test('round close and dismiss buttons keep their light-card look', async ({ page
   await page.getByRole('button', { name: 'About the Commander Recommender' }).click();
   const dialog = page.getByRole('dialog');
   const close = dialog.getByRole('button', { name: 'Close' });
-  await expect(close).toHaveScreenshot('dialog-close.png');
+  // Not a picture: this window shows when the app was built, and a longer time can wrap to another
+  // line, which moves the button by a fraction of a pixel.
+  await expect(close).toHaveCSS('width', '44px');
+  await expect(close).toHaveCSS('height', '44px');
+  await expect(close).toHaveCSS('color', INK);
+  await expect(close).toHaveCSS('border-top-color', LIGHT_LINE);
   await close.hover();
   await expect(close).toHaveCSS('border-top-color', LIGHT_LINE);
   await close.click();
