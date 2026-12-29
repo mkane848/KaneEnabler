@@ -221,10 +221,7 @@ test('a list with only weak matches says so', async ({ page, context }) => {
   await expect(note).toHaveScreenshot('weak-match-note.png');
 });
 
-test('the round close and dismiss buttons keep their light-card look', async ({
-  page,
-  context,
-}) => {
+test('round close and dismiss buttons keep their light-card look', async ({ page, context }) => {
   await serveRecommendations(context, REPLY);
   await page.goto('/recommender/');
   await page.getByRole('button', { name: 'About the Commander Recommender' }).click();
@@ -246,6 +243,9 @@ test('the round close and dismiss buttons keep their light-card look', async ({
   await dismiss.hover();
   await expect(dismiss).toHaveCSS('border-top-color', LIGHT_LINE);
 
-  await card.getByRole('button', { name: /^Show the full card for / }).first().click();
+  await card
+    .getByRole('button', { name: /^Show the full card for / })
+    .first()
+    .click();
   await expect(close).toHaveScreenshot('card-image-close.png');
 });

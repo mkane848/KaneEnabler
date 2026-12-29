@@ -63,6 +63,9 @@ tri-state include/exclude filter pills (`.toggle-chip`), a mono numeral cell who
 exists to stop the pager jittering between 1- and 2-digit pages (`.page-number`), and
 text-as-button rows (`.support-name`, `.commander-oracle-button`).
 
+_(Since then the round toggles got a primitive of their own, `.mtg-icon-btn`, and all three use it:
+issues #122 and #126.)_
+
 **Net: eight controls are cleanly migratable, not thirty.** The durable value of this work is as
 much in recording _why the rest stay bespoke_ as in the deletion.
 

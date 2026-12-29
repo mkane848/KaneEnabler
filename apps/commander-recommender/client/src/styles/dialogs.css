@@ -202,30 +202,24 @@
 
 /* 44px is the minimum comfortable touch target, and it matters most here:
    this control sits at the top of the screen on mobile, right where the URL
-   bar and notch encroach. Stays local: icon-only, fixed-size — .mtg-btn's
-   padding would break the square (docs/control-primitives-migration.md
-   §2b). */
+   bar and notch encroach. The circle is .mtg-icon-btn; this is its corner,
+   its size and the parchment tones. */
 .dialog-close {
   position: absolute;
   top: 0.6rem;
   right: 0.6rem;
   width: 44px;
   height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 1.4rem;
-  line-height: 1;
   color: var(--ink-text);
   background: color-mix(in srgb, var(--parchment) 90%, transparent);
-  border: 1px solid var(--parchment-dim);
-  border-radius: 50%;
-  cursor: pointer;
+  border-color: var(--parchment-dim);
   z-index: 2;
 }
 
 .dialog-close:hover {
   color: var(--pip-r);
+  border-color: var(--parchment-dim);
 }
 
 /* About dialog */
@@ -285,6 +279,7 @@
 
 .card-image-close:hover {
   background: var(--card-image-close-bg-hover);
+  border-color: color-mix(in srgb, var(--parchment) 40%, transparent);
 }
 
 /* Confirmation dialog for destructive actions. Narrower than the card
