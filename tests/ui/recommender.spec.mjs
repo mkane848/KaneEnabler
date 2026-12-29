@@ -165,3 +165,48 @@ test('the same controls keep their light text on the dark page', async ({ page }
   await expect(cancel).toHaveCSS('border-top-color', BRASS);
   await expect(cancel).toHaveCSS('color', INK);
 });
+
+test('small labels on light cards read clearly', async ({ page, context }) => {
+  const almost = [
+    {
+      id: 'ui-almost',
+      permalink: null,
+      cards: ['Combo Piece', 'Second Piece'],
+      produces: ['Infinite mana'],
+      description: null,
+      missing: ['A Card With Quite a Long Name', 'Another Card That Makes This Wrap'],
+    },
+  ];
+  await context.route('**/api/combos', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ready: [], almost, cached: false, searchedCardCount: 60 }),
+    }),
+  );
+  // Every card on the Game Changers list, so the first one shown has the label.
+  const reply = structuredClone(REPLY);
+  for (const card of reply.cardIndex) card.isGameChanger = true;
+  await serveRecommendations(context, reply);
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+
+  const themes = page.locator('.deck-theme > summary');
+  await expect(themes.filter({ hasText: 'Complete' }).first()).toHaveScreenshot(
+    'theme-complete.png',
+  );
+  await expect(themes.filter({ hasText: 'Missing' }).first()).toHaveScreenshot('theme-missing.png');
+
+  const card = page
+    .locator('.suggestion-grid-row .commander-card')
+    .filter({ hasText: 'Game Changer' })
+    .first();
+  await card.getByRole('button', { name: 'Why this commander?' }).click();
+  await card.locator('summary').filter({ hasText: 'Game Changers' }).click();
+  const row = card.locator('.support-card').filter({ has: page.getByText('GC', { exact: true }) });
+  await expect(row.filter({ visible: true }).first()).toHaveScreenshot('game-changer-row.png');
+  await card.getByRole('button', { name: 'Find combos' }).click();
+  await expect(card.locator('.combo-item')).toHaveScreenshot('combo-missing.png');
+  await expectFitsWidth(page);
+});

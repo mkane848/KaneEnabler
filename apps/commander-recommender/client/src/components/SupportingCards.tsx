@@ -100,7 +100,7 @@ export function SupportingCardList<T extends SupportingCardDTO>({
             </span>
           )}
           {card.isGameChanger && (
-            <span className="support-gc" title="On the Game Changers list">
+            <span className="mtg-badge badge-gc support-gc" title="On the Game Changers list">
               GC
             </span>
           )}
