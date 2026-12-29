@@ -905,7 +905,7 @@ textarea {
   max-height: calc(100dvh - 3rem - env(safe-area-inset-top));
   padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
   border-bottom: none;
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--mtg-radius-lg) var(--mtg-radius-lg) 0 0;
 }
 
 :where(.mtg-modal-header) {

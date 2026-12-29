@@ -11,6 +11,7 @@ MINOR is a new capability, and PATCH is a fix with no new capability.
 
 ### Changed
 
+- Corners follow the platform's three sizes, so buttons, boxes and pictures round the same way; no corner changes by more than 2px.
 - The Game Changer, "In your list" and "Covers" badges on a commander card use the shared platform
   badge: the same tints, in the site's regular typeface and a little bolder. The score badge looks
   the same.

@@ -195,7 +195,7 @@
   color: var(--text-primary);
   background: var(--ink);
   border: 1px solid var(--ink-border);
-  border-radius: 6px;
+  border-radius: var(--mtg-radius-sm);
   padding: 0.3rem 0.55rem;
   max-width: 16rem;
 }
@@ -304,7 +304,7 @@
   color: var(--mtg-color-text);
   background: transparent;
   border: 1px solid var(--ink-border);
-  border-radius: 6px;
+  border-radius: var(--mtg-radius-sm);
   /* Wide enough for four digits — a list long enough to need more pages than
      that has other problems. */
   width: 3.6rem;
@@ -362,7 +362,7 @@
   color: var(--mtg-color-text-muted);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--mtg-radius-sm);
   /* min-width so single- and double-digit pages don't jitter the row width
      as you move through them. */
   min-width: 2rem;
@@ -401,7 +401,7 @@
   color: var(--text-primary);
   background: transparent;
   border: 1px solid var(--ink-border);
-  border-radius: 6px;
+  border-radius: var(--mtg-radius-sm);
   padding: 0.3rem 0.5rem;
   cursor: pointer;
   transition: border-color 0.15s ease;

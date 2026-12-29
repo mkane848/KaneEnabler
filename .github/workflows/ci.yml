@@ -37,7 +37,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm turbo run lint
-      - run: node scripts/check-css-colors.mjs
+      - run: node scripts/check-css-tokens.mjs
       - run: pnpm turbo run typecheck
       # No real Scryfall/card data needed for lint/typecheck/build — those
       # don't touch server/data or public/cards.json, only running the app

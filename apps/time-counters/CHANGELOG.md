@@ -8,6 +8,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The sheets that slide up from the bottom use the platform's corner size (18px, was 20px).
 - Pages paint sooner on a slow phone: the sign-in library (Supabase) now downloads alongside the page instead of holding up its first paint.
 - The page loads about 40 ms sooner on a slow phone: the React Compiler is off again, since it added 6.9 kB of JavaScript without making any action measurably faster.
 - The add-card, token and Time Travel forms use the shared platform field, so every label is tied to its box for screen readers. The card search box now has a visible label.

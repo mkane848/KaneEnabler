@@ -33,7 +33,7 @@
    so at this font size it came out about 20% tighter than this control's
    rem padding. */
 .export-button {
-  border-radius: 7px;
+  border-radius: var(--mtg-radius-sm);
   font-size: 0.78rem;
   font-weight: 500;
   padding: 0.35rem 0.7rem;

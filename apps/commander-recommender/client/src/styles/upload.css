@@ -53,7 +53,7 @@
   background: var(--parchment);
   color: var(--ink-text);
   border: 1px solid var(--parchment-dim);
-  border-radius: 10px;
+  border-radius: var(--mtg-radius-sm);
   padding: 1rem;
   font-family: var(--font-mono);
   font-size: 0.9rem;

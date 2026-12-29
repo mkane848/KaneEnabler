@@ -12,7 +12,7 @@
    way. */
 .combo-button {
   align-self: flex-start;
-  border-radius: 7px;
+  border-radius: var(--mtg-radius-sm);
   padding: 0.45rem 0.9rem;
   border: none;
 }
@@ -58,7 +58,7 @@
 .combo-item {
   background: color-mix(in srgb, var(--ink-shade) 5%, transparent);
   border: 1px solid var(--parchment-dim);
-  border-radius: 10px;
+  border-radius: var(--mtg-radius-md);
   padding: 0.65rem 0.8rem;
   display: flex;
   flex-direction: column;

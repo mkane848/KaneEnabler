@@ -35,7 +35,7 @@
   height: 2.25rem;
   padding: 0;
   border: 1px solid var(--mtg-color-border, transparent);
-  border-radius: 0.4rem;
+  border-radius: var(--mtg-radius-sm, 0.5rem);
   background: transparent;
   cursor: pointer;
 }
@@ -76,7 +76,7 @@
   color: var(--mtg-color-text-muted, inherit);
   font-size: 0.92rem;
   text-decoration: none;
-  border-radius: 0.4rem;
+  border-radius: var(--mtg-radius-sm, 0.5rem);
 }
 
 .mtg-navbar-group-toggle {
@@ -131,7 +131,7 @@
   flex-direction: column;
   gap: 0.1rem;
   padding: 0.55rem 0.7rem;
-  border-radius: 0.4rem;
+  border-radius: var(--mtg-radius-sm, 0.5rem);
   color: var(--mtg-color-text, inherit);
   text-decoration: none;
 }

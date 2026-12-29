@@ -62,7 +62,7 @@
   border: 0;
   background: none;
   cursor: zoom-in;
-  border-radius: 14px 14px 0 0;
+  border-radius: var(--mtg-radius-md) var(--mtg-radius-md) 0 0;
   overflow: hidden;
 }
 
@@ -111,11 +111,11 @@
 }
 
 .commander-image-row .commander-art-trigger:first-child {
-  border-radius: 14px 0 0 0;
+  border-radius: var(--mtg-radius-md) 0 0 0;
 }
 
 .commander-image-row .commander-art-trigger:last-child {
-  border-radius: 0 14px 0 0;
+  border-radius: 0 var(--mtg-radius-md) 0 0;
 }
 
 .commander-image-row .commander-image {
@@ -329,7 +329,7 @@
   padding: 0.6rem 0.7rem;
   background: color-mix(in srgb, var(--ink-shade) 5%, transparent);
   border: 1px solid var(--parchment-dim);
-  border-radius: 7px;
+  border-radius: var(--mtg-radius-sm);
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -458,7 +458,7 @@
   color: var(--text-primary);
   background: var(--ink-raised);
   border: 1px solid var(--ink-border);
-  border-radius: 8px;
+  border-radius: var(--mtg-radius-sm);
   padding: 0.55rem 0.7rem;
   box-shadow: var(--shadow-tooltip);
   opacity: 0;
@@ -562,7 +562,7 @@
   color: var(--brass-ink);
   background: color-mix(in srgb, var(--brass) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
-  border-radius: 8px;
+  border-radius: var(--mtg-radius-sm);
   padding: 0.55rem 0.8rem;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -694,7 +694,7 @@ summary.explain-group-title::after {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--parchment-dim);
-  border-radius: 8px;
+  border-radius: var(--mtg-radius-sm);
   overflow: hidden;
 }
 
@@ -751,7 +751,7 @@ summary.explain-group-title::after {
 .card-hover-preview {
   width: 200px;
   max-width: 60vw;
-  border-radius: 10px;
+  border-radius: var(--mtg-radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-hover-preview);
   line-height: 0;

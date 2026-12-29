@@ -9,7 +9,7 @@
   background: none;
   border: none;
   box-shadow: none;
-  border-radius: 14px;
+  border-radius: var(--mtg-radius-md);
   line-height: inherit;
 }
 
@@ -93,7 +93,7 @@
    600: it's a quiet caption-sized control over the artwork, and never set a
    weight before migrating. */
 .card-image-flip {
-  border-radius: 6px;
+  border-radius: var(--mtg-radius-sm);
   font-size: 0.78rem;
   font-weight: 400;
   padding: 0.25rem 0.55rem;
