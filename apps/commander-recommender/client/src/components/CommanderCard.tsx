@@ -333,7 +333,7 @@ export function CommanderCard({ suggestion }: { suggestion: CardSuggestion }) {
       )}
       <button
         type="button"
-        className="dismiss-button"
+        className="mtg-icon-btn dismiss-button"
         onClick={() => dismiss(suggestion.unitId)}
         aria-label={`Dismiss ${displayName}`}
         title="Dismiss this suggestion"

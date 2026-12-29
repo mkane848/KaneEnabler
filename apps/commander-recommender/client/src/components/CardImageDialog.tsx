@@ -94,7 +94,7 @@ export function CardImageDialog({
         )}
       </div>
 
-      <ModalClose className="dialog-close card-image-close" aria-label="Close">
+      <ModalClose className="mtg-icon-btn dialog-close card-image-close" aria-label="Close">
         <span aria-hidden="true">×</span>
       </ModalClose>
     </TriggerModal>

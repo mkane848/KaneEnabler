@@ -2,7 +2,7 @@
 // from fixtures in place of the server (scripts/perf/fakes.mjs), so this checks the client only.
 import { recommenderResponse } from '../../scripts/perf/fixtures.mjs';
 import { serveRecommendations } from '../../scripts/perf/fakes.mjs';
-import { expect, expectFitsWidth, test } from './test.mjs';
+import { expect, expectFitsWidth, IMAGE_HOST, test } from './test.mjs';
 
 const { names, ...REPLY } = recommenderResponse();
 const TOTAL = REPLY.suggestions.length;
@@ -219,4 +219,50 @@ test('a list with only weak matches says so', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Suggest Commanders' }).click();
   const note = page.getByText('No commander matched this list strongly');
   await expect(note).toHaveScreenshot('weak-match-note.png');
+});
+
+test('round close and dismiss buttons keep their light-card look', async ({ page, context }) => {
+  await serveRecommendations(context, REPLY);
+  await page.goto('/recommender/');
+  await page.getByRole('button', { name: 'About the Commander Recommender' }).click();
+  const dialog = page.getByRole('dialog');
+  const close = dialog.getByRole('button', { name: 'Close' });
+  await expect(close).toHaveScreenshot('dialog-close.png');
+  await close.hover();
+  await expect(close).toHaveCSS('border-top-color', LIGHT_LINE);
+  await close.click();
+  await expect(dialog).toBeHidden();
+
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+  const card = page.locator('.suggestion-grid-row .commander-card').first();
+  // Hidden until the card is hovered, except on a phone.
+  await card.hover();
+  const dismiss = card.getByRole('button', { name: /^Dismiss / });
+  await expect(dismiss).toHaveScreenshot('card-dismiss.png');
+  await dismiss.hover();
+  await expect(dismiss).toHaveCSS('border-top-color', LIGHT_LINE);
+
+  await card.locator('.commander-oracle-button').first().click();
+  await expect(close).toHaveScreenshot('card-details-close.png');
+});
+
+test("the close button over a card's picture stays readable", async ({ page, context }) => {
+  const reply = structuredClone(REPLY);
+  for (const { cards } of reply.suggestions) cards[0].imageUri = `${IMAGE_HOST}/ui-card.svg`;
+  await serveRecommendations(context, reply);
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+  await page.locator('.commander-art-trigger').first().click();
+
+  // It sits on the picture, not on a light card, so it's light on dark.
+  const close = page.getByRole('dialog').getByRole('button', { name: 'Close' });
+  await expect(close).toHaveCSS('background-color', 'rgba(20, 16, 10, 0.75)');
+  await expect(close).toHaveCSS('color', 'rgb(244, 236, 216)');
+  await expect(close).toHaveCSS('width', '44px');
+  const edge = await close.evaluate((button) => getComputedStyle(button).borderTopColor);
+  await close.hover();
+  await expect(close).toHaveCSS('background-color', 'rgba(20, 16, 10, 0.9)');
+  await expect(close).toHaveCSS('border-top-color', edge);
 });

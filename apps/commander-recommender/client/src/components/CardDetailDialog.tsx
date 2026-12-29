@@ -133,7 +133,7 @@ export function CardDetailDialog({ card, children }: Props) {
         </div>
       </div>
 
-      <ModalClose className="dialog-close" aria-label="Close">
+      <ModalClose className="mtg-icon-btn dialog-close" aria-label="Close">
         <span aria-hidden="true">×</span>
       </ModalClose>
     </TriggerModal>
