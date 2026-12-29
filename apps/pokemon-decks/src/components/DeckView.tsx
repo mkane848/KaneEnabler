@@ -106,7 +106,7 @@ export function DeckView({
         <summary>Full list</summary>
         {[...bySlot].map(([slot, lines]) => (
           <section key={slot}>
-            <h4>{SLOT_LABELS[slot]}</h4>
+            <h4 className="mtg-eyebrow">{SLOT_LABELS[slot]}</h4>
             <ul>
               {lines.map((l) => (
                 <li key={l.card.id}>

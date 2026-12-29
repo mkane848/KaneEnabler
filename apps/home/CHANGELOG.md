@@ -18,6 +18,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 - Pages paint sooner on a slow phone: the sign-in library (Supabase) now downloads alongside the page instead of holding up its first paint.
 - A failed like, dislike or removal now shows an error toast instead of the control silently reverting.
 - The profile page's filter pills and the "favourite jank card" toggle use the shared platform pill: the selected one now has a soft accent fill as well as the accent outline.
+- The sign-in box's title uses the shared platform heading, a touch smaller than before.
 
 ## [0.5.1] - 2026-12-10
 

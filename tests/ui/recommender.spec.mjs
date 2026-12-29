@@ -59,6 +59,23 @@ test('an "Also playable" card names the cards it covers', async ({ page, context
   await expect(card).toHaveScreenshot('also-playable-card.png');
 });
 
+test("the deck summary and a card's reasons have headings", async ({ page, context }) => {
+  await serveRecommendations(context, REPLY);
+  await page.goto('/recommender/');
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+
+  await expect(page.getByRole('heading', { name: 'What this list is doing' })).toHaveScreenshot(
+    'summary-heading.png',
+  );
+  await expect(page.getByRole('heading', { name: 'What the cards do' })).toHaveScreenshot(
+    'functions-heading.png',
+  );
+  const card = page.locator('.suggestion-grid-row .commander-card').first();
+  await card.getByRole('button', { name: 'Why this commander?' }).click();
+  await expect(card.locator('.explain-section').first()).toHaveScreenshot('explain-section.png');
+});
+
 // Text colours on the light (parchment) cards, where a dark-page colour would be close to invisible.
 const INK = 'rgb(36, 31, 22)';
 const MUTED_INK = 'rgb(107, 95, 74)';

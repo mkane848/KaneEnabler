@@ -35,7 +35,7 @@ export function AboutDialog({ children }: { children: ReactNode }) {
     <TriggerModal trigger={children} contentClassName="dialog-content">
       <div className="mtg-card mtg-card-parchment dialog-card about-dialog-card">
         <div className="dialog-body">
-          <ModalTitle className="dialog-name">Commander? I Hardly Know 'Er</ModalTitle>
+          <ModalTitle className="mtg-heading dialog-name">Commander? I Hardly Know 'Er</ModalTitle>
           <p className="about-version">
             Version {__APP_VERSION__}{' '}
             <span className="about-build-date">· Updated {formattedBuildDate}</span>

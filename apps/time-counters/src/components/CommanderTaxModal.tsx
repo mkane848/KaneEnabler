@@ -52,7 +52,7 @@ export default function CommanderTaxModal({
         <div className={styles.headerMeta}>
           {imageSmall && <img className={styles.portrait} src={imageSmall} alt="" />}
           <ModalTitle asChild>
-            <h2 className={styles.title}>{name}</h2>
+            <h2 className={`mtg-heading ${styles.title}`}>{name}</h2>
           </ModalTitle>
         </div>
         <ModalClose asChild>

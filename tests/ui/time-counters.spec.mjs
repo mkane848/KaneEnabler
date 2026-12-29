@@ -59,3 +59,13 @@ test('Add a card searches the catalog', async ({ page }) => {
   await expect(results.first()).toBeVisible();
   await expect(page).toHaveScreenshot('add-a-card-search.png');
 });
+
+test('the Game Log lists what happened, by turn', async ({ page }) => {
+  await page.getByRole('button', { name: 'Next turn' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Game Log' }).click();
+  const log = page.getByRole('dialog');
+  await expect(log.getByRole('heading', { name: 'Game Log' })).toBeVisible();
+  await expect(log.getByRole('heading', { name: `Turn ${GAME.turn + 1}` })).toBeVisible();
+  await expect(log).toHaveScreenshot('game-log.png');
+});

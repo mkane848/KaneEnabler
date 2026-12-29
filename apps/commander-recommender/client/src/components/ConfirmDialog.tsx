@@ -28,7 +28,7 @@ export function ConfirmDialog({ children, title, description, confirmLabel, onCo
     <TriggerModal trigger={children} contentClassName="dialog-content" hasDescription>
       <div className="mtg-card mtg-card-parchment dialog-card confirm-dialog-card">
         <div className="dialog-body">
-          <ModalTitle className="dialog-name">{title}</ModalTitle>
+          <ModalTitle className="mtg-heading dialog-name">{title}</ModalTitle>
           <ModalDescription className="confirm-description">{description}</ModalDescription>
           <div className="confirm-actions">
             <ModalClose asChild>

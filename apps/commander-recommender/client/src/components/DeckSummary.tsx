@@ -99,7 +99,10 @@ function Theme({ theme }: { theme: DeckThemeDTO }) {
   const shortSlots = theme.slots.filter((s) => !s.filled && !s.optional);
 
   return (
-    <details className="mtg-card mtg-card-parchment mtg-card-pad-sm deck-theme" open={!theme.complete}>
+    <details
+      className="mtg-card mtg-card-parchment mtg-card-pad-sm deck-theme"
+      open={!theme.complete}
+    >
       <summary>
         <span className="deck-theme-label">{theme.label}</span>
         <span className="deck-theme-count">
@@ -178,7 +181,7 @@ function FunctionGroup({ group }: { group: DeckFunctionGroupDTO }) {
 function DeckFunctions({ groups }: { groups: DeckFunctionGroupDTO[] }) {
   return (
     <>
-      <h3 className="deck-functions-heading">What the cards do</h3>
+      <h3 className="mtg-heading mtg-heading-sm deck-functions-heading">What the cards do</h3>
       <div className="deck-themes">
         {groups.map((group) => (
           <FunctionGroup key={group.group} group={group} />
@@ -204,7 +207,7 @@ export function DeckSummary({ deck }: { deck: DeckAnalysisDTO }) {
 
   return (
     <section className="deck-summary">
-      <h2>What this list is doing</h2>
+      <h2 className="mtg-heading">What this list is doing</h2>
       {deck.themes.length > 0 && (
         <>
           <p className="deck-summary-intro">

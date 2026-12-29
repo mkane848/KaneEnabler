@@ -17,7 +17,7 @@ export default function NewGameConfirmModal({ onClose, onConfirm }: NewGameConfi
   return (
     <Modal onClose={onClose} placement="bottom" contentClassName={sheet.sheet}>
       <ModalTitle asChild>
-        <h2 className={styles.title}>Start a new game?</h2>
+        <h2 className="mtg-heading">Start a new game?</h2>
       </ModalTitle>
       <ModalDescription className={styles.description}>
         This clears every tracked card and resets the turn to 1.

@@ -40,7 +40,7 @@ export default function ChangeSummaryModal({
     <Modal onClose={onClose} placement="bottom" contentClassName={sheet.sheet}>
       <div className={styles.header}>
         <ModalTitle asChild>
-          <h2 className={styles.title}>Turn {turn}</h2>
+          <h2 className="mtg-heading">Turn {turn}</h2>
         </ModalTitle>
         <ModalClose asChild>
           <button type="button" className="mtg-btn mtg-btn-ghost mtg-btn-sm">

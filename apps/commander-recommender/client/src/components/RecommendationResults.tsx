@@ -405,7 +405,7 @@ export function RecommendationResults() {
           have a commander it already owns. */}
       {alsoPlayableSorted.length > 0 && (
         <section className="coverage-section">
-          <h2>Also playable</h2>
+          <h2 className="mtg-heading">Also playable</h2>
           <p className="coverage-intro">
             Commanders already in your list, and narrower picks that rescue cards nothing above
             cites — a weaker case than the ranking, worth a look rather than a recommendation.

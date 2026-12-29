@@ -136,7 +136,7 @@ export default function TimeTravelPanel({
         <form onSubmit={startPasses}>
           <div className={styles.header}>
             <ModalTitle asChild>
-              <h2 className={styles.title}>Time Travel</h2>
+              <h2 className="mtg-heading">Time Travel</h2>
             </ModalTitle>
             <ModalClose asChild>
               <button type="button" className="mtg-btn mtg-btn-ghost mtg-btn-sm">
@@ -172,7 +172,7 @@ export default function TimeTravelPanel({
         <>
           <div className={styles.header}>
             <ModalTitle asChild>
-              <h2 className={styles.title}>
+              <h2 className="mtg-heading">
                 Time Travel — pass {currentPass} of {totalPasses}
               </h2>
             </ModalTitle>

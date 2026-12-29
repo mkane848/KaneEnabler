@@ -46,7 +46,7 @@ export default function GameLogPanel({ log, currentTurn, onClose }: GameLogPanel
     <Modal onClose={onClose} contentClassName={styles.drawer}>
       <div className={styles.header}>
         <ModalTitle asChild>
-          <h2 className={styles.title}>Game Log</h2>
+          <h2 className="mtg-heading">Game Log</h2>
         </ModalTitle>
         <ModalClose asChild>
           <button type="button" className="mtg-btn mtg-btn-ghost mtg-btn-sm">
@@ -63,7 +63,7 @@ export default function GameLogPanel({ log, currentTurn, onClose }: GameLogPanel
         <div className={styles.groups}>
           {groups.map((group) => (
             <section key={group.turn} className={styles.group}>
-              <h3 className={styles.turnHeading}>
+              <h3 className={`mtg-eyebrow ${styles.turnHeading}`}>
                 Turn {group.turn}
                 {group.turn === currentTurn && <span className={styles.currentTag}>current</span>}
               </h3>

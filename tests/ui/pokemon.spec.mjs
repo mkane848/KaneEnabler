@@ -25,6 +25,10 @@ test('a saved collection gets ranked decks, and Find decks re-scores an edit', a
   await expectFitsWidth(page);
   await expect(page).toHaveScreenshot('collection-results.png');
 
+  const list = page.locator('.deck-list').first();
+  await list.locator('summary').click();
+  await expect(list.locator('section').first()).toHaveScreenshot('deck-list-section.png');
+
   const before = await summary.textContent();
   await page.locator('textarea').fill(`${COLLECTION}\n4 Mew`);
   await page.getByRole('button', { name: 'Find decks' }).click();

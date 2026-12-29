@@ -79,7 +79,7 @@ export function CardDetailDialog({ card, children }: Props) {
 
         <div className="dialog-body">
           <div className="dialog-titlebar">
-            <ModalTitle className="dialog-name">{card.name}</ModalTitle>
+            <ModalTitle className="mtg-heading dialog-name">{card.name}</ModalTitle>
             {card.manaCost && <ManaCost cost={card.manaCost} />}
           </div>
 
