@@ -220,3 +220,32 @@ test('a list with only weak matches says so', async ({ page, context }) => {
   const note = page.getByText('No commander matched this list strongly');
   await expect(note).toHaveScreenshot('weak-match-note.png');
 });
+
+test('the round close and dismiss buttons keep their light-card look', async ({
+  page,
+  context,
+}) => {
+  await serveRecommendations(context, REPLY);
+  await page.goto('/recommender/');
+  await page.getByRole('button', { name: 'About the Commander Recommender' }).click();
+  const dialog = page.getByRole('dialog');
+  const close = dialog.getByRole('button', { name: 'Close' });
+  await expect(close).toHaveScreenshot('dialog-close.png');
+  await close.hover();
+  await expect(close).toHaveCSS('border-top-color', LIGHT_LINE);
+  await close.click();
+  await expect(dialog).toBeHidden();
+
+  await page.locator('textarea').fill(names.join('\n'));
+  await page.getByRole('button', { name: 'Suggest Commanders' }).click();
+  const card = page.locator('.suggestion-grid-row .commander-card').first();
+  // Hidden until the card is hovered, except on a phone.
+  await card.hover();
+  const dismiss = card.getByRole('button', { name: /^Dismiss / });
+  await expect(dismiss).toHaveScreenshot('card-dismiss.png');
+  await dismiss.hover();
+  await expect(dismiss).toHaveCSS('border-top-color', LIGHT_LINE);
+
+  await card.getByRole('button', { name: /^Show the full card for / }).first().click();
+  await expect(close).toHaveScreenshot('card-image-close.png');
+});
