@@ -18,6 +18,7 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- A deck now runs every Energy type its main attack needs, split by the attack's cost. It used to get one type only, so 63 Standard attackers, Dragapult ex among them, couldn't use their best attack. Partner attackers and support Pokémon follow the deck's types, and the deck title shows a label for each. Every other deck is unchanged.
 - A Pokémon with no picture keeps an empty card-shaped space where the picture would be, in the main attacker list and at the top of a deck, so its name lines up with the others'. The same space stays if a picture fails to load, instead of the text moving over.
 - Typing in "Your cards" no longer freezes the page after every key: the collection was re-scored on each keystroke, not only on Find decks.
 

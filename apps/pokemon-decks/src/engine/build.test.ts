@@ -2,9 +2,17 @@
 import { describe, expect, it } from 'vitest';
 import { DECK_SIZE, isPokemon, isTrainer } from '@ptcg/rules';
 import { realCard, testCatalog } from '../test/catalog';
-import { buildDeck, damageValue, energyTarget, type BuiltDeck } from './build';
+import {
+  bestAttack,
+  buildDeck,
+  damageValue,
+  energyTarget,
+  splitEnergy,
+  type BuiltDeck,
+} from './build';
 import { summarizeOwned } from './collection';
 import { buildPool } from './pool';
+import { attackerCandidates } from './recommend';
 
 const total = (cards: { count: number }[]) => cards.reduce((n, c) => n + c.count, 0);
 
@@ -64,7 +72,7 @@ describe('buildDeck — Standard', () => {
   });
 
   it("matches the Energy to the attacker's costs", () => {
-    expect(deck.energyType).toBe('Darkness');
+    expect(deck.energyTypes).toEqual(['Darkness']);
     expect(deck.cards.find((c) => c.slot === 'energy')?.card.name).toMatch(/Darkness Energy$/);
   });
 
@@ -138,7 +146,7 @@ describe('buildDeck — deck shape', () => {
     }
   });
 
-  it('gives a lone Basic attacker partner attackers of its Energy type', () => {
+  it('gives a lone Basic attacker partner attackers of its Energy types', () => {
     // Raging Bolt ex alone is 4 cards; with 3 support picks the list had 7
     // Pokémon and ran 15 Energy to make up the rest.
     const deck = buildDeck(realCard(standard, 'svp-145'), standardPool)!;
@@ -146,7 +154,7 @@ describe('buildDeck — deck shape', () => {
     expect(partners.length).toBeGreaterThan(0);
     for (const c of partners) {
       expect(c.card.stage, c.card.name).toBe('Basic');
-      expect(c.card.types, c.card.name).toContain('Lightning');
+      expect(['Lightning', 'Fighting'], c.card.name).toContain(c.card.types?.[0]);
       expect(c.count, c.card.name).toBeGreaterThanOrEqual(2);
     }
     expect(shape(deck).pokemon).toBeGreaterThanOrEqual(12);
@@ -156,6 +164,55 @@ describe('buildDeck — deck shape', () => {
   it('adds no partners to a list that already has a dozen Pokémon', () => {
     const deck = buildDeck(realCard(standard, 'sv05-104'), standardPool)!; // Gengar ex: 9-card line
     expect(deck.cards.some((c) => c.slot === 'partner')).toBe(false);
+  });
+});
+
+describe('splitEnergy', () => {
+  it("shares by the attack's cost, the most needed type first", () => {
+    const cost = new Map([
+      ['Fighting', 2],
+      ['Fire', 1],
+    ]);
+    expect(splitEnergy(12, ['Fighting', 'Fire'], cost)).toEqual([8, 4]);
+    expect(splitEnergy(10, ['Fighting', 'Fire'], cost)).toEqual([7, 3]);
+    expect(splitEnergy(10, ['Lightning'], new Map())).toEqual([10]); // a Colorless-only attack
+  });
+});
+
+describe('buildDeck — Energy types', () => {
+  const catalog = testCatalog('standard');
+  const pool = buildPool(catalog, 'standard');
+  const energy = (id: string) => {
+    const deck = buildDeck(realCard(catalog, id), pool)!;
+    expect(total(deck.cards)).toBe(DECK_SIZE);
+    expect(deck.violations).toEqual([]);
+    return deck.cards
+      .filter((c) => c.slot === 'energy')
+      .map((c) => `${c.count} ${c.card.name.replace(/^Basic /, '')}`);
+  };
+
+  it.each([
+    ['Dragapult ex, {R}{P}', 'sv06-130', ['5 Fire Energy', '5 Psychic Energy']],
+    [
+      // {L} pays for its other attack too, so it comes first.
+      'Jolteon ex, {R}{W}{L}',
+      'sv08.5-030',
+      ['4 Lightning Energy', '4 Fire Energy', '4 Water Energy'],
+    ],
+  ])('runs every type the best attack costs: %s', (_name, id, expected) => {
+    expect(energy(id)).toEqual(expected);
+  });
+
+  it('gives every Standard attacker the types its best attack costs', () => {
+    const short: string[] = [];
+    for (const card of attackerCandidates(pool)) {
+      const deck = buildDeck(card, pool);
+      if (!deck) continue;
+      const cost = new Set(bestAttack(card)!.cost.filter((t) => pool.basicEnergy.has(t)));
+      const run = new Set(deck.cards.filter((c) => c.slot === 'energy').map((c) => c.card));
+      if ([...cost].some((t) => !run.has(pool.basicEnergy.get(t)!))) short.push(card.name);
+    }
+    expect(short).toEqual([]);
   });
 });
 
@@ -195,7 +252,7 @@ describe('buildDeck — support Pokémon outside GLC', () => {
     const koko = 'Tapu Koko ◇'; // "attach a Lightning Energy card…" (sm9-51)
     const lightning = buildDeck(realCard(expanded, 'sv04-070'), expandedPool)!; // Iron Hands ex
     const darkness = buildDeck(realCard(expanded, 'sv05-104'), expandedPool)!; // Gengar ex
-    expect(lightning.energyType).toBe('Lightning');
+    expect(lightning.energyTypes).toEqual(['Lightning']);
     expect(support(lightning).map((c) => c.card.name)).toContain(koko);
     expect(support(darkness).map((c) => c.card.name)).not.toContain(koko);
     expect(lightning.violations).toEqual([]);

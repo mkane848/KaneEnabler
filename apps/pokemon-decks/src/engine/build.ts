@@ -38,7 +38,8 @@ export interface BuiltDeck {
   attacker: PtcgCard;
   /** Basic → … → attacker. */
   line: PtcgCard[];
-  energyType: string | null;
+  /** Every basic Energy type the list runs, the most needed first; empty for none. */
+  energyTypes: string[];
   cards: DeckLine[];
   /** Lines with fewer owned copies than the list uses. */
   missing: { card: PtcgCard; need: number }[];
@@ -91,19 +92,60 @@ function lineCounts(length: number, limit: number): number[] {
   return [4, 2, 3];
 }
 
+/** How often each Energy type appears in the attacks' costs; {C} is any type, so it isn't counted. */
+function energySymbols(attacks: NonNullable<PtcgCard['attacks']>): Map<string, number> {
+  const tally = new Map<string, number>();
+  for (const attack of attacks) {
+    for (const t of attack.cost) if (t !== 'Colorless') tally.set(t, (tally.get(t) ?? 0) + 1);
+  }
+  return tally;
+}
+
 /**
  * The Energy type the attacker's costs ask for most; if they're all
  * Colorless, the type the player owns most of, else the attacker's own type.
  */
 export function chooseEnergyType(attacker: PtcgCard, pool: Pool, owned: Owned): string | null {
-  const tally = new Map<string, number>();
-  for (const attack of attacker.attacks ?? []) {
-    for (const t of attack.cost) if (t !== 'Colorless') tally.set(t, (tally.get(t) ?? 0) + 1);
-  }
+  const tally = energySymbols(attacker.attacks ?? []);
   const byNeed = [...tally].sort((a, b) => b[1] - a[1]).map(([t]) => t);
   const byOwned = [...owned.energyByType].sort((a, b) => b[1] - a[1]).map(([t]) => t);
   const candidates = [...byNeed, ...byOwned, ...(attacker.types ?? []), ...pool.energyTypes];
   return candidates.find((t) => pool.basicEnergy.has(t)) ?? null;
+}
+
+/**
+ * Every Energy type the deck runs: all the types its best attack costs, since
+ * the list is built to use that attack (Dragapult ex, sv06-130, needs {R} and
+ * {P}). When that attack costs only Colorless, chooseEnergyType's one pick.
+ */
+export function chooseEnergyTypes(attacker: PtcgCard, pool: Pool, owned: Owned): string[] {
+  // Types the attack needs equally go in order of all the attacks' costs: Jolteon
+  // ex (sv08.5-030) pays {R}{W}{L} for its best attack and {L} for the other.
+  const all = energySymbols(attacker.attacks ?? []);
+  const needed = [...costByType(attacker, pool)]
+    .sort((a, b) => b[1] - a[1] || all.get(b[0])! - all.get(a[0])!) // `all` counts the best attack too
+    .map(([t]) => t);
+  if (needed.length > 0) return needed;
+  const fallback = chooseEnergyType(attacker, pool, owned);
+  return fallback ? [fallback] : [];
+}
+
+/** Symbols of each type in the best attack's cost, for types with a legal basic Energy. */
+function costByType(attacker: PtcgCard, pool: Pool): Map<string, number> {
+  const best = bestAttack(attacker);
+  return new Map([...energySymbols(best ? [best] : [])].filter(([t]) => pool.basicEnergy.has(t)));
+}
+
+/**
+ * Shares `total` basic Energy between the types in proportion to the best
+ * attack's cost. Copies that don't divide evenly go to the most needed type first.
+ */
+export function splitEnergy(total: number, types: readonly string[], cost: Map<string, number>) {
+  const symbols = types.reduce((n, t) => n + (cost.get(t) ?? 1), 0);
+  const counts = types.map((t) => Math.floor((total * (cost.get(t) ?? 1)) / symbols));
+  let left = total - counts.reduce((n, c) => n + c, 0);
+  for (let i = 0; left > 0 && i < counts.length; i += 1, left -= 1) counts[i]! += 1;
+  return counts;
 }
 
 /** Higher is a better default pick for the role, from printed facts only. */
@@ -254,15 +296,12 @@ function abilityStrength(card: PtcgCard): number {
 function pickAbilitySupport(
   pool: Pool,
   line: readonly PtcgCard[],
-  energyType: string | null,
+  energyTypes: readonly string[],
   used: ReadonlySet<string>,
   own: (card: PtcgCard) => number,
   budget: number,
 ): PtcgCard[] {
-  const deckTypes = new Set([
-    ...(energyType ? [energyType] : []),
-    ...line.flatMap((c) => c.types ?? []),
-  ]);
+  const deckTypes = new Set([...energyTypes, ...line.flatMap((c) => c.types ?? [])]);
   const candidates = ownedFirst(
     poolIndex(pool).support.filter(
       (c) =>
@@ -291,7 +330,7 @@ function pickAbilitySupport(
 /**
  * Second attackers for a list too thin on Pokémon — a lone Basic attacker is
  * four cards, and a real deck runs a dozen or more. Basic Pokémon of the deck's
- * Energy type whose best attack it can pay for (its Energy type and {C} only)
+ * Energy types whose best attack it can pay for (its Energy types and {C} only)
  * in no more Energy than the main attack, so the Energy count still fits.
  *
  * Owned first, then the hardest hit, then the cheaper attack, then no Rule Box
@@ -303,7 +342,7 @@ function pickAbilitySupport(
 function pickPartners(
   pool: Pool,
   attacker: PtcgCard,
-  energyType: string,
+  energyTypes: readonly string[],
   used: ReadonlySet<string>,
   own: (card: PtcgCard) => number,
 ): PtcgCard[] {
@@ -311,9 +350,9 @@ function pickPartners(
   const fits = poolIndex(pool).partners.filter(
     (c) =>
       !used.has(c.card.name) &&
-      (c.card.types ?? []).includes(energyType) &&
+      (c.card.types ?? []).some((t) => energyTypes.includes(t)) &&
       c.attack.cost.length <= maxCost &&
-      c.attack.cost.every((t) => t === energyType || t === 'Colorless'),
+      c.attack.cost.every((t) => energyTypes.includes(t) || t === 'Colorless'),
   );
   return ownedFirst(fits, own)
     .slice(0, MAX_PARTNERS)
@@ -464,7 +503,7 @@ export function buildDeck(
   if (glc && sharedPokemonTypes(line.map((card) => ({ card, count: 1 }))).length === 0) return null;
 
   const shape = glc ? SHAPE.glc : SHAPE.standard;
-  const energyType = chooseEnergyType(attacker, pool, owned);
+  const energyTypes = chooseEnergyTypes(attacker, pool, owned);
   const own = (card: PtcgCard) => ownedCount(owned, card, pool.energyTypes);
   const cards: DeckLine[] = [];
   const add = (card: PtcgCard, count: number, slot: Slot) => {
@@ -494,7 +533,7 @@ export function buildDeck(
     for (const card of pickAbilitySupport(
       pool,
       line,
-      energyType,
+      energyTypes,
       used,
       own,
       shape.supportPokemon,
@@ -505,8 +544,8 @@ export function buildDeck(
   }
 
   let pokemonCount = cards.reduce((n, c) => n + c.count, 0);
-  if (energyType && pokemonCount < shape.minPokemon) {
-    for (const card of pickPartners(pool, attacker, energyType, used, own)) {
+  if (energyTypes.length > 0 && pokemonCount < shape.minPokemon) {
+    for (const card of pickPartners(pool, attacker, energyTypes, used, own)) {
       const short = shape.minPokemon - pokemonCount;
       if (short <= 0) break;
       const count = Math.min(limit, Math.max(PARTNER_MIN_COPIES, short));
@@ -517,7 +556,7 @@ export function buildDeck(
   }
 
   // With no Energy type to fill with, Trainers take every slot, cap or not.
-  let trainerBudget = energyType
+  let trainerBudget = energyTypes.length
     ? Math.min(shape.maxTrainers, DECK_SIZE - pokemonCount - energyTarget(attacker, shape.energy))
     : DECK_SIZE - pokemonCount;
   let supporters = 0;
@@ -616,9 +655,10 @@ export function buildDeck(
   topUp();
   overflow(OVERFLOW_TIERS[1]);
 
-  const energyCard = energyType ? pool.basicEnergy.get(energyType) : undefined;
   const filled = cards.reduce((n, c) => n + c.count, 0);
-  if (energyCard) add(energyCard, DECK_SIZE - filled, 'energy');
+  const energyCounts = splitEnergy(DECK_SIZE - filled, energyTypes, costByType(attacker, pool));
+  // Every chosen type has a basic Energy in the pool (see chooseEnergyTypes).
+  energyTypes.forEach((t, i) => add(pool.basicEnergy.get(t)!, energyCounts[i]!, 'energy'));
 
   const missing = cards
     .filter((c) => c.owned < c.count)
@@ -628,7 +668,7 @@ export function buildDeck(
   return {
     attacker,
     line,
-    energyType,
+    energyTypes,
     cards,
     missing,
     violations,
