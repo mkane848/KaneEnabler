@@ -1,7 +1,7 @@
 /**
  * Regression guard for docs/api-policy.md: every outbound request in the
  * workspace is issued from a file on the allowlist below, and every file that
- * talks to Scryfall, Commander Spellbook or Archidekt sends an identifying User-Agent.
+ * talks to a service we don't run sends an identifying User-Agent.
  *
  * This is deliberately a static scan, not a runtime check. The policy's
  * riskiest failure is a refactor that quietly adds a new call site — a fetch
@@ -85,6 +85,10 @@ const ALLOWED_CALL_SITES: Record<string, CallSite> = {
     why: "TCGdex's image manifest (assets.tcgdex.net/datas.json), once per monthly snapshot refresh.",
     thirdParty: true,
   },
+  'apps/pokemon-decks/scripts/limitlessClient.mjs': {
+    why: "Limitless's Standard tournament decklists, once a month at most (confirmed 2026-12-29).",
+    thirdParty: true,
+  },
   'apps/pokemon-decks/src/data/catalog.ts': {
     why: "The app's own vendored card snapshot (public/data/), served alongside it.",
     thirdParty: false,
@@ -101,7 +105,8 @@ const ALLOWED_CALL_SITES: Record<string, CallSite> = {
  */
 const REQUEST_PATTERN =
   /(?<![\w$])fetch\s*\(|\bhttps?\.(get|request)\s*\(|new\s+XMLHttpRequest\b|\bsendBeacon\s*\(|\baxios\b/;
-const THIRD_PARTY_HOSTS = /scryfall\.(com|io)|commanderspellbook\.com|archidekt\.com/i;
+const THIRD_PARTY_HOSTS =
+  /scryfall\.(com|io)|commanderspellbook\.com|archidekt\.com|limitlesstcg\.com/i;
 const USER_AGENT = /User-Agent|buildUserAgent/;
 
 function walk(dir: string, out: string[]): string[] {
@@ -179,7 +184,7 @@ describe('API policy: outbound request call sites', () => {
     expect(callers.filter(({ code }) => !USER_AGENT.test(code)).map((c) => c.rel)).toEqual([]);
   });
 
-  it('names Scryfall/Spellbook/Archidekt hosts only in third-party call sites', () => {
+  it('names Scryfall/Spellbook/Archidekt/Limitless hosts only in third-party call sites', () => {
     const offenders = callSites
       .filter(({ code }) => THIRD_PARTY_HOSTS.test(code))
       .filter(({ rel }) => !ALLOWED_CALL_SITES[rel]?.thirdParty)
