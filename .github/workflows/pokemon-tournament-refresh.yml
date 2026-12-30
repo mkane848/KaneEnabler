@@ -1,0 +1,70 @@
+name: Pokémon tournament refresh
+
+# Reads the last month's Standard tournament decklists from Limitless and opens
+# a PR with what each archetype runs. Up to 21 requests per run, 7 seconds
+# apart, and the first failed one ends the run. Source, format and cadence
+# confirmed with the repo owner 2026-12-29; see docs/api-policy.md's Limitless
+# section before changing them.
+on:
+  schedule:
+    - cron: '0 15 3 * *' # 3rd of the month, 15:00 UTC (a day after pokemon-data-refresh)
+  workflow_dispatch:
+
+permissions:
+  actions: write # dispatch ci.yml on the PR branch (see ci.yml's trigger comment)
+  contents: write
+  pull-requests: write
+
+concurrency: # two runs at once would share one address and its request limit
+  group: pokemon-tournament-refresh
+
+jobs:
+  refresh:
+    name: Read Standard decklists from Limitless
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Read the decklists
+        run: pnpm --filter pokemon-decks run build-tournament-decks
+
+      # `git diff` doesn't see a new file, and the first run adds one.
+      - name: Check for changes
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain -- apps/pokemon-decks/public/tournaments)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tests against the new data
+        if: steps.diff.outputs.changed == 'true'
+        run: pnpm turbo run test --filter pokemon-decks...
+
+      - name: Open a PR with the new data
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          summary=$(node -e "const d = require('./apps/pokemon-decks/public/tournaments/standard.json'); console.log(d.lists + ' lists from ' + d.events + ' events, ' + d.from + ' to ' + d.to)")
+          branch="pokemon-tournaments-$(date -u +%Y%m%d)-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add apps/pokemon-decks/public/tournaments
+          git commit -m "data: refresh Standard tournament decks"
+          git push -u origin "$branch"
+          gh workflow run ci.yml --ref "$branch"
+          gh pr create \
+            --title "data: refresh Standard tournament decks" \
+            --body "Tournament data from Limitless (play.limitlesstcg.com): $summary. It holds archetypes, card names and counts, and no player details. Tests against the new data already passed."

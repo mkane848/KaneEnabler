@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "build-snapshot": "node scripts/build-snapshot.mjs"
+    "build-snapshot": "node scripts/build-snapshot.mjs",
+    "build-tournament-decks": "node scripts/build-tournament-decks.mjs"
   },
   "dependencies": {
     "@mtg/profile": "workspace:*",

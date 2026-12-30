@@ -24,11 +24,17 @@ From the repo root:
   clone of TCGdex's database plus one read of its image manifest — read `docs/api-policy.md`'s
   TCGdex section first; the monthly `pokemon-data-refresh.yml` workflow normally does this and
   opens a PR)
+- Refresh the tournament decks: `pnpm --filter pokemon-decks run build-tournament-decks` (about 21
+  requests to Limitless — read `docs/api-policy.md`'s Limitless section first; the monthly
+  `pokemon-tournament-refresh.yml` workflow normally does this and opens a PR)
 
 ## Where things live
 
 - `public/data/` — **generated, committed; never hand-edit.** `index.json` (sets, series, vendored
   legality filters, image count) and `series/<id>.json`. Regenerate with `build-snapshot`.
+- `public/tournaments/standard.json` — **generated; never hand-edit.** What each Standard archetype
+  runs, from Limitless, with no player details. Added by the first refresh; the app doesn't read it
+  yet (#102). It sits outside `public/data/` because `build-snapshot` deletes that folder.
 - `scripts/` — the snapshot builder. `tcgdexSource.mjs` parses TCGdex's TypeScript data files with
   the TS compiler and never executes them.
 - `src/data/` — loads the snapshot through `import.meta.env.BASE_URL`, fetching only the series a

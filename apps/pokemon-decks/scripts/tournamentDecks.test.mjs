@@ -1,5 +1,5 @@
 /** @vitest-environment node */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -56,11 +56,14 @@ describe('pickTournaments', () => {
   });
 });
 
+const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const readJson = (...file) => JSON.parse(readFileSync(path.join(publicDir, ...file), 'utf8'));
+const cards = readdirSync(path.join(publicDir, 'data', 'series')).flatMap((f) =>
+  readJson('data', 'series', f),
+);
+
 describe('createCardNamer', () => {
-  const dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
-  const readJson = (...file) => JSON.parse(readFileSync(path.join(dataDir, ...file), 'utf8'));
-  const cards = readdirSync(path.join(dataDir, 'series')).flatMap((f) => readJson('series', f));
-  const nameOf = createCardNamer(readJson('index.json').sets, cards);
+  const nameOf = createCardNamer(readJson('data', 'index.json').sets, cards);
 
   it('gives both prints of a card the same name', () => {
     expect(nameOf(card('Legendary Pyroduct', 1, 'DLR', '94'))).toBe('Legendary Pyroduct');
@@ -162,3 +165,25 @@ describe('snapshotProblems and formatSnapshot', () => {
     expect(snapshotProblems(good, new Set(['Testmon']))).toContain('a: unknown card Search');
   });
 });
+
+// The first refresh adds the file; until then there is nothing to check.
+describe.skipIf(!existsSync(path.join(publicDir, 'tournaments', 'standard.json')))(
+  'the committed tournament data',
+  () => {
+    it('is sound, names only cards we have, and credits Limitless', () => {
+      const snapshot = readJson('tournaments', 'standard.json');
+      expect(snapshotProblems(snapshot, new Set(cards.map((c) => c.name)))).toEqual([]);
+      expect(snapshot.source.attribution).toBe('Tournament data from Limitless');
+    });
+
+    it('holds only archetypes, card names and counts', () => {
+      const { archetypes } = readJson('tournaments', 'standard.json');
+      const keys = new Set(archetypes.flatMap((a) => Object.keys(a)));
+      const cardKeys = new Set(
+        archetypes.flatMap((a) => [...a.pokemon, ...a.trainers].flatMap((c) => Object.keys(c))),
+      );
+      expect([...keys].sort()).toEqual(['id', 'lists', 'name', 'pokemon', 'trainers']);
+      expect([...cardKeys].sort()).toEqual(['copies', 'lists', 'name']);
+    });
+  },
+);
