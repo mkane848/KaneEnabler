@@ -130,6 +130,29 @@ sets never change, so there is no refresh and nothing calls that repository agai
 Attribution: the app footer credits TCGdex as the card-data source. TCGdex is a fan database, not
 The Pokémon Company — the app also carries an unofficial-content notice.
 
+### Limitless (Pokémon tournament decklists)
+
+Decklists from online tournaments hosted on [Limitless](https://play.limitlesstcg.com), so the
+Pokémon deck recommender can learn which Trainers real decks run (issue #102). Source, format and
+cadence confirmed with the repo owner on 2026-12-29.
+
+| Constraint | Detail                                                                                                                                                                                                                                                                                                                                   |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Published  | No key is needed for these two endpoints ([developer docs](https://docs.limitlesstcg.com/developer.html)). The `RateLimit-Policy` response header allows **50 requests per 5 minutes**. The [terms](https://play.limitlesstcg.com/tos) (2021-02-28) don't mention the API, and nothing is said about caching or credit. Read 2026-12-30. |
+| Trigger    | At most once a month, from a scheduled workflow or by hand. Never at runtime, per build, per deploy, or in CI.                                                                                                                                                                                                                           |
+| Endpoints  | `GET /api/tournaments?game=PTCG&format=STANDARD` (one page) and `GET /api/tournaments/<id>/standings`. Nothing else: no `/games/<id>/decks` (it needs a key) and no scraping of `limitlesstcg.com`.                                                                                                                                      |
+| Scope      | **Standard only.** Expanded, GLC or a faster cadence is a new decision for the owner.                                                                                                                                                                                                                                                    |
+| Volume     | About 21 requests a month: one listing and the standings of up to 20 events. `MAX_REQUESTS = 25` per run.                                                                                                                                                                                                                                |
+| Pace       | Strictly one at a time, at least 7s apart (about 43 per 5 minutes), with a 30s timeout.                                                                                                                                                                                                                                                  |
+| Failures   | A 429, any other error status, a timeout or an unexpected answer **ends the run**. No retry; the client refuses further calls.                                                                                                                                                                                                           |
+| Privacy    | Standings carry each player's handle, name and country. The client returns only the archetype and the cards, so **no player detail is stored, logged or committed**.                                                                                                                                                                     |
+| Credit     | "Tournament data from Limitless" goes in the app's footer and About dialog with the first feature that uses the data.                                                                                                                                                                                                                    |
+| Identity   | `KaneEnabler-pokemon-decks/<version>` with the repo link, plus `Accept: application/json`, on every request.                                                                                                                                                                                                                             |
+
+**Enforced in:** `apps/pokemon-decks/scripts/limitlessClient.mjs`, tested against a local stand-in
+server in `limitlessClient.test.mjs`: the headers, the spacing, one request at a time, stopping for
+good at the first failure, the request cap, and that no player detail comes back.
+
 ### Supabase
 
 Free-tier row, bandwidth, and auth limits apply once user profiles ship. Profile reads should be
