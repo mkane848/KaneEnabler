@@ -139,7 +139,7 @@ cadence confirmed with the repo owner on 2026-12-29.
 | Constraint | Detail                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Published  | No key is needed for these two endpoints ([developer docs](https://docs.limitlesstcg.com/developer.html)). The `RateLimit-Policy` response header allows **50 requests per 5 minutes**. The [terms](https://play.limitlesstcg.com/tos) (2021-02-28) don't mention the API, and nothing is said about caching or credit. Read 2026-12-30. |
-| Trigger    | At most once a month, from a scheduled workflow or by hand. Never at runtime, per build, per deploy, or in CI.                                                                                                                                                                                                                           |
+| Trigger    | The monthly `pokemon-tournament-refresh.yml` workflow (3rd, 15:00 UTC; opens a PR) plus manual `workflow_dispatch` / local `pnpm --filter pokemon-decks run build-tournament-decks`. Never at runtime, per build, per deploy, or in CI.                                                                                                  |
 | Endpoints  | `GET /api/tournaments?game=PTCG&format=STANDARD` (one page) and `GET /api/tournaments/<id>/standings`. Nothing else: no `/games/<id>/decks` (it needs a key) and no scraping of `limitlesstcg.com`.                                                                                                                                      |
 | Scope      | **Standard only.** Expanded, GLC or a faster cadence is a new decision for the owner.                                                                                                                                                                                                                                                    |
 | Volume     | About 21 requests a month: one listing and the standings of up to 20 events. `MAX_REQUESTS = 25` per run.                                                                                                                                                                                                                                |
@@ -152,6 +152,7 @@ cadence confirmed with the repo owner on 2026-12-29.
 **Enforced in:** `apps/pokemon-decks/scripts/limitlessClient.mjs`, tested against a local stand-in
 server in `limitlessClient.test.mjs`: the headers, the spacing, one request at a time, stopping for
 good at the first failure, the request cap, and that no player detail comes back.
+`tournamentDecks.mjs` keeps only archetypes with 10 or more lists, so none describes one player.
 
 ### Supabase
 

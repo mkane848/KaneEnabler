@@ -20,6 +20,7 @@ export default mergeConfig(
           ...(baseTestConfig.coverage.exclude ?? []),
           'src/main.tsx',
           'scripts/build-snapshot.mjs',
+          'scripts/build-tournament-decks.mjs',
         ],
         thresholds: { statements: 70, branches: 60, functions: 65, lines: 70 },
       },
