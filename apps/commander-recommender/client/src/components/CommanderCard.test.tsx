@@ -153,7 +153,7 @@ describe('CommanderCard', () => {
       });
       const { container } = render(<CommanderCard suggestion={pair} />);
       const rows = [...container.querySelectorAll('.match-breakdown-row')];
-      expect(rows.at(-1)).toHaveTextContent('not counted (pair)');
+      expect(rows[rows.length - 1]).toHaveTextContent('not counted (pair)');
       expect(container.querySelector('.match-breakdown')).not.toHaveTextContent('+0');
     });
 

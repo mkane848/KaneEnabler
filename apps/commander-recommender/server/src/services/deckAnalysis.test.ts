@@ -688,7 +688,7 @@ describe('analyzeDeck: loops', () => {
     ]);
     const { themes } = analyzeDeck(owned, signals);
     assert.strictEqual(themes.filter((t) => !LOOP_ARCHETYPES.has(t.archetype)).length, 8);
-    assert.strictEqual(themes.at(-1)?.archetype, 'deathLoop');
+    assert.strictEqual(themes[themes.length - 1]?.archetype, 'deathLoop');
   });
 
   it('an Untap Mana Engine is reported only when its pieces net mana', () => {
