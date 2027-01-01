@@ -83,7 +83,7 @@ export async function fetchWithWakeRetry<T>(url: string, options: WakeRetryOptio
       return (await response.json()) as T;
     } catch (error) {
       if (!isUnreachable(error)) throw error;
-      if (Date.now() >= deadline) throw new Error(options.unreachableMessage);
+      if (Date.now() >= deadline) throw new Error(options.unreachableMessage, { cause: error });
       await sleep(Math.min(base * attempt, max));
     }
   }

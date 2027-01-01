@@ -62,16 +62,17 @@ describe('fetchWithWakeRetry', () => {
   });
 
   it('gives up with the caller message once the wake budget expires on persistent failure', async () => {
-    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
-    await expect(
-      fetchWithWakeRetry('/api/cards', {
-        method: 'GET',
-        unreachableMessage: 'finally unreachable',
-        wakeBudgetMs: 1,
-        retryBaseMs: 1,
-        retryMaxMs: 1,
-      }),
-    ).rejects.toThrow('finally unreachable');
+    const cause = new TypeError('Failed to fetch');
+    fetchMock.mockRejectedValue(cause);
+    const request = fetchWithWakeRetry('/api/cards', {
+      method: 'GET',
+      unreachableMessage: 'finally unreachable',
+      wakeBudgetMs: 1,
+      retryBaseMs: 1,
+      retryMaxMs: 1,
+    });
+    await expect(request).rejects.toThrow('finally unreachable');
+    await expect(request).rejects.toHaveProperty('cause', cause);
     expect(fetchMock).toHaveBeenCalled();
   });
 
