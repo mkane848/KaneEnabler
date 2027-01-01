@@ -178,7 +178,7 @@ async function main() {
     const seed = JSON.parse(await readFile(OUTPUT_PATH, 'utf8'));
     if (!Array.isArray(seed)) throw new Error('written catalog is not an array');
   } catch (err) {
-    throw new Error(`Wrote a catalog that could not be read back: ${err.message}`);
+    throw new Error(`Wrote a catalog that could not be read back: ${err.message}`, { cause: err });
   }
 }
 
