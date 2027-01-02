@@ -116,7 +116,7 @@ export default function BuildPage() {
           this format{format === 'glc' ? ', or the line breaks a GLC rule' : ''}.
         </Status>
       )}
-      {deck && ready && <DeckView deck={deck} catalog={ready} verify={verify} />}
+      {deck && ready && <DeckView format={format} deck={deck} catalog={ready} verify={verify} />}
     </CardInspector>
   );
 }

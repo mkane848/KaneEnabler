@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -18,5 +18,8 @@ export default defineConfig({
   base: process.env.VITE_BASE_PATH || '/',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    'import.meta.env.HAS_TOURNAMENTS': JSON.stringify(
+      existsSync(new URL('./public/tournaments/standard.json', import.meta.url)),
+    ),
   },
 });

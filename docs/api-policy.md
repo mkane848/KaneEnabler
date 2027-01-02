@@ -136,6 +136,10 @@ The Pokémon Company — the app also carries an unofficial-content notice.
 
 ### Limitless (Pokémon tournament decklists)
 
+Opening Tournament insights in Standard loads the deployed tournaments/standard.json once per visit.
+Failures require explicit retry. The browser never contacts Limitless.
+
+
 Decklists from online tournaments hosted on [Limitless](https://play.limitlesstcg.com), so the
 Pokémon deck recommender can learn which Trainers real decks run (issue #102). Source, format and
 cadence confirmed with the repo owner on 2026-12-29.

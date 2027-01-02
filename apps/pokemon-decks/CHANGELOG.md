@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.10.0, 2027-01-02)
+
+- Compare Standard Trainer counts with dated tournament samples from Limitless.
+
 ### Added (0.9.0, 2027-01-02)
 
 - Separate verified copies, uncertain printings and missing cards while preserving the name-based ranking estimate.

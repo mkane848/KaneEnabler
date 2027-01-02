@@ -31,6 +31,9 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         decks are hidden from your results. It stores your email and those card names — your
         collection stays in this browser — and nothing you mark is shown to anyone but you.
       </p>
+      {import.meta.env.HAS_TOURNAMENTS && (
+        <p>Tournament data from Limitless. Comparisons do not affect rankings.</p>
+      )}
       <dl className="about-facts">
         <div>
           <dt>Card data and images</dt>
