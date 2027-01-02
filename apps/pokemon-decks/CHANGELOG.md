@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.8.0, 2027-01-02)
+
+- Card details show printed weakness and resistance when available in the catalog.
+
 ### Added (0.7.0, 2027-01-02)
 
 - Check which pasted lines match a specific printing, match a name or need a corrected set number.

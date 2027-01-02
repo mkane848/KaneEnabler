@@ -24,6 +24,8 @@ export interface PtcgCard {
   abilities?: { type: string; name: string; effect: string }[];
   attacks?: { name: string; cost: string[]; damage?: string; effect?: string }[];
   retreat?: number;
+  weaknesses?: { type: string; value: string }[];
+  resistances?: { type: string; value: string }[];
   /** Trainer/Energy rules text. */
   effect?: string;
   trainerType?: string;
