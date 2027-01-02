@@ -9,12 +9,20 @@ import { APP_TEST, renderAt, serveSnapshotEachTest } from './test/renderApp';
 
 const store = vi.hoisted(() => ({
   signedIn: true,
+  listeners: new Set<() => void>(),
   prefs: [] as { cardName: string; sentiment: 'like' | 'dislike' }[],
   set: vi.fn(),
   remove: vi.fn(),
 }));
 
 vi.mock('@mtg/profile', async (importOriginal) => {
+  const { useSyncExternalStore } = await import('react');
+  const subscribe = (notify: () => void) => {
+    store.listeners.add(notify);
+    return () => {
+      store.listeners.delete(notify);
+    };
+  };
   const actual = await importOriginal<typeof import('@mtg/profile')>();
   return {
     ...actual,
@@ -22,7 +30,9 @@ vi.mock('@mtg/profile', async (importOriginal) => {
       ...actual.useAuth(),
       user: store.signedIn ? { id: 'user-1', email: 'player@example.com' } : null,
     }),
-    usePtcgCardPreferences: () => ({ data: store.prefs as PtcgCardPreference[] }),
+    usePtcgCardPreferences: function useMockPreferences() {
+      return { data: useSyncExternalStore(subscribe, () => store.prefs) as PtcgCardPreference[] };
+    },
     useSetPtcgCardPreference: () => ({ mutate: store.set }),
     useRemovePtcgCardPreference: () => ({ mutate: store.remove }),
   };
@@ -59,12 +69,11 @@ describe('liking and disliking a deck’s attacker', APP_TEST, () => {
       input: { cardName: 'Gengar ex', sentiment: 'like' },
     });
 
-    store.prefs = [{ cardName: 'Gengar ex', sentiment: 'like' }];
-    await act(async () =>
-      fireEvent.change(screen.getByLabelText('Your cards'), {
-        target: { value: GENGAR_LIST + '\n' },
-      }),
-    );
+    // Simulate the profile query publishing the update independently of typing.
+    act(() => {
+      store.prefs = [{ cardName: 'Gengar ex', sentiment: 'like' }];
+      store.listeners.forEach((notify) => notify());
+    });
     const liked = await screen.findAllByRole('button', { name: 'Remove like from Gengar ex' });
     expect(liked[0]).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(liked[0]!); // findAll is non-empty
