@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.13.0, 2027-01-02)
+
+- Compare different printings side by side. Spacing alone no longer makes equivalent gameplay text count as a mismatch.
+
 ### Added (0.12.0, 2027-01-02)
 
 - See recommended quantities and deck roles in card details and open supported printings on Limitless.
