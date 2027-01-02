@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (0.11.0, 2027-01-02)
+
+- Keep typing independent of deck rendering and defer list rows until you expand them.
+
 ### Added (0.10.0, 2027-01-02)
 
 - Compare Standard Trainer counts with dated tournament samples from Limitless.

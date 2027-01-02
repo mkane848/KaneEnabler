@@ -46,6 +46,11 @@ describe('collection → decks', APP_TEST, () => {
     fireEvent.click(within(dialog).getByText('Done'));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(localStorage.getItem('pokemon-decks:collection:v1')).toMatch(/Gastly/);
+    fireEvent.change(box, { target: { value: '1 Iono' } });
+    expect(first).toBeInTheDocument();
+    expect(localStorage.getItem('pokemon-decks:collection:v1')).toMatch(/Gastly/);
+    fireEvent.click(screen.getByRole('button', { name: 'Find decks' }));
+    expect(first).not.toBeInTheDocument();
   });
 
   it('fetches only the series the format needs, and only from its own data folder', async () => {
