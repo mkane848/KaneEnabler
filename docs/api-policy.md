@@ -137,7 +137,7 @@ The Pokémon Company — the app also carries an unofficial-content notice.
 ### Limitless (Pokémon tournament decklists)
 
 Opening Tournament insights in Standard loads the deployed tournaments/standard.json once per visit.
-Failures require explicit retry. The browser never contacts Limitless.
+Failures require explicit retry. No runtime API calls are made to Limitless. Opening an exact card page on limitlesstcg.com requires an explicit link click. Only the verified expansion code and collector number enter the URL, with no referrer or prefetch.
 
 
 Decklists from online tournaments hosted on [Limitless](https://play.limitlesstcg.com), so the

@@ -96,7 +96,7 @@ export default function CollectionPage() {
       <CardInspector key={format} catalog={catalog} format={format}>
         {result && (
           <section className="results" aria-live="polite">
-            <p className="results-summary">
+            <p className="results-summary" tabIndex={-1}>
               {result.parsed.total} cards read
               {result.parsed.unmatched.length > 0 &&
                 `, ${result.parsed.unmatched.length} line${result.parsed.unmatched.length === 1 ? '' : 's'} not recognised`}
