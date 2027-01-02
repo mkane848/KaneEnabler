@@ -1,3 +1,4 @@
+import { indexEvidence } from '../engine/verify';
 import { CardReference, CardInspector } from '../components/CardReference';
 import { useMemo, useState } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
@@ -29,10 +30,14 @@ export default function BuildPage() {
   const pool = useMemo(() => (ready ? buildPool(ready, format) : null), [ready, format]);
   const candidates = useMemo(() => (pool ? attackerCandidates(pool) : []), [pool]);
   // A saved collection, if any, steers the build toward cards already owned.
-  const owned = useMemo(() => {
+  const { owned, verify } = useMemo(() => {
     const text = loadCollectionText();
-    if (!ready || !pool || !text.trim()) return NOTHING_OWNED;
-    return summarizeOwned(parseList(text, ready).entries, pool.energyTypes);
+    if (!ready || !pool || !text.trim()) return { owned: NOTHING_OWNED, verify: undefined };
+    const parsed = parseList(text, ready);
+    return {
+      owned: summarizeOwned(parsed.entries, pool.energyTypes),
+      verify: parsed.total ? indexEvidence(parsed.evidence, pool) : undefined,
+    };
   }, [ready, pool]);
 
   const matches = useMemo(() => {
@@ -111,7 +116,7 @@ export default function BuildPage() {
           this format{format === 'glc' ? ', or the line breaks a GLC rule' : ''}.
         </Status>
       )}
-      {deck && ready && <DeckView deck={deck} catalog={ready} showOwnership={owned.total > 0} />}
+      {deck && ready && <DeckView deck={deck} catalog={ready} verify={verify} />}
     </CardInspector>
   );
 }

@@ -1,3 +1,6 @@
+import { useMemo } from 'react';
+import { DECK_SIZE } from '@ptcg/rules';
+import type { Verify } from '../engine/verify';
 import { CardList } from '../components/CardList';
 import { CardReference } from './CardReference';
 import { useState } from 'react';
@@ -40,17 +43,20 @@ function CopyButton({ text }: { text: string }) {
 export function DeckView({
   deck,
   catalog,
-  showOwnership,
+  verify,
 }: {
   deck: BuiltDeck | RankedDeck;
   catalog: Catalog;
-  showOwnership: boolean;
+  verify?: Verify;
 }) {
   const bySlot = new Map<DeckLine['slot'], DeckLine[]>();
   for (const line of deck.cards) bySlot.set(line.slot, [...(bySlot.get(line.slot) ?? []), line]);
   const breakdown = 'breakdown' in deck ? deck.breakdown : null;
-  const missingTotal = deck.missing.reduce((n, m) => n + m.need, 0);
-
+  const rows = useMemo(() => verify?.(deck.cards) ?? [], [verify, deck]);
+  const byLine = new Map(rows.map((r) => [r.line, r]));
+  const confirmed = rows.reduce((n, r) => n + r.confirmed, 0);
+  const review = rows.reduce((n, r) => n + r.review, 0);
+  const missingTotal = rows.reduce((n, r) => n + r.missing, 0);
   return (
     <article className="mtg-card mtg-card-raised mtg-card-pad-sm deck-card">
       <header className="deck-head">
@@ -79,13 +85,17 @@ export function DeckView({
         </div>
       </header>
 
-      {showOwnership && (
+      {verify && (
         <p className="deck-owned">
-          You own <strong>{deck.ownedCopies}</strong> of 60 cards
-          {missingTotal > 0 ? ` — ${missingTotal} to find.` : ' — ready to play.'}
+          <strong>{confirmed} confirmed</strong> · {review} to check · {missingTotal} missing
+          {confirmed === DECK_SIZE &&
+            !review &&
+            !missingTotal &&
+            !deck.violations.length &&
+            ' — ready to play.'}
         </p>
       )}
-
+      {breakdown && <small>Ranking estimates ownership by card name and basic Energy type.</small>}
       {breakdown && (
         <dl className="deck-breakdown" aria-label="Why this deck ranks here">
           <div>
@@ -123,9 +133,7 @@ export function DeckView({
               {lines.map((l) => (
                 <li key={l.card.id}>
                   <span className="count">{l.count}×</span> <CardReference card={l.card} />
-                  {showOwnership && l.owned < l.count && (
-                    <span className="need"> — own {l.owned}</span>
-                  )}
+                  {verify && <span> — {byLine.get(l)?.confirmed} confirmed</span>}
                 </li>
               ))}
             </ul>
@@ -133,14 +141,43 @@ export function DeckView({
         ))}
       </CardList>
 
-      {showOwnership && deck.missing.length > 0 && (
+      {!!review && (
+        <CardList title={`Check printing (${review})`}>
+          <ul>
+            {rows
+              .filter((r) => r.review)
+              .map((r) => (
+                <li key={r.line.card.id}>
+                  {r.review}× <CardReference card={r.line.card} /> — verify set and number
+                </li>
+              ))}
+          </ul>
+        </CardList>
+      )}
+      {!!missingTotal && (
         <CardList title={`Cards to find (${missingTotal})`}>
           <ul>
-            {deck.missing.map((m) => (
-              <li key={m.card.id}>
-                <span className="count">{m.need}×</span> <CardReference card={m.card} />
-              </li>
-            ))}
+            {rows
+              .filter((r) => r.missing)
+              .map((r) => (
+                <li key={r.line.card.id}>
+                  {r.missing}× <CardReference card={r.line.card} />
+                </li>
+              ))}
+          </ul>
+        </CardList>
+      )}
+      {rows.some((r) => r.comparisons.size) && (
+        <CardList title="Compare other copies">
+          <ul>
+            {rows.flatMap((r) =>
+              [...r.comparisons].map((c) => (
+                <li key={r.line.card.id + c.id}>
+                  Recommended <CardReference card={r.line.card} /> · Imported{' '}
+                  <CardReference card={c} /> (not counted as confirmed)
+                </li>
+              )),
+            )}
           </ul>
         </CardList>
       )}

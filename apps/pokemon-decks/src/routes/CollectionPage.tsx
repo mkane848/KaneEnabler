@@ -1,3 +1,4 @@
+import { indexEvidence } from '../engine/verify';
 import { CardList } from '../components/CardList';
 import { CardReference, CardInspector } from '../components/CardReference';
 import { useMemo, useState } from 'react';
@@ -37,7 +38,11 @@ export default function CollectionPage() {
     if (!catalog || !pool || !submitted.trim()) return null;
     const parsed = parseList(submitted, catalog);
     const owned = summarizeOwned(parsed.entries, pool.energyTypes);
-    return { parsed, decks: recommendDecks(pool, owned) };
+    return {
+      parsed,
+      verify: indexEvidence(parsed.evidence, pool),
+      decks: recommendDecks(pool, owned),
+    };
   }, [catalog, pool, submitted]);
 
   // Hidden, not re-scored — the Commander Recommender's rule for dislikes
@@ -160,7 +165,7 @@ export default function CollectionPage() {
                   key={deck.attacker.id}
                   deck={deck}
                   catalog={state.catalog}
-                  showOwnership
+                  verify={result.verify}
                 />
               ) : null,
             )}
