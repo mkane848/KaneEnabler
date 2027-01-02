@@ -1,3 +1,5 @@
+import * as HoverCard from '@radix-ui/react-hover-card';
+import { CardArt } from './CardArt';
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import { FORMAT_LABELS, type Format, type PtcgCard } from '@ptcg/rules';
@@ -5,6 +7,7 @@ import type { Catalog } from '../data/catalog';
 
 interface Inspector {
   catalog: Catalog;
+  active: boolean;
   inspect: (id: string) => void;
 }
 const Context = createContext<Inspector | null>(null);
@@ -27,17 +30,45 @@ export function CardReference({
   const { catalog, inspect } = inspector;
   const set = catalog.sets.get(card.setId);
   return (
-    <button
-      type="button"
-      className="print-link"
-      aria-haspopup="dialog"
-      aria-label={[details ? 'Details for' : '', card.name, set?.name, label(card, catalog)]
-        .filter(Boolean)
-        .join(' ')}
-      onClick={() => inspect(card.id)}
-    >
-      {details ? 'Details' : card.name}{!compact && <small> {label(card, catalog)}</small>}
-    </button>
+    <HoverCard.Root openDelay={150} closeDelay={100}>
+      <HoverCard.Trigger asChild>
+        <button
+          type="button"
+          className="print-link"
+          aria-haspopup="dialog"
+          aria-label={[details ? 'Details for' : '', card.name, set?.name, label(card, catalog)]
+            .filter(Boolean)
+            .join(' ')}
+          onClick={() => inspect(card.id)}
+        >
+          {details ? 'Details' : card.name}
+          {!compact && <small> {label(card, catalog)}</small>}
+        </button>
+      </HoverCard.Trigger>
+      {!inspector.active && (
+        <HoverCard.Portal>
+          <HoverCard.Content
+            side="right"
+            sideOffset={8}
+            collisionPadding={12}
+            className="mtg-card mtg-card-pad-sm print-preview"
+            aria-hidden
+          >
+            <CardArt card={card} decorative />
+            <strong>{card.name}</strong>
+            <div>
+              {set?.name} · {label(card, catalog)}
+            </div>
+            {card.hp && (
+              <div>
+                {card.hp} HP · {card.types?.join('/')}
+              </div>
+            )}
+            <div>{card.attacks?.map((a) => a.name).join(' · ') ?? card.effect}</div>
+          </HoverCard.Content>
+        </HoverCard.Portal>
+      )}
+    </HoverCard.Root>
   );
 }
 
@@ -53,7 +84,7 @@ export function CardInspector({
   const [id, select] = useState<string | null>(null);
   const card = id && catalog?.byId.get(id);
   return (
-    <Context.Provider value={catalog && { catalog, inspect: select }}>
+    <Context.Provider value={catalog && { catalog, active: !!card, inspect: select }}>
       {children}
       {catalog && card && (
         <CardDetails card={card} catalog={catalog} format={format} select={select} />
@@ -74,6 +105,7 @@ function CardDetails({
   select: (id: string | null) => void;
 }) {
   const set = catalog.sets.get(card.setId);
+  const { source } = catalog.index;
   const prints = catalog.byName.get(card.name) ?? [];
   return (
     <Modal onClose={() => select(null)}>
@@ -81,6 +113,18 @@ function CardDetails({
         <ModalTitle>{card.name}</ModalTitle>
         <ModalClose className="mtg-btn mtg-btn-ghost">Done</ModalClose>
       </div>
+      {card.image && (
+        <a
+          key={card.id}
+          className="print-image"
+          href={card.image + '/low.webp'}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <CardArt card={card} decorative />
+          Open card image
+        </a>
+      )}
       <p>
         {[set?.name, label(card, catalog), card.rarity, set?.releaseDate]
           .filter(Boolean)
@@ -134,6 +178,15 @@ function CardDetails({
           </select>
         </label>
       )}
+      <p>
+        <a
+          href={'https://github.com/tcgdex/cards-database/tree/' + source.commit}
+          target="_blank"
+          rel="noreferrer"
+        >
+          TCGdex source · {source.committedAt.slice(0, 10)}
+        </a>
+      </p>
     </Modal>
   );
 }

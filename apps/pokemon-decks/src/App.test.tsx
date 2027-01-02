@@ -26,9 +26,22 @@ describe('collection → decks', APP_TEST, () => {
     expect(art).toHaveAttribute('loading', 'lazy');
     expect(screen.getByText(/1 line not recognised/)).toBeInTheDocument();
     const trigger = first.querySelector('h3 button')!;
+    expect(document.querySelector('.print-preview')).toBeNull();
+    fireEvent.focus(trigger);
+    await waitFor(() =>
+      expect(document.querySelector('.print-preview img')).toHaveAttribute(
+        'src',
+        art?.getAttribute('src'),
+      ),
+    );
     fireEvent.click(trigger);
     const dialog = await screen.findByRole('dialog');
     expect(dialog).toHaveTextContent('Gengar ex');
+    expect(document.querySelector('.print-preview')).toBeNull();
+    expect(within(dialog).getByText(/TCGdex source/)).toHaveAttribute(
+      'href',
+      expect.stringContaining('/tree/'),
+    );
     expect(dialog).toHaveTextContent('Retreat cost');
     fireEvent.click(within(dialog).getByText('Done'));
     expect(screen.queryByRole('dialog')).toBeNull();

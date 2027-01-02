@@ -297,3 +297,22 @@
 .attacker-option {
   min-width: 0;
 }
+
+.print-preview {
+  width: min(17rem, 85vw);
+  max-height: 85dvh;
+  overflow: auto;
+  z-index: var(--mtg-z-modal-overlay);
+  box-shadow: var(--mtg-shadow-modal);
+  pointer-events: auto;
+}
+.print-image {
+  display: block;
+  text-align: center;
+}
+.print-preview img,
+.print-image img {
+  display: block;
+  width: min(100%, 16rem);
+  margin: 0 auto 0.5rem;
+}

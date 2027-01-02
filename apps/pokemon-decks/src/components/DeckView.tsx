@@ -1,3 +1,4 @@
+import { CardList } from '../components/CardList';
 import { CardReference } from './CardReference';
 import { useState } from 'react';
 import type { BuiltDeck, DeckLine } from '../engine/build';
@@ -114,8 +115,7 @@ export function DeckView({
         </ul>
       )}
 
-      <details className="deck-list">
-        <summary>Full list</summary>
+      <CardList title={`Full list`}>
         {[...bySlot].map(([slot, lines]) => (
           <section key={slot}>
             <h4 className="mtg-eyebrow">{SLOT_LABELS[slot]}</h4>
@@ -131,11 +131,10 @@ export function DeckView({
             </ul>
           </section>
         ))}
-      </details>
+      </CardList>
 
       {showOwnership && deck.missing.length > 0 && (
-        <details className="deck-list">
-          <summary>Cards to find ({missingTotal})</summary>
+        <CardList title={`Cards to find (${missingTotal})`}>
           <ul>
             {deck.missing.map((m) => (
               <li key={m.card.id}>
@@ -143,7 +142,7 @@ export function DeckView({
               </li>
             ))}
           </ul>
-        </details>
+        </CardList>
       )}
     </article>
   );

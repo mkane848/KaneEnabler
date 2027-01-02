@@ -1,7 +1,7 @@
 {
   "name": "pokemon-decks",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "engines": {
@@ -22,6 +22,7 @@
     "@mtg/profile": "workspace:*",
     "@mtg/ui": "workspace:*",
     "@ptcg/rules": "workspace:*",
+    "@radix-ui/react-hover-card": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
     "react": "catalog:",

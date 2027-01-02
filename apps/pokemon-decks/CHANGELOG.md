@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.6.0, 2027-01-02)
+
+- Hover or focus a card to preview its artwork. Tap to inspect it and open the image or catalog source.
+
 ### Added (0.5.0, 2027-01-02)
 
 - Inspect a recommended card’s set, number, rules and other loaded printings from either mode.

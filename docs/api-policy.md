@@ -106,6 +106,10 @@ this disclaimer in their About dialogs — keep it there.
 
 ### TCGdex (Pokémon card data)
 
+Card hover or focus (150 ms) and opening details can now mount a visible low.webp image.
+No preloading. Opening the image or source revision separately requires an explicit click.
+
+
 The Pokémon deck recommender (`apps/pokemon-decks`) reads card data from a **vendored snapshot**
 of TCGdex's card database (`github.com/tcgdex/cards-database`, MIT), committed as
 `apps/pokemon-decks/public/data/` and served as the app's own static assets. Runtime never calls
