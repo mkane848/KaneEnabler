@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.7.0, 2027-01-02)
+
+- Check which pasted lines match a specific printing, match a name or need a corrected set number.
+
 ### Added (0.6.0, 2027-01-02)
 
 - Hover or focus a card to preview its artwork. Tap to inspect it and open the image or catalog source.

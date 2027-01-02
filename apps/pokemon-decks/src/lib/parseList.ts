@@ -21,7 +21,14 @@ export interface UnmatchedLine {
   reason: string;
 }
 
+export interface Evidence extends ParsedEntry {
+  line: number;
+  resolution: 'exact' | 'nameOnly' | 'fallback' | 'ambiguous';
+  alternatives?: PtcgCard[];
+}
+
 export interface ParsedList {
+  evidence: Evidence[];
   entries: ParsedEntry[];
   unmatched: UnmatchedLine[];
   /** Cards across every resolved line. */
@@ -51,12 +58,13 @@ export function createResolver(catalog: Catalog) {
     byName.set(key, [...(byName.get(key) ?? []), card]);
   }
 
-  const byCode = (code: string, number: string): PtcgCard | undefined => {
+  const byCode = (code: string, number: string, name: string) => {
+    const matches: PtcgCard[] = [];
     for (const set of catalog.setsByCode.get(code.toUpperCase()) ?? []) {
       const card = byPrint.get(`${set.id}|${normalizeNumber(number)}`);
-      if (card) return card;
+      if (card && normalizeName(card.name) === normalizeName(name)) matches.push(card);
     }
-    return undefined;
+    return matches;
   };
 
   const byNameOnly = (name: string): PtcgCard | undefined => {
@@ -73,7 +81,10 @@ export function parseList(text: string, catalog: Catalog): ParsedList {
   const counts = new Map<string, ParsedEntry>();
   const unmatched: UnmatchedLine[] = [];
 
-  for (const raw of text.split(/\r?\n/)) {
+  const evidence: Evidence[] = [];
+  for (const [index, raw] of text.split(/\r?\n/).entries()) {
+    let resolution: Evidence['resolution'] = 'nameOnly';
+    let alternatives: PtcgCard[] | undefined;
     const line = raw.replace(/^[\s*•-]+/, '').trim();
     if (!line || HEADER.test(line)) continue;
 
@@ -86,11 +97,10 @@ export function parseList(text: string, catalog: Catalog): ParsedList {
       name = printed[2]!; // the regex's second group always matches
       // A print only counts if its name agrees with the line: a mistyped set
       // code otherwise lands silently on an unrelated card.
-      const print = resolve.byCode(printed[3]!, printed[4]!); // groups 3–4 always match
-      card =
-        print && normalizeName(print.name) === normalizeName(name)
-          ? print
-          : resolve.byNameOnly(name);
+      const matches = resolve.byCode(printed[3]!, printed[4]!, name);
+      resolution = matches.length === 1 ? 'exact' : matches.length ? 'ambiguous' : 'fallback';
+      if (resolution === 'ambiguous') alternatives = matches;
+      card = matches[0] ?? resolve.byNameOnly(name);
     } else {
       const counted = WITH_COUNT.exec(line);
       if (counted) {
@@ -108,10 +118,11 @@ export function parseList(text: string, catalog: Catalog): ParsedList {
       continue;
     }
     if (count <= 0) continue;
+    evidence.push({ line: index + 1, card, count, resolution, alternatives });
     const prev = counts.get(card.id);
     counts.set(card.id, { card, count: (prev?.count ?? 0) + count });
   }
 
   const entries = [...counts.values()];
-  return { entries, unmatched, total: entries.reduce((n, e) => n + e.count, 0) };
+  return { evidence, entries, unmatched, total: entries.reduce((n, e) => n + e.count, 0) };
 }
