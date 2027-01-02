@@ -273,3 +273,27 @@
 .about-facts a {
   color: var(--mtg-color-accent-hover);
 }
+
+.print-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.print-link small {
+  color: var(--mtg-color-text-muted);
+  white-space: nowrap;
+}
+.print-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.attacker-matches li {
+  display: flex;
+  gap: 0.5rem;
+}
+.attacker-option {
+  min-width: 0;
+}

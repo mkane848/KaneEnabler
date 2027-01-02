@@ -25,6 +25,13 @@ describe('collection → decks', APP_TEST, () => {
     expect(art?.getAttribute('src')).toMatch(/^https:\/\/assets\.tcgdex\.net\/en\/.+\/low\.webp$/);
     expect(art).toHaveAttribute('loading', 'lazy');
     expect(screen.getByText(/1 line not recognised/)).toBeInTheDocument();
+    const trigger = first.querySelector('h3 button')!;
+    fireEvent.click(trigger);
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveTextContent('Gengar ex');
+    expect(dialog).toHaveTextContent('Retreat cost');
+    fireEvent.click(within(dialog).getByText('Done'));
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(localStorage.getItem('pokemon-decks:collection:v1')).toMatch(/Gastly/);
   });
 

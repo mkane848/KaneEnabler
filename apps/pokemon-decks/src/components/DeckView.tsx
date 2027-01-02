@@ -1,3 +1,4 @@
+import { CardReference } from './CardReference';
 import { useState } from 'react';
 import type { BuiltDeck, DeckLine } from '../engine/build';
 import { ROLE_LABELS } from '../engine/roles';
@@ -54,9 +55,16 @@ export function DeckView({
       <header className="deck-head">
         <CardArt card={deck.attacker} className="deck-art" decorative />
         <div className="deck-head-text">
-          <h3 className="mtg-heading deck-title">{deck.attacker.name}</h3>
+          <h3 className="mtg-heading deck-title">
+            <CardReference compact card={deck.attacker} />
+          </h3>
           <p className="deck-sub">
-            {deck.line.map((c) => c.name).join(' → ')}
+            {deck.line.map((c, i) => (
+              <span key={c.id}>
+                {i > 0 && ' → '}
+                <CardReference card={c} />
+              </span>
+            ))}
             {deck.energyTypes.map((t) => (
               <span key={t} className="mtg-badge type-badge">
                 {t}
@@ -114,7 +122,7 @@ export function DeckView({
             <ul>
               {lines.map((l) => (
                 <li key={l.card.id}>
-                  <span className="count">{l.count}×</span> {l.card.name}
+                  <span className="count">{l.count}×</span> <CardReference card={l.card} />
                   {showOwnership && l.owned < l.count && (
                     <span className="need"> — own {l.owned}</span>
                   )}
@@ -131,7 +139,7 @@ export function DeckView({
           <ul>
             {deck.missing.map((m) => (
               <li key={m.card.id}>
-                <span className="count">{m.need}×</span> {m.card.name}
+                <span className="count">{m.need}×</span> <CardReference card={m.card} />
               </li>
             ))}
           </ul>
