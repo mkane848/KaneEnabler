@@ -43,6 +43,14 @@ describe('collection → decks', APP_TEST, () => {
       expect.stringContaining('/tree/'),
     );
     expect(dialog).toHaveTextContent('Retreat cost');
+    expect(dialog).toHaveTextContent(/Recommended · TEF \d+ · \d+× Main line/);
+    const original = trigger.getAttribute('aria-label');
+    fireEvent.change(within(dialog).getByRole('combobox'), { target: { value: 'sv05-104' } });
+    expect(within(dialog).getByText(/on Limitless/)).toHaveAttribute(
+      'href',
+      'https://limitlesstcg.com/cards/TEF/104',
+    );
+    expect(trigger).toHaveAttribute('aria-label', original);
     fireEvent.click(within(dialog).getByText('Done'));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(localStorage.getItem('pokemon-decks:collection:v1')).toMatch(/Gastly/);

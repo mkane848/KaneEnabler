@@ -14,7 +14,9 @@ export default function Layout() {
       <NavBar current="pokemon-decks" accountSlot={<AccountMenu />} />
       <main className="mtg-page-main">
         <header className="app-header">
-          <h1 className="mtg-page-title">Pokémon deck builder</h1>
+          <h1 className="mtg-page-title" tabIndex={-1}>
+            Pokémon deck builder
+          </h1>
           <p className="mtg-page-subtitle">
             Find the decks hiding in your collection, or build around one Pokémon.
           </p>

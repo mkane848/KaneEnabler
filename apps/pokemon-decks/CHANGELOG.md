@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.12.0, 2027-01-02)
+
+- See recommended quantities and deck roles in card details and open supported printings on Limitless.
+
 ### Changed (0.11.0, 2027-01-02)
 
 - Keep typing independent of deck rendering and defer list rows until you expand them.

@@ -54,6 +54,10 @@ export function DeckView({
 }) {
   const bySlot = new Map<DeckLine['slot'], DeckLine[]>();
   for (const line of deck.cards) bySlot.set(line.slot, [...(bySlot.get(line.slot) ?? []), line]);
+  const recommendation = (cardId: string) => {
+    const row = deck.cards.find((l) => l.card.id === cardId);
+    return row && row.count + '× ' + SLOT_LABELS[row.slot];
+  };
   const breakdown = 'breakdown' in deck ? deck.breakdown : null;
   const rows = useMemo(() => verify?.(deck.cards) ?? [], [verify, deck]);
   const byLine = new Map(rows.map((r) => [r.line, r]));
@@ -65,14 +69,18 @@ export function DeckView({
       <header className="deck-head">
         <CardArt card={deck.attacker} className="deck-art" decorative />
         <div className="deck-head-text">
-          <h3 className="mtg-heading deck-title">
-            <CardReference compact card={deck.attacker} />
+          <h3 tabIndex={-1} className="mtg-heading deck-title">
+            <CardReference
+              compact
+              card={deck.attacker}
+              recommendation={recommendation(deck.attacker.id)}
+            />
           </h3>
           <p className="deck-sub">
             {deck.line.map((c, i) => (
               <span key={c.id}>
                 {i > 0 && ' → '}
-                <CardReference card={c} />
+                <CardReference card={c} recommendation={recommendation(c.id)} />
               </span>
             ))}
             {deck.energyTypes.map((t) => (
@@ -136,7 +144,8 @@ export function DeckView({
               <ul>
                 {lines.map((l) => (
                   <li key={l.card.id}>
-                    <span className="count">{l.count}×</span> <CardReference card={l.card} />
+                    <span className="count">{l.count}×</span>{' '}
+                    <CardReference card={l.card} recommendation={recommendation(l.card.id)} />
                     {verify && <span> — {byLine.get(l)?.confirmed} confirmed</span>}
                   </li>
                 ))}
@@ -154,7 +163,12 @@ export function DeckView({
                 .filter((r) => r.review)
                 .map((r) => (
                   <li key={r.line.card.id}>
-                    {r.review}× <CardReference card={r.line.card} /> — verify set and number
+                    {r.review}×{' '}
+                    <CardReference
+                      card={r.line.card}
+                      recommendation={recommendation(r.line.card.id)}
+                    />{' '}
+                    — verify set and number
                   </li>
                 ))}
             </ul>
@@ -169,7 +183,11 @@ export function DeckView({
                 .filter((r) => r.missing)
                 .map((r) => (
                   <li key={r.line.card.id}>
-                    {r.missing}× <CardReference card={r.line.card} />
+                    {r.missing}×{' '}
+                    <CardReference
+                      card={r.line.card}
+                      recommendation={recommendation(r.line.card.id)}
+                    />
                   </li>
                 ))}
             </ul>
@@ -183,8 +201,12 @@ export function DeckView({
               {rows.flatMap((r) =>
                 [...r.comparisons].map((c) => (
                   <li key={r.line.card.id + c.id}>
-                    Recommended <CardReference card={r.line.card} /> · Imported{' '}
-                    <CardReference card={c} /> (not counted as confirmed)
+                    Recommended{' '}
+                    <CardReference
+                      card={r.line.card}
+                      recommendation={recommendation(r.line.card.id)}
+                    />{' '}
+                    · Imported <CardReference card={c} /> (not counted as confirmed)
                   </li>
                 )),
               )}
