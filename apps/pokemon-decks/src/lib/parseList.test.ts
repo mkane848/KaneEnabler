@@ -76,3 +76,29 @@ describe('exportList', () => {
     );
   });
 });
+
+it('keeps exact and uncertain quantities separate even when the example ID matches', () => {
+  const { evidence, total } = parseList(
+    'Trainer: 6\n2 Ultra Ball MEG 131\n3 Ultra Ball\n1 Ultra Ball XXX 131',
+    catalog,
+  );
+  expect(evidence.map((e) => [e.line, e.resolution, e.count])).toEqual([
+    [2, 'exact', 2],
+    [3, 'nameOnly', 3],
+    [4, 'fallback', 1],
+  ]);
+  expect(total).toBe(6);
+});
+
+it('considers every set sharing a code and reports unresolved collisions', () => {
+  const print = realCard(catalog, 'sv10-003');
+  const set = catalog.sets.get(print.setId)!;
+  const duplicate = { ...print, id: 'other-003', setId: 'other' };
+  const shared = { ...catalog, setsByCode: new Map([['30C', [{ ...set, id: 'other' }, set]]]) };
+  const text = '1 Yanmega ex 30C 003';
+  const parse = (name: string) =>
+    parseList(text, { ...shared, cards: [{ ...duplicate, name }, print] }).evidence[0];
+  expect(parse('Different')).toMatchObject({ resolution: 'exact', card: print });
+  expect(parse(print.name)?.resolution).toBe('ambiguous');
+  expect(parse(print.name)?.alternatives).toHaveLength(2);
+});

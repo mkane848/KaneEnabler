@@ -115,11 +115,22 @@ export default function CollectionPage() {
             )}
           </p>
           <CardList title={`Recognised cards`}>
-            <p>Name-only matches show an example printing.</p>
+            <p>Only exact matches confirm a printing. Other rows show examples.</p>
             <ul>
-              {result.parsed.entries.map(({ card, count }) => (
-                <li key={card.id}>
-                  {count}× <CardReference card={card} />
+              {result.parsed.evidence.map(({ card, count, line, resolution, alternatives }) => (
+                <li key={line}>
+                  Line {line} ·{count}× <CardReference card={card} /> —{' '}
+                  {
+                    {
+                      exact: 'Exact match',
+                      nameOnly: 'Name only',
+                      fallback: 'Check set and number',
+                      ambiguous: 'Multiple sets',
+                    }[resolution]
+                  }
+                  {alternatives?.map((c) => (
+                    <span key={c.id}> · {catalog?.sets.get(c.setId)?.name ?? c.setId}</span>
+                  ))}
                 </li>
               ))}
             </ul>
