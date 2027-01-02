@@ -316,3 +316,26 @@
   width: min(100%, 16rem);
   margin: 0 auto 0.5rem;
 }
+
+.print-comparison {
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  margin-top: 1rem;
+  text-align: left;
+}
+.print-comparison caption {
+  text-align: left;
+  color: var(--mtg-color-text-muted);
+  margin-bottom: 0.5rem;
+}
+.print-comparison td {
+  vertical-align: top;
+  padding-right: 0.5rem;
+}
+.print-comparison p {
+  margin: 0 0 0.4rem;
+}
+.print-comparison th {
+  padding-top: 0.5rem;
+}

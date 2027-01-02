@@ -1,3 +1,4 @@
+import { PrintComparison } from './PrintComparison';
 import { TournamentInsights } from './TournamentInsights';
 import { useMemo } from 'react';
 import { DECK_SIZE, type Format } from '@ptcg/rules';
@@ -201,12 +202,12 @@ export function DeckView({
               {rows.flatMap((r) =>
                 [...r.comparisons].map((c) => (
                   <li key={r.line.card.id + c.id}>
-                    Recommended{' '}
-                    <CardReference
+                    <PrintComparison
                       card={r.line.card}
+                      imported={c}
                       recommendation={recommendation(r.line.card.id)}
-                    />{' '}
-                    · Imported <CardReference card={c} /> (not counted as confirmed)
+                      legal={catalog.legality.isLegal(c, format)}
+                    />
                   </li>
                 )),
               )}

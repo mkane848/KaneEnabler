@@ -4,10 +4,13 @@ import { basicEnergyType, type Pool } from './pool';
 import type { DeckLine } from './build';
 
 function complete(c: PtcgCard) {
-  if (!isPokemon(c)) return !!c.effect && !!(c.trainerType || c.energyType);
+  if (!isPokemon(c)) return !!c.effect?.trim() && !!(c.trainerType || c.energyType);
   return (
     c.hp != null &&
     c.stage &&
+    (!['Stage1', 'Stage2'].includes(c.stage) || c.evolveFrom) &&
+    !c.abilities?.some((a) => !a.name.trim() || !a.effect.trim()) &&
+    !c.attacks?.some((a) => !a.name.trim()) &&
     c.types?.length &&
     c.retreat != null &&
     c.weaknesses &&
@@ -33,14 +36,20 @@ const fields = [
   'energyType',
 ] as const;
 
-function compare(a: PtcgCard, b: PtcgCard) {
-  let uncertain = !complete(a) || !complete(b);
-  for (const field of fields) {
-    if (JSON.stringify(a[field]) === JSON.stringify(b[field])) continue;
-    if (a[field] == null || b[field] == null) uncertain = true;
-    else return 'different';
-  }
-  return uncertain ? 'review' : 'equivalent';
+export type PrintField = (typeof fields)[number];
+
+function normalized(value: unknown) {
+  return JSON.stringify(value, (_, v: unknown) =>
+    typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : v,
+  );
+}
+
+export function comparePrints(a: PtcgCard, b: PtcgCard) {
+  const differences = fields.filter((field) => normalized(a[field]) !== normalized(b[field]));
+  const conflict = differences.some((field) => a[field] != null && b[field] != null);
+  const uncertain = differences.length > 0 || !complete(a) || !complete(b);
+  const status: Match = conflict ? 'different' : uncertain ? 'review' : 'equivalent';
+  return { differences, status };
 }
 
 type Match = 'exact' | 'equivalent' | 'review' | 'different';
@@ -60,7 +69,7 @@ export function indexEvidence(entries: Evidence[], pool: Pool) {
     if (isBasicEnergy(card) && isBasicEnergy(e.card)) return 'equivalent';
     if (e.resolution !== 'exact') return 'review';
     if (e.card.id === card.id) return 'exact';
-    const relation = compare(card, e.card);
+    const relation = comparePrints(card, e.card).status;
     if (relation === 'equivalent' && !pool.catalog.legality.isLegal(e.card, pool.format))
       return 'review';
     return relation;
