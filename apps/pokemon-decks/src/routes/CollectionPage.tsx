@@ -1,3 +1,4 @@
+import { CardList } from '../components/CardList';
 import { CardReference, CardInspector } from '../components/CardReference';
 import { useMemo, useState } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
@@ -113,8 +114,7 @@ export default function CollectionPage() {
               </>
             )}
           </p>
-          <details className="deck-list">
-            <summary>Recognised cards</summary>
+          <CardList title={`Recognised cards`}>
             <p>Name-only matches show an example printing.</p>
             <ul>
               {result.parsed.entries.map(({ card, count }) => (
@@ -123,7 +123,7 @@ export default function CollectionPage() {
                 </li>
               ))}
             </ul>
-          </details>
+          </CardList>
           {result.parsed.unmatched.length > 0 && (
             <details className="unmatched">
               <summary>Lines not recognised</summary>
