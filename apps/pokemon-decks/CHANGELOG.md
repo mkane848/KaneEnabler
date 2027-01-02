@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.9.0, 2027-01-02)
+
+- Separate verified copies, uncertain printings and missing cards while preserving the name-based ranking estimate.
+
 ### Added (0.8.0, 2027-01-02)
 
 - Card details show printed weakness and resistance when available in the catalog.
