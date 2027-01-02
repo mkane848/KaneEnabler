@@ -41,6 +41,7 @@ revisiting rules support every time a feature is imagined.
 - **[docs/handoff.md](./docs/handoff.md)** — the plan: architecture, phases, verification
 - **[docs/rules-audit.md](./docs/rules-audit.md)** — Magic rules defects found in the existing code
 - **[docs/api-policy.md](./docs/api-policy.md)** — external API limits, a hard project rule
+- [Pokémon Deck Builder technical specs](docs/pokemon-roadmap.md) — proposed modes, editing, pricing and saved decks
 
 ## Fan content notice
 
@@ -48,3 +49,8 @@ Unofficial Fan Content permitted under the [Wizards of the Coast Fan Content Pol
 Not approved or endorsed by Wizards. Portions of the materials used are property of Wizards of the
 Coast LLC. Card data courtesy of [Scryfall](https://scryfall.com); combo data courtesy of
 [Commander Spellbook](https://commanderspellbook.com).
+
+Pokémon Deck Builder is unofficial and unaffiliated with The Pokémon Company.
+Card data from [TCGdex](https://tcgdex.dev/) ([MIT notice](apps/pokemon-decks/public/TCGdex-LICENSE.txt)).
+Tournament data from [Limitless](https://play.limitlesstcg.com/).
+See [sources and usage rules](docs/api-policy.md#tcgdex-pokémon-card-data).

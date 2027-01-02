@@ -106,27 +106,35 @@ this disclaimer in their About dialogs — keep it there.
 
 ### TCGdex (Pokémon card data)
 
-Card hover or focus (150 ms) and opening details can now mount a visible low.webp image.
-No preloading. Opening the image or source revision separately requires an explicit click.
+The Pokémon app serves [a pinned snapshot](../apps/pokemon-decks/public/data/index.json)
+of the [TCGdex database](https://github.com/tcgdex/cards-database) from its own origin.
+The browser never queries the TCGdex data API. It does request visible images from the
+[asset CDN](https://tcgdex.dev/assets), including when a 150 ms hover or focus preview opens
+or a player opens details. No preloading. Image and source links require explicit navigation.
+See [#236](https://github.com/mkane848/KaneEnabler/pull/236) and the
+[projection change](https://github.com/mkane848/KaneEnabler/pull/238).
 
+The owner confirmed the source and refresh policy on 2026-11-27.
+The [original Pokémon TCG dataset](https://github.com/PokemonTCG/pokemon-tcg-data#readme)
+now serves historical compatibility and announces a 2027-03-01 API shutdown.
 
-The Pokémon deck recommender (`apps/pokemon-decks`) reads card data from a **vendored snapshot**
-of TCGdex's card database (`github.com/tcgdex/cards-database`, MIT), committed as
-`apps/pokemon-decks/public/data/` and served as the app's own static assets. Runtime never calls
-TCGdex. Source, cadence and trigger confirmed with the repo owner on 2026-11-27, replacing the
-originally planned Pokémon TCG API: that project's own dataset README says the API goes offline on
-**March 1, 2027** and that its data is no longer maintained.
+The [pinned MIT license](https://github.com/tcgdex/cards-database/blob/29eea8e833ef6054ca3bf0037e0e14e4680af28a/LICENSE)
+travels with the [published database](../apps/pokemon-decks/public/TCGdex-LICENSE.txt).
+Keep the notice outside the regenerated data directory. Check upstream license changes at refresh.
+[Third-party rights](https://github.com/tcgdex/cards-database#licenses) remain separate.
+TCGdex cannot grant permission for artwork or marketplace data. Keep the existing attribution
+and unofficial-content notice. No copying artwork into the repo, proxying or republishing it.
 
 | Constraint | Detail                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Published  | From [tcgdex.dev/faq](https://tcgdex.dev/faq) (read 2026-11-27): _"There are no published hard rate limits, but please be considerate. For bulk data needs, cache responses locally rather than fetching the same data repeatedly."_ A vendored snapshot is the strongest form of that.                                                                                                                       |
 | Source     | One `git clone --depth 1` of the database repo per refresh (`apps/pokemon-decks/scripts/build-snapshot.mjs`), plus one GET of the image manifest `assets.tcgdex.net/datas.json` with an identifying `User-Agent` — the manifest is how TCGdex's own API decides which cards have an image. **No requests to `api.tcgdex.net`.** The repo's files are TypeScript modules; they are parsed, never executed.     |
-| Trigger    | The monthly `pokemon-data-refresh.yml` workflow (opens a PR) plus manual `workflow_dispatch` / local `pnpm --filter pokemon-decks run build-snapshot`. Never at runtime, per build, or per deploy.                                                                                                                                                                                                            |
+| Trigger    | The [monthly workflow](../.github/workflows/pokemon-data-refresh.yml) (2nd, 15:00 UTC, opens a PR) plus manual `workflow_dispatch` / local `pnpm --filter pokemon-decks run build-snapshot`. Never at runtime, per build, or per deploy.                                                                                                                                                                                                            |
 | Images     | **Same arrangement as Scryfall's, owner-approved 2026-11-28.** The snapshot stores each card's image base URL (`assets.tcgdex.net/en/<series>/<set>/<number>`, only for cards the manifest lists, plus the two sets TCGdex's compiler exempts); the visitor's browser loads `…/low.webp` straight from TCGdex's CDN, lazily, only for cards on screen. Missing or failed images fall back to the card's text. |
 | Volume     | ~12 refreshes/year, each one clone and one manifest GET.                                                                                                                                                                                                                                                                                                                                                      |
 
 **One-time source, 2026-11-27:** TCGdex doesn't mark Black & White-era ACE SPEC cards. Their ids
-were read once from the frozen `github.com/PokemonTCG/pokemon-tcg-data` (29 Black & White and XY
+were read once from the [legacy dataset](https://github.com/PokemonTCG/pokemon-tcg-data) (29 Black & White and XY
 set files via `raw.githubusercontent.com`, each card's `subtypes`), confirmed with the repo owner,
 and vendored as ids and names only in `packages/ptcg-rules/src/data/legacy-ace-specs.json`. Those
 sets never change, so there is no refresh and nothing calls that repository again.
@@ -136,9 +144,25 @@ The Pokémon Company — the app also carries an unofficial-content notice.
 
 ### Limitless (Pokémon tournament decklists)
 
-Opening Tournament insights in Standard loads the deployed tournaments/standard.json once per visit.
-Failures require explicit retry. No runtime API calls are made to Limitless. Opening an exact card page on limitlesstcg.com requires an explicit link click. Only the verified expansion code and collector number enter the URL, with no referrer or prefetch.
+The [first import](https://github.com/mkane848/KaneEnabler/pull/235) and
+[comparison panel](https://github.com/mkane848/KaneEnabler/pull/241) use different paths.
 
+- The browser loads the deployed [Standard aggregate](../apps/pokemon-decks/public/tournaments/standard.json)
+  on first expansion of Tournament insights. It shares the result for the query client’s lifetime.
+  Failures require explicit retry. No Limitless API request originates in the browser.
+- [Print links](../apps/pokemon-decks/src/lib/printLink.ts) use the
+  [Limitless card directory](https://limitlesstcg.com/cards) and verified expansion codes,
+  for example [TEF 104](https://limitlesstcg.com/cards/TEF/104) and
+  [TEF 193](https://limitlesstcg.com/cards/TEF/193). Only an explicit click navigates.
+  Send no referrer, collection or account fields. No preview fetch, link checker, scraping
+  or extracting prices. Omit ambiguous codes, unknown expansions and unsupported numbers.
+  See [#243](https://github.com/mkane848/KaneEnabler/pull/243).
+- Only the refresh script reads [tournaments and standings](https://docs.limitlesstcg.com/developer/tournaments.html).
+  The [aggregator](../apps/pokemon-decks/scripts/tournamentDecks.mjs) uses events aged 2–30 days
+  with at least 16 players. It selects up to 20 by size, requires 60-card lists and retains
+  archetypes with at least 10 lists and cards used by at least 10% of those lists.
+  Counts are by name. Typical copies are the mode among lists using the card, ties favor more.
+  Energy contributes to the size check only. There are no win rates or individual lists in the output.
 
 Decklists from online tournaments hosted on [Limitless](https://play.limitlesstcg.com), so the
 Pokémon deck recommender can learn which Trainers real decks run (issue #102). Source, format and
@@ -146,15 +170,15 @@ cadence confirmed with the repo owner on 2026-12-29.
 
 | Constraint | Detail                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Published  | No key is needed for these two endpoints ([developer docs](https://docs.limitlesstcg.com/developer.html)). The `RateLimit-Policy` response header allows **50 requests per 5 minutes**. The [terms](https://play.limitlesstcg.com/tos) (2021-02-28) don't mention the API, and nothing is said about caching or credit. Read 2026-12-30. |
-| Trigger    | The monthly `pokemon-tournament-refresh.yml` workflow (3rd, 15:00 UTC; opens a PR) plus manual `workflow_dispatch` / local `pnpm --filter pokemon-decks run build-tournament-decks`. Never at runtime, per build, per deploy, or in CI.                                                                                                  |
-| Endpoints  | `GET /api/tournaments?game=PTCG&format=STANDARD` (one page) and `GET /api/tournaments/<id>/standings`. Nothing else: no `/games/<id>/decks` (it needs a key) and no scraping of `limitlesstcg.com`.                                                                                                                                      |
+| Published  | No key is needed for these two endpoints ([developer docs](https://docs.limitlesstcg.com/developer.html)). The recorded `RateLimit-Policy` was **50 requests per 5 minutes**. Live headers govern. Stop if the allowance tightens. The [terms](https://play.limitlesstcg.com/tos) (2021-02-28) don't mention the API, and nothing is said about caching or credit. Read 2026-12-30. Silence does not establish redistribution rights. Confirm coverage before extending use or distributing additional data. |
+| Trigger    | The [monthly workflow](../.github/workflows/pokemon-tournament-refresh.yml) (3rd, 15:00 UTC; opens a PR) plus manual `workflow_dispatch` / local `pnpm --filter pokemon-decks run build-tournament-decks`. Never at runtime, per build, per deploy, or in ordinary CI.                                                                                                  |
+| Endpoints  | `GET /api/tournaments?game=PTCG&format=STANDARD&limit=500` (one page) and `GET /api/tournaments/<id>/standings`. Nothing else: no `/games/<id>/decks` (it needs a key) and no scraping of `limitlesstcg.com`.                                                                                                                                      |
 | Scope      | **Standard only.** Expanded, GLC or a faster cadence is a new decision for the owner.                                                                                                                                                                                                                                                    |
 | Volume     | About 21 requests a month: one listing and the standings of up to 20 events. `MAX_REQUESTS = 25` per run.                                                                                                                                                                                                                                |
 | Pace       | Strictly one at a time, at least 7s apart (about 43 per 5 minutes), with a 30s timeout.                                                                                                                                                                                                                                                  |
 | Failures   | A 429, any other error status, a timeout or an unexpected answer **ends the run**. No retry; the client refuses further calls.                                                                                                                                                                                                           |
 | Privacy    | Standings carry each player's handle, name and country. The client returns only the archetype and the cards, so **no player detail is stored, logged or committed**.                                                                                                                                                                     |
-| Credit     | "Tournament data from Limitless" goes in the app's footer and About dialog with the first feature that uses the data.                                                                                                                                                                                                                    |
+| Credit     | "Tournament data from Limitless" appears in the app footer and About dialog when the sample is deployed.                                                                                                                                                                                                                    |
 | Identity   | `KaneEnabler-pokemon-decks/<version>` with the repo link, plus `Accept: application/json`, on every request.                                                                                                                                                                                                                             |
 
 **Enforced in:** `apps/pokemon-decks/scripts/limitlessClient.mjs`, tested against a local stand-in
@@ -162,10 +186,46 @@ server in `limitlessClient.test.mjs`: the headers, the spacing, one request at a
 good at the first failure, the request cap, and that no player detail comes back.
 `tournamentDecks.mjs` keeps only archetypes with 10 or more lists, so none describes one player.
 
+### Pokémon rules references
+
+Use [the rules package](../packages/ptcg-rules/src/official.ts). Its official
+[rulebook](https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/rulebook/dlr_rulebook_en.pdf)
+and [ban list](https://www.pokemon.com/us/pokemon-tcg-banned-card-list) citations still have
+pending quotations. Use owner-supplied text. Do not automate access around bot protection.
+[Gym Leader Challenge rules](https://gymleaderchallenge.com/rules),
+[FAQ](https://gymleaderchallenge.com/faq) and [ban list](https://gymleaderchallenge.com/ban-list)
+are recorded in [the local fixture](../packages/ptcg-rules/src/data/glc.json). No runtime lookup.
+
 ### Supabase
 
-Free-tier row, bandwidth, and auth limits apply once user profiles ship. Profile reads should be
-cached client-side via TanStack Query rather than re-queried per navigation.
+Profiles are live. [Pokémon preferences](../supabase/migrations/20261130193024_ptcg_card_preferences.sql)
+store user IDs, names of cards and sentiments. The collection stays in the browser.
+Reuse the existing session and per-user TanStack Query cache. Follow the project's
+[usage limits](https://supabase.com/docs/guides/platform/manage-your-usage),
+[Auth limits](https://supabase.com/docs/guides/auth/rate-limits) and
+[row-level security guidance](https://supabase.com/docs/guides/database/postgres/row-level-security).
+Never put service credentials in the client. Cloud collections, new queries and write triggers
+require separate owner confirmation before implementation.
+
+### Pokémon pricing candidates — no integration approved
+
+- [TCGdex market fields](https://tcgdex.dev/markets-prices) describe available data.
+  The [upstream rights notice](https://github.com/tcgdex/cards-database#licenses) explicitly
+  defers to TCGplayer and Cardmarket terms. Neither a data field nor public visibility grants
+  downstream display, retention or redistribution rights.
+- [TCGplayer](https://docs.tcgplayer.com/docs/getting-started) currently states it is not
+  granting new API access. Do not reuse someone else's credentials. [Scrydex plans](https://scrydex.com/pricing)
+  describe paid credits. No plan, license, caching rights or spend have been approved here.
+- Use player-entered prices or synthetic fixtures only. No price page scraping, third-party
+  mirrors, automatic price lookups, credentials, bulk imports or redistribution. Before enabling
+  a feed, document the provider's current terms, permitted uses, endpoints, trigger, rate and
+  spend ceilings, retention, attribution, deletion and error behavior. Obtain any required
+  rights and owner confirmation. See [the pricing specification](./pokemon-roadmap.md#6-pricing-and-acquisition).
+
+**Audit on 2027-01-02.** Compared the last policy edit in `0065fa7` with `633bda0`.
+No additional external request sites landed in that interval. The entries above reconcile
+previously shipped integrations and reference material. The [proposed features](./pokemon-roadmap.md)
+do not expand the current allowlist. Provider documentation review did not exercise live APIs.
 
 ## Known violations to fix
 
