@@ -6,6 +6,10 @@ this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added (0.5.0, 2027-01-02)
+
+- Inspect a recommended card’s set, number, rules and other loaded printings from either mode.
+
 ### Changed
 
 - Pages paint sooner on a slow phone: the sign-in library (Supabase) now downloads alongside the page instead of holding up its first paint.

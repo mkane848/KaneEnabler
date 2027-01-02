@@ -1,3 +1,4 @@
+import { CardReference, CardInspector } from '../components/CardReference';
 import { useMemo, useState } from 'react';
 import { getRouteApi } from '@tanstack/react-router';
 import { Field, Status } from '@mtg/ui';
@@ -47,7 +48,11 @@ export default function BuildPage() {
   );
 
   return (
-    <>
+    <CardInspector
+      key={format}
+      catalog={state.status === 'ready' ? state.catalog : null}
+      format={format}
+    >
       <FormatPicker
         value={format}
         onChange={(f) => {
@@ -91,6 +96,7 @@ export default function BuildPage() {
                     </span>
                   </span>
                 </button>
+                <CardReference card={c} details />
               </li>
             ))}
           </ul>
@@ -106,6 +112,6 @@ export default function BuildPage() {
         </Status>
       )}
       {deck && ready && <DeckView deck={deck} catalog={ready} showOwnership={owned.total > 0} />}
-    </>
+    </CardInspector>
   );
 }
