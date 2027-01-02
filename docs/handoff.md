@@ -7,6 +7,7 @@ Companion documents:
 
 - [`rules-audit.md`](./rules-audit.md) — every rules defect found, with file:line citations
 - [`api-policy.md`](./api-policy.md) — the external-API rule, which is a **hard project rule**
+- [Pokémon Deck Builder technical specs](./pokemon-roadmap.md) — proposed modes, editing, pricing and saved decks
 
 ---
 
