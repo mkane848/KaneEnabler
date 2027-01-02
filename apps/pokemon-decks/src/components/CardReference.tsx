@@ -1,6 +1,6 @@
 import * as HoverCard from '@radix-ui/react-hover-card';
 import { CardArt } from './CardArt';
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { memo, useMemo, createContext, useContext, useState, type ReactNode } from 'react';
 import { Modal, ModalClose, ModalTitle } from '@mtg/ui';
 import { FORMAT_LABELS, type Format, type PtcgCard } from '@ptcg/rules';
 import type { Catalog } from '../data/catalog';
@@ -16,7 +16,7 @@ function label(card: PtcgCard, catalog: Catalog) {
   return [catalog.sets.get(card.setId)?.code ?? card.setId, card.localId].join(' ');
 }
 
-export function CardReference({
+export const CardReference = memo(function CardReference({
   card,
   details = false,
   compact = false,
@@ -70,7 +70,7 @@ export function CardReference({
       )}
     </HoverCard.Root>
   );
-}
+});
 
 export function CardInspector({
   catalog,
@@ -83,8 +83,10 @@ export function CardInspector({
 }) {
   const [id, select] = useState<string | null>(null);
   const card = id && catalog?.byId.get(id);
+  const active = !!card;
+  const value = useMemo(() => catalog && { catalog, active, inspect: select }, [catalog, active]);
   return (
-    <Context.Provider value={catalog && { catalog, active: !!card, inspect: select }}>
+    <Context.Provider value={value}>
       {children}
       {catalog && card && (
         <CardDetails card={card} catalog={catalog} format={format} select={select} />

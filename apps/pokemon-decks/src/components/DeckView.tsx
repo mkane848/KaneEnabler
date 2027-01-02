@@ -23,14 +23,14 @@ const SLOT_LABELS: Record<DeckLine['slot'], string> = {
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text }: { text: () => string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   return (
     <button
       type="button"
       className="mtg-btn mtg-btn-sm mtg-btn-ghost"
       onClick={() => {
-        navigator.clipboard.writeText(text).then(
+        navigator.clipboard.writeText(text()).then(
           () => setState('copied'),
           () => setState('failed'),
         );
@@ -84,7 +84,7 @@ export function DeckView({
         </div>
         <div className="deck-actions">
           <LikeDislike cardName={deck.attacker.name} />
-          <CopyButton text={exportList(deck.cards, catalog)} />
+          <CopyButton text={() => exportList(deck.cards, catalog)} />
         </div>
       </header>
 
@@ -129,64 +129,72 @@ export function DeckView({
       )}
 
       <CardList title={`Full list`}>
-        {[...bySlot].map(([slot, lines]) => (
-          <section key={slot}>
-            <h4 className="mtg-eyebrow">{SLOT_LABELS[slot]}</h4>
-            <ul>
-              {lines.map((l) => (
-                <li key={l.card.id}>
-                  <span className="count">{l.count}×</span> <CardReference card={l.card} />
-                  {verify && <span> — {byLine.get(l)?.confirmed} confirmed</span>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {() =>
+          [...bySlot].map(([slot, lines]) => (
+            <section key={slot}>
+              <h4 className="mtg-eyebrow">{SLOT_LABELS[slot]}</h4>
+              <ul>
+                {lines.map((l) => (
+                  <li key={l.card.id}>
+                    <span className="count">{l.count}×</span> <CardReference card={l.card} />
+                    {verify && <span> — {byLine.get(l)?.confirmed} confirmed</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
       </CardList>
 
       {!!review && (
         <CardList title={`Check printing (${review})`}>
-          <ul>
-            {rows
-              .filter((r) => r.review)
-              .map((r) => (
-                <li key={r.line.card.id}>
-                  {r.review}× <CardReference card={r.line.card} /> — verify set and number
-                </li>
-              ))}
-          </ul>
+          {() => (
+            <ul>
+              {rows
+                .filter((r) => r.review)
+                .map((r) => (
+                  <li key={r.line.card.id}>
+                    {r.review}× <CardReference card={r.line.card} /> — verify set and number
+                  </li>
+                ))}
+            </ul>
+          )}
         </CardList>
       )}
       {!!missingTotal && (
         <CardList title={`Cards to find (${missingTotal})`}>
-          <ul>
-            {rows
-              .filter((r) => r.missing)
-              .map((r) => (
-                <li key={r.line.card.id}>
-                  {r.missing}× <CardReference card={r.line.card} />
-                </li>
-              ))}
-          </ul>
+          {() => (
+            <ul>
+              {rows
+                .filter((r) => r.missing)
+                .map((r) => (
+                  <li key={r.line.card.id}>
+                    {r.missing}× <CardReference card={r.line.card} />
+                  </li>
+                ))}
+            </ul>
+          )}
         </CardList>
       )}
       {rows.some((r) => r.comparisons.size) && (
         <CardList title="Compare other copies">
-          <ul>
-            {rows.flatMap((r) =>
-              [...r.comparisons].map((c) => (
-                <li key={r.line.card.id + c.id}>
-                  Recommended <CardReference card={r.line.card} /> · Imported{' '}
-                  <CardReference card={c} /> (not counted as confirmed)
-                </li>
-              )),
-            )}
-          </ul>
+          {() => (
+            <ul>
+              {rows.flatMap((r) =>
+                [...r.comparisons].map((c) => (
+                  <li key={r.line.card.id + c.id}>
+                    Recommended <CardReference card={r.line.card} /> · Imported{' '}
+                    <CardReference card={c} /> (not counted as confirmed)
+                  </li>
+                )),
+              )}
+            </ul>
+          )}
         </CardList>
       )}
       {format === 'standard' && import.meta.env.HAS_TOURNAMENTS && (
         <CardList title="Tournament insights">
-          <TournamentInsights key={deck.attacker.id} deck={deck} />
+          {() => <TournamentInsights key={deck.attacker.id} deck={deck} />}
         </CardList>
       )}
     </article>

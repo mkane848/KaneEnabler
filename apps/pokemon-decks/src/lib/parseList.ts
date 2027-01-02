@@ -51,11 +51,11 @@ function normalizeNumber(n: string): string {
 
 export function createResolver(catalog: Catalog) {
   const byPrint = new Map<string, PtcgCard>();
-  const byName = new Map<string, PtcgCard[]>();
+  const byName = new Map<string, PtcgCard>();
   for (const card of catalog.cards) {
     byPrint.set(`${card.setId}|${normalizeNumber(card.localId)}`, card);
     const key = normalizeName(card.name);
-    byName.set(key, [...(byName.get(key) ?? []), card]);
+    byName.set(key, card);
   }
 
   const byCode = (code: string, number: string, name: string) => {
@@ -68,16 +68,22 @@ export function createResolver(catalog: Catalog) {
   };
 
   const byNameOnly = (name: string): PtcgCard | undefined => {
-    const prints = byName.get(normalizeName(name));
     // The newest print stands in for the name; ownership counts by name anyway.
-    return prints?.[prints.length - 1];
+    return byName.get(normalizeName(name));
   };
 
   return { byCode, byNameOnly };
 }
 
+// Catalogs are immutable for the lifetime of a loaded format. Reuse the lookup tables across edits.
+const resolvers = new WeakMap<Catalog, ReturnType<typeof createResolver>>();
+
 export function parseList(text: string, catalog: Catalog): ParsedList {
-  const resolve = createResolver(catalog);
+  let resolve = resolvers.get(catalog);
+  if (!resolve) {
+    resolve = createResolver(catalog);
+    resolvers.set(catalog, resolve);
+  }
   const counts = new Map<string, ParsedEntry>();
   const unmatched: UnmatchedLine[] = [];
 
