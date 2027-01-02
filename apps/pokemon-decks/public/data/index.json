@@ -1,8 +1,8 @@
 {
  "source": {
   "repo": "https://github.com/tcgdex/cards-database.git",
-  "commit": "f4c5c759a18d154fba6de71d96c49a56eac73602",
-  "committedAt": "2026-11-24T15:01:10Z",
+  "commit": "29eea8e833ef6054ca3bf0037e0e14e4680af28a",
+  "committedAt": "2026-12-31T16:03:37Z",
   "licence": "MIT",
   "attribution": "Card data from TCGdex (tcgdex.dev)"
  },
