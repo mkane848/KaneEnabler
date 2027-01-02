@@ -76,3 +76,9 @@ export function buildCatalog(index: SnapshotIndex, series: readonly PtcgCard[][]
     setsByCode,
   };
 }
+
+export async function loadTournamentData(): Promise<unknown> {
+  const response = await fetch(import.meta.env.BASE_URL + 'tournaments/standard.json');
+  if (!response.ok) throw new Error('Tournament sample unavailable');
+  return response.json();
+}

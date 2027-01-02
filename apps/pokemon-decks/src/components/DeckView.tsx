@@ -1,5 +1,6 @@
+import { TournamentInsights } from './TournamentInsights';
 import { useMemo } from 'react';
-import { DECK_SIZE } from '@ptcg/rules';
+import { DECK_SIZE, type Format } from '@ptcg/rules';
 import type { Verify } from '../engine/verify';
 import { CardList } from '../components/CardList';
 import { CardReference } from './CardReference';
@@ -44,10 +45,12 @@ export function DeckView({
   deck,
   catalog,
   verify,
+  format,
 }: {
   deck: BuiltDeck | RankedDeck;
   catalog: Catalog;
   verify?: Verify;
+  format: Format;
 }) {
   const bySlot = new Map<DeckLine['slot'], DeckLine[]>();
   for (const line of deck.cards) bySlot.set(line.slot, [...(bySlot.get(line.slot) ?? []), line]);
@@ -179,6 +182,11 @@ export function DeckView({
               )),
             )}
           </ul>
+        </CardList>
+      )}
+      {format === 'standard' && import.meta.env.HAS_TOURNAMENTS && (
+        <CardList title="Tournament insights">
+          <TournamentInsights key={deck.attacker.id} deck={deck} />
         </CardList>
       )}
     </article>

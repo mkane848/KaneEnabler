@@ -90,7 +90,7 @@ const ALLOWED_CALL_SITES: Record<string, CallSite> = {
     thirdParty: true,
   },
   'apps/pokemon-decks/src/data/catalog.ts': {
-    why: "The app's own vendored card snapshot (public/data/), served alongside it.",
+    why: "The app's own card and tournament snapshots, served alongside it.",
     thirdParty: false,
   },
   'apps/time-counters/src/utils/cardCatalog.ts': {

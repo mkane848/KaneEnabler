@@ -162,6 +162,7 @@ export default function CollectionPage() {
             {shown.map((deck) =>
               state.status === 'ready' ? (
                 <DeckView
+                  format={format}
                   key={deck.attacker.id}
                   deck={deck}
                   catalog={state.catalog}

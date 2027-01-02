@@ -46,6 +46,7 @@ export default function Layout() {
         version={__APP_VERSION__}
         attribution={
           <p>
+            {import.meta.env.HAS_TOURNAMENTS && 'Tournament data from Limitless. '}
             Card data from TCGdex (tcgdex.dev). An unofficial fan tool, not affiliated with or
             endorsed by The Pokémon Company or Nintendo.
           </p>

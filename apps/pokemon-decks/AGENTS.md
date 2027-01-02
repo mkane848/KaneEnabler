@@ -33,8 +33,8 @@ From the repo root:
 - `public/data/` — **generated, committed; never hand-edit.** `index.json` (sets, series, vendored
   legality filters, image count) and `series/<id>.json`. Regenerate with `build-snapshot`.
 - `public/tournaments/standard.json` — **generated; never hand-edit.** What each Standard archetype
-  runs, from Limitless, with no player details. Added by the first refresh; the app doesn't read it
-  yet (#102). It sits outside `public/data/` because `build-snapshot` deletes that folder.
+  runs, from Limitless, with no player details. Used by Tournament Insights
+  in Standard (#102). It sits outside `public/data/` because `build-snapshot` deletes that folder.
 - `scripts/` — the snapshot builder. `tcgdexSource.mjs` parses TCGdex's TypeScript data files with
   the TS compiler and never executes them.
 - `src/data/` — loads the snapshot through `import.meta.env.BASE_URL`, fetching only the series a
@@ -50,7 +50,7 @@ From the repo root:
 - **Role patterns and test fixtures come from real snapshot text.** Each regex in `roles.ts` names
   the card it was written against, and `roles.test.ts` pins it — the Pokémon side of root hard
   rule 4.
-- **Runtime requests: the app's own `public/data/` files, plus card images.** Data loads only
+- **Runtime requests: the app's own `public/data/` and `public/tournaments/` files, plus card images.** Data loads only
   through `src/data/catalog.ts` (listed in `apiPolicy.test.ts`). Images follow the Magic tools'
   Scryfall arrangement (owner-approved 2026-11-28, `docs/api-policy.md`): the snapshot carries each
   card's TCGdex image base URL, and `CardArt` lets the browser load `…/low.webp` lazily from
