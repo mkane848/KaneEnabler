@@ -36,7 +36,7 @@ export function CardReference({
         .join(' ')}
       onClick={() => inspect(card.id)}
     >
-      {details ? 'Details' : card.name} {!compact && <small>{label(card, catalog)}</small>}
+      {details ? 'Details' : card.name}{!compact && <small> {label(card, catalog)}</small>}
     </button>
   );
 }
