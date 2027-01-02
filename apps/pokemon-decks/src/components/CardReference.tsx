@@ -160,6 +160,16 @@ function CardDetails({
           ({a.cost.join(', ') || 'Free'}) {a.effect}
         </p>
       ))}
+      {card.weaknesses?.map((w) => (
+        <p key={'weak' + w.type}>
+          Weakness: {w.type} {w.value}
+        </p>
+      ))}
+      {card.resistances?.map((r) => (
+        <p key={'resist' + r.type}>
+          Resistance: {r.type} {r.value}
+        </p>
+      ))}
       {card.retreat != null && <p>Retreat cost: {card.retreat}</p>}
       <p>
         {FORMAT_LABELS[format]} ·{' '}

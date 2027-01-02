@@ -116,6 +116,14 @@ export function imageBase(raw, manifest) {
   return `${ASSETS}/en/${serie.id}/${set.id}/${localId}`;
 }
 
+/** @param {unknown} values */
+function modifiers(values) {
+  if (!Array.isArray(values)) return undefined;
+  // Empty arrays record that the new projection checked this field.
+  if (!values.every((v) => str(v?.type) && str(v?.value))) return undefined;
+  return values.map(({ type, value }) => ({ type, value }));
+}
+
 /**
  * @param {import('./tcgdexSource.mjs').RawCard} raw
  * @param {ImageManifest} [manifest]
@@ -162,6 +170,8 @@ export function trimCard(raw, manifest) {
     abilities: abilities?.length ? abilities : undefined,
     attacks: attacks?.length ? attacks : undefined,
     retreat: num(card.retreat),
+    weaknesses: modifiers(card.weaknesses ?? (card.category === 'Pokemon' ? [] : undefined)),
+    resistances: modifiers(card.resistances ?? (card.category === 'Pokemon' ? [] : undefined)),
     effect: plainText(en(card.effect)),
     trainerType: str(card.trainerType),
     energyType: str(card.energyType),

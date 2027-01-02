@@ -53,6 +53,8 @@ describe('trimCard', () => {
       localId: '003',
       name: 'Yanmega ex',
       category: 'Pokemon',
+      weaknesses: [],
+      resistances: [],
       rarity: 'Double rare',
       stage: 'Stage1',
       suffix: 'ex',
@@ -293,4 +295,12 @@ describe('isoSeconds', () => {
     // 1795532470 is TCGdex f4c5c75's %ct — the vendored snapshot's commit.
     expect(isoSeconds(1795532470)).toBe('2026-11-24T15:01:10Z');
   });
+});
+
+it('keeps printed modifiers and distinguishes missing information from no resistance', () => {
+  const weaknesses = [{ type: 'Fire', value: '×2' }];
+  const project = (values) =>
+    trimCard({ serie, set, localId: '003', card: { ...yanmega, weaknesses: values } });
+  expect(project(weaknesses)).toMatchObject({ weaknesses, resistances: [] });
+  expect(project([{ type: 'Fire' }])?.weaknesses).toBeUndefined();
 });
